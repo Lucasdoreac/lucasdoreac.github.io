@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#111519"/>
+  <text x="80" y="110" font-family="ui-monospace, Menlo, monospace" font-size="34" font-weight="700" fill="#dfe3ea">harness</text>
+  <text x="80" y="290" font-family="Atkinson Hyperlegible, Helvetica, Arial, sans-serif" font-size="70" font-weight="800" fill="#eef0f4">Agentes que não conseguem</text>
+  <text x="80" y="376" font-family="Atkinson Hyperlegible, Helvetica, Arial, sans-serif" font-size="70" font-weight="800" fill="#eef0f4">fazer merge de código ruim.</text>
+  <path d="M120 530 H1080" stroke="#7b8390" stroke-width="6" stroke-linecap="round"/>
+  <path d="M120 556 H1080" stroke="#343c48" stroke-width="4"/>
+  <g fill="#343c48">
+    <circle cx="170" cy="530" r="16"/><circle cx="330" cy="530" r="16"/><circle cx="490" cy="530" r="16"/>
+    <circle cx="650" cy="530" r="16"/><circle cx="810" cy="530" r="16"/><circle cx="970" cy="530" r="16"/>
+  </g>
+  <circle cx="650" cy="530" r="16" fill="#ff6b5e"/>
+  <circle cx="970" cy="530" r="16" fill="#46d183"/>
+</svg>
