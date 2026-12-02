@@ -110,7 +110,7 @@ mark, .marca-texto {
 
 /* ---- Seção abertura da academy ---- */
 .abertura-academy {
-  padding-block: clamp(2rem, 5vw, 3.5rem);
+  padding-block: clamp(1rem, 3vw, 2rem) clamp(1.5rem, 4vw, 2.5rem);
   border-bottom: 1px dashed var(--quadricula);
 }
 .abertura-layout {
@@ -147,7 +147,8 @@ mark, .marca-texto {
 .nota-margem p + p { margin-top: .5rem; }
 
 /* ---- Trilhas grid ---- */
-.trilhas-secao { padding-block: 2.5rem; border-top: 1px dashed var(--quadricula); }
+.trilhas-secao { padding-block: 2rem 2.5rem; }
+.trilhas-secao > h2:first-child { margin-top: 0; }
 .trilhas-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
@@ -290,14 +291,16 @@ th { text-align: left; font-weight: 700; padding: .5rem .75rem; border-bottom: 2
 td { padding: .45rem .75rem; border-bottom: 1px solid var(--quadricula); font-size: .9375rem; vertical-align: top; }
 tr:last-child td { border-bottom: 0; }
 
-details.exercicio-box {
+details.exercicio-box,
+article details:not([class]) {
   border: 1.5px solid var(--linha);
   border-radius: 4px;
   padding: 1rem 1.25rem;
   margin-block: 1.25rem;
   max-width: 60ch;
 }
-details.exercicio-box > summary {
+details.exercicio-box > summary,
+article details:not([class]) > summary {
   cursor: pointer;
   font-weight: 700;
   list-style: none;
@@ -306,10 +309,15 @@ details.exercicio-box > summary {
   gap: .4rem;
   color: var(--acento);
 }
-details.exercicio-box > summary::-webkit-details-marker { display: none; }
-details.exercicio-box > summary::before { content: "▶"; font-size: .7em; }
-details.exercicio-box[open] > summary::before { content: "▼"; }
-details.exercicio-box > summary:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; border-radius: 2px; }
+details.exercicio-box > summary::-webkit-details-marker,
+article details:not([class]) > summary::-webkit-details-marker { display: none; }
+details.exercicio-box > summary::before,
+article details:not([class]) > summary::before { content: "▶"; font-size: .7em; }
+details.exercicio-box[open] > summary::before,
+article details:not([class])[open] > summary::before { content: "▼"; }
+article details:not([class])[open] > summary { margin-bottom: .75rem; }
+details.exercicio-box > summary:focus-visible,
+article details:not([class]) > summary:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; border-radius: 2px; }
 
 /* ---- Demonstração interativa ---- */
 .demo-lição {

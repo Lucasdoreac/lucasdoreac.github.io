@@ -4,9 +4,9 @@
 
 ## Decisão de formato
 
-As lições são arquivos Markdown com front matter YAML e blocos de HTML+JS inline. A página HTML da trilha (`index.html`) renderiza o Markdown no navegador via [marked.js](https://marked.js.org/) (CDN, sem build). Cada lição também pode ser lida diretamente no GitHub como Markdown puro.
+Cada lição é uma página HTML estática (`NN-nome.html`) com a demonstração interativa em JS puro embutida: abre direto no navegador, sem build e sem biblioteca externa. O `index.html` da trilha só lista as lições.
 
-Escolha: Markdown com JS inline, renderizado por `marked.js` no navegador. Razão: é a opção mais simples sem build — um arquivo HTML por trilha lê todos os `.md` via fetch e os renderiza. As demonstrações JS são extraídas e executadas após a renderização.
+Ao lado de cada página fica o `.md` da mesma lição, com front matter YAML (objetivo, RF, RNF, demo, exercício, verificação, fontes). Ele é a versão legível no GitHub e o rascunho de onde a página saiu; quem vale para o leitor é o `.html`. Mudou uma lição, mude os dois.
 
 ## Objetivo
 
