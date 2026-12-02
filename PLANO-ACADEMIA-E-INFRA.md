@@ -122,7 +122,7 @@
 |---|---|---|---|---|
 | K3 | Academy v0: trilha Agentes e Verificação, de 6 a 8 lições, mais as ementas de todas as trilhas | site, `redesenho-20261201` | `academy/` | capturas olhadas, links sem 404, fontes com data |
 | K4 | Mapa de links + páginas com RF e RNF | site, `redesenho-20261201` | `mapa-links.md`, `trabalho/*` | idem |
-| K5 | Inventário de infra, Fase A | site, `redesenho-20261201` | `infra/INVENTARIO.md` | nenhum comando de escrita executado |
+| K5 | Inventário de infra, Fase A | feito em 2026-12-02; **fora do site público** (IDs, IP e caminhos locais): `~/dev/notas/infra/INVENTARIO-20261202.md`; `infra/` está no .gitignore | `infra/INVENTARIO.md` só na worktree | nenhum comando de escrita executado |
 | K6 | Catálogo inicial | site, `redesenho-20261201` | `catalogo/` | cada preço com URL e data |
 | K7 | Vídeo-piloto Remotion | site | `videos/piloto/` | render local abaixo de 1,5 GB, só depois de K6 |
 
