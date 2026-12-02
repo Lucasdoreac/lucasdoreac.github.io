@@ -102,11 +102,17 @@ main > section:first-child { border-top: 0; }
 .corpo p { margin: 0; }
 .nota { display: flex; flex-direction: column; gap: .2rem; font-size: .9375rem; color: var(--apagado); padding-top: .15rem; }
 .data { font-weight: 700; color: var(--tinta); }
+/* Miniatura do site publicado (captura real), na margem; o link de texto "Abrir o site" continua sendo o acessível. */
+.capa { display: block; margin-bottom: .5rem; border: 1px solid var(--linha); border-radius: 6px; overflow: hidden; background: var(--linha); }
+.capa img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform .3s ease; }
+.capa:hover img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .capa img { transition: none; } .capa:hover img { transform: none; } }
 .estado[data-estado="no-ar"] { color: var(--arquivo); }
 .estado[data-estado="encerrado"] { text-decoration: line-through; }
 @media (max-width: 46rem) {
   .item { grid-template-columns: 1fr; }
   .nota { flex-direction: row; flex-wrap: wrap; gap: .25rem 1rem; }
+  .capa { flex-basis: 100%; max-width: 28rem; }
 }
 
 /* ---- engenharia ---- */
