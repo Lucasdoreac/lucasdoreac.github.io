@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Lição 02 · Verificação é o gargalo — LUDOC Academy</title>
+  <meta name="description" content="Por que escrever código ficou barato e verificar ainda é caro. O que é um gate e por que o revisor precisa ser de outro modelo.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/agentes-e-verificacao/02-verificacao-e-o-gargalo.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Lição 02 · Verificação é o gargalo — LUDOC Academy">
+  <meta property="og:url" content="https://lucasdoreac.github.io/academy/trilhas/agentes-e-verificacao/02-verificacao-e-o-gargalo.html">
+  <meta property="og:image" content="https://lucasdoreac.github.io/academy/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../academy.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="barra-academy">
+    <a class="marca-academy" href="../../">LUDOC Academy</a>
+    <nav aria-label="Navegação da trilha">
+      <a href="./">Agentes e Verificação</a>
+      <a href="../../">Início</a>
+      <a href="../../../">Site</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <div class="licao-layout">
+      <article class="licao-corpo">
+        <span class="abertura-rotulo">Lição 02 de 06</span>
+        <h1>Verificação é o gargalo: gate e revisor de outro modelo</h1>
+
+        <p><strong>Objetivo:</strong> entender por que verificação independente é o custo dominante em sistemas de agentes e como um gate com revisor de outro modelo resolve o problema.</p>
+
+        <h2>O problema</h2>
+
+        <p>Escrever código ficou barato. Um agente pode produzir centenas de linhas em segundos. Mas <strong>verificar que o código faz o que diz</strong> continua custando tempo e atenção humana — ou de outro modelo.</p>
+
+        <p>Resultado: o gargalo mudou. Antes era a escrita; agora é a prova.</p>
+
+        <div class="nota-margem">
+          <p><strong>Medido no harness em 2026-12-01:</strong> de 129 revisões no gate, 28 foram feitas pelo Codex sobre trabalho do próprio Codex e 29 não sabiam quem escreveu. Apenas 5 vieram do Claude. Revisão do mesmo fornecedor não é verificação independente.</p>
+        </div>
+
+        <h2>O que é um gate</h2>
+
+        <p>Um <strong>gate</strong> é um ponto de verificação obrigatório antes de um merge. O agente não consegue mesclar sem passar pelo gate.</p>
+
+        <p>O gate do harness verifica, nessa ordem:</p>
+        <ol>
+          <li><strong>Testes automatizados</strong> — a suíte passa com o diff aplicado.</li>
+          <li><strong>Revisão por outro modelo</strong> — um modelo diferente do autor lê o diff inteiro e procura defeitos bloqueantes.</li>
+          <li><strong>Revert-check</strong> — o defeito apontado pelo revisor volta ao código e o teste correspondente deve cair pelo motivo certo.</li>
+        </ol>
+
+        <pre><code>Agente → PR → [testes] → [revisor B] → [revert-check] → merge
+                 ↑ falhou? agente corrige e tenta de novo</code></pre>
+
+        <h2>Por que o revisor precisa ser de outro modelo</h2>
+
+        <p>Um modelo que revisa o próprio trabalho carrega a <strong>intenção</strong> de quem escreveu. Ele lê o que pretendia escrever, não o que está escrito.</p>
+
+        <p>Um segundo modelo, de outro fornecedor ou família, não carrega essa intenção. Ele lê o diff como um texto novo.</p>
+
+        <p>Na prática, o revisor independente encontrou, em um dia de operação do harness:</p>
+        <ul>
+          <li><strong>Permissão de arquivo alargada</strong> numa troca atômica (0644 em vez de 0600 — qualquer processo local conseguia ler o arquivo).</li>
+          <li><strong>Guarda textual vendida como segurança</strong> (procurar uma palavra no comando não impede o efeito; o mesmo comando escrito de outro jeito passaria).</li>
+          <li><strong>Cliente liberado sem a guarda</strong> (a guarda foi instalada no servidor mas não no cliente que chamava o servidor).</li>
+        </ul>
+
+        <h2>Demonstração interativa</h2>
+
+        <div class="demo-lição" id="demo-gate">
+          <p class="demo-desc">Escolha o cenário para ver o resultado da revisão.</p>
+
+          <div class="demo-cenarios" role="group" aria-label="Cenário de revisão">
+            <button type="button" class="botao-demo" id="btn-mesmo" aria-pressed="true">Mesmo modelo revisa</button>
+            <button type="button" class="botao-demo" id="btn-outro" aria-pressed="false">Outro modelo revisa</button>
+          </div>
+
+          <div class="demo-painel">
+            <div class="demo-diff" aria-label="Diff em revisão">
+              <h3>Diff (PR #214)</h3>
+              <pre id="diff-conteudo"><code>- salvar(caminho, conteudo)
++ salvar(caminho, conteudo, modo=0o644)</code></pre>
+            </div>
+            <div class="demo-resultado" aria-label="Resultado da revisão">
+              <h3>Revisão</h3>
+              <div id="revisao-resultado" aria-live="polite" aria-atomic="true">
+                <p class="revisao-status" data-status="aguardando">Escolha um cenário.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2>Exercício</h2>
+
+        <p><strong>Situação:</strong> um agente usa GPT-4 para escrever código e GPT-4 para revisar o diff antes do merge. O revisor aprova. Um bug chega à produção.</p>
+
+        <p>Identifique o problema e proponha uma correção para o processo de gate.</p>
+
+        <details>
+          <summary>Ver resposta</summary>
+          <p>O problema é que o revisor é do mesmo fornecedor e família do autor. Mesmo sendo instâncias diferentes, eles compartilham vieses e padrões de treinamento — o revisor tende a aprovar o que o autor escreveria.</p>
+          <p>Correção: o revisor deve ser de um modelo de outro fornecedor (por exemplo, Claude revisando trabalho do Codex, ou vice-versa). Assim, a probabilidade de compartilhar o mesmo ponto cego diminui.</p>
+          <p>Correção adicional: o revert-check (lição 03) garante que o teste não está apenas passando por acidente — ele verifica que o teste cai quando o defeito volta.</p>
+        </details>
+
+        <h2>Fontes</h2>
+        <ul>
+          <li>Anthropic Engineering, "Building effective agents". <a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com/engineering/building-effective-agents</a>. Acesso: 2026-12-01. <strong>Lida: sim.</strong></li>
+          <li>Issue #357 — dados de revisões no gate do harness em 2026-12-01. <code>personal-dev-harness/issues/357</code> (repositório privado). Acesso: 2026-12-01. <strong>Lida: não lida</strong> (mencionada no log 2026-12-01.md do SOBER).</li>
+          <li>Lucas Doreac, SKILL.md — seção "Agent and workflow boundaries". <code>personal-dev-harness/skills/personal-dev-harness/SKILL.md</code> (repositório privado). Acesso: 2026-12-01. <strong>Lida: sim.</strong></li>
+        </ul>
+      </article>
+
+      <aside class="licao-sidebar" aria-label="Navegação da trilha">
+        <div class="sidebar-bloco">
+          <h2>Trilha</h2>
+          <ol>
+            <li><a href="01-o-que-e-um-agente.html">O que é um agente</a></li>
+            <li><a href="02-verificacao-e-o-gargalo.html" aria-current="page">Verificação é o gargalo</a></li>
+            <li><a href="03-revert-check.html">Revert-check</a></li>
+            <li><a href="04-posse-e-estado.html">Posse e estado</a></li>
+            <li><a href="05-evals-de-agente.html">Evals de agente</a></li>
+            <li><a href="06-mcp-ferramenta-como-contrato.html">MCP: ferramenta como contrato</a></li>
+          </ol>
+        </div>
+        <div class="sidebar-bloco">
+          <h2>Anterior / Próxima</h2>
+          <p><a href="01-o-que-e-um-agente.html">← O que é um agente</a></p>
+          <p><a href="03-revert-check.html">Revert-check →</a></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="rodape-academy">
+    <p>LUDOC Academy · <a href="../../">Início</a> · <a href="../../../">Site</a></p>
+  </footer>
+
+  <script>
+  (function() {
+    var cenarios = {
+      mesmo: {
+        status: "aprovado",
+        texto: "Revisão (Codex sobre Codex): APROVADO.\n\nO parâmetro modo=0o644 é uma escolha explícita.\nSem achados bloqueantes."
+      },
+      outro: {
+        status: "barrado",
+        texto: "Revisão (Claude sobre Codex): BARRADO.\n\nAchado bloqueante: modo=0o644 deixa o arquivo\nlegível para qualquer processo no sistema.\nEste arquivo contém credenciais. Use modo=0o600.\n\nMerge bloqueado até a correção."
+      }
+    };
+
+    var btnMesmo = document.getElementById("btn-mesmo");
+    var btnOutro = document.getElementById("btn-outro");
+    var resultado = document.getElementById("revisao-resultado");
+
+    function mostrar(cenario) {
+      var c = cenarios[cenario];
+      resultado.innerHTML = '<p class="revisao-status" data-status="' + c.status + '">' + c.texto.replace(/\n/g, "<br>") + "</p>";
+    }
+
+    btnMesmo.addEventListener("click", function() {
+      btnMesmo.setAttribute("aria-pressed", "true");
+      btnOutro.setAttribute("aria-pressed", "false");
+      mostrar("mesmo");
+    });
+
+    btnOutro.addEventListener("click", function() {
+      btnOutro.setAttribute("aria-pressed", "true");
+      btnMesmo.setAttribute("aria-pressed", "false");
+      mostrar("outro");
+    });
+
+    mostrar("mesmo");
+  })();
+  </script>
+</body>
+</html>

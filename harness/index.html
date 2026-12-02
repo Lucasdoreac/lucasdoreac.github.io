@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Harness: agentes que não conseguem fazer merge de código ruim</title>
+  <meta name="description" content="Como o harness barra código ruim de agente: um gate com revisor de outro modelo, revert-check e o mapa das guardas que cada falha real deixou.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/harness/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucas Doreac">
+  <meta property="og:title" content="Harness: agentes que não conseguem fazer merge de código ruim">
+  <meta property="og:description" content="Um gate rodando, com revisor de outro modelo, revert-check e o mapa das guardas. Demonstração com dados fictícios.">
+  <meta property="og:url" content="https://lucasdoreac.github.io/harness/">
+  <meta property="og:image" content="https://lucasdoreac.github.io/harness/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="harness.css">
+  <script type="speculationrules">
+  {"prefetch":[{"source":"document","where":{"or":[{"href_matches":"/"},{"href_matches":"/sober/*"}]},"eagerness":"moderate"}]}
+  </script>
+</head>
+<body>
+  <div class="trilhos" aria-hidden="true"></div>
+  <header class="barra">
+    <a class="marca" href="./">harness</a>
+    <nav aria-label="Outros projetos">
+      <a href="../sober/">SOBER</a>
+      <a href="../">Outros projetos</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="palco" aria-labelledby="titulo">
+      <div class="texto">
+        <h1 id="titulo">Agentes que não conseguem fazer merge de código ruim.</h1>
+        <p class="lead">Um agente escreve a mudança. Outro modelo lê o diff. Um gate decide: se aparece um defeito bloqueante, a mudança não entra até ser corrigida e revisada de novo.</p>
+        <p class="lead">Abaixo, um gate rodando. Os dados são fictícios, no formato do log do gate.</p>
+      </div>
+
+      <div class="gate" data-sinal="desligado">
+        <div class="gate-cab">
+          <span>gate · PR #214</span>
+          <span class="gate-status" aria-live="polite">aguardando</span>
+        </div>
+        <ol class="estacoes" aria-label="Etapas do gate">
+          <li data-etapa="pr" data-estado="pendente"><span>PR</span></li>
+          <li data-etapa="testes" data-estado="pendente"><span>Testes</span></li>
+          <li data-etapa="revisao" data-estado="pendente"><span>Revisão</span></li>
+          <li data-etapa="barra" data-estado="pendente"><span>Barra</span></li>
+          <li data-etapa="correcao" data-estado="pendente"><span>Correção</span></li>
+          <li data-etapa="mescla" data-estado="pendente"><span>Mescla</span></li>
+        </ol>
+        <ol class="log" role="log" aria-live="polite" aria-label="Log do gate">
+          <li class="vazio"><span class="ator">gate</span><span>Pressione “Avançar” ou deixe seguir sozinho.</span></li>
+        </ol>
+        <div class="controles">
+          <button type="button" data-acao="avancar">Avançar um passo</button>
+          <button type="button" data-acao="seguir" aria-pressed="false">Seguir sozinho</button>
+          <button type="button" data-acao="reiniciar">Começar de novo</button>
+          <button type="button" command="show-modal" commandfor="defeito" class="destaque">Mostrar o defeito</button>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="defeito" closedby="any" aria-labelledby="defeito-titulo">
+      <h2 id="defeito-titulo">O defeito que o revisor achou</h2>
+      <p>O arquivo de configuração do agente era criado com permissão 0644. Com essa permissão, qualquer conta deste Mac consegue ler o arquivo.</p>
+      <pre><code>- salvar(caminho, conteudo)
++ salvar(caminho, conteudo, modo=0o600)</code></pre>
+      <p>O gate barrou porque o defeito expõe um arquivo com credenciais. Não é questão de estilo, então o merge não passou.</p>
+      <button type="button" command="close" commandfor="defeito" class="botao">Fechar</button>
+    </dialog>
+
+    <section class="revert" aria-labelledby="revert-titulo">
+      <h2 id="revert-titulo">Revert-check: o teste precisa cair pelo defeito</h2>
+      <p class="intro">Um teste só prova a correção se falha quando o defeito volta, e pelo motivo certo. Escolha um estado e leia o que o teste diz.</p>
+      <div class="estados" role="group" aria-label="Estado do código">
+        <button type="button" class="botao" aria-pressed="true" data-rev="corrigido">1. Com a correção</button>
+        <button type="button" class="botao" aria-pressed="false" data-rev="desfeito">2. Correção desfeita</button>
+        <button type="button" class="botao" aria-pressed="false" data-rev="contra">3. Contraexemplo</button>
+      </div>
+      <div class="revert-corpo">
+        <pre class="codigo"><code id="rev-codigo"></code></pre>
+        <div>
+          <pre class="saida" aria-live="polite"><code id="rev-saida"></code></pre>
+          <p class="veredito" id="rev-veredito" data-resultado="passa" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mapa" aria-labelledby="mapa-titulo">
+      <h2 id="mapa-titulo">Mapa das guardas</h2>
+      <p class="intro">Cada falha real virou uma guarda. Toque numa falha para ver a guarda que a cobre, ou numa guarda para ver as falhas que ela segura.</p>
+      <div class="grade-mapa">
+        <svg class="ligacoes" aria-hidden="true"></svg>
+        <ul class="falhas">
+          <li><button type="button" class="no" id="f1" data-guarda="g1" data-detalhe="Um commit ou push passou pelo hook com --no-verify ou com core.hooksPath trocado.">Hook contornado</button></li>
+          <li><button type="button" class="no" id="f2" data-guarda="g1" data-detalhe="Uma mescla foi feita sem autorização explícita do dono.">Merge sem grant</button></li>
+          <li><button type="button" class="no" id="f3" data-guarda="g2" data-detalhe="O teste continua verde mesmo com o defeito de volta. Ele não protege nada.">Teste que não morde</button></li>
+          <li><button type="button" class="no" id="f4" data-guarda="g2" data-detalhe="O teste caiu por ImportError ou NameError. Parece uma prova, mas não prova a correção.">Falha pelo motivo errado</button></li>
+          <li><button type="button" class="no" id="f5" data-guarda="g3" data-detalhe="Um teste chamou o codex real do host e travou por 300 segundos.">CLI real em teste</button></li>
+          <li><button type="button" class="no" id="f6" data-guarda="g4" data-detalhe="pytest terminou verde sem rodar nenhum teste, porque todos foram pulados.">Suíte toda pulada</button></li>
+        </ul>
+        <ul class="guardas">
+          <li><button type="button" class="no" id="g1" data-detalhe="harness-claim-guard recusa os comandos que pulam o hook e a mescla sem grant. A recusa sai no comando do agente, antes do efeito.">harness-claim-guard</button></li>
+          <li><button type="button" class="no" id="g2" data-detalhe="revert_check.py desfaz a correção e roda o teste. Só conta MORDE, que é falha na asserção pelo defeito. Falha de importação, nome ou fixture não conta.">revert_check.py</button></li>
+          <li><button type="button" class="no" id="g3" data-detalhe="tests/conftest.py recusa qualquer CLI real do host durante um teste.">tests/conftest.py</button></li>
+          <li><button type="button" class="no" id="g4" data-detalhe="O gate e2e-funnel rejeita pytest com todos os testes pulados.">e2e-funnel</button></li>
+        </ul>
+      </div>
+      <div class="detalhe" aria-live="polite"><p>Nada selecionado.</p></div>
+    </section>
+
+    <section class="numeros" aria-labelledby="num-titulo">
+      <h2 id="num-titulo">Números de hoje, 1 de dezembro de 2026</h2>
+      <p class="intro">Contados no GitHub, no repositório personal-dev-harness, na data acima (horário UTC). Revisões que barraram não foram medidas ainda.</p>
+      <dl class="contagem">
+        <div data-cor="trilho"><dt>PRs criadas hoje</dt><dd>14</dd></div>
+        <div data-cor="verde"><dt>PRs mescladas hoje</dt><dd>10</dd><dd class="nota">uma delas foi criada em 30 de novembro</dd></div>
+        <div data-cor="ambar"><dt>PRs abertas agora</dt><dd>6</dd><dd class="nota">5 de hoje e 1 de 30 de novembro</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Demonstração com dados fictícios. Os números vêm do GitHub. Código do harness: skill <code>personal-dev-harness</code>.</p>
+  </footer>
+
+  <script src="harness.js" defer></script>
+</body>
+</html>

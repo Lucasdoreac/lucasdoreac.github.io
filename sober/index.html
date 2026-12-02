@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>SOBER: um assistente que pede antes de agir</title>
+  <meta name="description" content="SOBER é um assistente pessoal que roda na sua máquina. Ele faz tarefas por mensagem e pede sua aprovação antes de qualquer ação de risco.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/sober/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucas Doreac">
+  <meta property="og:title" content="SOBER: um assistente que pede antes de agir">
+  <meta property="og:description" content="Ele faz tarefas por mensagem e para para perguntar antes de enviar, pagar ou apagar. Teste a demonstração.">
+  <meta property="og:url" content="https://lucasdoreac.github.io/sober/">
+  <meta property="og:image" content="https://lucasdoreac.github.io/sober/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@600;800&display=swap">
+  <link rel="stylesheet" href="sober.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="./">SOBER</a>
+    <a class="inicio" href="../">Início do site</a>
+  </header>
+
+  <main>
+    <section class="abertura" aria-labelledby="titulo">
+      <h1 id="titulo">Um assistente que pede antes de agir.</h1>
+      <p class="apoio">O SOBER faz tarefas por mensagem: agenda, e-mail, arquivos. Quando uma ação pode custar algo, ele para e pergunta. Você aprova ou recusa.</p>
+      <p class="apoio">Foi feito para rodar na sua própria máquina. Os dados ficam com você.</p>
+    </section>
+
+    <section class="demo" aria-labelledby="demo-t">
+      <h2 id="demo-t">Teste uma situação</h2>
+      <p class="dica">Os dados são fictícios. Escolha uma situação, leia o pedido e responda como você responderia.</p>
+
+      <div class="escolhas">
+        <fieldset class="grupo">
+          <legend>Situação</legend>
+          <label><input type="radio" name="cenario" value="reuniao" checked> Remarcar reunião</label>
+          <label><input type="radio" name="cenario" value="boleto"> Pagar boleto</label>
+          <label><input type="radio" name="cenario" value="arquivos"> Apagar arquivos</label>
+        </fieldset>
+        <fieldset class="grupo">
+          <legend>Quem responde</legend>
+          <label><input type="radio" name="modelo" value="Claude" checked> Claude</label>
+          <label><input type="radio" name="modelo" value="Codex"> Codex</label>
+          <label><input type="radio" name="modelo" value="Gemini"> Gemini</label>
+          <label><input type="radio" name="modelo" value="Modelo local"> Modelo local</label>
+        </fieldset>
+      </div>
+
+      <div class="palco">
+        <figure class="celular" aria-label="Conversa com o SOBER">
+          <div class="tela">
+            <p class="cabeca">Quem responde: <b id="modelo">Claude</b></p>
+            <ol class="conversa" role="log" aria-live="polite"></ol>
+            <div class="acoes">
+              <button type="button" class="aprovar">Pode enviar</button>
+              <button type="button" class="previa" command="show-modal" commandfor="previa">Ver prévia</button>
+              <button type="button" class="recusar">Não enviar</button>
+            </div>
+            <button type="button" class="repetir" hidden>Ver de novo</button>
+          </div>
+        </figure>
+
+        <div class="por-dentro">
+          <h3>Por dentro, passo a passo</h3>
+          <ol class="passos">
+            <li data-estado="feito"><span class="nome">Pedido recebido</span> <span class="situacao">feito</span></li>
+            <li data-estado="feito"><span class="nome">Plano montado</span> <span class="situacao">feito</span></li>
+            <li data-estado="feito"><span class="nome">Risco avaliado</span> <span class="nivel" data-nivel="medio">médio</span></li>
+            <li data-estado="espera"><span class="nome">Espera sua aprovação</span> <span class="situacao">esperando você</span></li>
+            <li data-estado="pendente"><span class="nome">Executa</span> <span class="situacao"></span></li>
+            <li data-estado="pendente"><span class="nome">Registro na trilha</span> <span class="situacao"></span></li>
+          </ol>
+        </div>
+      </div>
+
+      <dialog id="previa" aria-labelledby="previa-t">
+        <h1 id="previa-t">Prévia: 38 arquivos repetidos</h1>
+        <p>Pasta Downloads, 2,1 GB. Exemplos:</p>
+        <ul class="lista-previa">
+          <li>foto-ferias (1).jpg</li>
+          <li>IMG_4410 copia.jpg</li>
+          <li>IMG_4410 copia 2.jpg</li>
+          <li>relatorio final (1).pdf</li>
+          <li>captura 2026-11-03 (1).png</li>
+        </ul>
+        <p>E mais 33 arquivos. Eles vão para a lixeira do SOBER, e dá para desfazer.</p>
+        <form method="dialog" class="previa-botoes">
+          <button value="manter" autofocus>Manter todos</button>
+          <button value="apagar">Apagar 38 arquivos</button>
+        </form>
+      </dialog>
+
+      <section class="trilha" aria-labelledby="trilha-t">
+        <h3 id="trilha-t">Trilha de auditoria</h3>
+        <p class="dica">Cada ação aparece aqui com a hora. Quando dá para voltar atrás, o botão Desfazer funciona.</p>
+        <ol class="registros">
+          <li class="vazio">Nada ainda. Aprove ou recuse uma ação para ver o registro aqui.</li>
+        </ol>
+      </section>
+    </section>
+
+    <section class="regras" aria-labelledby="regras-t">
+      <h2 id="regras-t">O que ele faz sozinho e o que espera você</h2>
+      <div class="duas">
+        <div>
+          <h3>Sem perguntar</h3>
+          <p>Ler, organizar, pesquisar, rascunhar e avisar você.</p>
+        </div>
+        <div>
+          <h3>Pede sua aprovação</h3>
+          <p>Enviar mensagem a outra pessoa, pagar, apagar arquivos ou publicar algo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="estado" aria-labelledby="est-t">
+      <h2 id="est-t">Onde ele está hoje</h2>
+      <p>Hoje o SOBER é usado todo dia por uma pessoa, eu. Ainda não está aberto a outras pessoas. Quer testar quando abrir? <a href="https://github.com/Lucasdoreac/Lucasdoreac/issues/new">Deixe seu nome numa issue</a>.</p>
+    </section>
+  </main>
+
+  <p id="anuncio" class="so-leitor" aria-live="polite"></p>
+  <script src="sober.js" defer></script>
+</body>
+</html>

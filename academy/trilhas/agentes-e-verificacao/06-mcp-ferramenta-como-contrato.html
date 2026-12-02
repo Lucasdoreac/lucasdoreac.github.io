@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Lição 06 · MCP: ferramenta como contrato — LUDOC Academy</title>
+  <meta name="description" content="O que é o Model Context Protocol e por que trata a ferramenta como contrato explícito. Arquitetura cliente-servidor. Demonstração de chamada MCP.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/agentes-e-verificacao/06-mcp-ferramenta-como-contrato.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Lição 06 · MCP: ferramenta como contrato — LUDOC Academy">
+  <meta property="og:url" content="https://lucasdoreac.github.io/academy/trilhas/agentes-e-verificacao/06-mcp-ferramenta-como-contrato.html">
+  <meta property="og:image" content="https://lucasdoreac.github.io/academy/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../academy.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="barra-academy">
+    <a class="marca-academy" href="../../">LUDOC Academy</a>
+    <nav aria-label="Navegação da trilha">
+      <a href="./">Agentes e Verificação</a>
+      <a href="../../">Início</a>
+      <a href="../../../">Site</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <div class="licao-layout">
+      <article class="licao-corpo">
+        <span class="abertura-rotulo">Lição 06 de 06</span>
+        <h1>MCP: ferramenta como contrato</h1>
+
+        <p><strong>Objetivo:</strong> entender o que é o Model Context Protocol, por que ele trata a ferramenta como um contrato explícito e como isso muda a relação entre agente e executor.</p>
+
+        <h2>O problema que o MCP resolve</h2>
+
+        <p>Antes do MCP, cada modelo de linguagem tinha sua própria convenção para chamar ferramentas: formato de JSON diferente, nomes de campos diferentes, sem garantia de tipos.</p>
+
+        <p>O resultado: a mesma ferramenta precisava ser adaptada para cada modelo. E o agente não tinha como descobrir, em tempo de execução, o que a ferramenta fazia.</p>
+
+        <p>O <strong>Model Context Protocol (MCP)</strong> padroniza a interface entre o agente (cliente) e as ferramentas (servidor):</p>
+        <ol>
+          <li>O agente pede a lista de ferramentas disponíveis.</li>
+          <li>O servidor retorna os contratos: nome, descrição, argumentos com tipos, retorno.</li>
+          <li>O agente chama a ferramenta com argumentos válidos segundo o contrato.</li>
+          <li>O servidor valida, executa e retorna o resultado no formato esperado.</li>
+        </ol>
+
+        <h2>O que é um contrato de ferramenta</h2>
+
+        <pre><code>{
+  "name": "mover_arquivo",
+  "description": "Move um arquivo de origem para destino.
+                  Falha se o destino já existir.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "origem":  { "type": "string", "description": "Caminho absoluto do arquivo a mover." },
+      "destino": { "type": "string", "description": "Caminho absoluto de destino." }
+    },
+    "required": ["origem", "destino"]
+  }
+}</code></pre>
+
+        <p>O contrato diz: <strong>nome</strong>, <strong>descrição</strong> (o que faz e quais são as condições de falha), <strong>argumentos</strong> (tipos, nomes, obrigatórios) e o <strong>efeito</strong> (implícito na descrição).</p>
+
+        <h2>Arquitetura cliente-servidor</h2>
+
+        <pre><code>Agente (cliente MCP)
+  │
+  ├── tools/list → [lista de contratos]
+  │
+  └── tools/call → {name: "mover_arquivo", arguments: {…}}
+                        │
+                   Servidor MCP (valida e executa)
+                        │
+                   resultado: {moved: true}
+                   ou erro: {code: "DEST_EXISTS"}</code></pre>
+
+        <p>O servidor <strong>valida os argumentos antes de executar</strong>. Se o argumento está errado, o erro chega ao agente antes de qualquer efeito no sistema.</p>
+
+        <h2>Ferramenta como primeira classe</h2>
+
+        <p>O SKILL.md do harness tem uma regra: "A capability that a person or an agent uses more than once ships as a tool, not a loose script: a <code>tool.toml</code> manifest, install and launcher, local human UI, deterministic CLI, API or MCP for agents, health check, metrics and real-use evidence."</p>
+
+        <p>Isso significa: se o agente precisa chamar algo mais de uma vez, esse algo vira uma ferramenta com contrato, não um script sem interface. A diferença é rastreabilidade, validação e substituição — você pode trocar a implementação da ferramenta sem mudar o agente, desde que o contrato se mantenha.</p>
+
+        <h2>Demonstração interativa</h2>
+
+        <div class="demo-lição" id="demo-mcp">
+          <p class="demo-desc">Simule uma chamada MCP. Preencha os argumentos e observe o que o servidor valida antes de executar.</p>
+
+          <div class="demo-mcp-layout">
+            <div class="mcp-contrato" aria-label="Contrato da ferramenta">
+              <h3>Contrato</h3>
+              <pre><code class="mcp-schema">mover_arquivo(origem: string!, destino: string!)
+Efeito: move o arquivo. Falha se destino existir.</code></pre>
+            </div>
+
+            <div class="mcp-chamada" aria-label="Chamada">
+              <h3>Chamada</h3>
+              <div class="mcp-campo">
+                <label for="arg-origem">origem</label>
+                <input type="text" id="arg-origem" value="/Downloads/relatorio.pdf" autocomplete="off">
+              </div>
+              <div class="mcp-campo">
+                <label for="arg-destino">destino</label>
+                <input type="text" id="arg-destino" value="/Documentos/2026/11/relatorio.pdf" autocomplete="off">
+              </div>
+              <button type="button" id="btn-chamar" class="botao-demo">Chamar ferramenta</button>
+            </div>
+
+            <div class="mcp-resultado" aria-label="Resultado do servidor">
+              <h3>Resposta do servidor</h3>
+              <pre id="mcp-resposta" aria-live="polite" aria-atomic="true">—</pre>
+            </div>
+          </div>
+        </div>
+
+        <h2>Exercício</h2>
+
+        <p>Você tem um agente que precisa deletar arquivos. O contrato da ferramenta <code>deletar_arquivo</code> não menciona se a deleção é permanente ou vai para a lixeira.</p>
+
+        <p>O que o agente deve fazer antes de chamar a ferramenta?</p>
+
+        <details>
+          <summary>Ver resposta</summary>
+          <p>O agente deve verificar o contrato completo da ferramenta antes de qualquer chamada com efeito irreversível.</p>
+          <p>Se o contrato não especifica se a deleção é permanente ou vai para lixeira, o agente deve:</p>
+          <ol>
+            <li>Tratar como permanente (princípio do menor privilégio: assumir o efeito mais drástico).</li>
+            <li>Exigir confirmação explícita do operador antes de chamar, se houver um mecanismo para isso.</li>
+            <li>Se não houver mecanismo de confirmação, registrar no log que a chamada vai acontecer e por quê, antes de chamar.</li>
+          </ol>
+          <p>O contrato ambíguo é um defeito da ferramenta, não do agente — mas o agente é responsável pelo efeito que produz.</p>
+        </details>
+
+        <h2>Fontes</h2>
+        <ul>
+          <li>Anthropic, "Model Context Protocol — Introduction". <a href="https://modelcontextprotocol.io/introduction">modelcontextprotocol.io/introduction</a>. Acesso: 2026-12-01. <strong>Lida: sim.</strong></li>
+          <li>Anthropic Engineering, "Building effective agents". <a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com/engineering/building-effective-agents</a>. Acesso: 2026-12-01. <strong>Lida: sim.</strong></li>
+          <li>Lucas Doreac, SKILL.md — seção "First-class tools". <code>personal-dev-harness/skills/personal-dev-harness/SKILL.md</code> (repositório privado). Acesso: 2026-12-01. <strong>Lida: sim.</strong></li>
+        </ul>
+      </article>
+
+      <aside class="licao-sidebar" aria-label="Navegação da trilha">
+        <div class="sidebar-bloco">
+          <h2>Trilha</h2>
+          <ol>
+            <li><a href="01-o-que-e-um-agente.html">O que é um agente</a></li>
+            <li><a href="02-verificacao-e-o-gargalo.html">Verificação é o gargalo</a></li>
+            <li><a href="03-revert-check.html">Revert-check</a></li>
+            <li><a href="04-posse-e-estado.html">Posse e estado</a></li>
+            <li><a href="05-evals-de-agente.html">Evals de agente</a></li>
+            <li><a href="06-mcp-ferramenta-como-contrato.html" aria-current="page">MCP: ferramenta como contrato</a></li>
+          </ol>
+        </div>
+        <div class="sidebar-bloco">
+          <h2>Anterior</h2>
+          <p><a href="05-evals-de-agente.html">← Evals de agente</a></p>
+          <p><a href="./">Ver todas as lições</a></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="rodape-academy">
+    <p>LUDOC Academy · <a href="../../">Início</a> · <a href="../../../">Site</a></p>
+  </footer>
+
+  <script>
+  (function() {
+    var btn = document.getElementById("btn-chamar");
+    var resposta = document.getElementById("mcp-resposta");
+
+    btn.addEventListener("click", function() {
+      var origem = document.getElementById("arg-origem").value.trim();
+      var destino = document.getElementById("arg-destino").value.trim();
+
+      if (!origem) {
+        resposta.textContent = 'erro: {"code": "VALIDATION_ERROR", "field": "origem", "message": "campo obrigatório ausente"}';
+        return;
+      }
+      if (!destino) {
+        resposta.textContent = 'erro: {"code": "VALIDATION_ERROR", "field": "destino", "message": "campo obrigatório ausente"}';
+        return;
+      }
+      if (destino === origem) {
+        resposta.textContent = 'erro: {"code": "SAME_PATH", "message": "origem e destino são o mesmo caminho"}';
+        return;
+      }
+      if (destino.toLowerCase().includes("existe")) {
+        resposta.textContent = 'erro: {"code": "DEST_EXISTS", "message": "o destino já existe; use force=true para sobrescrever"}';
+        return;
+      }
+      resposta.textContent = '{\n  "moved": true,\n  "origem": "' + origem + '",\n  "destino": "' + destino + '"\n}';
+    });
+  })();
+  </script>
+</body>
+</html>

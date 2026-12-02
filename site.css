@@ -1,0 +1,143 @@
+/* Lucas Dórea Cardoso — dossiê desarquivado.
+   Uma ideia só: a frase chega sob tarjas de censura, que se levantam e deixam marca-texto.
+   O resto é papel cinza-azulado, tinta azul-carimbo e anotações na margem. */
+
+:root {
+  color-scheme: light dark;
+  --papel-claro: #eceff3;   --papel-escuro: #151a23;
+  --tinta-claro: #1b2030;   --tinta-escuro: #e4e7ee;
+  --apagado-claro: #4d5568; --apagado-escuro: #a3aaba;
+  --carimbo-claro: #2a47b0; --carimbo-escuro: #9db0ff;
+  --marca-claro: #f2e05c;   --marca-escuro: #6b6216;
+  --linha-claro: #c9cfd9;   --linha-escuro: #2d3442;
+  --arquivo-claro: #2c6650; --arquivo-escuro: #7fd1ad;
+
+  --papel: var(--papel-claro); --tinta: var(--tinta-claro); --apagado: var(--apagado-claro);
+  --carimbo: var(--carimbo-claro); --marca: var(--marca-claro); --linha: var(--linha-claro);
+  --arquivo: var(--arquivo-claro);
+  @media (prefers-color-scheme: dark) {
+    --papel: var(--papel-escuro); --tinta: var(--tinta-escuro); --apagado: var(--apagado-escuro);
+    --carimbo: var(--carimbo-escuro); --marca: var(--marca-escuro); --linha: var(--linha-escuro);
+    --arquivo: var(--arquivo-escuro);
+  }
+
+  --texto: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --titulo: "Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --medida: 64ch;
+  accent-color: var(--carimbo);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--papel); }
+body {
+  margin: 0; color: var(--tinta); background: var(--papel);
+  font: 1.0625rem/1.65 var(--texto);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--marca); color: var(--tinta); }
+a { color: var(--carimbo); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--carimbo); outline-offset: 3px; border-radius: 2px; }
+
+.pular { position: absolute; left: -9999px; }
+.pular:focus { left: 1rem; top: 1rem; background: var(--tinta); color: var(--papel); padding: .5rem .75rem; z-index: 9; }
+
+.topo, main, .rodape { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.topo { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 1.5rem; flex-wrap: wrap; }
+.nome { margin: 0; font: 700 1rem/1 var(--titulo); }
+.topo ul { display: flex; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.topo a { color: var(--tinta); text-decoration: none; }
+.topo a:hover { text-decoration: underline; }
+
+h2 { font: 700 clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem)/1.15 var(--titulo); margin: 0 0 .75rem; letter-spacing: -.01em; }
+h3 { font: 600 1.25rem/1.25 var(--titulo); margin: 2.5rem 0 .75rem; }
+h4 { font: 700 1.0625rem/1.35 var(--texto); margin: 0 0 .3rem; }
+p { max-width: var(--medida); }
+main > section { padding-block: clamp(3rem, 6vw, 5.5rem); border-top: 1px solid var(--linha); }
+main > section:first-child { border-top: 0; }
+
+/* ---- abertura: as tarjas ---- */
+.frase {
+  font: 800 clamp(2.4rem, 1.2rem + 5.2vw, 5.6rem)/1.06 var(--titulo);
+  letter-spacing: -.025em; margin: 1rem 0 1.5rem; max-width: 16ch;
+  font-variation-settings: "opsz" 96;
+}
+.tarja {
+  position: relative; display: inline; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  background: linear-gradient(var(--marca), var(--marca)) 0 88% / 100% .32em no-repeat;
+  padding-inline: .04em;
+}
+.tarja::after {
+  content: ""; position: absolute; inset: .06em -.06em .02em;
+  background: var(--tinta); transform-origin: right center;
+  animation: levantar .75s cubic-bezier(.7, 0, .2, 1) forwards;
+  animation-delay: calc(.45s + var(--i, 0) * .38s);
+}
+.tarja:nth-child(2) { --i: 1; } .tarja:nth-child(3) { --i: 2; } .tarja:nth-child(4) { --i: 3; }
+@keyframes levantar { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .tarja::after { animation: none; transform: scaleX(0); } }
+
+.assinatura { font-weight: 700; margin: 0 0 1.75rem; }
+.relato { margin: 0; padding: 0 0 0 1.25rem; border-left: 3px solid var(--marca); color: var(--apagado); max-width: 60ch; }
+.relato p { margin: 0; }
+
+/* ---- acervo: dossiê com anotação na margem ---- */
+.aviso { color: var(--apagado); }
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 .5rem; }
+.filtro {
+  font: 700 .9375rem/1 var(--texto); color: var(--tinta); background: transparent;
+  border: 1.5px solid var(--linha); border-radius: 999px; padding: .55rem .9rem; cursor: pointer;
+}
+.filtro:hover { border-color: var(--tinta); }
+.filtro[aria-pressed="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.contagem { color: var(--apagado); font-size: .9375rem; min-height: 1.5em; }
+.tema[hidden] { display: none; }
+
+.itens { list-style: none; margin: 0; padding: 0; }
+.item {
+  display: grid; grid-template-columns: minmax(0, var(--medida)) minmax(10rem, 14rem);
+  gap: .5rem 3rem; padding-block: 1.25rem; border-top: 1px dashed var(--linha);
+}
+.item:first-child { border-top: 0; }
+.corpo p { margin: 0; }
+.nota { display: flex; flex-direction: column; gap: .2rem; font-size: .9375rem; color: var(--apagado); padding-top: .15rem; }
+.data { font-weight: 700; color: var(--tinta); }
+.estado[data-estado="no-ar"] { color: var(--arquivo); }
+.estado[data-estado="encerrado"] { text-decoration: line-through; }
+@media (max-width: 46rem) {
+  .item { grid-template-columns: 1fr; }
+  .nota { flex-direction: row; flex-wrap: wrap; gap: .25rem 1rem; }
+}
+
+/* ---- engenharia ---- */
+.sistemas { display: grid; gap: 1.25rem; margin: 1.5rem 0 2rem; max-width: var(--medida); }
+.sistemas dt { font: 700 1.125rem/1.3 var(--titulo); }
+.sistemas dd { margin: .2rem 0 0; }
+.fluxo { margin: 0; max-width: 52rem; }
+.fluxo svg { width: 100%; height: auto; display: block; }
+.fluxo rect { fill: var(--papel); stroke: var(--tinta); stroke-width: 1.5; }
+.fluxo rect.humano { fill: var(--marca); }
+.fluxo rect.trilha { fill: var(--tinta); }
+.fluxo text { font: 700 13px var(--texto); fill: var(--tinta); text-anchor: middle; }
+.fluxo text.miudo { font-weight: 400; font-size: 11px; fill: var(--apagado); }
+.fluxo rect.trilha + text { fill: var(--papel); }
+.fluxo .setas path { stroke: var(--apagado); stroke-width: 1.5; fill: none; marker-end: url(#ponta); }
+.fluxo marker path { fill: var(--apagado); }
+
+/* ---- academy, princípios, contato ---- */
+.embreve { color: var(--apagado); font-style: italic; }
+.principios ul { margin: 1rem 0 0; padding: 0; list-style: none; max-width: var(--medida); }
+.principios li { padding: .45rem 0 .45rem 1.75rem; position: relative; }
+.principios li::before { content: "sim"; position: absolute; left: 0; font-weight: 700; font-size: .75rem; color: var(--arquivo); top: .75rem; }
+.principios li.nao::before { content: "não"; color: var(--apagado); }
+.principios li.nao { text-decoration: none; }
+.acao {
+  display: inline-block; font-weight: 700; color: var(--papel); background: var(--tinta);
+  text-decoration: none; padding: .8rem 1.2rem; border-radius: 4px;
+}
+.acao:hover { background: var(--carimbo); }
+.rodape { border-top: 1px solid var(--linha); padding-block: 2.5rem 3.5rem; color: var(--apagado); }
+
+/* Afirmação sem fonte: visível de propósito; scripts/a-confirmar.mjs barra o deploy enquanto existir. */
+.a-confirmar { background: #ffe1e1; color: #8a1010; outline: 1px dashed #c0392b; padding: 0 .25em; font-weight: 700; }
+@media (prefers-color-scheme: dark) { .a-confirmar { background: #4a1414; color: #ffd0d0; } }
