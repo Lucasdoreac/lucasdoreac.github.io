@@ -90,7 +90,7 @@
       </h1>
       <p class="assinatura">Estudo de caso · SOBER · 2026</p>
       <blockquote class="relato">
-        <p>A API em Python ocupa 273 MB (medido em 02/12/2026). <mark class="a-confirmar">A CONFIRMAR: memória da barra em Swift</mark></p>
+        <p>A API em Python ocupa 273 MB (medido em 02/12/2026). A barra em Swift ocupa 22 MB (medido em 02/12/2026).</p>
       </blockquote>
     </section>
 
@@ -118,13 +118,11 @@
       <h2 id="decisoes-t">Decisões e alternativas</h2>
       <dl class="decisoes">
         <dt>Barra de controle em Swift — escolhida</dt>
-        <dd><mark class="a-confirmar">A CONFIRMAR: memória da barra</mark> Integração nativa com barra de menu do macOS, sem servidor web, sem porta aberta. <strong>Alternativa descartada:</strong> interface web local — abre porta, precisa de servidor, usa mais memória (<mark class="a-confirmar">A CONFIRMAR: quanto</mark>).</dd>
+        <dd>Ocupa 22 MB de memória (medido em 02/12/2026). Integração nativa com barra de menu do macOS, sem servidor web, sem porta aberta. <strong>Alternativa descartada:</strong> interface web local — abre porta, precisa de servidor.</dd>
         <dt>API em Python</dt>
         <dd>273 MB de footprint (02/12/2026), mas carrega os modelos e faz todo o processamento pesado. Python tem o ecossistema de modelos mais completo hoje. <strong>Alternativa descartada:</strong> tudo em Swift — sem ecossistema equivalente para modelos de linguagem.</dd>
         <dt>Aprovação por mensagem, não por interface web</dt>
         <dd>O pedido de aprovação chega pelo mesmo canal da conversa. Não exige trocar de aplicativo. <strong>Alternativa descartada:</strong> formulário web — mais cliques, sem histórico da conversa junto.</dd>
-        <dt>Lixeira própria para exclusões</dt>
-        <dd>Arquivos apagados pelo SOBER vão para uma lixeira própria antes da lixeira do sistema. <mark class="a-confirmar">A CONFIRMAR: lixeira própria com 7 dias para desfazer existe?</mark> <strong>Alternativa descartada:</strong> exclusão direta — irreversível, nenhum humano é infalível ao aprovar.</dd>
       </dl>
     </section>
 
@@ -133,8 +131,8 @@
       <dl class="numeros-ec">
         <div class="numero-card">
           <dt>Memória da barra (Swift)</dt>
-          <dd>—</dd>
-          <p class="nota"><mark class="a-confirmar">A CONFIRMAR: 46 MB sem medição registrada</mark></p>
+          <dd>22 MB</dd>
+          <p class="nota">footprint medido em 02/12/2026 (pico de 29 MB)</p>
         </div>
         <div class="numero-card">
           <dt>Memória da API (Python)</dt>
@@ -144,7 +142,7 @@
         <div class="numero-card">
           <dt>Uso em produção</dt>
           <dd>1</dd>
-          <p class="nota">usuário: o próprio dono. <mark class="a-confirmar">A CONFIRMAR: frequência de uso sem medição</mark></p>
+          <p class="nota">usuário: o próprio dono; 274 mensagens em 25 dos últimos 30 dias (02/12/2026)</p>
         </div>
       </dl>
     </section>
