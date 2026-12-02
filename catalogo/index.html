@@ -173,7 +173,7 @@
     <section aria-labelledby="titulo-catalogo">
       <h2 id="titulo-catalogo">Catálogo de Setups</h2>
       <p class="catalogo-intro">
-        Preços coletados de páginas públicas dos provedores em <strong>2026-12-02</strong>.
+        Preços consultados em fonte pública em <strong>2026-12-02</strong>: a página ou API do próprio provedor, ou, quando a página do provedor só monta o preço por JavaScript (AWS e Google Cloud), o agregador cloudprice.net, marcado como <em>agregador</em> na coluna Fonte.
         Validade de 7 dias — itens com data vencida são sinalizados.
         Itens com preço não lido (renderização JS ou preço não exibido na página) ficam fora do cálculo e estão listados ao final.
       </p>
@@ -338,7 +338,7 @@
           <td>${item.especificacoes.ram_gb} GB</td>
           <td>${disco}</td>
           <td>${formatarMensal(mensal, item.moeda)}</td>
-          <td><a href="${url}" rel="noopener noreferrer" target="_blank">↗ fonte</a></td>
+          <td><a href="${url}" rel="noopener noreferrer" target="_blank">↗ ${item.origem_preco === "agregador" ? "agregador" : "fonte"}</a></td>
           <td>${dataStr}</td>
         </tr>`;
       });

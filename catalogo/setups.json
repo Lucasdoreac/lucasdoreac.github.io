@@ -3,213 +3,320 @@
     "provedor": "AWS",
     "tipo": "cloud",
     "sku": "t3.small",
-    "especificacoes": { "vcpu": 2, "ram_gb": 2, "disco_gb": null, "rede": "Até 5 Gbps burst" },
+    "especificacoes": {
+      "vcpu": 2,
+      "ram_gb": 2,
+      "disco_gb": null,
+      "rede": "Até 5 Gbps burst"
+    },
     "preco": 0.0208,
     "moeda": "USD",
     "periodo": "hora",
     "url": "https://cloudprice.net/aws",
     "data_consulta": "2026-12-02",
-    "validade_dias": 7
+    "validade_dias": 7,
+    "origem_preco": "agregador"
   },
   {
     "provedor": "AWS",
     "tipo": "cloud",
     "sku": "t3.medium",
-    "especificacoes": { "vcpu": 2, "ram_gb": 4, "disco_gb": null, "rede": "Até 5 Gbps burst" },
+    "especificacoes": {
+      "vcpu": 2,
+      "ram_gb": 4,
+      "disco_gb": null,
+      "rede": "Até 5 Gbps burst"
+    },
     "preco": 0.0416,
     "moeda": "USD",
     "periodo": "hora",
     "url": "https://cloudprice.net/aws",
     "data_consulta": "2026-12-02",
-    "validade_dias": 7
+    "validade_dias": 7,
+    "origem_preco": "agregador"
   },
   {
     "provedor": "AWS",
     "tipo": "cloud",
     "sku": "t3.large",
-    "especificacoes": { "vcpu": 2, "ram_gb": 8, "disco_gb": null, "rede": "Até 5 Gbps burst" },
+    "especificacoes": {
+      "vcpu": 2,
+      "ram_gb": 8,
+      "disco_gb": null,
+      "rede": "Até 5 Gbps burst"
+    },
     "preco": 0.0832,
     "moeda": "USD",
     "periodo": "hora",
     "url": "https://cloudprice.net/aws",
     "data_consulta": "2026-12-02",
-    "validade_dias": 7
+    "validade_dias": 7,
+    "origem_preco": "agregador"
   },
   {
     "provedor": "Google Cloud",
     "tipo": "cloud",
     "sku": "e2-small",
-    "especificacoes": { "vcpu": 2, "ram_gb": 2, "disco_gb": null, "rede": "Compartilhada" },
+    "especificacoes": {
+      "vcpu": 2,
+      "ram_gb": 2,
+      "disco_gb": null,
+      "rede": "Compartilhada"
+    },
     "preco": 0.0168,
     "moeda": "USD",
     "periodo": "hora",
     "url": "https://cloudprice.net/gcp",
     "data_consulta": "2026-12-02",
-    "validade_dias": 7
+    "validade_dias": 7,
+    "origem_preco": "agregador"
   },
   {
     "provedor": "Google Cloud",
     "tipo": "cloud",
     "sku": "e2-standard-2",
-    "especificacoes": { "vcpu": 2, "ram_gb": 8, "disco_gb": null, "rede": "Compartilhada" },
-    "preco": 0.0670,
+    "especificacoes": {
+      "vcpu": 2,
+      "ram_gb": 8,
+      "disco_gb": null,
+      "rede": "Compartilhada"
+    },
+    "preco": 0.067,
     "moeda": "USD",
     "periodo": "hora",
     "url": "https://cloudprice.net/gcp",
     "data_consulta": "2026-12-02",
-    "validade_dias": 7
+    "validade_dias": 7,
+    "origem_preco": "agregador"
   },
   {
     "provedor": "Google Cloud",
     "tipo": "cloud",
     "sku": "e2-standard-4",
-    "especificacoes": { "vcpu": 4, "ram_gb": 16, "disco_gb": null, "rede": "Compartilhada" },
-    "preco": 0.1340,
+    "especificacoes": {
+      "vcpu": 4,
+      "ram_gb": 16,
+      "disco_gb": null,
+      "rede": "Compartilhada"
+    },
+    "preco": 0.134,
     "moeda": "USD",
     "periodo": "hora",
     "url": "https://cloudprice.net/gcp",
     "data_consulta": "2026-12-02",
-    "validade_dias": 7
+    "validade_dias": 7,
+    "origem_preco": "agregador"
   },
   {
     "provedor": "Azure",
     "tipo": "cloud",
     "sku": "Standard_B2s",
-    "especificacoes": { "vcpu": 2, "ram_gb": 4, "disco_gb": null, "rede": "Compartilhada" },
+    "especificacoes": {
+      "vcpu": 2,
+      "ram_gb": 4,
+      "disco_gb": null,
+      "rede": "Compartilhada"
+    },
     "preco": 0.0416,
     "moeda": "USD",
     "periodo": "hora",
     "url": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Virtual%20Machines%27%20and%20skuName%20eq%20%27B2s%27%20and%20armRegionName%20eq%20%27eastus%27",
     "data_consulta": "2026-12-02",
-    "validade_dias": 7
+    "validade_dias": 7,
+    "origem_preco": "provedor"
   },
   {
     "provedor": "Azure",
     "tipo": "cloud",
     "sku": "Standard_B2ms",
-    "especificacoes": { "vcpu": 2, "ram_gb": 8, "disco_gb": null, "rede": "Compartilhada" },
+    "especificacoes": {
+      "vcpu": 2,
+      "ram_gb": 8,
+      "disco_gb": null,
+      "rede": "Compartilhada"
+    },
     "preco": 0.0832,
     "moeda": "USD",
     "periodo": "hora",
     "url": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Virtual%20Machines%27%20and%20skuName%20eq%20%27B2ms%27%20and%20armRegionName%20eq%20%27eastus%27",
     "data_consulta": "2026-12-02",
-    "validade_dias": 7
+    "validade_dias": 7,
+    "origem_preco": "provedor"
   },
   {
     "provedor": "Azure",
     "tipo": "cloud",
     "sku": "Standard_B4ms",
-    "especificacoes": { "vcpu": 4, "ram_gb": 16, "disco_gb": null, "rede": "Compartilhada" },
+    "especificacoes": {
+      "vcpu": 4,
+      "ram_gb": 16,
+      "disco_gb": null,
+      "rede": "Compartilhada"
+    },
     "preco": 0.166,
     "moeda": "USD",
     "periodo": "hora",
     "url": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Virtual%20Machines%27%20and%20skuName%20eq%20%27B4ms%27%20and%20armRegionName%20eq%20%27eastus%27",
     "data_consulta": "2026-12-02",
-    "validade_dias": 7
+    "validade_dias": 7,
+    "origem_preco": "provedor"
   },
   {
     "provedor": "Hetzner",
     "tipo": "cloud",
     "sku": "CX22",
-    "especificacoes": { "vcpu": 2, "ram_gb": 4, "disco_gb": 40, "rede": "20 TB inclusos" },
+    "especificacoes": {
+      "vcpu": 2,
+      "ram_gb": 4,
+      "disco_gb": 40,
+      "rede": "20 TB inclusos"
+    },
     "preco": null,
     "moeda": "EUR",
     "periodo": "mes",
     "url": "https://www.hetzner.com/cloud/",
     "data_consulta": "2026-12-02",
     "validade_dias": 7,
-    "nota": "nao_lido"
+    "nota": "nao_lido",
+    "origem_preco": "provedor"
   },
   {
     "provedor": "Hetzner",
     "tipo": "cloud",
     "sku": "CX32",
-    "especificacoes": { "vcpu": 4, "ram_gb": 8, "disco_gb": 80, "rede": "20 TB inclusos" },
+    "especificacoes": {
+      "vcpu": 4,
+      "ram_gb": 8,
+      "disco_gb": 80,
+      "rede": "20 TB inclusos"
+    },
     "preco": null,
     "moeda": "EUR",
     "periodo": "mes",
     "url": "https://www.hetzner.com/cloud/",
     "data_consulta": "2026-12-02",
     "validade_dias": 7,
-    "nota": "nao_lido"
+    "nota": "nao_lido",
+    "origem_preco": "provedor"
   },
   {
     "provedor": "DigitalOcean",
     "tipo": "cloud",
     "sku": "s-2vcpu-4gb",
-    "especificacoes": { "vcpu": 2, "ram_gb": 4, "disco_gb": 80, "rede": "4 TB inclusos" },
-    "preco": 24.00,
+    "especificacoes": {
+      "vcpu": 2,
+      "ram_gb": 4,
+      "disco_gb": 80,
+      "rede": "4 TB inclusos"
+    },
+    "preco": 24,
     "moeda": "USD",
     "periodo": "mes",
     "url": "https://www.digitalocean.com/pricing/droplets",
     "data_consulta": "2026-12-02",
-    "validade_dias": 7
+    "validade_dias": 7,
+    "origem_preco": "provedor"
   },
   {
     "provedor": "DigitalOcean",
     "tipo": "cloud",
     "sku": "s-4vcpu-8gb",
-    "especificacoes": { "vcpu": 4, "ram_gb": 8, "disco_gb": 160, "rede": "5 TB inclusos" },
-    "preco": 48.00,
+    "especificacoes": {
+      "vcpu": 4,
+      "ram_gb": 8,
+      "disco_gb": 160,
+      "rede": "5 TB inclusos"
+    },
+    "preco": 48,
     "moeda": "USD",
     "periodo": "mes",
     "url": "https://www.digitalocean.com/pricing/droplets",
     "data_consulta": "2026-12-02",
-    "validade_dias": 7
+    "validade_dias": 7,
+    "origem_preco": "provedor"
   },
   {
     "provedor": "Fly.io",
     "tipo": "cloud",
     "sku": "shared-cpu-2x-2gb",
-    "especificacoes": { "vcpu": 2, "ram_gb": 2, "disco_gb": null, "rede": "US$0.02/GB egress" },
+    "especificacoes": {
+      "vcpu": 2,
+      "ram_gb": 2,
+      "disco_gb": null,
+      "rede": "US$0.02/GB egress"
+    },
     "preco": 13.39,
     "moeda": "USD",
     "periodo": "mes",
     "url": "https://docs.fly.io/about/pricing",
     "data_consulta": "2026-12-02",
-    "validade_dias": 7
+    "validade_dias": 7,
+    "origem_preco": "provedor"
   },
   {
     "provedor": "Fly.io",
     "tipo": "cloud",
     "sku": "performance-2x-4gb",
-    "especificacoes": { "vcpu": 2, "ram_gb": 4, "disco_gb": null, "rede": "US$0.02/GB egress" },
-    "preco": 66.00,
+    "especificacoes": {
+      "vcpu": 2,
+      "ram_gb": 4,
+      "disco_gb": null,
+      "rede": "US$0.02/GB egress"
+    },
+    "preco": 66,
     "moeda": "USD",
     "periodo": "mes",
     "url": "https://docs.fly.io/about/pricing",
     "data_consulta": "2026-12-02",
-    "validade_dias": 7
+    "validade_dias": 7,
+    "origem_preco": "provedor"
   },
   {
     "provedor": "OVH",
     "tipo": "bare-metal",
     "sku": "RISE-1",
-    "especificacoes": { "vcpu": 6, "ram_gb": 32, "disco_gb": 512, "rede": "1 Gbps público irrestrito" },
-    "preco": 64.00,
+    "especificacoes": {
+      "vcpu": 6,
+      "ram_gb": 32,
+      "disco_gb": 512,
+      "rede": "1 Gbps público irrestrito"
+    },
+    "preco": 64,
     "moeda": "USD",
     "periodo": "mes",
     "url": "https://eco.ovhcloud.com/en/rise/",
     "data_consulta": "2026-12-02",
-    "validade_dias": 7
+    "validade_dias": 7,
+    "origem_preco": "provedor"
   },
   {
     "provedor": "OVH",
     "tipo": "bare-metal",
     "sku": "RISE-1-32GB",
-    "especificacoes": { "vcpu": 6, "ram_gb": 64, "disco_gb": 1024, "rede": "1 Gbps público irrestrito" },
-    "preco": 67.00,
+    "especificacoes": {
+      "vcpu": 6,
+      "ram_gb": 64,
+      "disco_gb": 1024,
+      "rede": "1 Gbps público irrestrito"
+    },
+    "preco": 67,
     "moeda": "USD",
     "periodo": "mes",
     "url": "https://eco.ovhcloud.com/en/rise/",
     "data_consulta": "2026-12-02",
-    "validade_dias": 7
+    "validade_dias": 7,
+    "origem_preco": "provedor"
   },
   {
     "provedor": "On-premise (Mac do dono)",
     "tipo": "on-premise",
     "sku": "mac-mini-m2-8gb",
-    "especificacoes": { "vcpu": 8, "ram_gb": 8, "disco_gb": 256, "rede": "Gigabit Ethernet" },
+    "especificacoes": {
+      "vcpu": 8,
+      "ram_gb": 8,
+      "disco_gb": 256,
+      "rede": "Gigabit Ethernet"
+    },
     "preco": null,
     "moeda": "USD",
     "periodo": "mes",
@@ -217,13 +324,22 @@
     "data_consulta": "2026-12-02",
     "validade_dias": 7,
     "nota": "nao_lido — preço de compra não exibido via JS na Apple Store. Referência: Mac mini M2 8GB foi vendido por US$599 em 2023 (apple.com). Consumo estimado: ~12 W idle, ~40 W carga (hipótese)",
-    "consumo_w_hipotese": { "idle": 12, "carga": 40 }
+    "consumo_w_hipotese": {
+      "idle": 12,
+      "carga": 40
+    },
+    "origem_preco": "provedor"
   },
   {
     "provedor": "On-premise (mini PC)",
     "tipo": "on-premise",
     "sku": "beelink-s12-pro-n100-8gb",
-    "especificacoes": { "vcpu": 4, "ram_gb": 8, "disco_gb": 256, "rede": "2.5 Gbps Ethernet" },
+    "especificacoes": {
+      "vcpu": 4,
+      "ram_gb": 8,
+      "disco_gb": 256,
+      "rede": "2.5 Gbps Ethernet"
+    },
     "preco": null,
     "moeda": "USD",
     "periodo": "mes",
@@ -231,6 +347,10 @@
     "data_consulta": "2026-12-02",
     "validade_dias": 7,
     "nota": "nao_lido — preço não exibido na listagem Amazon (renderização JS). Faixa observada na busca: US$150-US$180. Consumo estimado: ~6 W idle, ~15 W carga (hipótese)",
-    "consumo_w_hipotese": { "idle": 6, "carga": 15 }
+    "consumo_w_hipotese": {
+      "idle": 6,
+      "carga": 15
+    },
+    "origem_preco": "provedor"
   }
 ]
