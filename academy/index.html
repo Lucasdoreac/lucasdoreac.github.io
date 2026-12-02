@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>LUDOC Academy — estudo com quem constrói</title>
+  <meta name="description" content="A LUDOC Academy ensina os fundamentos que a faculdade não cobre: agentes, verificação, evals, MCP e estado. Estudo com material real, demonstrações interativas e exercícios com resposta.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucas Doreac">
+  <meta property="og:title" content="LUDOC Academy — estudo com quem constrói">
+  <meta property="og:description" content="Trilhas com material real, demonstrações interativas e exercícios com resposta. Começa com agentes e verificação.">
+  <meta property="og:url" content="https://lucasdoreac.github.io/academy/">
+  <meta property="og:image" content="https://lucasdoreac.github.io/academy/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="academy.css">
+  <script type="speculationrules">
+  {"prefetch":[{"source":"document","where":{"href_matches":"/academy/*"},"eagerness":"moderate"}]}
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="barra-academy">
+    <a class="marca-academy" href="./">LUDOC Academy</a>
+    <nav aria-label="Navegação da academy">
+      <a href="edicoes/">Edições</a>
+      <a href="trilhas/agentes-e-verificacao/">Trilha v0</a>
+      <a href="../">Site</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ---- Abertura ---- -->
+    <section class="abertura-academy" aria-labelledby="titulo-academy">
+      <div class="abertura-layout">
+        <div class="abertura-texto">
+          <span class="abertura-rotulo">LUDOC Academy · v0</span>
+          <h1 id="titulo-academy">Estudo com quem constrói.</h1>
+          <p class="abertura-desc">
+            Cada trilha parte de um problema real — código que roda, bugs que aconteceram, decisões que custaram — e devolve o princípio por trás.
+          </p>
+          <p class="abertura-desc">
+            Sem apostila genérica. Cada lição tem uma demonstração que você pode tocar, um exercício com resposta e as fontes com data de leitura.
+          </p>
+          <p class="abertura-desc">
+            A primeira trilha é <mark>Agentes e Verificação</mark>: seis lições prontas, com material do <a href="../harness/">harness</a> e do <a href="../sober/">SOBER</a>.
+          </p>
+        </div>
+
+        <aside class="nota-margem" aria-label="Nota sobre a newsletter">
+          <p><strong>Newsletter:</strong> cada edição registra o que aprendemos construindo — erros reais, decisões e os princípios que ficaram.</p>
+          <p><a href="edicoes/">Leia a edição de 01/12/2026 →</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ---- Trilhas ---- -->
+    <section class="trilhas-secao" aria-labelledby="titulo-trilhas">
+      <h2 id="titulo-trilhas">Trilhas</h2>
+      <p>Cada trilha é independente. Comece por qualquer uma; a ordem não importa, exceto onde indicado.</p>
+
+      <div class="trilhas-grid">
+
+        <article class="trilha-card" aria-labelledby="t-agentes">
+          <span class="trilha-estado" data-estado="pronta">pronta · v0</span>
+          <h3 class="trilha-titulo" id="t-agentes">
+            <a href="trilhas/agentes-e-verificacao/">Agentes e Verificação</a>
+          </h3>
+          <p class="trilha-desc">O que é um agente, o laço ferramenta-observação, por que verificação é o gargalo e os mecanismos que tornam agentes confiáveis: gate, revert-check, evals, MCP.</p>
+          <p class="trilha-meta">6 lições · demonstração interativa em cada uma · material do harness e do SOBER</p>
+        </article>
+
+        <article class="trilha-card" aria-labelledby="t-estado">
+          <span class="trilha-estado" data-estado="ementa">ementa</span>
+          <h3 class="trilha-titulo" id="t-estado">
+            <a href="trilhas/estado-eventos-e-frameworks/">Estado, Eventos e Frameworks</a>
+          </h3>
+          <p class="trilha-desc">Máquinas de estados, polling vs. notificação, kqueue/inotify, biblioteca vs. framework, inversão de controle. Duas lições prontas no SOBER; demais no backlog.</p>
+          <p class="trilha-meta">2 lições prontas (externas) · 4 no backlog</p>
+        </article>
+
+        <article class="trilha-card" aria-labelledby="t-faculdades">
+          <span class="trilha-estado" data-estado="ementa">ementa</span>
+          <h3 class="trilha-titulo" id="t-faculdades">
+            <a href="trilhas/o-que-falta-nas-faculdades/">O que falta nas faculdades</a>
+          </h3>
+          <p class="trilha-desc">Agentes, evals, verificação, MCP, inferência, estado e segredos em ambientes com agentes. O que a maioria dos cursos não cobre, ou cobre tarde demais.</p>
+          <p class="trilha-meta">8 lições previstas · backlog</p>
+        </article>
+
+        <article class="trilha-card" aria-labelledby="t-cs">
+          <span class="trilha-estado" data-estado="backlog">backlog</span>
+          <h3 class="trilha-titulo" id="t-cs">
+            <a href="trilhas/ciencia-da-computacao/">Ciência da Computação</a>
+          </h3>
+          <p class="trilha-desc">Bits, memória, complexidade, estruturas de dados, sistemas de arquivos, processos, redes. Os fundamentos que aparecem por baixo de todo sistema.</p>
+          <p class="trilha-meta">8 lições previstas · backlog</p>
+        </article>
+
+        <article class="trilha-card" aria-labelledby="t-ads">
+          <span class="trilha-estado" data-estado="backlog">backlog</span>
+          <h3 class="trilha-titulo" id="t-ads">
+            <a href="trilhas/ads/">Arquitetura e Desenvolvimento de Sistemas</a>
+          </h3>
+          <p class="trilha-desc">Monólito vs. serviços, APIs, bancos, filas, cache, autenticação, observabilidade e migração sem downtime.</p>
+          <p class="trilha-meta">8 lições previstas · backlog</p>
+        </article>
+
+        <article class="trilha-card" aria-labelledby="t-design">
+          <span class="trilha-estado" data-estado="backlog">backlog</span>
+          <h3 class="trilha-titulo" id="t-design">
+            <a href="trilhas/design/">Design</a>
+          </h3>
+          <p class="trilha-desc">Tipografia, cor com propósito, layout, componentes acessíveis, identidade visual sem kit e demonstrações interativas.</p>
+          <p class="trilha-meta">7 lições previstas · backlog</p>
+        </article>
+
+        <article class="trilha-card" aria-labelledby="t-seg">
+          <span class="trilha-estado" data-estado="backlog">backlog</span>
+          <h3 class="trilha-titulo" id="t-seg">
+            <a href="trilhas/seguranca-da-informacao/">Segurança da Informação</a>
+          </h3>
+          <p class="trilha-desc">Superfície de ataque, autenticação real, segredos, cadeia de suprimentos, sandboxing e guarda real vs. guarda textual.</p>
+          <p class="trilha-meta">7 lições previstas · backlog</p>
+        </article>
+
+        <article class="trilha-card" aria-labelledby="t-es">
+          <span class="trilha-estado" data-estado="backlog">backlog</span>
+          <h3 class="trilha-titulo" id="t-es">
+            <a href="trilhas/engenharia-de-software/">Engenharia de Software</a>
+          </h3>
+          <p class="trilha-desc">Requisitos, versionamento, testes, revisão, dívida técnica, entrega contínua, documentação e agentes no ciclo de desenvolvimento.</p>
+          <p class="trilha-meta">8 lições previstas · backlog</p>
+        </article>
+
+        <article class="trilha-card" aria-labelledby="t-pos">
+          <span class="trilha-estado" data-estado="backlog">backlog</span>
+          <h3 class="trilha-titulo" id="t-pos">
+            <a href="trilhas/pos/">Pós · Especializações</a>
+          </h3>
+          <p class="trilha-desc">Sistemas distribuídos, compiladores, inferência e modelos, infra e operações. Para quem já tem a base e quer dominar um domínio específico.</p>
+          <p class="trilha-meta">12 lições previstas · backlog</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ---- Princípios ---- -->
+    <section class="principios-secao" aria-labelledby="titulo-principios">
+      <h2 id="titulo-principios">Como o material funciona</h2>
+      <ul class="principios-lista">
+        <li>
+          <strong>Fonte real, não reconstruída.</strong> O material vem de logs de trabalho, bugs reais e decisões tomadas. Quando é fictício, diz que é.
+        </li>
+        <li>
+          <strong>Demonstração que você toca.</strong> Cada lição tem uma demonstração interativa em HTML e JS puro — sem framework, sem build. Funciona com teclado.
+        </li>
+        <li>
+          <strong>Exercício com resposta.</strong> Cada lição tem um exercício e a resposta fica em <code>&lt;details&gt;</code>: você pode responder antes de ver.
+        </li>
+        <li>
+          <strong>Fontes com data e estado.</strong> Cada fonte tem URL, data de acesso e "lida / não lida". Fonte não lida está marcada — o material não usa o que não abriu.
+        </li>
+        <li>
+          <strong>Sem JS obrigatório para o texto.</strong> A lição funciona sem demonstração: o conteúdo está no HTML. A demonstração é adição, não condição.
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="rodape-academy">
+    <p>LUDOC Academy · <a href="../">Site</a> · <a href="../sober/">SOBER</a> · <a href="../harness/">Harness</a></p>
+  </footer>
+</body>
+</html>

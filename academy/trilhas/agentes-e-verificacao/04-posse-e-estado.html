@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Lição 04 · Posse e estado — LUDOC Academy</title>
+  <meta name="description" content="Missão, branch, worktree e ledger. Por que a posse é da sessão, não do processo. Bug real com lease de PID.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/agentes-e-verificacao/04-posse-e-estado.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Lição 04 · Posse e estado — LUDOC Academy">
+  <meta property="og:url" content="https://lucasdoreac.github.io/academy/trilhas/agentes-e-verificacao/04-posse-e-estado.html">
+  <meta property="og:image" content="https://lucasdoreac.github.io/academy/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../academy.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="barra-academy">
+    <a class="marca-academy" href="../../">LUDOC Academy</a>
+    <nav aria-label="Navegação da trilha">
+      <a href="./">Agentes e Verificação</a>
+      <a href="../../">Início</a>
+      <a href="../../../">Site</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <div class="licao-layout">
+      <article class="licao-corpo">
+        <span class="abertura-rotulo">Lição 04 de 06</span>
+        <h1>Posse e estado: missão, branch, worktree e ledger</h1>
+
+        <p><strong>Objetivo:</strong> entender como um agente mantém o rastro do que fez, onde está trabalhando e como evitar que duas sessões pisem uma na outra.</p>
+
+        <h2>O problema sem estado explícito</h2>
+
+        <p>Um agente sem estado explícito não sabe o que fez. Reinicie o processo e ele começa do zero. Dois agentes sem coordenação vão sobrescrever o mesmo arquivo.</p>
+
+        <div class="nota-margem">
+          <p><strong>Caso real do harness (2026-12-01):</strong> uma lease de posse amarrada ao PID de cada rodada fazia a própria sessão esperar 15 minutos pela missão que já era dela — porque um processo reiniciado tem um PID novo e não reconhecia a lease do PID anterior como sua.</p>
+        </div>
+
+        <p>A solução é dar a cada unidade de trabalho uma <strong>identidade estável</strong> e um <strong>registro só de acréscimo</strong>.</p>
+
+        <h2>Missão</h2>
+
+        <p>Uma <strong>missão</strong> é a unidade de trabalho com identidade própria. Os campos mínimos:</p>
+
+        <table>
+          <thead>
+            <tr><th>Campo</th><th>O que garante</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>ID</strong></td><td>Identidade única; não muda se o processo reiniciar.</td></tr>
+            <tr><td><strong>Branch</strong></td><td>Onde o trabalho acontece; impede que dois agentes usem a mesma branch.</td></tr>
+            <tr><td><strong>Worktree</strong></td><td>Diretório de trabalho isolado; o agente não toca o diretório principal.</td></tr>
+            <tr><td><strong>Estado</strong></td><td>O que a missão está fazendo agora: fila, em_andamento, concluída, falhou.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Ledger</h2>
+
+        <p>O <strong>ledger</strong> é o diário da missão. Duas regras:</p>
+        <ol>
+          <li><strong>Só de acréscimo</strong> — eventos não são editados nem apagados.</li>
+          <li><strong>Cada evento tem hora</strong> — dá para reconstruir o histórico depois de uma queda.</li>
+        </ol>
+
+        <div class="nota-margem">
+          <p><strong>Bug real (issue #359):</strong> o comando <code>harness-agent wait --mission 484</code> sem <code>--since &lt;hora de início&gt;</code> devolvia imediatamente um <code>failed</code> antigo, de uma tentativa anterior. O parâmetro <code>--since</code> diz ao wait para ignorar eventos de ciclos anteriores e esperar apenas pelo ciclo atual.</p>
+        </div>
+
+        <h2>Posse é da sessão, não do processo</h2>
+
+        <p>A armadilha: amarrar a lease ao <strong>PID do processo</strong>. Se o processo reiniciar, o PID muda, e o novo processo não reconhece a lease como sua.</p>
+
+        <p>A solução: amarrar a lease a um <strong>ID de sessão</strong> — um identificador criado no início do trabalho, que persiste através de reinícios do processo.</p>
+
+        <pre><code>Sessão S1 cria lease: {missao: 484, sessao: "s-abc123", expires: T+300}
+Processo P morre → reinicia como processo Q
+Processo Q lê: sessao="s-abc123" → é minha sessão → assume a lease</code></pre>
+
+        <h2>Demonstração interativa</h2>
+
+        <div class="demo-lição" id="demo-ledger">
+          <p class="demo-desc">Avance pelos eventos para ver o ledger crescer. Cada evento é imutável.</p>
+
+          <div id="ledger-tabela" role="log" aria-live="polite" aria-label="Ledger da missão 484">
+            <table>
+              <thead><tr><th>Hora</th><th>Evento</th><th>Detalhe</th></tr></thead>
+              <tbody id="ledger-corpo">
+                <tr class="ledger-vazio"><td colspan="3">Nenhum evento ainda.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="demo-controles">
+            <button type="button" id="btn-evento" class="botao-demo">Próximo evento</button>
+            <button type="button" id="btn-reiniciar-led" class="botao-demo secundario">Recomeçar</button>
+          </div>
+
+          <p id="ledger-anuncio" aria-live="assertive" aria-atomic="true" class="sr-only"></p>
+        </div>
+
+        <h2>Exercício</h2>
+
+        <p><strong>Situação:</strong> dois agentes, A e B, recebem a missão 484 em paralelo. A lease usa o PID do processo. O agente A (PID 1234) começa. O processo A cai e é relançado como PID 5678.</p>
+
+        <p>O que acontece com o ledger? E se a lease usasse um ID de sessão estável?</p>
+
+        <details>
+          <summary>Ver resposta</summary>
+          <p><strong>Com lease por PID:</strong></p>
+          <ul>
+            <li>O processo reiniciado (PID 5678) não reconhece a lease do PID 1234 como sua.</li>
+            <li>Se o agente B (PID 9999) ainda está ativo, ele assume a missão e escreve no ledger.</li>
+            <li>O processo A reiniciado (PID 5678) também pode tentar assumir, e agora dois agentes escrevem no mesmo ledger — corrompendo o estado.</li>
+          </ul>
+          <p><strong>Com lease por sessão:</strong></p>
+          <ul>
+            <li>A sessão S1 criou a lease. O processo A reinicia, mas a sessão continua sendo S1.</li>
+            <li>O processo reiniciado lê a lease, reconhece que a sessão é a sua e a renova.</li>
+            <li>O agente B vê a lease ativa e espera — sem corrompimento.</li>
+          </ul>
+        </details>
+
+        <h2>Fontes</h2>
+        <ul>
+          <li>Lucas Doreac, SKILL.md — seção "Agent and workflow boundaries". <a href="https://github.com/Lucasdoreac/personal-dev-harness/blob/main/skills/personal-dev-harness/SKILL.md">github.com/…/SKILL.md</a>. Acesso: 2026-12-01. <strong>Lida: sim.</strong></li>
+          <li>Issue #359 — bug do <code>--since</code> no <code>harness-agent wait</code>. <a href="https://github.com/Lucasdoreac/personal-dev-harness/issues/359">github.com/…/issues/359</a>. Acesso: 2026-12-01. <strong>Lida: não lida</strong> (mencionada em estado-e-eventos.md do SOBER).</li>
+          <li>Harness — log do gate. <a href="https://lucasdoreac.github.io/harness/">lucasdoreac.github.io/harness/</a>. Acesso: 2026-12-01. <strong>Lida: sim.</strong></li>
+        </ul>
+      </article>
+
+      <aside class="licao-sidebar" aria-label="Navegação da trilha">
+        <div class="sidebar-bloco">
+          <h2>Trilha</h2>
+          <ol>
+            <li><a href="01-o-que-e-um-agente.html">O que é um agente</a></li>
+            <li><a href="02-verificacao-e-o-gargalo.html">Verificação é o gargalo</a></li>
+            <li><a href="03-revert-check.html">Revert-check</a></li>
+            <li><a href="04-posse-e-estado.html" aria-current="page">Posse e estado</a></li>
+            <li><a href="05-evals-de-agente.html">Evals de agente</a></li>
+            <li><a href="06-mcp-ferramenta-como-contrato.html">MCP: ferramenta como contrato</a></li>
+          </ol>
+        </div>
+        <div class="sidebar-bloco">
+          <h2>Anterior / Próxima</h2>
+          <p><a href="03-revert-check.html">← Revert-check</a></p>
+          <p><a href="05-evals-de-agente.html">Evals de agente →</a></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="rodape-academy">
+    <p>LUDOC Academy · <a href="../../">Início</a> · <a href="../../../">Site</a></p>
+  </footer>
+
+  <script>
+  (function() {
+    var eventos = [
+      { hora: "14:00:00", evento: "mission_created",  detalhe: "missao=484  branch=feat-k3  sessao=s-abc123" },
+      { hora: "14:01:12", evento: "gate_started",     detalhe: "missao=484  pr=214" },
+      { hora: "14:08:33", evento: "review_completed", detalhe: "missao=484  resultado=barrado  modelo=claude" },
+      { hora: "14:09:44", evento: "correction_done",  detalhe: "missao=484  diff=2 linhas" },
+      { hora: "14:11:02", evento: "completed",        detalhe: "missao=484  pr=214  merged=true" }
+    ];
+
+    var idx = 0;
+    var corpo = document.getElementById("ledger-corpo");
+    var anuncio = document.getElementById("ledger-anuncio");
+    var btn = document.getElementById("btn-evento");
+    var btnR = document.getElementById("btn-reiniciar-led");
+
+    function adicionar() {
+      if (idx === 0) { corpo.innerHTML = ""; }
+      if (idx >= eventos.length) {
+        btn.disabled = true;
+        anuncio.textContent = "Ledger completo. Todos os eventos registrados.";
+        return;
+      }
+      var e = eventos[idx];
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + e.hora + "</td><td><code>" + e.evento + "</code></td><td>" + e.detalhe + "</td>";
+      corpo.appendChild(tr);
+      anuncio.textContent = "Evento " + (idx + 1) + ": " + e.evento + ". " + e.detalhe;
+      idx++;
+    }
+
+    function reiniciar() {
+      idx = 0;
+      btn.disabled = false;
+      corpo.innerHTML = '<tr class="ledger-vazio"><td colspan="3">Nenhum evento ainda.</td></tr>';
+      anuncio.textContent = "Ledger reiniciado.";
+    }
+
+    btn.addEventListener("click", adicionar);
+    btnR.addEventListener("click", reiniciar);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Edições — LUDOC Academy</title>
+  <meta name="description" content="Edições da LUDOC Academy: cada edição é uma página com insights reais de quem constrói sistemas com agentes.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/edicoes/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucas Doreac">
+  <meta property="og:title" content="Edições — LUDOC Academy">
+  <meta property="og:description" content="Insights reais de quem constrói com agentes. Uma edição por sessão de trabalho.">
+  <meta property="og:url" content="https://lucasdoreac.github.io/academy/edicoes/">
+  <meta property="og:image" content="https://lucasdoreac.github.io/academy/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../academy.css">
+  <script type="speculationrules">
+  {"prefetch":[{"source":"document","where":{"href_matches":"/academy/*"},"eagerness":"moderate"}]}
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="barra-academy">
+    <a class="marca-academy" href="../">LUDOC Academy</a>
+    <nav aria-label="Navegação da academy">
+      <a href="../">Início</a>
+      <a href="../trilhas/agentes-e-verificacao/" aria-current="false">Trilha v0</a>
+      <a href="../../">Site</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="edicoes-abertura" aria-labelledby="titulo-edicoes">
+      <div class="edicoes-cabecalho">
+        <span class="edicoes-rotulo">Newsletter</span>
+        <h1 id="titulo-edicoes">Edições</h1>
+        <p class="edicoes-desc">Cada edição registra o que aprendemos construindo sistemas com agentes — erros reais, decisões e os princípios que ficaram. Uma edição por sessão de trabalho relevante.</p>
+        <p class="edicoes-desc">Feed RSS em breve. Acompanhe as publicações pelo GitHub.</p>
+      </div>
+    </section>
+
+    <section class="edicoes-lista" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Edições publicadas</h2>
+
+      <article class="edicao-card" id="edicao-2026-12-01" aria-labelledby="e1-titulo">
+        <div class="edicao-meta">
+          <time datetime="2026-12-01" class="edicao-data">01/12/2026</time>
+          <span class="edicao-numero">#1</span>
+        </div>
+        <div class="edicao-corpo">
+          <h3 id="e1-titulo">Estado da arte em agentes · O que aprendemos construindo</h3>
+          <p class="edicao-resumo">Segredos fora do alcance dos agentes, revisão cruzada entre provedores, identidade de prompt e o custo cognitivo de cada aviso ao dono.</p>
+
+          <details class="edicao-conteudo" id="detalhe-edicao-1">
+            <summary>Ler edição completa</summary>
+
+            <div class="edicao-secao">
+              <h4>Estado da arte em agentes</h4>
+
+              <dl class="edicao-itens">
+                <div class="edicao-item">
+                  <dt>Segredos fora do alcance dos agentes</dt>
+                  <dd>A crítica ao <code>.env</code> não é ao arquivo: é ao segredo espalhado por git, imagens, processos filhos, logs e agentes de IA que leem o disco. Fontes: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">OWASP Secrets Management Cheat Sheet</a>; <a href="https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/">GitGuardian, State of Secrets Sprawl 2026</a> (2026-03-17: 28,6 milhões de segredos novos em commits públicos em 2025).</dd>
+                </div>
+                <div class="edicao-item">
+                  <dt>Ataques de cadeia de suprimentos via tokens</dt>
+                  <dd>O Shai-Hulud (set/2025) e o Shai-Hulud 2.0 (nov/2025) roubaram tokens do <code>.npmrc</code> e se propagaram por eles. Fontes: <a href="https://unit42.paloaltonetworks.com/npm-supply-chain-attack/">Unit 42</a>; <a href="https://jfrog.com/blog/shai-hulud-npm-supply-chain-attack-new-compromised-packages-detected/">JFrog</a>.</dd>
+                </div>
+                <div class="edicao-item">
+                  <dt>Identidade sem segredo estático</dt>
+                  <dd>OIDC dá token de curta duração por job, e a nuvem confia no emissor. Fonte: <a href="https://docs.github.com/en/actions/concepts/security/openid-connect">GitHub Docs, OIDC</a>.</dd>
+                </div>
+                <div class="edicao-item">
+                  <dt>Revisão independente cruzada entre provedores</dt>
+                  <dd>Um modelo revisa o diff de outro antes do merge; num dia de teste, pegou permissão de arquivo alargada e guarda textual vendida como segurança. Prática do harness, aberta como padrão.</dd>
+                </div>
+                <div class="edicao-item">
+                  <dt>Distribuir agente local para terceiros exige cadeia assinada</dt>
+                  <dd>Developer ID e notarização no macOS, atualização assinada (Sparkle com EdDSA), SBOM e proveniência SLSA. Fontes: documentação Apple e <a href="https://slsa.dev/">SLSA</a>.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="edicao-secao">
+              <h4>O que aprendemos construindo</h4>
+
+              <dl class="edicao-itens">
+                <div class="edicao-item">
+                  <dt>Prompt sem identidade gera trabalho fantasma</dt>
+                  <dd>O coordenador gastava rodadas achando que havia "outro coordenador": era ele mesmo. A correção foi dizer no prompt qual processo é a rodada.</dd>
+                </div>
+                <div class="edicao-item">
+                  <dt>Marca de controle não se lê por substring</dt>
+                  <dd>"Não há FILA VAZIA" pausava o laço por 10 min. Só o último campo declara.</dd>
+                </div>
+                <div class="edicao-item">
+                  <dt>Posse é da sessão, não do processo</dt>
+                  <dd>Uma lease presa ao PID de cada rodada fazia a própria sessão esperar 15 min pela missão que já era dela.</dd>
+                </div>
+                <div class="edicao-item">
+                  <dt>Prova de identidade precisa atravessar a janela</dt>
+                  <dd>Uma janela visível do Terminal não é filha do agente; uma delegação de uso único resolveu sem afrouxar a guarda.</dd>
+                </div>
+                <div class="edicao-item">
+                  <dt>Revisor independente pega o que o autor não vê</dt>
+                  <dd>Em um dia, ele bloqueou com razão: permissão de arquivo alargada na troca atômica, guarda textual vendida como segurança e cliente liberado sem a guarda.</dd>
+                </div>
+                <div class="edicao-item">
+                  <dt>Aviso ao dono tem custo cognitivo</dt>
+                  <dd>Voz é o último recurso; primeiro vem a barra, depois a notificação silenciosa.</dd>
+                </div>
+                <div class="edicao-item">
+                  <dt><code>.env</code> não é o problema; espalhar o segredo é</dt>
+                  <dd>Para um dono só, o Keychain resolve; cofre servidor é exagero.</dd>
+                </div>
+                <div class="edicao-item">
+                  <dt>Código onde é código</dt>
+                  <dd>O que um programa faz de graça (reconciliar estado, lançar gate) não deve custar 59 mil tokens de LLM por rodada.</dd>
+                </div>
+              </dl>
+            </div>
+          </details>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="rodape-academy">
+    <p>LUDOC Academy · <a href="../">Início</a> · <a href="../../">Site</a></p>
+  </footer>
+</body>
+</html>
