@@ -90,7 +90,7 @@
       </h1>
       <p class="assinatura">Estudo de caso · SOBER · 2026</p>
       <blockquote class="relato">
-        <p>A barra de controle em Swift ocupa 46 MB; a API em Python, 280 MB. Por isso a barra fica em Swift e o esforço de leveza vai para a API.</p>
+        <p>A API em Python ocupa 273 MB (medido em 02/12/2026). <mark class="a-confirmar">A CONFIRMAR: memória da barra em Swift</mark></p>
       </blockquote>
     </section>
 
@@ -118,13 +118,13 @@
       <h2 id="decisoes-t">Decisões e alternativas</h2>
       <dl class="decisoes">
         <dt>Barra de controle em Swift — escolhida</dt>
-        <dd>46 MB de RSS, integração nativa com barra de menu do macOS, sem servidor web, sem porta aberta. <strong>Alternativa descartada:</strong> interface web local — abre porta, precisa de servidor, usa ~120 MB a mais.</dd>
+        <dd><mark class="a-confirmar">A CONFIRMAR: memória da barra</mark> Integração nativa com barra de menu do macOS, sem servidor web, sem porta aberta. <strong>Alternativa descartada:</strong> interface web local — abre porta, precisa de servidor, usa mais memória (<mark class="a-confirmar">A CONFIRMAR: quanto</mark>).</dd>
         <dt>API em Python</dt>
-        <dd>280 MB de RSS, mas carrega os modelos e faz todo o processamento pesado. Python tem o ecossistema de modelos mais completo hoje. <strong>Alternativa descartada:</strong> tudo em Swift — sem ecossistema equivalente para modelos de linguagem.</dd>
+        <dd>273 MB de footprint (02/12/2026), mas carrega os modelos e faz todo o processamento pesado. Python tem o ecossistema de modelos mais completo hoje. <strong>Alternativa descartada:</strong> tudo em Swift — sem ecossistema equivalente para modelos de linguagem.</dd>
         <dt>Aprovação por mensagem, não por interface web</dt>
         <dd>O pedido de aprovação chega pelo mesmo canal da conversa. Não exige trocar de aplicativo. <strong>Alternativa descartada:</strong> formulário web — mais cliques, sem histórico da conversa junto.</dd>
         <dt>Lixeira própria para exclusões</dt>
-        <dd>Arquivos apagados pelo SOBER vão para uma lixeira própria antes da lixeira do sistema. Dá para desfazer por 7 dias. <strong>Alternativa descartada:</strong> exclusão direta — irreversível, nenhum humano é infalível ao aprovar.</dd>
+        <dd>Arquivos apagados pelo SOBER vão para uma lixeira própria antes da lixeira do sistema. <mark class="a-confirmar">A CONFIRMAR: lixeira própria com 7 dias para desfazer existe?</mark> <strong>Alternativa descartada:</strong> exclusão direta — irreversível, nenhum humano é infalível ao aprovar.</dd>
       </dl>
     </section>
 
@@ -133,18 +133,18 @@
       <dl class="numeros-ec">
         <div class="numero-card">
           <dt>Memória da barra (Swift)</dt>
-          <dd>46</dd>
-          <p class="nota">MB de RSS no Mac de 8 GB</p>
+          <dd>—</dd>
+          <p class="nota"><mark class="a-confirmar">A CONFIRMAR: 46 MB sem medição registrada</mark></p>
         </div>
         <div class="numero-card">
           <dt>Memória da API (Python)</dt>
-          <dd>280</dd>
-          <p class="nota">MB de RSS; inclui modelos carregados</p>
+          <dd>273</dd>
+          <p class="nota">MB de footprint da API, medido pela admissão de memória do harness em 02/12/2026</p>
         </div>
         <div class="numero-card">
           <dt>Uso em produção</dt>
           <dd>1</dd>
-          <p class="nota">pessoa usando todo dia desde o lançamento</p>
+          <p class="nota">usuário: o próprio dono. <mark class="a-confirmar">A CONFIRMAR: frequência de uso sem medição</mark></p>
         </div>
       </dl>
     </section>

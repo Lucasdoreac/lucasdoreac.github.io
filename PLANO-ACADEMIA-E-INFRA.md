@@ -24,6 +24,7 @@
   - sem criar conta, sem API paga, sem DELETE em provedor;
   - sem assinatura de IA nos commits;
   - sem `--no-verify` e sem `--force`.
+- **Fatos e números (regra de 2026-12-02, depois do K4 inventar fatos do dono):** todo número, data, medição ou fato sobre o dono (estudo, disponibilidade, prazo, uso) leva a fonte ao lado (PR, recibo, medição com data, URL). Sem fonte, vai como `<mark class="a-confirmar">A CONFIRMAR: …</mark>`, e `scripts/a-confirmar.mjs` barra o deploy enquanto existir uma. Demonstração fictícia é rotulada como fictícia no próprio bloco.
 - **Quando o Kiro precisa do dono:** escreve `PEDIDO-DONO.md` na worktree e termina com `STATUS: FALHOU`, sem decidir sozinho.
 - **Prova do site:** capturas com Chrome headless em 1280 px e 600 px, no tema claro e no escuro, que o Kiro olha e corrige. Também: foco visível, `prefers-reduced-motion`, contraste AA e um verificador de links sem 404.
 

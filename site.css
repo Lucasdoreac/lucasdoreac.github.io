@@ -137,3 +137,7 @@ main > section:first-child { border-top: 0; }
 }
 .acao:hover { background: var(--carimbo); }
 .rodape { border-top: 1px solid var(--linha); padding-block: 2.5rem 3.5rem; color: var(--apagado); }
+
+/* Afirmação sem fonte: visível de propósito; scripts/a-confirmar.mjs barra o deploy enquanto existir. */
+.a-confirmar { background: #ffe1e1; color: #8a1010; outline: 1px dashed #c0392b; padding: 0 .25em; font-weight: 700; }
+@media (prefers-color-scheme: dark) { .a-confirmar { background: #4a1414; color: #ffd0d0; } }
