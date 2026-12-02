@@ -16,11 +16,11 @@ resposta_exercicio: "Se o processo morre e é relançado com um PID novo, o novo
 verificacao: "Liste os quatro campos mínimos de uma missão e explique o que cada um garante."
 o_que_testar: "Tab alcança os botões; aria-live anuncia cada novo evento do ledger; a tabela de estados é legível com alto contraste."
 fontes:
-  - url: "https://github.com/Lucasdoreac/personal-dev-harness/blob/main/skills/personal-dev-harness/SKILL.md"
+  - url: "privado: personal-dev-harness/skills/personal-dev-harness/SKILL.md"
     titulo: "SKILL.md — seção Agent and workflow boundaries"
     data_acesso: "2026-12-01"
     lida: "sim"
-  - url: "https://github.com/Lucasdoreac/personal-dev-harness/issues/359"
+  - url: "privado: personal-dev-harness/issues/359"
     titulo: "Issue #359 — bug do --since no harness-agent wait"
     data_acesso: "2026-12-01"
     lida: "não lida (mencionada em estado-e-eventos.md do SOBER)"
@@ -190,6 +190,6 @@ O que acontece com o ledger? E se a lease usasse um ID de sessão estável?
 
 ## Fontes
 
-- Lucas Doreac, SKILL.md — seção "Agent and workflow boundaries". <https://github.com/Lucasdoreac/personal-dev-harness/blob/main/skills/personal-dev-harness/SKILL.md>. Acesso: 2026-12-01. Lida: sim.
-- Issue #359 — bug do `--since` no `harness-agent wait`. <https://github.com/Lucasdoreac/personal-dev-harness/issues/359>. Acesso: 2026-12-01. Lida: não lida (mencionada em estado-e-eventos.md do SOBER).
+- Lucas Doreac, SKILL.md — seção "Agent and workflow boundaries". `personal-dev-harness/skills/personal-dev-harness/SKILL.md` (repositório privado). Acesso: 2026-12-01. Lida: sim.
+- Issue #359 — bug do `--since` no `harness-agent wait`. `personal-dev-harness/issues/359` (repositório privado). Acesso: 2026-12-01. Lida: não lida (mencionada em estado-e-eventos.md do SOBER).
 - Harness — seção log do gate. <https://lucasdoreac.github.io/harness/>. Acesso: 2026-12-01. Lida: sim.

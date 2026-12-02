@@ -24,7 +24,7 @@ fontes:
     titulo: "Building effective agents — Anthropic Engineering"
     data_acesso: "2026-12-01"
     lida: "sim"
-  - url: "https://github.com/Lucasdoreac/personal-dev-harness/blob/main/skills/personal-dev-harness/SKILL.md"
+  - url: "privado: personal-dev-harness/skills/personal-dev-harness/SKILL.md"
     titulo: "SKILL.md — seção First-class tools"
     data_acesso: "2026-12-01"
     lida: "sim"
@@ -188,4 +188,4 @@ O contrato ambíguo é um defeito da ferramenta, não do agente — mas o agente
 
 - Anthropic, "Model Context Protocol — Introduction". <https://modelcontextprotocol.io/introduction>. Acesso: 2026-12-01. Lida: sim.
 - Anthropic Engineering, "Building effective agents". <https://www.anthropic.com/engineering/building-effective-agents>. Acesso: 2026-12-01. Lida: sim.
-- Lucas Doreac, SKILL.md — seção "First-class tools". <https://github.com/Lucasdoreac/personal-dev-harness/blob/main/skills/personal-dev-harness/SKILL.md>. Acesso: 2026-12-01. Lida: sim.
+- Lucas Doreac, SKILL.md — seção "First-class tools". `personal-dev-harness/skills/personal-dev-harness/SKILL.md` (repositório privado). Acesso: 2026-12-01. Lida: sim.

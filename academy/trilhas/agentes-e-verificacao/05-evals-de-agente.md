@@ -20,7 +20,7 @@ fontes:
     titulo: "Building effective agents — Anthropic Engineering (seção 'Evals')"
     data_acesso: "2026-12-01"
     lida: "sim"
-  - url: "https://github.com/Lucasdoreac/personal-dev-harness/blob/main/skills/personal-dev-harness/SKILL.md"
+  - url: "privado: personal-dev-harness/skills/personal-dev-harness/SKILL.md"
     titulo: "SKILL.md — 'Agentic or probabilistic behavior also needs reproducible multi-step evaluations'"
     data_acesso: "2026-12-01"
     lida: "sim"
@@ -161,5 +161,5 @@ Teste: colete uma amostra dos e-mails que falharam em produção, crie um caso d
 ## Fontes
 
 - Anthropic Engineering, "Building effective agents" — seção Evals. <https://www.anthropic.com/engineering/building-effective-agents>. Acesso: 2026-12-01. Lida: sim.
-- Lucas Doreac, SKILL.md — trecho sobre evals de comportamento probabilístico. <https://github.com/Lucasdoreac/personal-dev-harness/blob/main/skills/personal-dev-harness/SKILL.md>. Acesso: 2026-12-01. Lida: sim.
+- Lucas Doreac, SKILL.md — trecho sobre evals de comportamento probabilístico. `personal-dev-harness/skills/personal-dev-harness/SKILL.md` (repositório privado). Acesso: 2026-12-01. Lida: sim.
 - Hamel Husain, "Your AI Product Needs Evals" (2023). <https://hamel.dev/blog/posts/evals/>. Acesso: 2026-12-01. Lida: não lida.

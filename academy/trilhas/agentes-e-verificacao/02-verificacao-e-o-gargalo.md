@@ -19,11 +19,11 @@ fontes:
     titulo: "Building effective agents — Anthropic Engineering"
     data_acesso: "2026-12-01"
     lida: "sim"
-  - url: "https://github.com/Lucasdoreac/personal-dev-harness/issues/357"
+  - url: "privado: personal-dev-harness/issues/357"
     titulo: "Issue #357 — dados de revisões no gate do harness em 2026-12-01"
     data_acesso: "2026-12-01"
     lida: "não lida (mencionada no log da lição 2026-12-01.md)"
-  - url: "https://github.com/Lucasdoreac/personal-dev-harness/blob/main/skills/personal-dev-harness/SKILL.md"
+  - url: "privado: personal-dev-harness/skills/personal-dev-harness/SKILL.md"
     titulo: "SKILL.md — seção Agent and workflow boundaries"
     data_acesso: "2026-12-01"
     lida: "sim"
@@ -163,5 +163,5 @@ Correção adicional: o revert-check (lição 03) garante que o teste não está
 ## Fontes
 
 - Anthropic Engineering, "Building effective agents". <https://www.anthropic.com/engineering/building-effective-agents>. Acesso: 2026-12-01. Lida: sim.
-- Issue #357 — dados de revisões no gate do harness em 2026-12-01. <https://github.com/Lucasdoreac/personal-dev-harness/issues/357>. Acesso: 2026-12-01. Lida: não lida (mencionada no log 2026-12-01.md do SOBER).
-- SKILL.md — seção "Agent and workflow boundaries". <https://github.com/Lucasdoreac/personal-dev-harness/blob/main/skills/personal-dev-harness/SKILL.md>. Acesso: 2026-12-01. Lida: sim.
+- Issue #357 — dados de revisões no gate do harness em 2026-12-01. `personal-dev-harness/issues/357` (repositório privado). Acesso: 2026-12-01. Lida: não lida (mencionada no log 2026-12-01.md do SOBER).
+- SKILL.md — seção "Agent and workflow boundaries". `personal-dev-harness/skills/personal-dev-harness/SKILL.md` (repositório privado). Acesso: 2026-12-01. Lida: sim.

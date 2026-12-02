@@ -23,7 +23,7 @@ fontes:
     titulo: "Building effective agents — Anthropic Engineering"
     data_acesso: "2026-12-01"
     lida: "sim"
-  - url: "https://github.com/Lucasdoreac/personal-dev-harness/blob/main/skills/personal-dev-harness/SKILL.md"
+  - url: "privado: personal-dev-harness/skills/personal-dev-harness/SKILL.md"
     titulo: "SKILL.md do personal-dev-harness — seção Agent and workflow boundaries"
     data_acesso: "2026-12-01"
     lida: "sim"
@@ -188,4 +188,4 @@ A observação é o retorno da ferramenta. Se a ferramenta falha, a observação
 
 - Yao et al., "ReAct: Synergizing Reasoning and Acting in Language Models" (2022). <https://arxiv.org/abs/2210.03629>. Acesso: 2026-12-01. Lida: sim.
 - Anthropic Engineering, "Building effective agents". <https://www.anthropic.com/engineering/building-effective-agents>. Acesso: 2026-12-01. Lida: sim.
-- Lucas Doreac, SKILL.md do personal-dev-harness — seção "Agent and workflow boundaries". <https://github.com/Lucasdoreac/personal-dev-harness/blob/main/skills/personal-dev-harness/SKILL.md>. Acesso: 2026-12-01. Lida: sim.
+- Lucas Doreac, SKILL.md do personal-dev-harness — seção "Agent and workflow boundaries". `personal-dev-harness/skills/personal-dev-harness/SKILL.md` (repositório privado). Acesso: 2026-12-01. Lida: sim.
