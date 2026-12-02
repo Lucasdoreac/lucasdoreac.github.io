@@ -1,0 +1,4 @@
+# Pastas deste site que o publicar.sh copia para o repositório Lucasdoreac/<pasta> de mesmo nome,
+# porque lá o Pages serve o caminho /<pasta>/. Só entra aqui repositório que não tem vida própria:
+# a fonte é a pasta deste site, e commit feito direto no destino faz a publicação parar.
+editorial

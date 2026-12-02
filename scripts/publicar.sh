@@ -23,14 +23,27 @@ echo "publicado: https://lucasdoreac.github.io/ ($(git rev-parse --short HEAD))"
 
 # Pasta escondida por um repositório de mesmo nome: no GitHub Pages, Lucasdoreac/<pasta> com Pages ligado
 # serve /<pasta>/ no lugar desta pasta (foi assim que o editorial/ revisto em 2026-12-02 nunca foi ao ar).
-# A fonte continua sendo esta pasta: ela é copiada para o repositório que serve o caminho.
+# Só as pastas listadas em scripts/espelhos.txt são copiadas para o repositório de mesmo nome; qualquer outra
+# pasta escondida para a publicação sem gravar nada (ex.: se um dia o Pages for ligado em Lucasdoreac/sober,
+# o portfólio nunca escreve no SOBER). O espelho também recusa sobrescrever commit feito direto no destino.
 cd "$raiz"
+espelhos=$(grep -v '^#' scripts/espelhos.txt 2>/dev/null || true)
+escondidas=""
 for pasta in */; do
   pasta=${pasta%/}
   [ -f "$pasta/index.html" ] || continue
   ramo=$(gh api "repos/Lucasdoreac/$pasta/pages" --jq '.source.branch' 2>/dev/null) || continue
+  if ! printf '%s\n' "$espelhos" | grep -qx "$pasta"; then
+    escondidas="$escondidas $pasta"
+    continue
+  fi
   sombra=$(mktemp -d "${TMPDIR:-/tmp}/site-sombra-XXXXXX")
-  git clone -q --depth 1 --branch "$ramo" "https://github.com/Lucasdoreac/$pasta.git" "$sombra"
+  git clone -q --branch "$ramo" "https://github.com/Lucasdoreac/$pasta.git" "$sombra"
+  ultimo=$(git -C "$sombra" log -1 --format=%s)
+  case "$ultimo" in
+    "Publica /$pasta/ a partir de lucasdoreac.github.io"*|"Publica a versão atual do editorial"*) ;;
+    *) echo "RECUSADO: o último commit de Lucasdoreac/$pasta não veio deste espelho (\"$ultimo\"); traga a mudança para $pasta/ aqui antes de publicar"; rm -rf "$sombra"; exit 1 ;;
+  esac
   cp -R "$pasta"/. "$sombra"/
   if git -C "$sombra" add -A && ! git -C "$sombra" diff --cached --quiet; then
     git -C "$sombra" -c user.name=lucasdoreac commit -q -m "Publica /$pasta/ a partir de lucasdoreac.github.io @$(git rev-parse --short HEAD)"
@@ -41,3 +54,7 @@ for pasta in */; do
   fi
   rm -rf "$sombra"
 done
+if [ -n "$escondidas" ]; then
+  echo "ESCONDIDAS:$escondidas — um repositório de mesmo nome com Pages serve esses caminhos e estas pastas não vão ao ar. Nada foi gravado nele. Decida: listar em scripts/espelhos.txt ou mover a pasta."
+  exit 1
+fi
