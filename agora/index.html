@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Agora — Lucas Dórea Cardoso</title>
+  <meta name="description" content="O que Lucas Dórea Cardoso está estudando e construindo neste mês.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/agora/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet" href="../site.css">
+  <style>
+    .agora-data { font-size: .9375rem; color: var(--apagado); margin: 0 0 2.5rem; }
+
+    .agora-bloco { margin-bottom: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--linha); }
+    .agora-bloco:last-of-type { border-bottom: 0; }
+    .agora-bloco h2 { margin-top: 0; }
+
+    .agora-lista { list-style: none; padding: 0; margin: 1rem 0; }
+    .agora-lista li { padding: .5rem 0 .5rem 1.5rem; position: relative; border-top: 1px dashed var(--linha); }
+    .agora-lista li:first-child { border-top: 0; }
+    .agora-lista li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--carimbo);
+      font-weight: 700;
+    }
+
+    .estado-linha { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin-bottom: .4rem; }
+    .estado-tag { font: 700 .75rem/1 var(--texto); padding: .25rem .55rem; border-radius: 999px; }
+    .estado-tag[data-s="fazendo"] { background: color-mix(in srgb, var(--carimbo) 15%, transparent); color: var(--carimbo); }
+    .estado-tag[data-s="revisando"] { background: color-mix(in srgb, var(--arquivo) 15%, transparent); color: var(--arquivo); }
+    .estado-tag[data-s="pausado"] { background: color-mix(in srgb, var(--apagado) 12%, transparent); color: var(--apagado); }
+    .estado-tag[data-s="pendente"] { background: color-mix(in srgb, var(--linha) 50%, transparent); color: var(--apagado); }
+
+    .item-proj { margin-bottom: 1.25rem; }
+    .item-proj:last-child { margin-bottom: 0; }
+    .item-proj h3 { margin: 0 0 .3rem; font-size: 1.0625rem; }
+    .item-proj p { margin: 0; color: var(--apagado); font-size: .9375rem; }
+
+    .nota-agora { font-size: .875rem; color: var(--apagado); font-style: italic; margin: 1.5rem 0 0; }
+    .nota-agora a { color: var(--carimbo); }
+  </style>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <p class="nome">Lucas Dórea Cardoso</p>
+    <nav aria-label="Navegação">
+      <ul role="list">
+        <li><a href="../">Início</a></li>
+        <li><a href="../academy/">Academy</a></li>
+        <li><a href="../cv/">CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="abertura" aria-labelledby="agora-t">
+      <h1 id="agora-t" class="frase">
+        <span class="tarja">O que estou</span>
+        <span class="tarja">fazendo agora.</span>
+      </h1>
+      <p class="agora-data">Atualizado em dezembro de 2026. Esta página muda todo mês.</p>
+    </section>
+
+    <section class="agora-bloco" aria-labelledby="construindo-t">
+      <h2 id="construindo-t">Construindo</h2>
+
+      <div class="item-proj">
+        <div class="estado-linha">
+          <h3>Harness de desenvolvimento</h3>
+          <span class="estado-tag" data-s="fazendo">fazendo</span>
+        </div>
+        <p>Ampliando as guardas do gate: instrumentando a taxa de falso positivo do revisor ao longo do tempo. Preciso saber não só quantas vezes ele barrou, mas quantas deveria ter barrado e não barrou.</p>
+      </div>
+
+      <div class="item-proj">
+        <div class="estado-linha">
+          <h3>LUDOC Academy — trilha de agentes</h3>
+          <span class="estado-tag" data-s="revisando">revisando</span>
+        </div>
+        <p>Revisando as seis lições prontas da trilha Agentes e Verificação com base no feedback do uso real. Ajustando os exercícios para que a resposta não dê o princípio antes do esforço.</p>
+      </div>
+
+      <div class="item-proj">
+        <div class="estado-linha">
+          <h3>Inventário de infraestrutura</h3>
+          <span class="estado-tag" data-s="pendente">pendente</span>
+        </div>
+        <p>Mapear cada recurso externo (GitHub Pages, Atlas, Render) com custo, dependências e comando de remoção. Nenhum recurso é apagado sem o OK explícito do dono.</p>
+      </div>
+    </section>
+
+    <section class="agora-bloco" aria-labelledby="estudando-t">
+      <h2 id="estudando-t">Estudando</h2>
+      <ul class="agora-lista">
+        <li>Especificação do Model Context Protocol (MCP) — cada mudança desde a v0.9</li>
+        <li>Artigos da Anthropic sobre verificação como gargalo em sistemas com agentes</li>
+        <li>Compiladores: o curso do Stanford (cs143) — estou na fase de análise semântica</li>
+        <li>Ciência da Computação na UDF: em curso</li>
+      </ul>
+    </section>
+
+    <section class="agora-bloco" aria-labelledby="nao-t">
+      <h2 id="nao-t">O que não estou fazendo</h2>
+      <ul class="agora-lista">
+        <li>Aceitando novos projetos de consultoria até janeiro de 2027</li>
+        <li>Publicando o site sem o "publica" do dono</li>
+        <li>Expandindo o SOBER para outros usuários antes de ter telemetria de produção</li>
+      </ul>
+    </section>
+
+    <p class="nota-agora">
+      Esta página segue o padrão <a href="https://nownownow.com/about">/now</a> de Derek Sivers.
+      Atualizada pela <a href="../academy/">LUDOC Academy</a> ao fim de cada mês.
+    </p>
+
+  </main>
+
+  <footer class="rodape">
+    <p>Lucas Dórea Cardoso · <a href="../">Início</a> · <a href="../cv/">Currículo</a> · <a href="https://github.com/Lucasdoreac/Lucasdoreac/issues/new">Contato</a></p>
+  </footer>
+</body>
+</html>

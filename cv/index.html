@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Currículo — Lucas Dórea Cardoso</title>
+  <meta name="description" content="Currículo de Lucas Dórea Cardoso: engenheiro generalista de sistemas com agentes de IA, foco em verificação.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/cv/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet" href="../site.css">
+  <style>
+    .cv-layout { max-width: 72ch; }
+
+    .cv-topo { margin-bottom: 2.5rem; }
+    .cv-nome { font: 800 2.2rem/1.1 var(--titulo); margin: 0 0 .4rem; letter-spacing: -.02em; }
+    .cv-pos { font-size: 1.0625rem; color: var(--apagado); margin: 0 0 .75rem; }
+    .cv-links { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .9375rem; list-style: none; padding: 0; margin: 0; }
+
+    .cv-sec { margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid var(--linha); }
+    .cv-sec:first-of-type { border-top: 0; margin-top: 0; }
+    .cv-sec h2 { font: 700 .875rem/1 var(--titulo); letter-spacing: .06em; text-transform: uppercase; color: var(--apagado); margin: 0 0 1.25rem; }
+
+    .cv-item { margin-bottom: 1.5rem; }
+    .cv-item:last-child { margin-bottom: 0; }
+    .cv-item-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+    .cv-item-titulo { font: 700 1.0625rem/1.35 var(--texto); margin: 0; }
+    .cv-item-data { font-size: .875rem; color: var(--apagado); white-space: nowrap; }
+    .cv-item-sub { color: var(--apagado); font-size: .9375rem; margin: .2rem 0 .5rem; }
+    .cv-item p { margin: 0; font-size: .9375rem; }
+    .cv-item ul { margin: .5rem 0 0; padding: 0 0 0 1.25rem; }
+    .cv-item li { margin: .3rem 0; font-size: .9375rem; }
+
+    .cap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18ch, 1fr)); gap: .75rem; }
+    .cap-item { font-size: .9375rem; }
+    .cap-item dt { font-weight: 700; color: var(--tinta); margin-bottom: .2rem; }
+    .cap-item dd { margin: 0; color: var(--apagado); }
+
+    .cv-nota-print { display: none; }
+
+    @media print {
+      header.topo, footer.rodape { display: none; }
+      main { padding: 0 !important; }
+      .cv-nota-print { display: block; font-size: .8125rem; color: #666; margin-top: 2rem; }
+      a { color: inherit; text-decoration: none; }
+      a[href]::after { content: " (" attr(href) ")"; font-size: .7rem; color: #888; }
+      a[href^="#"]::after { display: none; }
+      @page { margin: 2cm 2.5cm; }
+    }
+  </style>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <p class="nome">Lucas Dórea Cardoso</p>
+    <nav aria-label="Navegação">
+      <ul role="list">
+        <li><a href="../">Início</a></li>
+        <li><a href="../trabalho/harness/">Harness</a></li>
+        <li><a href="../trabalho/sober/">SOBER</a></li>
+        <li><a href="../trabalho/academy/">Academy</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <div class="cv-layout">
+
+      <section class="cv-topo" aria-labelledby="cv-nome">
+        <h1 class="cv-nome" id="cv-nome">Lucas Dórea Cardoso</h1>
+        <p class="cv-pos">Engenheiro generalista de sistemas com agentes de IA · foco em verificação</p>
+        <ul class="cv-links">
+          <li><a href="https://lucasdoreac.github.io">lucasdoreac.github.io</a></li>
+          <li><a href="https://github.com/Lucasdoreac">github.com/Lucasdoreac</a></li>
+          <li><a href="https://github.com/Lucasdoreac/Lucasdoreac/issues/new">Contato por issue</a></li>
+        </ul>
+      </section>
+
+      <section class="cv-sec" aria-labelledby="cv-pos-h">
+        <h2 id="cv-pos-h">Posicionamento</h2>
+        <p>Faço agentes de IA entregarem trabalho em que dá para confiar. Profundidade: gate canônico, revisão cruzada entre modelos, revert-check, posse de missão, isolamento de credenciais. Largura: backend Python, infraestrutura no Mac, CI local, frontend acessível, pesquisa com fonte.</p>
+      </section>
+
+      <section class="cv-sec" aria-labelledby="cv-proj-h">
+        <h2 id="cv-proj-h">Projetos de engenharia</h2>
+
+        <div class="cv-item">
+          <div class="cv-item-cab">
+            <h3 class="cv-item-titulo"><a href="../trabalho/harness/">Harness de desenvolvimento</a></h3>
+            <span class="cv-item-data">2026</span>
+          </div>
+          <p class="cv-item-sub">Repositório privado</p>
+          <p>Sistema de gate que impede agentes de IA de fazer merge de código com defeito. Em 1 de dezembro de 2026, o revisor barrou uma única PR sete vezes antes do merge, cinco delas por defeito real. Revisor de modelo externo obrigatório; revert-check que exige falha pela asserção do defeito.</p>
+        </div>
+
+        <div class="cv-item">
+          <div class="cv-item-cab">
+            <h3 class="cv-item-titulo"><a href="../trabalho/sober/">SOBER</a></h3>
+            <span class="cv-item-data">2025–2026</span>
+          </div>
+          <p class="cv-item-sub">Repositório privado · uso diário em produção</p>
+          <p>Assistente pessoal que para antes de qualquer ação com efeito externo e pede aprovação. Barra de controle em Swift (46 MB RSS) + API em Python (280 MB RSS). Em uso todos os dias por uma pessoa.</p>
+        </div>
+
+        <div class="cv-item">
+          <div class="cv-item-cab">
+            <h3 class="cv-item-titulo"><a href="../trabalho/academy/">LUDOC Academy</a></h3>
+            <span class="cv-item-data">2026</span>
+          </div>
+          <p class="cv-item-sub">lucasdoreac.github.io/academy</p>
+          <p>Vigia de fontes primárias sobre agentes de IA que acumula material num caderno sem duplicar. Gera uma newsletter diária com fonte e data em cada item. Arquitetura estática: Markdown, HTML puro, sem servidor.</p>
+        </div>
+      </section>
+
+      <section class="cv-sec" aria-labelledby="cv-cap-h">
+        <h2 id="cv-cap-h">Capacidades</h2>
+        <dl class="cap-grid">
+          <div class="cap-item">
+            <dt>Agentes e verificação</dt>
+            <dd>Gate canônico, revisão cruzada entre modelos, revert-check, posse de missão, isolamento</dd>
+          </div>
+          <div class="cap-item">
+            <dt>Backend e dados</dt>
+            <dd>Python (FastAPI), PostgreSQL, SQLite, filas, migrações com revisão de compatibilidade</dd>
+          </div>
+          <div class="cap-item">
+            <dt>Infraestrutura</dt>
+            <dd>macOS (launchd), CI local, orçamento de memória por processo, gate antes do merge</dd>
+          </div>
+          <div class="cap-item">
+            <dt>Frontend e acessibilidade</dt>
+            <dd>HTML, CSS e JS modernos, tema claro e escuro, movimento reduzido, leitores de tela</dd>
+          </div>
+          <div class="cap-item">
+            <dt>Pesquisa e escrita</dt>
+            <dd>PLN, pesquisa com fonte primária, psicoeducação, publicação de livros independentes</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="cv-sec" aria-labelledby="cv-ed-h">
+        <h2 id="cv-ed-h">Formação</h2>
+        <div class="cv-item">
+          <div class="cv-item-cab">
+            <h3 class="cv-item-titulo">Ciência da Computação</h3>
+            <span class="cv-item-data">em curso</span>
+          </div>
+          <p class="cv-item-sub">UDF — Centro Universitário do Distrito Federal</p>
+        </div>
+      </section>
+
+      <section class="cv-sec" aria-labelledby="cv-acervo-h">
+        <h2 id="cv-acervo-h">Acervo de tecnologia social (seleção)</h2>
+        <div class="cv-item">
+          <ul>
+            <li><a href="https://lucasdoreac.github.io/magia-negra-analysis/">Racismo Religioso e Pânico Satânico</a> — análise do pânico moral e demonização de práticas afro-brasileiras · fev/2025</li>
+            <li><a href="https://lucasdoreac.github.io/guia-financeiro-etico-computacao/">Guia Financeiro e Ético para Carreiras em Computação</a> — para o estudante sem rede de apoio · mar/2025</li>
+            <li><a href="https://lucasdoreac.github.io/Alfabetiza-o-Emocional-em-Lares-Tradicionais/">Ninguém nasce sem palavras</a> — alfabetização emocional · ago/2026</li>
+            <li><a href="https://lucasdoreac.github.io/neurodivergencia-diagnostico-tardio/">O nome que chegou tarde</a> — diagnóstico tardio de neurodivergência · ago/2026</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-sec" aria-labelledby="cv-princ-h">
+        <h2 id="cv-princ-h">Princípios</h2>
+        <ul>
+          <li>Automatizo o trabalho repetitivo, não a experiência humana.</li>
+          <li>Entrego algo que funciona e que você entende como manter sem mim.</li>
+          <li>Sou honesto sobre o que a IA faz e o que ela não faz.</li>
+          <li>Não trabalho em projeto cujo objetivo seja só reduzir quadro.</li>
+        </ul>
+      </section>
+
+      <p class="cv-nota-print">Versão gerada em dezembro de 2026. Versão mais recente em lucasdoreac.github.io/cv/</p>
+
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p>Currículo de Lucas Dórea Cardoso · <a href="../">Início do site</a> · <a href="https://github.com/Lucasdoreac/Lucasdoreac/issues/new">Contato</a></p>
+  </footer>
+</body>
+</html>

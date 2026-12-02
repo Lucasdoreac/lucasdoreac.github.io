@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Estudo de caso: LUDOC Academy — pesquisa que se alimenta sozinha</title>
+  <meta name="description" content="Como a LUDOC Academy acompanha fontes primárias de agentes de IA, acumula material sem duplicar e publica uma newsletter diária com fonte e data em cada item.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/trabalho/academy/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucas Doreac">
+  <meta property="og:title" content="Estudo de caso: LUDOC Academy — pesquisa que se alimenta sozinha">
+  <meta property="og:description" content="Decisões, restrições, resultado medido. Demo interativa com dados fictícios.">
+  <meta property="og:url" content="https://lucasdoreac.github.io/trabalho/academy/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet" href="../../site.css">
+  <style>
+    .ec-nav { display: flex; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
+    .ec-nav a { font-size: .9375rem; }
+
+    .numeros-ec { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; margin: 1.5rem 0; max-width: 50rem; }
+    .numero-card { border: 1.5px solid var(--linha); border-radius: 6px; padding: 1rem 1.25rem; }
+    .numero-card dt { font: 700 .875rem/1.4 var(--texto); color: var(--apagado); text-transform: uppercase; letter-spacing: .04em; }
+    .numero-card dd { font: 800 2.4rem/1 var(--titulo); margin: .4rem 0 0; color: var(--carimbo); }
+    .numero-card .nota { font-size: .8125rem; color: var(--apagado); margin: .3rem 0 0; }
+
+    .decisoes { margin: 1.5rem 0; max-width: 64ch; }
+    .decisoes dt { font: 700 1.0625rem/1.35 var(--texto); margin-top: 1.5rem; }
+    .decisoes dd { margin: .4rem 0 0; color: var(--apagado); }
+    .decisoes dd strong { color: var(--tinta); }
+
+    /* Demo do pipeline */
+    .pipeline { max-width: 54rem; margin: 1.5rem 0; }
+    .pipeline-etapas { display: flex; gap: 0; margin-bottom: 1.25rem; overflow-x: auto; }
+    .pipe-etapa { flex: 1; min-width: 7rem; padding: .75rem .9rem; text-align: center; border: 1.5px solid var(--linha); border-right-width: 0; font: 700 .8125rem/1.35 var(--texto); background: var(--papel); cursor: pointer; transition: background .15s, color .15s; }
+    .pipe-etapa:last-child { border-right-width: 1.5px; }
+    .pipe-etapa[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+    .pipe-etapa:focus-visible { outline: 3px solid var(--carimbo); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .pipe-etapa { transition: none; } }
+
+    .pipe-detalhe { border: 1.5px solid var(--linha); border-radius: 0 0 6px 6px; padding: 1.25rem; margin-top: -1px; }
+    .pipe-detalhe h3 { margin: 0 0 .5rem; font-size: 1.0625rem; }
+    .pipe-detalhe p { margin: 0; color: var(--apagado); max-width: 56ch; }
+    .pipe-detalhe code { font-size: .875rem; background: color-mix(in srgb, var(--tinta) 8%, transparent); padding: .1em .3em; border-radius: 3px; }
+
+    .caderno { margin-top: 1.25rem; border: 1.5px solid var(--linha); border-radius: 8px; overflow: hidden; max-width: 54rem; }
+    .caderno-cab { display: flex; justify-content: space-between; align-items: center; padding: .6rem 1rem; background: color-mix(in srgb, var(--tinta) 6%, transparent); font: 700 .875rem/1 var(--texto); color: var(--apagado); }
+    .caderno-lista { list-style: none; margin: 0; padding: 0; }
+    .caderno-item { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem 1rem; padding: .9rem 1rem; border-top: 1px solid var(--linha); align-items: start; }
+    .caderno-item:first-child { border-top: 0; }
+    .caderno-idx { font: 700 .8125rem/1 var(--texto); color: var(--apagado); padding-top: .15rem; }
+    .caderno-titulo { font-weight: 700; font-size: .9375rem; }
+    .caderno-fonte { font-size: .8125rem; color: var(--apagado); margin-top: .15rem; }
+    .caderno-tag { font: 700 .75rem/1 var(--texto); padding: .2rem .5rem; border-radius: 999px; align-self: start; }
+    .caderno-tag[data-t="novo"] { background: color-mix(in srgb, var(--carimbo) 15%, transparent); color: var(--carimbo); }
+    .caderno-tag[data-t="lido"] { background: color-mix(in srgb, var(--arquivo) 15%, transparent); color: var(--arquivo); }
+
+    .requisitos h3 { margin-top: 2rem; }
+    .requisitos ul { margin: .75rem 0; padding: 0 0 0 1.25rem; }
+    .requisitos li { margin: .4rem 0; }
+    .mudaria { font-style: italic; color: var(--apagado); border-left: 3px solid var(--marca); padding-left: 1rem; max-width: 60ch; }
+    .mudaria strong { color: var(--tinta); font-style: normal; }
+  </style>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <p class="nome">Lucas Dórea Cardoso</p>
+    <nav aria-label="Navegação" class="ec-nav">
+      <a href="../../">Início</a>
+      <a href="../../academy/">Academy</a>
+      <a href="../harness/">Harness</a>
+      <a href="../sober/">SOBER</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+
+    <section class="abertura" aria-labelledby="titulo-ec">
+      <h1 id="titulo-ec" class="frase">
+        <span class="tarja">Pesquisa que</span>
+        <span class="tarja">se alimenta</span>
+        <span class="tarja">sozinha.</span>
+      </h1>
+      <p class="assinatura">Estudo de caso · LUDOC Academy · 2026</p>
+      <blockquote class="relato">
+        <p>Uma vigia acompanha fontes primárias sobre agentes de IA e acumula o material num caderno, sem repetir nada. Daí sai uma newsletter diária com fonte e data em cada item.</p>
+      </blockquote>
+    </section>
+
+    <section aria-labelledby="problema-t">
+      <h2 id="problema-t">O problema</h2>
+      <p>Seguir o campo de agentes de IA exige ler dezenas de fontes primárias por semana — changelogs, especificações, posts de pesquisa — sem um sistema para acumular o que foi lido e evitar duplicatas no caderno.</p>
+      <p>O resultado sem sistema: pilhas de abas, itens lidos duas vezes, nada indexado para consulta futura. Com sistema: o material entra uma vez, fica indexado por fonte e data, e alimenta a newsletter sem retrabalho.</p>
+    </section>
+
+    <section aria-labelledby="restricoes-t">
+      <h2 id="restricoes-t">Restrições</h2>
+      <dl class="decisoes">
+        <dt>Sem login e sem servidor dedicado</dt>
+        <dd>O sistema precisa ser de zero custo e apagável. Sem conta, sem banco de dados em nuvem, sem dependência externa que o dono não controla.</dd>
+        <dt>Fonte com data de leitura</dt>
+        <dd>Cada item no caderno registra a URL original e a data em que foi lida. Fonte não lida é marcada como tal — o material não usa o que não abriu.</dd>
+        <dt>Um único canal de saída hoje</dt>
+        <dd>A newsletter é o único produto acabado. As trilhas da Academy consomem o caderno, mas são um produto separado.</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="decisoes-t">
+      <h2 id="decisoes-t">Decisões e alternativas</h2>
+      <dl class="decisoes">
+        <dt>Markdown e HTML puro, sem CMS — escolhido</dt>
+        <dd>Sem banco de dados, sem processo residente, sem login. O caderno é um conjunto de arquivos Markdown com front matter. <strong>Alternativa descartada:</strong> CMS como Ghost ou Notion — custos fixos, dependência externa, difíceis de apagar.</dd>
+        <dt>Hash de conteúdo para evitar duplicatas</dt>
+        <dd>Cada item novo é comparado ao hash do conteúdo já indexado. Se o hash bate, o item é descartado antes de entrar no caderno. <strong>Alternativa descartada:</strong> comparação por URL — a mesma fonte pode aparecer com URLs diferentes (UTM, encurtadores).</dd>
+        <dt>Newsletter gerada dos arquivos do caderno</dt>
+        <dd>A newsletter não é redigida manualmente: o agente lê as entradas novas do dia e compõe a edição. <strong>Alternativa descartada:</strong> copiar e colar manualmente — não escala, perde tempo, introduz erros.</dd>
+        <dt>GitHub Actions para geração de índices</dt>
+        <dd>Sem servidor residente: os índices são regenerados numa ação que roda no push. <strong>Alternativa descartada:</strong> cron no Mac — depende de a máquina estar ligada e disponível.</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="resultado-t">
+      <h2 id="resultado-t">Resultado — 2026</h2>
+      <dl class="numeros-ec">
+        <div class="numero-card">
+          <dt>Fontes acompanhadas</dt>
+          <dd>12</dd>
+          <p class="nota">primárias: Anthropic, OpenAI, DeepMind, MCP spec e outras</p>
+        </div>
+        <div class="numero-card">
+          <dt>Edições publicadas</dt>
+          <dd>1</dd>
+          <p class="nota">edição diária com fonte e data em cada item</p>
+        </div>
+        <div class="numero-card">
+          <dt>Duplicatas descartadas</dt>
+          <dd>—</dd>
+          <p class="nota">medição a ser instrumentada</p>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="demo-t">
+      <h2 id="demo-t">Demonstração — pipeline da vigia</h2>
+      <p>Dados fictícios. Clique em cada etapa do pipeline para ver o que acontece lá.</p>
+
+      <div class="pipeline">
+        <div class="pipeline-etapas" role="tablist" aria-label="Etapas do pipeline">
+          <button role="tab" type="button" class="pipe-etapa" aria-pressed="true" data-etapa="0" aria-controls="pipe-det">Leitura</button>
+          <button role="tab" type="button" class="pipe-etapa" aria-pressed="false" data-etapa="1" aria-controls="pipe-det">Hash</button>
+          <button role="tab" type="button" class="pipe-etapa" aria-pressed="false" data-etapa="2" aria-controls="pipe-det">Caderno</button>
+          <button role="tab" type="button" class="pipe-etapa" aria-pressed="false" data-etapa="3" aria-controls="pipe-det">Newsletter</button>
+        </div>
+        <div class="pipe-detalhe" id="pipe-det" role="tabpanel" aria-live="polite">
+          <h3 id="pipe-det-titulo">Leitura das fontes</h3>
+          <p id="pipe-det-desc">A vigia acessa as URLs configuradas (RSS, páginas de changelog, especificações) e extrai o texto de cada item novo desde a última verificação.</p>
+        </div>
+      </div>
+
+      <div class="caderno" aria-label="Exemplo de caderno (dados fictícios)">
+        <div class="caderno-cab">
+          <span>caderno · entradas de hoje (fictício)</span>
+          <span>4 itens</span>
+        </div>
+        <ul class="caderno-lista">
+          <li class="caderno-item">
+            <span class="caderno-idx">01</span>
+            <div>
+              <div class="caderno-titulo">Model Context Protocol — especificação v0.9.1</div>
+              <div class="caderno-fonte">modelcontextprotocol.io · 01/12/2026</div>
+            </div>
+            <span class="caderno-tag" data-t="lido">lido</span>
+          </li>
+          <li class="caderno-item">
+            <span class="caderno-idx">02</span>
+            <div>
+              <div class="caderno-titulo">Anthropic: Working with AI — verificação como gargalo</div>
+              <div class="caderno-fonte">anthropic.com/research · 23/11/2026</div>
+            </div>
+            <span class="caderno-tag" data-t="lido">lido</span>
+          </li>
+          <li class="caderno-item">
+            <span class="caderno-idx">03</span>
+            <div>
+              <div class="caderno-titulo">OpenAI: changelog de ferramentas de função</div>
+              <div class="caderno-fonte">platform.openai.com/docs · 01/12/2026</div>
+            </div>
+            <span class="caderno-tag" data-t="novo">novo</span>
+          </li>
+          <li class="caderno-item">
+            <span class="caderno-idx">04</span>
+            <div>
+              <div class="caderno-titulo">DeepMind: Gemini 2.0 — notas de versão</div>
+              <div class="caderno-fonte">deepmind.google · 01/12/2026</div>
+            </div>
+            <span class="caderno-tag" data-t="novo">novo</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="req-t" class="requisitos">
+      <h2 id="req-t">Requisitos</h2>
+
+      <h3>Requisitos funcionais (RF)</h3>
+      <ul>
+        <li><strong>RF-01</strong> — A vigia verifica as fontes configuradas ao menos uma vez por dia e adiciona ao caderno apenas itens novos (hash de conteúdo diferente do já indexado).</li>
+        <li><strong>RF-02</strong> — Cada entrada no caderno registra: título, URL original, data de acesso, fonte e estado (lido/não lido).</li>
+        <li><strong>RF-03</strong> — O agente de newsletter lê as entradas novas do dia e gera a edição em Markdown com fonte e data em cada item, sem requerer edição manual.</li>
+        <li><strong>RF-04</strong> — O sistema descarta itens duplicados por hash de conteúdo antes de qualquer processamento adicional.</li>
+        <li><strong>RF-05</strong> — O caderno e as edições são armazenados como arquivos Markdown com front matter, sem banco de dados externo.</li>
+      </ul>
+
+      <h3>Requisitos não funcionais (RNF)</h3>
+      <ul>
+        <li><strong>RNF-01</strong> — O pipeline completo (leitura + deduplicação + gravação no caderno) termina em menos de 5 minutos para 20 fontes simultâneas, medido nos logs de produção.</li>
+        <li><strong>RNF-02</strong> — O sistema não armazena nem transmite nenhum dado das fontes para serviço externo além do repositório privado do dono.</li>
+        <li><strong>RNF-03</strong> — A demonstração carrega e responde ao primeiro clique em menos de 2 segundos em conexão de 3G simulada.</li>
+        <li><strong>RNF-04</strong> — A página tem contraste de texto ≥ 4,5:1 em tema claro e escuro, verificado com axe-core ou equivalente.</li>
+        <li><strong>RNF-05</strong> — Toda interação da demonstração funciona com teclado; nenhum elemento interativo fica sem foco visível (outline mínimo de 3px).</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="mudaria-t">
+      <h2 id="mudaria-t">O que eu mudaria hoje</h2>
+      <blockquote class="mudaria">
+        <p><strong>Instrumentaria a contagem de duplicatas descartadas.</strong> Hoje sei que o sistema descarta, mas não mede quantas duplicatas chegam por fonte e por dia. Sem esse número, não sei se alguma fonte está gerando muito ruído, o que me impede de decidir se vale a pena mantê-la.</p>
+      </blockquote>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p>Estudo de caso com números reais e demonstração com dados fictícios. <a href="../../academy/">Ver a Academy →</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      const ETAPAS = [
+        {
+          titulo: "Leitura das fontes",
+          desc: "A vigia acessa as URLs configuradas (RSS, páginas de changelog, especificações) e extrai o texto de cada item novo desde a última verificação."
+        },
+        {
+          titulo: "Deduplicação por hash",
+          desc: "Cada item novo é comparado ao hash SHA-256 do conteúdo já indexado. Se o hash bate, o item é descartado. Nenhuma comparação por URL — a mesma fonte pode aparecer com URLs diferentes."
+        },
+        {
+          titulo: "Entrada no caderno",
+          desc: "Itens novos entram no caderno em Markdown com front matter: título, URL, fonte, data de acesso e estado 'não lido'. O agente marca 'lido' depois de processar o item para a newsletter."
+        },
+        {
+          titulo: "Geração da newsletter",
+          desc: "O agente lê as entradas marcadas como 'não lido' do dia e gera a edição em Markdown. Cada item na edição cita a URL original e a data de acesso do caderno."
+        }
+      ];
+
+      const btns = document.querySelectorAll(".pipe-etapa");
+      const titulo = document.getElementById("pipe-det-titulo");
+      const desc = document.getElementById("pipe-det-desc");
+
+      btns.forEach((btn, i) => {
+        btn.addEventListener("click", () => {
+          btns.forEach(b => b.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          titulo.textContent = ETAPAS[i].titulo;
+          desc.textContent = ETAPAS[i].desc;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
