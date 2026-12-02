@@ -16,10 +16,14 @@ rm -f "$destino"/PLANO*.md "$destino"/REVISAO-*.md "$destino"/mapa-links.md
 cd "$destino"
 node scripts/links-privados.mjs && node scripts/a-confirmar.mjs && node scripts/links-quebrados.mjs
 git add -A
-if git diff --cached --quiet; then echo "nada mudou na gh-pages"; exit 0; fi
-git commit -q -m "Publica $(git -C "$raiz" rev-parse --abbrev-ref HEAD) @$(git -C "$raiz" rev-parse --short HEAD)"
-git push -q origin HEAD:gh-pages
-echo "publicado: https://lucasdoreac.github.io/ ($(git rev-parse --short HEAD))"
+# Sem mudança não sai mais aqui: a checagem de pastas escondidas abaixo roda em toda publicação.
+if git diff --cached --quiet; then
+  echo "nada mudou na gh-pages"
+else
+  git commit -q -m "Publica $(git -C "$raiz" rev-parse --abbrev-ref HEAD) @$(git -C "$raiz" rev-parse --short HEAD)"
+  git push -q origin HEAD:gh-pages
+  echo "publicado: https://lucasdoreac.github.io/ ($(git rev-parse --short HEAD))"
+fi
 
 # Pasta escondida por um repositório de mesmo nome: no GitHub Pages, Lucasdoreac/<pasta> com Pages ligado
 # serve /<pasta>/ no lugar desta pasta (foi assim que o editorial/ revisto em 2026-12-02 nunca foi ao ar).
