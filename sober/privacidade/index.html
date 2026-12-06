@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>SOBER: política de privacidade</title>
+  <meta name="description" content="Quais dados do Google o SOBER acessa, onde eles ficam e como revogar o acesso.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/sober/privacidade/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../sober.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="../">SOBER</a>
+    <a class="inicio" href="../../">Início do site</a>
+  </header>
+  <main>
+    <section class="abertura" aria-labelledby="titulo">
+      <h1 id="titulo">Política de privacidade</h1>
+      <p class="apoio">O SOBER é um assistente pessoal que roda no computador do próprio usuário. Esta página explica o que ele acessa nas contas Google, onde esses dados ficam e como tirar o acesso.</p>
+    </section>
+
+    <section aria-labelledby="quem">
+      <h2 id="quem">Quem é o responsável</h2>
+      <p>O SOBER é mantido por Lucas Doreac, pessoa física, no Brasil. Contato: <a href="mailto:devhk0@gmail.com">devhk0@gmail.com</a>.</p>
+    </section>
+
+    <section aria-labelledby="dados">
+      <h2 id="dados">Quais dados do Google o SOBER acessa</h2>
+      <p>Quando você autoriza, o SOBER recebe acesso ao <strong>Google Drive</strong> da conta escolhida (escopo <code>https://www.googleapis.com/auth/drive</code>). Ele usa esse acesso para listar, copiar, sincronizar e organizar arquivos dessa conta a seu pedido, por meio do programa rclone instalado no seu computador.</p>
+      <p>O SOBER não pede acesso a Gmail, contatos, agenda nem fotos por meio deste app.</p>
+    </section>
+
+    <section aria-labelledby="onde">
+      <h2 id="onde">Onde os dados ficam</h2>
+      <ul>
+        <li>O token de acesso fica num arquivo de configuração no seu computador. Ele não é enviado a nenhum servidor do SOBER.</li>
+        <li>Os arquivos do Drive só passam pelo seu computador e pelos destinos que você mesmo configurar (por exemplo, outra nuvem sua).</li>
+        <li>O SOBER não vende, não aluga e não compartilha dados do Google com terceiros, e não usa esses dados para publicidade nem para treinar modelos de inteligência artificial.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="limitado">
+      <h2 id="limitado">Uso limitado</h2>
+      <p>O uso e a transferência de informações recebidas das APIs do Google seguem a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado.</p>
+    </section>
+
+    <section aria-labelledby="revogar">
+      <h2 id="revogar">Como revogar o acesso e apagar dados</h2>
+      <ul>
+        <li>Revogue a qualquer momento em <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, escolhendo “SOBER”.</li>
+        <li>No seu computador, apague o remote correspondente com <code>rclone config delete NOME</code>. Isso remove o token salvo.</li>
+        <li>Para pedir qualquer esclarecimento ou exclusão, escreva para <a href="mailto:devhk0@gmail.com">devhk0@gmail.com</a>.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="mudancas">
+      <h2 id="mudancas">Mudanças nesta política</h2>
+      <p>Se o SOBER passar a acessar outros dados, esta página será atualizada antes, com a data da mudança no rodapé.</p>
+    </section>
+  </main>
+  <footer class="barra"><p class="dica"><a href="../">SOBER</a> · <a href="../privacidade/">Privacidade</a> · <a href="../termos/">Termos de uso</a> · Atualizado em 6 de dezembro de 2026</p></footer>
+</body>
+</html>
