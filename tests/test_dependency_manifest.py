@@ -2,6 +2,8 @@
 
 import json
 import re
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -14,11 +16,33 @@ IMPORT = re.compile(
 )
 
 
+NODE_BUILTINS = set(json.loads(subprocess.check_output(
+    ["node", "-p", "JSON.stringify(require('module').builtinModules)"], text=True
+)))
+
+
 def package_name(specifier):
+    if specifier.startswith("node:") or specifier in NODE_BUILTINS:
+        return None
     if specifier.startswith((".", "/", "@/")):
         return None
     parts = specifier.split("/")
     return "/".join(parts[:2]) if parts[0].startswith("@") else parts[0]
+
+
+SOURCE_SUFFIXES = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"}
+IGNORED_DIRS = {".git", "node_modules", ".next", "out", "build", "dist"}
+
+
+def javascript_sources(root):
+    import os
+
+    for directory, subdirs, filenames in os.walk(root):
+        subdirs[:] = [name for name in subdirs if name not in IGNORED_DIRS]
+        for filename in filenames:
+            source = Path(directory) / filename
+            if source.suffix in SOURCE_SUFFIXES:
+                yield source
 
 
 def imported_packages(source):
@@ -30,15 +54,24 @@ def imported_packages(source):
 
 
 class DependencyManifestTests(unittest.TestCase):
-    def test_app_imports_are_declared_dependencies(self):
+    def test_repository_imports_are_declared_dependencies(self):
         manifest = json.loads((ROOT / "package.json").read_text())
         declared = set(manifest.get("dependencies", {})) | set(manifest.get("devDependencies", {}))
         imported = set()
-        for directory in (ROOT / "app", ROOT / "components"):
-            for source in directory.rglob("*"):
-                if source.suffix in {".js", ".jsx", ".ts", ".tsx", ".mjs"}:
-                    imported.update(imported_packages(source.read_text()))
-        self.assertFalse(imported - declared, f"undeclared app imports: {sorted(imported - declared)}")
+        for source in javascript_sources(ROOT):
+            imported.update(imported_packages(source.read_text()))
+        self.assertFalse(imported - declared, f"undeclared repository imports: {sorted(imported - declared)}")
+
+    def test_source_discovery_includes_root_and_scripts_and_prunes_generated_dirs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "next.config.mjs").write_text("import x from 'config-only-package';")
+            (root / "scripts").mkdir()
+            (root / "scripts" / "check.ts").write_text("import x from 'script-only-package';")
+            (root / "node_modules" / "fake").mkdir(parents=True)
+            (root / "node_modules" / "fake" / "index.js").write_text("import x from 'ignored-package';")
+            found = {source.relative_to(root).as_posix() for source in javascript_sources(root)}
+            self.assertEqual(found, {"next.config.mjs", "scripts/check.ts"})
 
     def test_collects_static_dynamic_side_effect_and_commonjs_imports(self):
         source = """
