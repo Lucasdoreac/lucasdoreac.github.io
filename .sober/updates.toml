@@ -23,11 +23,11 @@ build_system = "pending"
 containers = "pending"
 system_packages = "host-tools"
 
+# Measured 2026-12-06: npm ci reached 675,233,792 bytes under the gate supervisor;
+# lint + build peaked at 452,018,176 bytes locally. 768M leaves about 19% over the gate peak.
 [gates]
-commands = ["npm ci", "python3 -m unittest discover -s tests -v", "npm run build"]
- # npm ci peaked at 542,359,552 bytes; lint + build peaked at 452,018,176 bytes on 2026-12-06.
- # 640M leaves headroom over the larger measured command.
-mem = "640M"
+commands = ["npm ci", "python3 -m unittest discover -s tests -v", "npm run lint", "npm run build"]
+mem = "768M"
 publish_ci_status = false
 
 [gates.review]
