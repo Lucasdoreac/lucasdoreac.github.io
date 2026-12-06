@@ -1,0 +1,52 @@
+schema_version = 1
+
+[project]
+name = "lucasdoreac.github.io"
+authority = "owner"
+
+[policy]
+capability = "updates"
+version = 1
+enabled = true
+channel = "stable"
+auto_merge_risks = []
+auto_deploy_risks = []
+
+[policy.limits]
+max_concurrent_jobs = 1
+max_changed_packages = 10
+max_daily_jobs = 3
+
+[adapters]
+python = "uv"
+build_system = "pending"
+containers = "pending"
+system_packages = "host-tools"
+
+[gates]
+commands = ["npm ci", "python3 -m unittest discover -s tests -v", "npm run build"]
+ # npm ci peaked at 542,359,552 bytes; lint + build peaked at 452,018,176 bytes on 2026-12-06.
+ # 640M leaves headroom over the larger measured command.
+mem = "640M"
+publish_ci_status = false
+
+[gates.review]
+# Reused same-Mac review measurement from personal-dev-harness/.sober/updates.toml (2026-11-30).
+mem = "1024M"
+timeout_seconds = 1800
+claude_config_dir = "~/.claude2"
+
+[gates.pr]
+python = "python3"
+merge = ["gh", "pr", "merge", "{pr}", "--squash", "--match-head-commit", "{head_sha}"]
+recover = []
+env = {}
+timeout_seconds = 1800
+
+[execution]
+adapter = "pending"
+
+[deployment]
+probes = []
+rollback = ""
+production_enabled = false
