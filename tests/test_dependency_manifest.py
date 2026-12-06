@@ -1,8 +1,9 @@
-"""Guard direct app imports against packages missing from the committed manifest."""
+"""Guard repository imports against packages missing from the committed manifest."""
 
 import json
 import re
 import subprocess
+from functools import lru_cache
 import tempfile
 import unittest
 from pathlib import Path
@@ -16,15 +17,20 @@ IMPORT = re.compile(
 )
 
 
-NODE_BUILTINS = set(json.loads(subprocess.check_output(
-    ["node", "-p", "JSON.stringify(require('module').builtinModules)"], text=True
-)))
+@lru_cache(maxsize=1)
+def node_builtin_modules():
+    output = subprocess.check_output(
+        ["node", "-p", "JSON.stringify(require('module').builtinModules)"],
+        text=True,
+        timeout=10,
+    )
+    return set(json.loads(output))
 
 
 def package_name(specifier):
-    if specifier.startswith("node:") or specifier in NODE_BUILTINS:
+    if specifier.startswith(("node:", "#", ".", "/", "@/")):
         return None
-    if specifier.startswith((".", "/", "@/")):
+    if specifier in node_builtin_modules():
         return None
     parts = specifier.split("/")
     return "/".join(parts[:2]) if parts[0].startswith("@") else parts[0]
@@ -72,6 +78,12 @@ class DependencyManifestTests(unittest.TestCase):
             (root / "node_modules" / "fake" / "index.js").write_text("import x from 'ignored-package';")
             found = {source.relative_to(root).as_posix() for source in javascript_sources(root)}
             self.assertEqual(found, {"next.config.mjs", "scripts/check.ts"})
+
+    def test_internal_aliases_and_node_builtins_are_not_npm_dependencies(self):
+        self.assertIsNone(package_name("@/components/Button"))
+        self.assertIsNone(package_name("#internal/entry"))
+        self.assertIsNone(package_name("child_process"))
+        self.assertIsNone(package_name("node:fs"))
 
     def test_collects_static_dynamic_side_effect_and_commonjs_imports(self):
         source = """
