@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LUDOC Academy · 04/12/2026 · LUDOC Academy</title>
+  <link rel="stylesheet" href="../academy.css">
+</head>
+<body>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../">LUDOC Academy</a>
+    <nav aria-label="Navegação da academy">
+      <a href="./">Edições</a>
+      <a href="../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+<h1>LUDOC Academy · 04/12/2026</h1>
+<h2>Estado da arte em agentes</h2>
+<h1>Pesquisa: estado da arte em agentes de IA, janela de 24 a 72 h (2026-12-04)</h1>
+<p>ESCOPO: fontes primárias ou marcadas como secundárias. Nada privado, nada sobre código do SOBER.</p>
+<h2>Aviso sobre a cobertura</h2>
+<p>Só uma parte da janela de 24 a 72 h tem prova primária. Consegui ler de forma direta:</p>
+<ul>
+<li>o changelog oficial do Claude Code, com entradas de 3 de dezembro de 2026;</li>
+<li>o feed oficial do blog do MCP, com o último post em 24 de novembro de 2026.</li>
+</ul>
+<p>O changelog do Codex redireciona para <code>learn.chatgpt.com</code> e não foi lido, então há uma lacuna nesse item. Os itens de modelos vêm só de fontes secundárias. Os itens de segurança e A2A são anteriores à janela e entram como contexto. Nada aqui é veredito: cada item traz o estado da evidência.</p>
+<p>Estados usados: <strong>medido</strong> (lido na fonte primária nesta pesquisa), <strong>claim externo</strong> (fonte secundária ou de fornecedor, não verificada), <strong>hipótese</strong> (ainda não medida).</p>
+<hr />
+<h2>1. Claude Code 2.1.335 e 2.1.336: MCP remoto pelo terminal e hooks gerenciados</h2>
+<ul>
+<li><strong>O que é.</strong> Duas versões publicadas em 3 de dezembro de 2026. A 2.1.335 adiciona <code>claude mcp add --web</code>, que registra um servidor MCP remoto como conector do claude.ai a partir do terminal, e um evento de hook <code>Interrupt</code>. A 2.1.336 aplica hooks e status line vindos das configurações gerenciadas pela organização.</li>
+<li><strong>Por que importa.</strong> Muda como um servidor MCP chega ao agente e quem controla os hooks. Isso afeta diretamente o modelo de permissão e a guarda de cada projeto.</li>
+<li><strong>Fonte.</strong> <a href="https://code.claude.com/docs/en/changelog">Changelog oficial do Claude Code</a>, data 3 de dezembro de 2026. Estado: <strong>medido</strong> para os cabeçalhos e para as duas entradas citadas. As demais entradas da página não foram lidas por inteiro.</li>
+<li><strong>O que vale testar no SOBER.</strong></li>
+<li>Se um servidor MCP registrado por <code>--web</code> herda autorização indevida. Teste com revert-check: o estado quebrado deve falhar.</li>
+<li>Se o hook <code>Interrupt</code> pode servir de ponto de parada seguro para a guarda de risco, em ambiente de teste, sem produção.</li>
+<li>Se a ordem de precedência das configurações gerenciadas sobrepõe a configuração local do projeto. Só se afirma isso depois de medir.</li>
+</ul>
+<h2>2. MCP: ciclo de releases mais previsível e leitura da especificação</h2>
+<ul>
+<li><strong>O que é.</strong> O blog oficial publicou, em 11 de novembro de 2026, <a href="https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/">A More Predictable Release Cycle for MCP</a>, e, em 24 de novembro, <a href="https://blog.modelcontextprotocol.io/posts/mcp-turns-two/">Two Years of MCP Builders</a>. A especificação em vigor, pelo que foi visto, é a 2026-07-28, com um núcleo sem estado e reforços de autorização (<a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">post oficial</a>, estado <strong>claim externo</strong>: vi a data no índice do feed, não li o corpo do post).</li>
+<li><strong>Por que importa.</strong> Um ciclo previsível permite planejar a migração do conector de MCP do SOBER sem surpresa. O núcleo sem estado muda onde fica a sessão.</li>
+<li><strong>Fonte.</strong> Feed oficial <a href="https://blog.modelcontextprotocol.io/posts/index.xml">blog.modelcontextprotocol.io/posts/index.xml</a>, lido nesta pesquisa. Estado: <strong>medido</strong> para as datas dos dois posts de novembro; <strong>claim externo</strong> para o conteúdo da especificação de julho.</li>
+<li><strong>O que vale testar no SOBER.</strong> Ler o post de 2026-07-28 inteiro antes de qualquer mudança de conector. Medir se o cliente atual do SOBER negocia a versão nova ou cai para a antiga. Hipótese a confirmar, não afirmada: o núcleo sem estado não muda o comportamento do servidor do dono.</li>
+</ul>
+<h2>3. Modelos de código de dezembro: Amazon Ergo e MiniMax M4</h2>
+<ul>
+<li><strong>O que é.</strong> Duas notícias de 1 e 3 de dezembro de 2026:</li>
+<li>Amazon Ergo, pesos abertos, voltado a agentes de código. A fonte relata 74,2 no DeepSWE, acima de Claude Opus 5.5 (71,3) e GPT-6 Astra (71,2), segundo a Amazon.</li>
+<li>MiniMax M4, lançado oficialmente em 3 de dezembro.</li>
+<li><strong>Por que importa.</strong> Se pesos abertos chegam ao nível dos modelos fechados em tarefas de agente, muda a conta de custo e de soberania.</li>
+<li><strong>Fontes.</strong> <a href="https://www.geekman.in/amazon-ergo-free-ai-model/">Geekman sobre Amazon Ergo</a>, <a href="https://www.geopolitechs.org/p/minimax-m4-chinas-first-trillion">Geopolitechs sobre MiniMax M4</a>, <a href="https://benchlm.ai/best/for/coding">BenchLM</a>. Estado: <strong>claim externo</strong>. São fontes secundárias, os números são autodeclarados pela Amazon, e as fontes divergem em nomes de modelo e versão do benchmark. A página oficial da Amazon não foi lida.</li>
+<li><strong>O que vale testar no SOBER.</strong></li>
+<li>Buscar a página oficial e o cartão do modelo antes de qualquer conclusão.</li>
+<li>Medir o tamanho do peso. Hipótese a confirmar: um modelo grande não cabe no Mac de 8 GB, então o teste seria remoto, não local.</li>
+<li>Rodar uma tarefa de avaliação própria do SOBER, reproduzível, e comparar com o modelo atual. Sem essa medição, não há veredito.</li>
+</ul>
+<h2>4. Prompt injection e dados que o agente confia: ADI e PIPETTE</h2>
+<ul>
+<li><strong>O que é.</strong></li>
+<li>Agent Data Injection (ADI), nota de 17 de julho de 2026 da <a href="https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/07/CSA_research_note_agent_data_injection_adi_20260717-csa-styled.pdf">Cloud Security Alliance</a>. Descreve dados corrompidos que o agente trata como confiáveis, o que contorna defesas feitas só para injeção direta. Segundo a nota, as duas variantes foram confirmadas no Claude Code, no Codex e no Gemini CLI.</li>
+<li>PIPETTE, nota de 23 de novembro de 2026 da <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-prompt-injection-redteam-diversity-pipette/">Cloud Security Alliance</a>, sobre um preprint de 18 de novembro. Propõe medir red-team por cobertura, não por volume.</li>
+<li><strong>Por que importa.</strong> Mostra que o risco principal está no dado que entra no contexto, não só no prompt do usuário. Isso se aplica a qualquer agente que lê mensagens ou páginas.</li>
+<li><strong>Estado.</strong> <strong>claim externo</strong>. As notas são de terceiros e citam preprints. O preprint do PIPETTE e o paper original do ADI não foram lidos.</li>
+<li><strong>O que vale testar no SOBER.</strong> Montar um conjunto de casos de injeção por dado, vindo de conteúdo recebido, e medir se a guarda barra. Revert-check obrigatório: a suíte deve falhar sem a guarda. Antes, ler o preprint original no arXiv.</li>
+</ul>
+<h2>5. A2A: governança em agência própria e adoção</h2>
+<ul>
+<li><strong>O que é.</strong> O protocolo A2A foi para a Agentic AI Foundation, segundo a <a href="https://axios.com/2026/08/17/a2a-agentic-ai-foundation-open-ai-standards">Axios de 17 de agosto de 2026</a>. A <a href="https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year">Linux Foundation</a> informa mais de 150 organizações e uso em produção no primeiro ano (abril de 2026).</li>
+<li><strong>Por que importa.</strong> Governança aberta reduz o risco de o protocolo mudar sem aviso. Isso importa para decidir se o SOBER fala A2A ou não.</li>
+<li><strong>Estado.</strong> Governança e adoção: <strong>claim externo</strong> (imprensa e comunicado do próprio projeto). Números de versão: conflitantes, com fontes de baixa qualidade (posts automáticos no dev.to). Não usar essas versões sem o site oficial.</li>
+<li><strong>O que vale testar no SOBER.</strong> Só depois de um caso de uso real: ler a especificação A2A no site oficial e medir o custo de integração. Sem demanda, não há teste a fazer.</li>
+</ul>
+<h2>6. Codex: lacuna nesta pesquisa</h2>
+<ul>
+<li><strong>O que é.</strong> Não consegui o changelog do Codex. O endereço <code>developers.openai.com/codex/changelog</code> redireciona para <code>learn.chatgpt.com/docs/changelog</code>, e a busca mostrou entradas de novembro de 2026 sem conteúdo confirmado para dezembro.</li>
+<li><strong>Estado.</strong> <strong>Não medido.</strong></li>
+<li><strong>Próximo passo.</strong> Ler <code>https://learn.chatgpt.com/docs/changelog</code> direto, com a data de hoje, e registrar as entradas de 1 a 4 de dezembro. Quem pode fazer isso é este mesmo fluxo de pesquisa, sem depender de ninguém.</li>
+</ul>
+<hr />
+<h2>Resumo do que fica para trás</h2>
+<ul>
+<li>Janela de 24 a 72 h: confirmado só o Claude Code (3 de dezembro) e a notícia de modelos, esta como claim externo.</li>
+<li>Codex: não medido. Próximo passo acima.</li>
+<li>Modelos: falta a fonte primária da Amazon e da MiniMax.</li>
+<li>Segurança: falta ler os preprints originais.</li>
+</ul>
+<h2>Fontes</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/changelog">Changelog oficial do Claude Code</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/posts/index.xml">Feed oficial do blog do MCP</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/">A More Predictable Release Cycle for MCP</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/posts/mcp-turns-two/">Two Years of MCP Builders</a></li>
+<li><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">O post da especificação 2026-07-28</a></li>
+<li><a href="https://www.geekman.in/amazon-ergo-free-ai-model/">Geekman sobre Amazon Ergo</a></li>
+<li><a href="https://www.geopolitechs.org/p/minimax-m4-chinas-first-trillion">Geopolitechs sobre MiniMax M4</a></li>
+<li><a href="https://benchlm.ai/best/for/coding">BenchLM, codificação</a></li>
+<li><a href="https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/07/CSA_research_note_agent_data_injection_adi_20260717-csa-styled.pdf">CSA, nota ADI (17 de julho de 2026)</a></li>
+<li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-prompt-injection-redteam-diversity-pipette/">CSA, nota PIPETTE (23 de novembro de 2026)</a></li>
+<li><a href="https://axios.com/2026/08/17/a2a-agentic-ai-foundation-open-ai-standards">Axios, governança do A2A (17 de agosto de 2026)</a></li>
+<li><a href="https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year">Linux Foundation, A2A com 150 organizações</a></li>
+</ul>
+  </main>
+</body>
+</html>
