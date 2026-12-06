@@ -1,0 +1,54 @@
+schema_version = 1
+
+[project]
+name = "lucasdoreac.github.io"
+authority = "owner"
+
+[policy]
+capability = "updates"
+version = 1
+enabled = true
+channel = "stable"
+auto_merge_risks = []
+auto_deploy_risks = []
+
+[policy.limits]
+max_concurrent_jobs = 1
+max_changed_packages = 10
+max_daily_jobs = 3
+
+[adapters]
+python = "uv"
+build_system = "pending"
+containers = "pending"
+system_packages = "host-tools"
+
+# Measured 2026-12-06: npm ci reached 806,207,488 bytes under the 768M gate supervisor.
+# Next build reached 1,154,039,808 bytes before the 1024M supervisor terminated it.
+# 1280M leaves about 16% over that observed peak. unittest includes test_lint_guard.py,
+# which runs npm lint; npm run build also runs Next lint.
+[gates]
+commands = ["npm ci", "python3 -m unittest discover -s tests -v", "npm run build"]
+mem = "1280M"
+publish_ci_status = false
+
+[gates.review]
+# Reused same-Mac review measurement from personal-dev-harness/.sober/updates.toml (2026-11-30).
+mem = "1024M"
+timeout_seconds = 1800
+claude_config_dir = "~/.claude2"
+
+[gates.pr]
+python = "python3"
+merge = ["gh", "pr", "merge", "{pr}", "--squash", "--match-head-commit", "{head_sha}"]
+recover = []
+env = {}
+timeout_seconds = 1800
+
+[execution]
+adapter = "pending"
+
+[deployment]
+probes = []
+rollback = ""
+production_enabled = false
