@@ -8,9 +8,10 @@
 </head>
 <body>
   <header class="barra-academy">
-    <a class="marca-academy" href="../">LUDOC Academy</a>
+    <a class="marca-academy" href="../index.html">LUDOC Academy</a>
     <nav aria-label="Navegação da academy">
-      <a href="./">Edições</a>
+      <a href="../indice.html">Início</a>
+      <a href="../edicoes/">Edições</a>
       <a href="../../">Site</a>
     </nav>
   </header>
@@ -24,7 +25,7 @@
 </li>
 <li><strong>Identidade sem segredo estático.</strong> OIDC dá token de curta duração por job, e a nuvem confia no emissor. Fonte: <a href="https://docs.github.com/en/actions/concepts/security/openid-connect">GitHub Docs, OIDC</a>.
 </li>
-<li><strong>Revisão independente cruzada entre provedores.</strong> Um modelo revisa o diff de outro antes do merge; num dia de teste, pegou permissão de arquivo alargada e guarda textual vendida como segurança. Prática do harness, aberta como padrão.
+<li><strong>Revisão independente cruzada entre provedores.</strong> Um modelo revisa o diff de outro antes do merge; num dia de teste, pegou permissão de arquivo alargada e guarda textual vendida como segurança. Prática do <a href="../glossario/harness.html">harness</a>, aberta como padrão.
 </li>
 <li><strong>Distribuir agente local para terceiros exige cadeia assinada.</strong> Developer ID e notarização no macOS, atualização assinada (Sparkle com EdDSA), SBOM e proveniência SLSA. Fontes: documentação Apple e <a href="https://slsa.dev/">SLSA</a>.
 </li></ul>
@@ -34,7 +35,7 @@
 </li>
 <li><strong>Marca de controle não se lê por substring.</strong> "Não há FILA VAZIA" pausava o laço por 10 min. Só o último campo declara.
 </li>
-<li><strong>Posse é da sessão, não do processo.</strong> Uma lease presa ao PID de cada rodada fazia a própria sessão esperar 15 min pela missão que já era dela.
+<li><strong>Posse é da sessão, não do processo.</strong> Uma <a href="../glossario/lease.html">lease</a> presa ao PID de cada rodada fazia a própria sessão esperar 15 min pela missão que já era dela.
 </li>
 <li><strong>Prova de identidade precisa atravessar a janela.</strong> Uma janela visível do Terminal não é filha do agente; uma delegação de uso único resolveu sem afrouxar a guarda.
 </li>
@@ -44,7 +45,7 @@
 </li>
 <li><strong><code>.env</code> não é o problema; espalhar o segredo é.</strong> Para um dono só, o Keychain resolve; cofre servidor é exagero.
 </li>
-<li><strong>Código onde é código.</strong> O que um programa faz de graça (reconciliar estado, lançar gate) não deve custar 59 mil tokens de LLM por rodada (<a href="https://github.com/Lucasdoreac/personal-dev-harness/issues/347">#347</a>, <a href="https://github.com/Lucasdoreac/personal-dev-harness/issues/348">#348</a>).
+<li><strong>Código onde é código.</strong> O que um programa faz de graça (reconciliar estado, lançar <a href="../glossario/gate.html">gate</a>) não deve custar 59 mil tokens de LLM por rodada (<a href="https://github.com/Lucasdoreac/personal-dev-harness/issues/347">#347</a>, <a href="https://github.com/Lucasdoreac/personal-dev-harness/issues/348">#348</a>).
 </li>
 <li><strong>Verificação é o gargalo.</strong> Escrever código ficou barato; provar que ele faz o que diz — gate, revisor de outro modelo, revert-check que morde — é onde o tempo vai. Medido em 2026-12-01 nos logs do gate: de 129 revisões, 28 foram do Codex sobre trabalho do próprio Codex e 29 não sabiam quem escreveu; só 5 vieram do Claude (<a href="https://github.com/Lucasdoreac/personal-dev-harness/issues/357">#357</a>). Revisão do mesmo fornecedor não é verificação independente.
 </li>
@@ -55,7 +56,7 @@
 <li><strong>Squash engana o coletor.</strong> Uma branch de vários commits que entrou por squash parece "não mesclada" para <code>git cherry</code>; confira pelo título, <code>-S</code> e <code>--stat</code>.
 </li>
 <li><strong>Mac de 8 GB pede orçamento medido.</strong> A memória de cada trabalho vem do manifesto medido, nunca de número escolhido na hora. O mesmo vale para os outros orçamentos: as instruções globais chegaram a 54 KB, acima dos 32 KB que o Codex lê (<a href="https://github.com/Lucasdoreac/personal-dev-harness/issues/349">#349</a>), e 260 lançadores <code>.command</code> velhos ocupavam `[caminho] (<a href="https://github.com/Lucasdoreac/personal-dev-harness/issues/350">#350</a>).
-</li></ul>
+</li></ul><section class="citada-por"><h2>Citada por</h2><ul><li><a href="../indice.html">LUDOC Academy</a></li></ul></section>
   </main>
 </body>
 </html>

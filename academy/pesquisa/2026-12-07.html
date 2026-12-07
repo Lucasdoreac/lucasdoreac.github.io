@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-12-07 · LUDOC Academy</title>
+  <link rel="stylesheet" href="../academy.css">
+</head>
+<body>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../index.html">LUDOC Academy</a>
+    <nav aria-label="Navegação da academy">
+      <a href="../indice.html">Início</a>
+      <a href="../edicoes/">Edições</a>
+      <a href="../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+<p><strong>Recorte.</strong> Fontes primárias lidas em 2026-12-07: changelog oficial do Claude Code, página de release do Codex CLI no GitHub, feed do blog do <a href="../glossario/mcp.html">MCP</a> e releases do <a href="../glossario/a2a.html">A2A</a>. A janela vai de 3 a 7 de dezembro de 2026. Cada item diz se a leitura foi literal ou por resumo. Nada aqui é medição nossa, salvo quando dizemos.</p>
+<ol>
+<li><strong>Claude Code 2.1.336: aviso quando a compactação automática desiste</strong> (2026-12-03)
+<ul>
+<li><strong>O que é.</strong> A versão ganhou uma linha que avisa quando a compactação automática do contexto desiste. A mesma versão mudou <code>/model</code> para não listar modelos aposentados, exceto o que está em uso. Fonte: <a href="https://code.claude.com/docs/en/changelog">changelog do Claude Code</a>. Leitura literal, traduzida.
+</li>
+<li><strong>Por que importa.</strong> Sessão longa pode perder contexto sem aviso quando a compactação falha. O aviso torna essa falha visível.
+</li>
+<li><strong>O que vale fazer no SOBER.</strong> Ao lançar um agente de longa duração, procurar a linha de aviso de compactação no log antes de confiar na continuidade. Hipótese nossa, não medida.
+</li></ul>
+</li>
+<li><strong>Claude Code 2.1.337: diálogos mais compactos e <code>/loop</code> sem duplicar</strong> (2026-12-04)
+<ul>
+<li><strong>O que é.</strong> Campos de texto sem borda e menus de estilo e tema mais compactos. A correção: <code>/loop</code> e outras tarefas agendadas da sessão rodavam duas vezes depois de bifurcar uma sessão ainda aberta. Fonte: <a href="https://code.claude.com/docs/en/changelog">changelog do Claude Code</a>. Leitura literal, traduzida.
+</li>
+<li><strong>Por que importa.</strong> Tarefa agendada duplicada gera efeito duplicado, como uma publicação ou um envio.
+</li>
+<li><strong>O que vale fazer no SOBER.</strong> Não bifurcar a sessão que já tem um laço <code>/loop</code> ativo. Hipótese nossa, não medida.
+</li></ul>
+</li>
+<li><strong>Claude Code 2.1.335: <code>claude mcp add --web</code> e computer use com regras mais restritas no macOS</strong> (2026-12-03)
+<ul>
+<li><strong>O que é.</strong> <code>claude mcp add --web</code> adiciona um servidor MCP remoto como conector do claude.ai, pelo terminal, em planos pagos. No macOS, o computer use passou a seguir regras de segurança mais novas: mais ações são recusadas e alguns apps têm menos acesso. Fonte: <a href="https://code.claude.com/docs/en/changelog">changelog do Claude Code</a>. Leitura por resumo do leitor automático; conferir o texto antes de citar.
+</li>
+<li><strong>Por que importa.</strong> Conector remoto faz o servidor MCP rodar fora da máquina. Regra nova de computer use muda o que o agente alcança no Mac do dono.
+</li>
+<li><strong>O que vale fazer no SOBER.</strong> Revisar o catálogo MCP antes de usar <code>--web</code>. Hipótese nossa.
+</li></ul>
+</li>
+<li><strong>Codex CLI 0.174.0: sessão na nuvem pelo terminal</strong> (2026-12-04)
+<ul>
+<li><strong>O que é.</strong> <code>codex --cloud</code> inicia um chat na nuvem, e <code>codex resume --cloud</code> reabre um. Fonte: <a href="https://github.com/openai/codex/releases/tag/rust-v0.174.0">release rust-v0.174.0 do Codex CLI</a>. Leitura literal, traduzida.
+</li>
+<li><strong>Por que importa.</strong> O trabalho pode sair da máquina sem trocar de ferramenta. Por isso passa a valer a regra de dados do dono.
+</li>
+<li><strong>O que vale testar.</strong> Se o chat na nuvem enxerga só o repositório enviado ou também o que está na máquina. Não medimos.
+</li></ul>
+</li>
+<li><strong>Codex CLI 0.174.0: <code>/status</code> mostra uso e limites ao vivo</strong> (2026-12-04)
+<ul>
+<li><strong>O que é.</strong> O comando <code>/status</code> abre um relatório com abas: uso e limites de taxa ao vivo e as permissões confirmadas do chat ativo. Fonte: <a href="https://github.com/openai/codex/releases/tag/rust-v0.174.0">release rust-v0.174.0 do Codex CLI</a>. Leitura literal, traduzida.
+</li>
+<li><strong>Por que importa.</strong> Dá para ler a <a href="../glossario/cota.html">cota</a> antes de escolher um provedor. É o dado que uma cadeia de <a href="../glossario/failover.html">failover</a> precisa.
+</li>
+<li><strong>O que vale fazer.</strong> Usar esse relatório como medição de cota, não como estimativa. Não medimos o formato, só lemos a nota de versão.
+</li></ul>
+</li>
+<li><strong>Codex CLI 0.174.0: configuração guiada para Vertex AI e gateways próprios</strong> (2026-12-04)
+<ul>
+<li><strong>O que é.</strong> O login pelo terminal passou a oferecer, por padrão, configuração guiada para Google Cloud Vertex AI e para gateways customizados. Fonte: <a href="https://github.com/openai/codex/releases/tag/rust-v0.174.0">release rust-v0.174.0 do Codex CLI</a>. Leitura literal, traduzida.
+</li>
+<li><strong>Por que importa.</strong> É mais um caminho de provedor. Cada caminho tem dado e custo próprios.
+</li>
+<li><strong>O que vale fazer.</strong> Não adotar sem decisão do dono sobre dados e custo.
+</li></ul>
+</li></ol>
+<p><strong>Protocolos (MCP e A2A) sem publicação na janela.</strong> Nas fontes lidas, o feed do blog do MCP tem como última entrada um post de 24/11/2026, e a última release do A2A é a v1.0.1, de 26/05/2026. Isso mede só essas fontes; não quer dizer que nada mudou no ecossistema.</p><section class="citada-por"><h2>Citada por</h2><ul><li><a href="../trilhas/index.html">Trilhas</a></li></ul></section>
+  </main>
+</body>
+</html>

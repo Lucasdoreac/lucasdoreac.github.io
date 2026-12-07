@@ -8,9 +8,10 @@
 </head>
 <body>
   <header class="barra-academy">
-    <a class="marca-academy" href="../">LUDOC Academy</a>
+    <a class="marca-academy" href="../index.html">LUDOC Academy</a>
     <nav aria-label="Navegação da academy">
-      <a href="./">Edições</a>
+      <a href="../indice.html">Início</a>
+      <a href="../edicoes/">Edições</a>
       <a href="../../">Site</a>
     </nav>
   </header>
@@ -23,13 +24,13 @@
 <ul>
 <li><strong>O que é.</strong> Cada agente ou workload recebe uma identidade no padrão SPIFFE, emitida só depois que o serviço prova o que é, com credenciais curtas (JWT e X.509) que se renovam sozinhas. A identidade entra nas políticas IAM e aparece no CloudTrail. Vale para EKS, AgentCore Runtime e AgentCore Gateway. Fonte: <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/">AWS What's New, agent and workload identity</a> (2026-12-01).
 </li>
-<li><strong>Por que importa.</strong> Separa "o que o papel pode fazer" de "qual agente fez". É o mesmo rumo do roadmap do MCP (grupo de Agent Identity: DPoP, Workload Identity Federation, troca de token RFC 8693), então tende a virar padrão entre provedores.
+<li><strong>Por que importa.</strong> Separa "o que o papel pode fazer" de "qual agente fez". É o mesmo rumo do roadmap do <a href="../glossario/mcp.html">MCP</a> (grupo de Agent Identity: DPoP, Workload Identity Federation, troca de token RFC 8693), então tende a virar padrão entre provedores.
 </li>
 <li><strong>O que testar no SOBER.</strong> Se cada executor (subagente, worker, ferramenta) já deixa rastro com identidade distinta e curta, ou se tudo sai com uma credencial única. Experimento barato: emitir um token de curta duração por agente e conferir se a auditoria responde "qual agente fez isto" sem cruzar logs.
 </li></ul>
 <h2>2. Regras de agente verificadas fora do agente (AWS Greenlight, preview)</h2>
 <ul>
-<li><strong>O que é.</strong> Serviço de raciocínio automatizado: regras escritas em linguagem natural viram regras determinísticas, checadas contra conflitos e lacunas, e aplicadas num motor fora do harness do agente ("can't see or change them"). Cada ação passa pelo motor no sandbox Strands Box; a que viola é bloqueada. Propõe regras novas a partir do comportamento observado, para aprovação humana. Tem plugin para Claude Code e Codex. Fonte: <a href="https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents">About Amazon, AWS Greenlight</a> (2026-12-01).
+<li><strong>O que é.</strong> Serviço de raciocínio automatizado: regras escritas em linguagem natural viram regras determinísticas, checadas contra conflitos e lacunas, e aplicadas num motor fora do <a href="../glossario/harness.html">harness</a> do agente ("can't see or change them"). Cada ação passa pelo motor no sandbox Strands Box; a que viola é bloqueada. Propõe regras novas a partir do comportamento observado, para aprovação humana. Tem plugin para Claude Code e Codex. Fonte: <a href="https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents">About Amazon, AWS Greenlight</a> (2026-12-01).
 </li>
 <li><strong>Por que importa.</strong> Confirma a tese de que autorização não pode depender do que o modelo lê ou escreve: a política fica fora do alcance do agente e é avaliada por ação. A parte nova é checar a coerência do conjunto de regras antes de aplicar.
 </li>
@@ -87,10 +88,10 @@
 <ul>
 <li><strong>MCP:</strong> nenhum post nem release entre 29/11 e 02/12. O roadmap (atualizado em 2026-11-16) adiou a próxima especificação de dezembro de 2026 para <strong>2027-03-30</strong>, primeira do ciclo semestral; em andamento: eventos iniciados pelo servidor, Tasks (SEP-2663) rumo ao núcleo, transferência de arquivos, identidade de agente (DPoP, SEP-1933) e redesenho do resultado de <code>tools/call</code>. A versão vigente segue a 2026-07-28 (sem handshake nem sessão). Fontes: <a href="https://modelcontextprotocol.io/development/roadmap">roadmap</a>, <a href="https://blog.modelcontextprotocol.io/">blog</a>.
 </li>
-<li><strong>A2A:</strong> nenhuma release nova; a última estável no GitHub é a v1.0.1 (maio de 2026). Notícias de uma "v1.1 RC" não aparecem no repositório oficial. Fonte: <a href="https://github.com/a2aproject/A2A/releases">a2aproject/A2A releases</a>.
+<li><strong><a href="../glossario/a2a.html">A2A</a>:</strong> nenhuma release nova; a última estável no GitHub é a v1.0.1 (maio de 2026). Notícias de uma "v1.1 RC" não aparecem no repositório oficial. Fonte: <a href="https://github.com/a2aproject/A2A/releases">a2aproject/A2A releases</a>.
 </li>
 <li><strong>Avaliação: ShellBench</strong> (arXiv, 2026-11-24): 100 tarefas de shell do dia a dia, 12 modelos × 5 harnesses × 3 níveis de raciocínio, 53.100 execuções; "model choice impacts performance more than harness choice", com pass@1 entre harnesses só de 42,9 a 45,2. Fonte: <a href="https://arxiv.org/abs/2611.32946">arXiv 2611.32946</a>. Complementa <strong>Benchmarks as Software</strong> (arXiv, 2026-11-05): ~30 % do Terminal-Bench 2.0 tinha defeito; corrigido, a acurácia subiu mais de 10 pontos, e só aumentar o tempo-limite fechou uma diferença de 20 pontos entre harnesses. Fonte: <a href="https://arxiv.org/abs/2611.08417">arXiv 2611.08417</a>. Lição para quem avalia agente: o tempo-limite e a manutenção do próprio benchmark mexem no placar tanto quanto o harness.
-</li></ul>
+</li></ul><section class="citada-por"><h2>Citada por</h2><ul><li><a href="../indice.html">LUDOC Academy</a></li></ul></section>
   </main>
 </body>
 </html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-12-01 · LUDOC Academy</title>
+  <link rel="stylesheet" href="../academy.css">
+</head>
+<body>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../index.html">LUDOC Academy</a>
+    <nav aria-label="Navegação da academy">
+      <a href="../indice.html">Início</a>
+      <a href="../edicoes/">Edições</a>
+      <a href="../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+<ul>
+<li><strong>Prompt sem identidade gera trabalho fantasma.</strong> O coordenador gastava rodadas achando que havia "outro coordenador": era ele mesmo. A correção foi dizer no prompt qual processo é a rodada.
+</li>
+<li><strong>Marca de controle não se lê por substring.</strong> "Não há FILA VAZIA" pausava o laço por 10 min. Só o último campo declara.
+</li>
+<li><strong>Posse é da sessão, não do processo.</strong> Uma <a href="../glossario/lease.html">lease</a> presa ao PID de cada rodada fazia a própria sessão esperar 15 min pela missão que já era dela.
+</li>
+<li><strong>Prova de identidade precisa atravessar a janela.</strong> Uma janela visível do Terminal não é filha do agente; uma delegação de uso único resolveu sem afrouxar a guarda.
+</li>
+<li><strong>Revisor independente pega o que o autor não vê.</strong> Em um dia, ele bloqueou com razão: permissão de arquivo alargada na troca atômica, guarda textual vendida como segurança e cliente liberado sem a guarda.
+</li>
+<li><strong>Aviso ao dono tem custo cognitivo.</strong> Voz é o último recurso; primeiro vem a barra, depois a notificação silenciosa.
+</li>
+<li><strong><code>.env</code> não é o problema; espalhar o segredo é.</strong> Para um dono só, o Keychain resolve; cofre servidor é exagero.
+</li>
+<li><strong>Código onde é código.</strong> O que um programa faz de graça (reconciliar estado, lançar <a href="../glossario/gate.html">gate</a>) não deve custar 59 mil tokens de LLM por rodada (<a href="https://github.com/Lucasdoreac/personal-dev-harness/issues/347">#347</a>, <a href="https://github.com/Lucasdoreac/personal-dev-harness/issues/348">#348</a>).
+</li>
+<li><strong>Verificação é o gargalo.</strong> Escrever código ficou barato; provar que ele faz o que diz — gate, revisor de outro modelo, revert-check que morde — é onde o tempo vai. Medido em 2026-12-01 nos logs do gate: de 129 revisões, 28 foram do Codex sobre trabalho do próprio Codex e 29 não sabiam quem escreveu; só 5 vieram do Claude (<a href="https://github.com/Lucasdoreac/personal-dev-harness/issues/357">#357</a>). Revisão do mesmo fornecedor não é verificação independente.
+</li>
+<li><strong>Guarda textual não é segurança.</strong> Procurar uma palavra no comando não impede o efeito: o mesmo comando escrito de outro jeito passa. Guarda de verdade fecha o caminho (permissão, sandbox, credencial escopada).
+</li>
+<li><strong>Deferência ao agente.</strong> Decisões chegam ao dono com recomendação embutida e ele tende a aceitar; a proposta precisa mostrar a alternativa e o custo.
+</li>
+<li><strong>Squash engana o coletor.</strong> Uma branch de vários commits que entrou por squash parece "não mesclada" para <code>git cherry</code>; confira pelo título, <code>-S</code> e <code>--stat</code>.
+</li>
+<li><strong>Mac de 8 GB pede orçamento medido.</strong> A memória de cada trabalho vem do manifesto medido, nunca de número escolhido na hora. O mesmo vale para os outros orçamentos: as instruções globais chegaram a 54 KB, acima dos 32 KB que o Codex lê (<a href="https://github.com/Lucasdoreac/personal-dev-harness/issues/349">#349</a>), e 260 lançadores <code>.command</code> velhos ocupavam <code>~/tmp</code> (<a href="https://github.com/Lucasdoreac/personal-dev-harness/issues/350">#350</a>).
+</li></ul>
+  </main>
+</body>
+</html>
