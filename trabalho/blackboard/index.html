@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>Um prazo à vista · Hako</title>
+  <meta property="og:title" content="Um prazo à vista · Hako">
+  <meta property="og:description" content="Conector MCP que consulta prazos do Blackboard pelo assistente, com exemplo fictício que você pode repetir.">
+  <meta property="og:image" content="https://lucasdoreac.github.io/og/home.png">
+  <meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Conector MCP que consulta prazos do Blackboard pelo assistente, com exemplo fictício que você pode repetir.">
+<link rel="canonical" href="https://lucasdoreac.github.io/trabalho/blackboard/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css"></head>
+<body><a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+    <div class="casca topo-inner">
+      <a class="marca" href="../../">
+        <span>Hako</span>
+        <span class="marca-funcao">Segurança digital · IA · Sistemas</span>
+      </a>
+      <nav aria-label="Navegação principal"><ul class="menu"><li><a href="../../#projetos">Projetos</a></li><li><a href="../../cv/">Currículo</a></li><li><a href="../../#servicos">Serviços</a></li><li><a href="../../#acervo">Acervo</a></li><li><a href="../../academy/">Academy</a></li><li><a href="../../#contato">Contato</a></li></ul><details class="menu-movel"><summary>Menu</summary><ul><li><a href="../../#projetos">Projetos</a></li><li><a href="../../cv/">Currículo</a></li><li><a href="../../#servicos">Serviços</a></li><li><a href="../../#acervo">Acervo</a></li><li><a href="../../academy/">Academy</a></li><li><a href="../../#contato">Contato</a></li></ul></details></nav>
+    </div>
+  </header>
+<main id="conteudo" class="estudo" tabindex="-1">
+<section class="capa-hako caso"><div><p class="oficio">Segurança digital · Educação</p><h1>Um prazo<br>à vista<span>.</span></h1>
+<p>O Blackboard guarda o prazo junto da atividade. O conector permite consultá-lo pelo assistente.</p>
+<a class="convite" href="#reproduzir">Reproduzir o exemplo ↓</a></div><figure class="consulta"><figcaption>Blackboard MCP <span>Dados fictícios</span></figcaption>
+<div class="bilhete"><div><small>Consulta · 2 a 8 de novembro de 2026</small><p class="pergunta">Quais atividades vencem nesta semana?</p></div>
+<div class="resposta"><p class="prazo"><time datetime="2026-11-06">06<span>novembro</span></time></p><p><strong>AS - Unidade I</strong><br>23h59 UTC · sexta-feira</p></div></div></figure></section>
+<section class="leitura" id="reproduzir"><h2>Da atividade à data</h2><div><p>A resposta acima ilustra a semana de 2 a 8 de novembro de 2026. O título e o prazo vêm de um teste público do projeto. Você pode repetir a extração com o mesmo registro, sem conta de estudante.</p>
+<ol><li>Na <a href="https://github.com/Lucasdoreac/blackboard-mcp/blob/42fcbc0d017769240dbfcb460d50d51c4708f05a/tests/test_assessments.py">amostra do teste</a>, localize o item <code>_item_1</code>.</li>
+<li>Na pasta do projeto, execute o teste abaixo com as dependências de desenvolvimento instaladas.</li>
+<li>Confira o resultado esperado no teste. O extrator conserva o título e o horário em UTC, descarta itens sem prazo e ordena os restantes por data.</li></ol>
+<pre><code>uv run --with pytest pytest tests/test_assessments.py</code></pre>
+<p><a href="https://github.com/Lucasdoreac/blackboard-mcp/blob/42fcbc0d017769240dbfcb460d50d51c4708f05a/src/blackboard_mcp/assessments.py">Ler o código da extração →</a></p></div></section>
+<section class="leitura"><h2>Onde ficam os dados?</h2><div><p>No uso com uma conta, você entra no Blackboard pelo Chrome no seu computador. A sessão fica no perfil local. O assistente recebe o conteúdo da consulta e o tratamento desse conteúdo depende do assistente escolhido.</p>
+<p>Um prazo listado indica que a atividade existe. Para saber se foi entregue, é preciso consultar o estado da entrega.</p><a href="https://github.com/Lucasdoreac/blackboard-mcp/blob/42fcbc0d017769240dbfcb460d50d51c4708f05a/README.md">Ver as instruções do conector →</a></div></section></main>
+<footer class="rodape">
+    <div class="casca rodape-inner"><a href="../../index.html#contato">Conversar com Hako sobre uma adaptação →</a><span><a href="../../">Início</a> · <a href="../../cv/">Currículo</a> · <a href="../../#contato">Contato</a></span></div>
+  </footer></body></html>

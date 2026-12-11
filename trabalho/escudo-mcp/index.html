@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>escudo-mcp · Segurança digital · Lucas Dórea Cardoso (Hako)</title>
+  <meta property="og:title" content="escudo-mcp · Segurança digital · Lucas Dórea Cardoso (Hako)">
+  <meta property="og:description" content="Auditor estático para configurações MCP, credenciais com mascaramento obrigatório, dados pessoais e exportação SARIF 2.1.0.">
+  <meta property="og:image" content="https://lucasdoreac.github.io/og/home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Auditor estático para configurações MCP, credenciais com mascaramento obrigatório, dados pessoais e exportação SARIF 2.1.0.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/trabalho/escudo-mcp/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="casca topo-inner">
+      <a class="marca" href="../../">
+        <span>Hako</span>
+        <span class="marca-funcao">Segurança digital · IA · Sistemas</span>
+      </a>
+      <nav aria-label="Navegação principal"><ul class="menu"><li><a href="../../#projetos">Projetos</a></li><li><a href="../../cv/">Currículo</a></li><li><a href="../../#servicos">Serviços</a></li><li><a href="../../#acervo">Acervo</a></li><li><a href="../../academy/">Academy</a></li><li><a href="../../#contato">Contato</a></li></ul><details class="menu-movel"><summary>Menu</summary><ul><li><a href="../../#projetos">Projetos</a></li><li><a href="../../cv/">Currículo</a></li><li><a href="../../#servicos">Serviços</a></li><li><a href="../../#acervo">Acervo</a></li><li><a href="../../academy/">Academy</a></li><li><a href="../../#contato">Contato</a></li></ul></details></nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="secao secao--primeira">
+      <div class="casca">
+        <p class="etiqueta">Segurança digital · Cadeia de suprimentos MCP</p>
+        <h1 style="view-transition-name: escudo-mcp" class="display-titulo">escudo-mcp<span>.</span></h1>
+        <p class="subtitulo">Auditor estático para servidores MCP, configurações de agentes de IA e repositórios antes da publicação. Exporta para texto, Markdown, JSON e SARIF 2.1.0 com bloqueio automático em CI.</p>
+        <div class="acoes">
+          <a class="botao botao--principal" href="https://github.com/Lucasdoreac/escudo-mcp">Abrir repositório no GitHub →</a>
+          <a class="botao" href="https://lucasdoreac.github.io/escudo-mcp/">Página própria do projeto</a>
+          <a class="botao" href="../../cv/">Ver no currículo</a>
+        </div>
+
+        <div class="metricas">
+          <div class="metrica">
+            <p class="metrica-num">4 / 4</p>
+            <p class="metrica-desc">Testes automáticos aprovados cobrindo segredos, manifesto MCP, PII e código de saída.</p>
+          </div>
+          <div class="metrica">
+            <p class="metrica-num">0</p>
+            <p class="metrica-desc">Achados na autoauditoria do próprio repositório (18 arquivos verificados).</p>
+          </div>
+          <div class="metrica">
+            <p class="metrica-num">SARIF 2.1</p>
+            <p class="metrica-desc">Formato nativo lido pelo painel de segurança do GitHub em cada Pull Request.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="casca">
+        <p class="etiqueta">O que impede antes da produção</p>
+        <h2>Superfícies auditadas</h2>
+        <div class="grade-3">
+          <article class="cartao">
+            <div class="cartao-topo"><span>ESC-SEC-001..005</span></div>
+            <h3>Segredos com máscara</h3>
+            <p>Detecta chaves PEM, tokens de API e literais de alta entropia sem jamais imprimir o valor integral no terminal ou no relatório.</p>
+          </article>
+          <article class="cartao">
+            <div class="cartao-topo"><span>ESC-MCP-001..004</span></div>
+            <h3>Manifestos MCP</h3>
+            <p>Acusa invocação direta de shell, HTTP externo sem TLS, autoaprovação total de ferramentas e instruções suspeitas em descrições.</p>
+          </article>
+          <article class="cartao">
+            <div class="cartao-topo"><span>ESC-PUB-001..003</span></div>
+            <h3>Publicação segura</h3>
+            <p>Barra links públicos apontando para repositórios privados declarados em política e exposição de e-mail pessoal ou telefone.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="casca">
+        <p class="etiqueta">Demonstração interativa · dados fictícios</p>
+        <h2>Simulador de auditoria</h2>
+        <div class="demo-caixa">
+          <p>Selecione um cenário fictício para ver as regras disparadas e o código de retorno no portão de integração:</p>
+          <div class="demo-botoes">
+            <button type="button" class="filtro" data-cenario="mcp" aria-pressed="true">Manifesto MCP inseguro</button>
+            <button type="button" class="filtro" data-cenario="segredo" aria-pressed="false">Token exposto</button>
+            <button type="button" class="filtro" data-cenario="limpo" aria-pressed="false">Árvore limpa</button>
+          </div>
+          <pre class="demo-log" id="escudo-demo-log" aria-live="polite"></pre>
+        </div>
+
+        <h3>Reproduzir localmente</h3>
+        <pre><code>uv run --with pytest pytest -v
+PYTHONPATH=src python3 -m escudo_mcp auditar . --formato sarif --falhar-em alta</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="casca rodape-inner">
+      <span>Lucas Dórea Cardoso (Hako) · <a href="../../">Voltar ao portfólio</a> · <a href="../../cv/">Currículo</a></span>
+      <span><a href="../crivo-ia/">Próximo: crivo-ia →</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const dados = {
+      mcp: "Código de saída: 2 (BLOQUEADO)\n- [ALTA] ESC-MCP-001 mcp.json:1, Servidor MCP 'shell' invoca interpretador direto\n- [ALTA] ESC-MCP-002 mcp.json:1, Transporte HTTP sem TLS fora de localhost\n- [CRITICA] ESC-MCP-004 mcp.json:1, Suspeita de envenenamento de instrução",
+      segredo: "Código de saída: 2 (BLOQUEADO)\n- [CRITICA] ESC-SEC-002 config.py:1, Token do GitHub exposto [ghp***3C4]\nAção: valor mascarado; histórico protegido antes do envio.",
+      limpo: "Código de saída: 0 (APROVADO)\nAlvo: escudo-mcp · Arquivos verificados: 18 · Achados: 0"
+    };
+    const btns = [...document.querySelectorAll("[data-cenario]")];
+    const log = document.getElementById("escudo-demo-log");
+    function mostrar(k) {
+      log.textContent = dados[k];
+      btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cenario === k)));
+    }
+    btns.forEach(b => b.addEventListener("click", () => mostrar(b.dataset.cenario)));
+    mostrar("mcp");
+  </script>
+</body>
+</html>
