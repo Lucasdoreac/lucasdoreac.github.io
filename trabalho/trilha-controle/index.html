@@ -41,16 +41,16 @@
 
         <div class="metricas">
           <div class="metrica">
-            <p class="metrica-num">3 / 3</p>
-            <p class="metrica-desc">Testes cobrindo barreira humana, idempotência e detecção de adulteração.</p>
+            <p class="metrica-num">15 de 15</p>
+            <p class="metrica-desc">Ataques barrados ou comportamentos corretos: aprovação forjada, copiada ou reaproveitada, corte, apagamento, edição e gravações simultâneas. Medido em 11/12/2026.</p>
           </div>
           <div class="metrica">
-            <p class="metrica-num">SHA-256</p>
-            <p class="metrica-desc">Cada evento encadeia no hash anterior; qualquer edição retroativa invalida a trilha.</p>
+            <p class="metrica-num">0</p>
+            <p class="metrica-desc">Etapas repetidas quando o plano rodou de novo. Medido em 11/12/2026.</p>
           </div>
           <div class="metrica">
-            <p class="metrica-num">Código 3</p>
-            <p class="metrica-desc">Retorno explícito quando o plano pausa aguardando confirmação humana.</p>
+            <p class="metrica-num">5 ms</p>
+            <p class="metrica-desc">Tempo médio por etapa no plano de exemplo, com comandos reais. Medido em 11/12/2026.</p>
           </div>
         </div>
       </div>
@@ -63,18 +63,18 @@
         <div class="grade-3">
           <article class="cartao">
             <div class="cartao-topo"><span>executor.py</span></div>
-            <h3>Reconciliação idempotente</h3>
-            <p>Ordena o grafo de dependências e ignora etapas já concluídas com a mesma chave de idempotência ao reexecutar o plano.</p>
+            <h3>Executa sem repetir</h3>
+            <p>Roda o comando de cada etapa, sem shell e com limite de tempo, e pula o que já foi concluído. Etapa sem comando vira falha.</p>
           </article>
           <article class="cartao">
-            <div class="cartao-topo"><span>politica.py</span></div>
-            <h3>Barreira de risco</h3>
-            <p>Etapas de leitura executam direto; alterações de risco alto ou irreversível travam em <code>aguardando_aprovacao</code>.</p>
+            <div class="cartao-topo"><span>aprovacao.py</span></div>
+            <h3>Aprovação assinada</h3>
+            <p>Risco alto, irreversível ou etapa interrompida espera a assinatura SSH de quem está na lista de aprovadores, presa à etapa exata.</p>
           </article>
           <article class="cartao">
             <div class="cartao-topo"><span>trilha.py</span></div>
-            <h3>Auditoria verificável</h3>
-            <p>Grava transições em JSONL com resumo criptográfico canônico e valida toda a cadeia com o comando <code>verificar</code>.</p>
+            <h3>Trilha que acusa adulteração</h3>
+            <p>JSONL encadeado por SHA-256 e âncora fora da pasta: edição, corte e apagamento são acusados pelo comando <code>verificar</code>.</p>
           </article>
         </div>
       </div>

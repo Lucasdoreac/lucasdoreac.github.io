@@ -41,16 +41,16 @@
 
         <div class="metricas">
           <div class="metrica">
-            <p class="metrica-num">100%</p>
-            <p class="metrica-desc">Aprovação na suíte de exemplo (2 de 2 casos conforme contrato e invariantes).</p>
+            <p class="metrica-num">1,6 s</p>
+            <p class="metrica-desc">Tempo mediano de resposta do Claude Haiku em 2 perguntas, medido pelo próprio crivo-ia; 2 de 2 aprovadas. Medido em 11/12/2026.</p>
           </div>
           <div class="metrica">
-            <p class="metrica-num">138,8 ms</p>
-            <p class="metrica-desc">Latência P95 medida na execução da suíte mínima (P50 em 127,5 ms).</p>
+            <p class="metrica-num">US$ 0,0011</p>
+            <p class="metrica-desc">Custo das 2 perguntas, informado pelo Claude Code. Medido em 11/12/2026.</p>
           </div>
           <div class="metrica">
-            <p class="metrica-num">US$ 0,0014</p>
-            <p class="metrica-desc">Custo acumulado auditado por execução completa da suíte.</p>
+            <p class="metrica-num">9 de 9</p>
+            <p class="metrica-desc">Casos de dado pessoal certos: 7 acusados, incluindo CPF válido sem pontos e telefone com +55, e 2 números comuns ignorados. Medido em 11/12/2026.</p>
           </div>
         </div>
       </div>
@@ -63,18 +63,18 @@
         <div class="grade-3">
           <article class="cartao">
             <div class="cartao-topo"><span>contrato.py</span></div>
-            <h3>Contrato estruturado</h3>
-            <p>Confere presença de campos obrigatórios, tipos exatos (`str`, `int`, `float`), valores permitidos e limites numéricos.</p>
+            <h3>Formato</h3>
+            <p>Campos obrigatórios, tipos, valores permitidos e limites. Contrato mal escrito reprova em vez de passar.</p>
           </article>
           <article class="cartao">
             <div class="cartao-topo"><span>invariantes.py</span></div>
-            <h3>Invariantes e orçamento</h3>
-            <p>Exige termos e fontes obrigatórias, barra expressões proibidas, bloqueia vazamento de e-mail/CPF/telefone e controla ms e custo.</p>
+            <h3>Conteúdo, tempo e custo</h3>
+            <p>Termos exigidos e proibidos, e-mail, CPF e telefone, teto de tempo e de custo. Com --executar, o tempo é medido pelo próprio crivo-ia.</p>
           </article>
           <article class="cartao">
             <div class="cartao-topo"><span>motor.py</span></div>
-            <h3>Comparação de regressão</h3>
-            <p>Compara a execução atual com o histórico de linha de base (`--baseline`) e falha se qualquer caso antes aprovado quebrar.</p>
+            <h3>Piora</h3>
+            <p>Caso que passava e agora falha, caso que sumiu e suíte vazia reprovam, com código 2.</p>
           </article>
         </div>
       </div>
