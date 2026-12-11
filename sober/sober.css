@@ -185,3 +185,16 @@ dialog:not([open]) { opacity: 0; transform: translateY(8px); }
 @media (prefers-reduced-motion: no-preference) {
   .passos li, .registros li { transition: background-color .3s ease, border-color .3s ease; }
 }
+
+/* Letras e respostas do site principal */
+@font-face { font-family: "Ombros"; src: url("../fonts/ombros-100_900-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "PlexSans"; src: url("../fonts/plex-sans-400-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+body, button { font-family: "PlexSans", system-ui, sans-serif; }
+body :is(h1, h2) { font-family: "Ombros", "Arial Narrow", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0; line-height: 1.06; }
+.pular { position: absolute; left: -9999px; }
+.pular:focus { position: fixed; left: 1rem; top: 1rem; z-index: 50; padding: .65rem 1rem; background: CanvasText; color: Canvas; }
+.barra { flex-wrap: wrap; gap: .25rem 1.5rem; }
+.menu-site { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.menu-site a { display: inline-flex; align-items: center; min-block-size: 44px; }
+button:not(:disabled):hover { filter: brightness(1.15) contrast(1.1); transform: translateY(-2px); text-decoration: underline; text-underline-offset: .25em; }
+@media (prefers-reduced-motion: no-preference) { button { transition: transform .16s ease, filter .16s ease; } }

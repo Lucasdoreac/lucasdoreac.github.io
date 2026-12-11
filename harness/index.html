@@ -4,43 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Harness: agentes que não conseguem fazer merge de código ruim</title>
+  <title>Harness: agentes que não conseguem incorporar código ruim</title>
   <meta name="description" content="Como o harness barra código ruim de agente: um gate com revisor de outro modelo, revert-check e o mapa das guardas que cada falha real deixou.">
   <link rel="canonical" href="https://lucasdoreac.github.io/harness/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lucas Doreac">
-  <meta property="og:title" content="Harness: agentes que não conseguem fazer merge de código ruim">
-  <meta property="og:description" content="Um gate rodando, com revisor de outro modelo, revert-check e o mapa das guardas. Demonstração com dados fictícios.">
+  <meta property="og:title" content="Harness: agentes que não conseguem incorporar código ruim">
+  <meta property="og:description" content="Um portão rodando, com revisor de outro modelo, revert-check e o mapa das guardas. Demonstração com dados fictícios.">
   <meta property="og:url" content="https://lucasdoreac.github.io/harness/">
   <meta property="og:image" content="https://lucasdoreac.github.io/harness/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700;800&display=swap">
   <link rel="stylesheet" href="harness.css">
   <script type="speculationrules">
   {"prefetch":[{"source":"document","where":{"or":[{"href_matches":"/"},{"href_matches":"/sober/*"}]},"eagerness":"moderate"}]}
   </script>
 </head>
 <body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <div class="trilhos" aria-hidden="true"></div>
   <header class="barra">
-    <a class="marca" href="./">harness</a>
-    <nav aria-label="Outros projetos">
-      <a href="../sober/">SOBER</a>
-      <a href="../">Outros projetos</a>
-    </nav>
+    <a class="marca" href="../">Hako</a>
+    <nav class="menu-site" aria-label="Navegação principal"><a href="../#projetos">Projetos</a> <a href="../cv/">Currículo</a> <a href="../trabalho/harness/">Estudo de caso</a> <a href="../#contato">Contato</a></nav>
   </header>
 
-  <main>
+  <main id="conteudo" tabindex="-1">
     <section class="palco" aria-labelledby="titulo">
       <div class="texto">
-        <h1 id="titulo">Agentes que não conseguem fazer merge de código ruim.</h1>
-        <p class="lead">Um agente escreve a mudança. Outro modelo lê o diff. Um gate decide: se aparece um defeito bloqueante, a mudança não entra até ser corrigida e revisada de novo.</p>
-        <p class="lead">Abaixo, um gate rodando. Os dados são fictícios, no formato do log do gate.</p>
+        <h1 id="titulo">Agentes que não conseguem incorporar código ruim.</h1>
+        <p class="lead">Um agente escreve a mudança. Outro modelo lê o diff. Um portão decide: se aparece um defeito bloqueante, a mudança não entra até ser corrigida e revisada de novo.</p>
+        <p class="lead">Abaixo, um portão rodando. Os dados são fictícios, no formato do registro do portão.</p>
       </div>
 
       <div class="gate" data-sinal="desligado">
@@ -78,7 +73,7 @@
     </dialog>
 
     <section class="revert" aria-labelledby="revert-titulo">
-      <h2 id="revert-titulo">Revert-check: o teste precisa cair pelo defeito</h2>
+      <h2 id="revert-titulo">Prova por reversão: o teste precisa cair pelo defeito</h2>
       <p class="intro">Um teste só prova a correção se falha quando o defeito volta, e pelo motivo certo. Escolha um estado e leia o que o teste diz.</p>
       <div class="estados" role="group" aria-label="Estado do código">
         <button type="button" class="botao" aria-pressed="true" data-rev="corrigido">1. Com a correção</button>
@@ -100,8 +95,8 @@
       <div class="grade-mapa">
         <svg class="ligacoes" aria-hidden="true"></svg>
         <ul class="falhas">
-          <li><button type="button" class="no" id="f1" data-guarda="g1" data-detalhe="Um commit ou push passou pelo hook com --no-verify ou com core.hooksPath trocado.">Hook contornado</button></li>
-          <li><button type="button" class="no" id="f2" data-guarda="g1" data-detalhe="Uma mescla foi feita sem autorização explícita do dono.">Merge sem grant</button></li>
+          <li><button type="button" class="no" id="f1" data-guarda="g1" data-detalhe="Um commit ou push passou pelo hook com --no-verify ou com core.hooksPath trocado.">Trava contornada</button></li>
+          <li><button type="button" class="no" id="f2" data-guarda="g1" data-detalhe="Uma mescla foi feita sem autorização explícita do dono.">Incorporação sem permissão</button></li>
           <li><button type="button" class="no" id="f3" data-guarda="g2" data-detalhe="O teste continua verde mesmo com o defeito de volta. Ele não protege nada.">Teste que não morde</button></li>
           <li><button type="button" class="no" id="f4" data-guarda="g2" data-detalhe="O teste caiu por ImportError ou NameError. Parece uma prova, mas não prova a correção.">Falha pelo motivo errado</button></li>
           <li><button type="button" class="no" id="f5" data-guarda="g3" data-detalhe="Um teste chamou o codex real do host e travou por 300 segundos.">CLI real em teste</button></li>
@@ -118,12 +113,12 @@
     </section>
 
     <section class="numeros" aria-labelledby="num-titulo">
-      <h2 id="num-titulo">Números de hoje, 1 de dezembro de 2026</h2>
-      <p class="intro">Contados no GitHub, no repositório personal-dev-harness, na data acima (horário UTC). Revisões que barraram não foram medidas ainda.</p>
+      <h2 id="num-titulo">Números das PRs de 1º de dezembro de 2026</h2>
+      <p class="intro">Contados no GitHub, pelo dia de criação em horário UTC. Conferidos em 11 de dezembro de 2026.</p>
       <dl class="contagem">
-        <div data-cor="trilho"><dt>PRs criadas hoje</dt><dd>14</dd></div>
-        <div data-cor="verde"><dt>PRs mescladas hoje</dt><dd>10</dd><dd class="nota">uma delas foi criada em 30 de novembro</dd></div>
-        <div data-cor="ambar"><dt>PRs abertas agora</dt><dd>6</dd><dd class="nota">5 de hoje e 1 de 30 de novembro</dd></div>
+        <div data-cor="trilho"><dt>PRs criadas no dia</dt><dd>14</dd></div>
+        <div data-cor="verde"><dt>Incorporadas</dt><dd>13</dd></div>
+        <div data-cor="ambar"><dt>Ainda aberta</dt><dd>1</dd></div>
       </dl>
     </section>
   </main>

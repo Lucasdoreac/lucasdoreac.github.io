@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>trilha-controle · Sistemas e Plataforma · Lucas Dórea Cardoso (Hako)</title>
+  <meta property="og:title" content="trilha-controle · Sistemas e Plataforma · Lucas Dórea Cardoso (Hako)">
+  <meta property="og:description" content="Motor declarativo de execução idempotente com política de risco, barreira de aprovação humana e trilha criptográfica SHA-256.">
+  <meta property="og:image" content="https://lucasdoreac.github.io/og/home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Motor declarativo de execução idempotente com política de risco, barreira de aprovação humana e trilha criptográfica SHA-256.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/trabalho/trilha-controle/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="casca topo-inner">
+      <a class="marca" href="../../">
+        <span>Hako</span>
+        <span class="marca-funcao">Segurança digital · IA · Sistemas</span>
+      </a>
+      <nav aria-label="Navegação principal"><ul class="menu"><li><a href="../../#projetos">Projetos</a></li><li><a href="../../cv/">Currículo</a></li><li><a href="../../#servicos">Serviços</a></li><li><a href="../../#acervo">Acervo</a></li><li><a href="../../academy/">Academy</a></li><li><a href="../../#contato">Contato</a></li></ul><details class="menu-movel"><summary>Menu</summary><ul><li><a href="../../#projetos">Projetos</a></li><li><a href="../../cv/">Currículo</a></li><li><a href="../../#servicos">Serviços</a></li><li><a href="../../#acervo">Acervo</a></li><li><a href="../../academy/">Academy</a></li><li><a href="../../#contato">Contato</a></li></ul></details></nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="secao secao--primeira">
+      <div class="casca">
+        <p class="etiqueta">Engenharia de Sistemas · Plataforma e controle</p>
+        <h1 style="view-transition-name: trilha-controle" class="display-titulo">trilha-controle<span>.</span></h1>
+        <p class="subtitulo">Motor declarativo de execução idempotente com política de risco, barreira explícita para aprovação humana e trilha de auditoria encadeada por SHA-256 resistente a adulteração.</p>
+        <div class="acoes">
+          <a class="botao botao--principal" href="https://github.com/Lucasdoreac/trilha-controle">Abrir repositório no GitHub →</a>
+          <a class="botao" href="https://lucasdoreac.github.io/trilha-controle/">Página própria do projeto</a>
+          <a class="botao" href="../../cv/">Ver no currículo</a>
+        </div>
+
+        <div class="metricas">
+          <div class="metrica">
+            <p class="metrica-num">3 / 3</p>
+            <p class="metrica-desc">Testes cobrindo barreira humana, idempotência e detecção de adulteração.</p>
+          </div>
+          <div class="metrica">
+            <p class="metrica-num">SHA-256</p>
+            <p class="metrica-desc">Cada evento encadeia no hash anterior; qualquer edição retroativa invalida a trilha.</p>
+          </div>
+          <div class="metrica">
+            <p class="metrica-num">Código 3</p>
+            <p class="metrica-desc">Retorno explícito quando o plano pausa aguardando confirmação humana.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="casca">
+        <p class="etiqueta">Mecanismos centrais</p>
+        <h2>Como o fluxo garante segurança operacional</h2>
+        <div class="grade-3">
+          <article class="cartao">
+            <div class="cartao-topo"><span>executor.py</span></div>
+            <h3>Reconciliação idempotente</h3>
+            <p>Ordena o grafo de dependências e ignora etapas já concluídas com a mesma chave de idempotência ao reexecutar o plano.</p>
+          </article>
+          <article class="cartao">
+            <div class="cartao-topo"><span>politica.py</span></div>
+            <h3>Barreira de risco</h3>
+            <p>Etapas de leitura executam direto; alterações de risco alto ou irreversível travam em <code>aguardando_aprovacao</code>.</p>
+          </article>
+          <article class="cartao">
+            <div class="cartao-topo"><span>trilha.py</span></div>
+            <h3>Auditoria verificável</h3>
+            <p>Grava transições em JSONL com resumo criptográfico canônico e valida toda a cadeia com o comando <code>verificar</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="casca">
+        <p class="etiqueta">Demonstração interativa · dados fictícios</p>
+        <h2>Simulação de execução e integridade</h2>
+        <div class="demo-caixa">
+          <p>Teste a sequência real de pausa na barreira, retomada idempotente e detecção de adulteração:</p>
+          <div class="demo-botoes">
+            <button type="button" class="filtro" data-cenario="pausa" aria-pressed="true">1. Pausa na barreira</button>
+            <button type="button" class="filtro" data-cenario="aprova" aria-pressed="false">2. Aprovação + retomada</button>
+            <button type="button" class="filtro" data-cenario="fraude" aria-pressed="false">3. Edição detectada</button>
+          </div>
+          <pre class="demo-log" id="trilha-demo-log" aria-live="polite"></pre>
+        </div>
+
+        <h3>Reproduzir localmente</h3>
+        <pre><code>uv run --with pytest pytest -v
+PYTHONPATH=src python3 -m trilha_controle executar exemplos/plano_exemplo.json --trilha /tmp/trilha.jsonl --simular</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="casca rodape-inner">
+      <span>Lucas Dórea Cardoso (Hako) · <a href="../../">Voltar ao portfólio</a> · <a href="../../cv/">Currículo</a></span>
+      <span><a href="../harness/">Próximo: Harness →</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const dados = {
+      pausa: "Código de saída: 3 (AGUARDANDO APROVAÇÃO)\nexecutadas: [coletar-diagnostico, validar-politica]\naguardando_aprovacao: [publicar-alteracao] (risco=irreversivel)",
+      aprova: "Código de saída: 0 (CONCLUÍDO)\naprovado_humano: publicar-alteracao por hako\nidempotentes: [coletar-diagnostico, validar-politica]\nexecutadas: [publicar-alteracao]",
+      fraude: "Código de saída: 2 (FALHA DE INTEGRIDADE)\nverificar: Adulteração detectada na linha 1: hash_atual não confere."
+    };
+    const btns = [...document.querySelectorAll("[data-cenario]")];
+    const log = document.getElementById("trilha-demo-log");
+    function mostrar(k) {
+      log.textContent = dados[k];
+      btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cenario === k)));
+    }
+    btns.forEach(b => b.addEventListener("click", () => mostrar(b.dataset.cenario)));
+    mostrar("pausa");
+  </script>
+</body>
+</html>

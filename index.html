@@ -4,333 +4,480 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Lucas Dórea Cardoso · ferramentas para enxergar a estrutura</title>
-  <meta name="description" content="Proletário da tecnologia. Ferramentas, pesquisas e sistemas para tornar visível o que a sociedade aprendeu a não enxergar.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <title>Lucas Dórea Cardoso (Hako) · Segurança digital, IA e Sistemas</title>
+  <meta name="description" content="Segurança digital, IA e sistemas. Código verificável, controle humano e automação auditável para times de engenharia e clientes.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/ombros-100_900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/plex-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css">
 
+  <meta property="og:title" content="Lucas Dórea Cardoso (Hako) · Segurança digital, IA e Sistemas">
+  <meta property="og:description" content="Sistemas com agentes de IA verificáveis, auditoria de ferramentas MCP e controle humano.">
   <meta property="og:image" content="https://lucasdoreac.github.io/og/home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Cartão: Lucas Dórea Cardoso, ferramentas para enxergar a estrutura">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://lucasdoreac.github.io/og/home.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Lucas Dórea Cardoso","alternateName":"Hako","url":"https://lucasdoreac.github.io/","sameAs":["https://github.com/Lucasdoreac"],"knowsAbout":["Segurança digital","Inteligência artificial","Engenharia de sistemas"],"address":{"@type":"PostalAddress","addressLocality":"Brasília","addressCountry":"BR"}}</script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
   <header class="topo">
-    <p class="nome">Lucas Dórea Cardoso</p>
-    <nav aria-label="Seções">
-      <ul role="list">
-        <li><a href="#acervo">Acervo</a></li>
-        <li><a href="#engenharia">Engenharia</a></li>
-        <li><a href="#academy">Academy</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
-    </nav>
+    <div class="casca topo-inner">
+      <a class="marca" href="./" aria-current="page">
+        <span>Hako</span>
+        <span class="marca-funcao">Segurança digital · IA · Sistemas</span>
+      </a>
+      <nav aria-label="Navegação principal"><ul class="menu"><li><a href="#projetos">Projetos</a></li><li><a href="cv/">Currículo</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#acervo">Acervo</a></li><li><a href="academy/">Academy</a></li><li><a href="#contato">Contato</a></li></ul><details class="menu-movel"><summary>Menu</summary><ul><li><a href="#projetos">Projetos</a></li><li><a href="cv/">Currículo</a></li><li><a href="#servicos">Serviços</a></li><li><a href="#acervo">Acervo</a></li><li><a href="academy/">Academy</a></li><li><a href="#contato">Contato</a></li></ul></details></nav>
+    </div>
   </header>
 
-  <main id="conteudo">
-    <section class="abertura" aria-labelledby="frase">
-      <h1 id="frase" class="frase">
-        <span class="tarja">Escrevo código</span>
-        <span class="tarja">para tornar visível</span>
-        <span class="tarja">o que a sociedade</span>
-        <span class="tarja">aprendeu a não enxergar.</span>
-      </h1>
-      <p class="assinatura">Proletário da tecnologia. Ciência da Computação na UDF, em curso.</p>
-      <blockquote class="relato">
-        <p>Não entrei na computação por vocação nem por privilégio. Entrei porque a onda de automação estava chegando e eu preferi aprender a nadar. O que descobri no caminho é que a mesma ferramenta que me tira o emprego pode ser usada para explicar, a quem nunca teve acesso, por que ele está sendo tirado.</p>
-      </blockquote>
+  <main id="conteudo" tabindex="-1">
+    <section class="secao secao--primeira">
+      <div class="casca">
+        <h1 class="display-titulo titulo-abertura">Sistemas que passam no crivo<span>.</span></h1>
+        <div class="abertura-texto">
+          <p class="subtitulo">Sou Lucas Dórea Cardoso, o Hako, proletário da tecnologia em Brasília. Construo sistemas de IA que param, conferem e pedem licença antes de agir.</p>
+          <div class="acoes">
+            <a class="botao botao--acento" href="#contato">Conversar sobre vaga ou projeto →</a>
+            <a class="botao" href="cv/">Ver currículo</a>
+          </div>
+        </div>
+
+        <section class="crivo" aria-label="Três projetos passando pelo crivo">
+          <div class="crivo-topo">
+            <div class="pilares-abas" role="group" aria-label="Escolher projeto">
+              <button type="button" class="pilar-aba" data-pilar="cyber" aria-pressed="true">escudo-mcp<span>Segurança digital</span></button>
+              <button type="button" class="pilar-aba" data-pilar="ai" aria-pressed="false">crivo-ia<span>Inteligência artificial</span></button>
+              <button type="button" class="pilar-aba" data-pilar="tech" aria-pressed="false">trilha-controle<span>Sistemas</span></button>
+            </div>
+            <button type="button" class="pausa-mov" id="pausa-bancada">Pausar</button>
+          </div>
+          <div class="crivo-pista">
+            <ol class="crivo-portoes">
+              <li><span>Segredos no código</span><strong>0 achados</strong></li>
+              <li><span>Manifestos MCP</span><strong>0 achados</strong></li>
+              <li><span>Links privados</span><strong>0 achados</strong></li>
+            </ol>
+            <p class="crivo-selo" data-selo="ok">Aprovado</p>
+          </div>
+          <div class="crivo-base">
+            <p id="crivo-nota">O auditor examina o próprio código antes de examinar o dos outros.</p>
+            <a id="bancada-estudo" href="trabalho/escudo-mcp/">Ver como funciona →</a>
+          </div>
+        </section>
+      </div>
     </section>
 
-    <section class="fio" aria-labelledby="fio-t">
-      <h2 id="fio-t">O fio que costura tudo</h2>
-      <p>Meus projetos partem de uma pergunta só: <strong>o que faz uma pessoa não conseguir enxergar a estrutura que a organiza?</strong></p>
-      <p>Marx chamou isso de alienação. Du Bois chamou de dupla consciência. Fanon mostrou como o colonialismo entra na cabeça antes de entrar no território. Lélia Gonzalez mostrou que, no Brasil, racismo e sexismo não são camadas separadas: são a mesma engrenagem.</p>
-      <p>Eu construo ferramentas que transformam essas abstrações em algo que uma pessoa sem repertório acadêmico usa sozinha, no celular, sem pedir licença.</p>
+    <section id="projetos" class="secao">
+      <div class="casca">
+        <p class="etiqueta">Repositórios públicos verificáveis · 2027</p>
+        <h2>Três pilares em código aberto</h2>
+        <p class="subtitulo">Cada frente tem especificação técnica completa, código modular em Python, suíte de testes executável em um comando, fluxo de integração contínua e página própria ligada a este portfólio.</p>
+
+        <div class="grade-3">
+          <article class="cartao">
+            <div class="cartao-topo"><span>Segurança digital</span><span>SARIF 2.1.0</span></div>
+            <h3 style="view-transition-name: escudo-mcp"><a href="trabalho/escudo-mcp/">escudo-mcp</a></h3>
+            <p>Auditor estático para servidores MCP, configurações de agentes e publicação segura. Detecta credenciais com mascaramento obrigatório, risco de injeção em manifestos MCP e exposição de links privados.</p>
+            <p class="cartao-prova">4 testes passam · 0 achados na autoauditoria</p>
+            <div class="cartao-rodape">
+              <a href="trabalho/escudo-mcp/">Estudo e simulação →</a>
+              <a href="https://github.com/Lucasdoreac/escudo-mcp">Repositório</a>
+              <a href="https://lucasdoreac.github.io/escudo-mcp/">Página do projeto</a>
+            </div>
+          </article>
+
+          <article class="cartao">
+            <div class="cartao-topo"><span>Engenharia de IA</span><span>Avaliação + CI</span></div>
+            <h3 style="view-transition-name: crivo-ia"><a href="trabalho/crivo-ia/">crivo-ia</a></h3>
+            <p>Motor determinístico de avaliação e portão de regressão para sistemas de IA. Valida contratos JSON, bloqueia vazamento de dados pessoais na resposta, mede latência P95/custo e barra quedas contra linha de base.</p>
+            <p class="cartao-prova">3 testes passam · 2 de 2 casos de exemplo aprovados</p>
+            <div class="cartao-rodape">
+              <a href="trabalho/crivo-ia/">Estudo e simulação →</a>
+              <a href="https://github.com/Lucasdoreac/crivo-ia">Repositório</a>
+              <a href="https://lucasdoreac.github.io/crivo-ia/">Página do projeto</a>
+            </div>
+          </article>
+
+          <article class="cartao">
+            <div class="cartao-topo"><span>Sistemas e Plataforma</span><span>SHA-256</span></div>
+            <h3 style="view-transition-name: trilha-controle"><a href="trabalho/trilha-controle/">trilha-controle</a></h3>
+            <p>Motor declarativo de execução idempotente com política de risco, barreira explícita de aprovação humana e trilha de auditoria encadeada por hash criptográfico resistente a adulteração.</p>
+            <p class="cartao-prova">3 testes passam · Trilha SHA-256 verificável</p>
+            <div class="cartao-rodape">
+              <a href="trabalho/trilha-controle/">Estudo e simulação →</a>
+              <a href="https://github.com/Lucasdoreac/trilha-controle">Repositório</a>
+              <a href="https://lucasdoreac.github.io/trilha-controle/">Página do projeto</a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="acervo" class="acervo" aria-labelledby="acervo-t">
-      <h2 id="acervo-t">Acervo</h2>
-      <p class="aviso">Isto é um acervo, não um mural da semana. Cada projeto traz a data do último trabalho e se ainda está no ar.</p>
-      <div class="filtros" role="group" aria-label="Mostrar só um tema">
-        <button type="button" class="filtro" aria-pressed="true" data-filtro="todos">Todos os temas</button>
+    <section id="engenharia" class="secao">
+      <div class="casca">
+        <p class="etiqueta">Sistemas com medição registrada</p>
+        <h2>Estudos de caso de engenharia</h2>
+        <p class="subtitulo">Sistemas construídos para uso diário com métricas registradas e demonstrações reproduzíveis.</p>
+
+        <div class="grade-3">
+          <article class="cartao">
+            <div class="cartao-topo"><span>Portão de código</span><span>2026</span></div>
+            <h3><a href="trabalho/harness/">Harness de desenvolvimento</a></h3>
+            <p>Portão canônico com revisão cruzada por outro modelo e verificação de regressão antes do envio. Das 14 PRs criadas em 1º de dezembro de 2026, 13 foram incorporadas.</p>
+            <div class="cartao-rodape">
+              <a href="trabalho/harness/">Ler estudo de caso →</a>
+              <a href="harness/">Demo interativa</a>
+            </div>
+          </article>
+
+          <article class="cartao">
+            <div class="cartao-topo"><span>Controle humano</span><span>2025–2026</span></div>
+            <h3><a href="trabalho/sober/">SOBER</a></h3>
+            <p>Assistente pessoal em Swift (22 MB) e API em Python (273 MB medidos em 02/12/2026) que separa leitura automática de ações irreversíveis com parada obrigatória.</p>
+            <div class="cartao-rodape">
+              <a href="trabalho/sober/">Ler estudo de caso →</a>
+              <a href="sober/">Painel de controle</a>
+            </div>
+          </article>
+
+          <article class="cartao">
+            <div class="cartao-topo"><span>Pesquisa contínua</span><span>2026</span></div>
+            <h3><a href="trabalho/academy/">LUDOC Academy</a></h3>
+            <p>Vigia automática de fontes primárias em agentes de IA que consolida referências datadas sem duplicação num boletim público estático.</p>
+            <div class="cartao-rodape">
+              <a href="trabalho/academy/">Ler estudo de caso →</a>
+              <a href="academy/">Acessar Academy</a>
+            </div>
+          </article>
+        </div>
+
+        <figure class="fluxo">
+          <svg viewBox="0 0 720 150" role="img" aria-labelledby="fluxo-t">
+            <title id="fluxo-t">Um pedido passa pelo coordenador; ação de risco espera aprovação humana; o agente executa; a revisão passa por outro modelo e testes; tudo fica na trilha de auditoria.</title>
+            <defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+            <g class="nos">
+              <rect x="4" y="52" width="104" height="46" rx="4"/><text x="56" y="80">Pedido</text>
+              <rect x="140" y="52" width="122" height="46" rx="4"/><text x="201" y="80">Coordenador</text>
+              <rect x="294" y="4" width="132" height="46" rx="4" class="humano"/><text x="360" y="32">Aprovação humana</text>
+              <rect x="294" y="100" width="132" height="46" rx="4"/><text x="360" y="128">Agente executa</text>
+              <rect x="458" y="52" width="122" height="46" rx="4"/><text x="519" y="74">Revisão</text><text x="519" y="90" class="miudo">modelo + testes</text>
+              <rect x="612" y="52" width="104" height="46" rx="4" class="trilha"/><text x="664" y="80">Auditoria</text>
+            </g>
+            <g class="setas">
+              <path d="M108 75 H140"/><path d="M262 70 L294 30"/><path d="M262 80 L294 122"/><path d="M360 50 V98"/><path d="M426 122 L458 82"/><path d="M580 75 H612"/>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <section id="servicos" class="secao">
+      <div class="casca">
+        <p class="etiqueta">Serviços, guias e estado atual</p>
+        <h2>Entregas e recursos práticos</h2>
+        <div class="grade-2">
+          <article class="cartao">
+            <div class="cartao-topo"><span>Integrações e segurança</span><span>Guia público</span></div>
+            <h3><a href="guias/mercado-pago-mcp/">Conexão segura com Mercado Pago MCP</a></h3>
+            <p>Passo a passo técnico e lista de verificação de segurança para conectar clientes de IA ao servidor MCP do Mercado Pago sem expor tokens nem autorizar chamadas financeiras no escuro.</p>
+            <div class="cartao-rodape">
+              <a href="guias/mercado-pago-mcp/">Abrir guia →</a>
+              <a href="guias/mercado-pago-mcp/seguranca.html">Regras de segurança</a>
+            </div>
+          </article>
+
+          <article class="cartao">
+            <div class="cartao-topo"><span>Serviço ativo</span><span>Sob demanda</span></div>
+            <h3><a href="editorial/">Publicação independente sem intermediário</a></h3>
+            <p>Preparação técnica de manuscritos, diagramação e entrega de arquivos prontos para impressão sob demanda e leitura digital com simulação de prazo transparente.</p>
+            <div class="cartao-rodape">
+              <a href="editorial/">Conhecer serviço →</a>
+            </div>
+          </article>
+
+          <article class="cartao">
+            <div class="cartao-topo"><span>Infraestrutura</span><span>Comparativo</span></div>
+            <h3><a href="catalogo/">Catálogo de servidores e nuvem</a></h3>
+            <p>Levantamento ordenável com custo mensal em provedores de nuvem, máquinas dedicadas e hospedagem própria, sempre com fonte e data da consulta.</p>
+            <div class="cartao-rodape">
+              <a href="catalogo/">Abrir catálogo →</a>
+            </div>
+          </article>
+
+          <article class="cartao">
+            <div class="cartao-topo"><span>Registro mensal</span><span>Dezembro 2026</span></div>
+            <h3><a href="agora/">O que estou construindo agora</a></h3>
+            <p>Acompanhamento direto das frentes abertas neste mês, metas técnicas em andamento e o que ficou explicitamente fora de escopo.</p>
+            <div class="cartao-rodape">
+              <a href="agora/">Ver página Agora →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="acervo" class="secao" aria-labelledby="acervo-t">
+      <div class="casca">
+        <p class="etiqueta">Memória técnica e tecnologia social</p>
+        <h2 id="acervo-t">Acervo completo</h2>
+        <p class="subtitulo">Projetos de tecnologia social, pesquisa e ferramentas construídas entre 2025 e 2026. Cada item traz a data do último trabalho e seu estado atual.</p>
+
+        <div class="filtros" role="group" aria-label="Mostrar só um tema">
+          <button type="button" class="filtro" aria-pressed="true" data-filtro="todos">Todos os temas</button>
           <button type="button" class="filtro" aria-pressed="false" data-filtro="raca-religiao-e-panico-moral">Raça, religião e pânico moral</button>
           <button type="button" class="filtro" aria-pressed="false" data-filtro="classe-trabalho-e-acesso">Classe, trabalho e acesso</button>
           <button type="button" class="filtro" aria-pressed="false" data-filtro="genero-e-afeto">Gênero e afeto</button>
           <button type="button" class="filtro" aria-pressed="false" data-filtro="letramento-politico-e-ideologia">Letramento político e ideologia</button>
           <button type="button" class="filtro" aria-pressed="false" data-filtro="alienacao-e-consciencia">Alienação e consciência</button>
-          <button type="button" class="filtro" aria-pressed="false" data-filtro="infraestrutura-soberana">Infraestrutura soberana</button>
+          <button type="button" class="filtro" aria-pressed="false" data-filtro="infraestrutura-soberana">Infraestrutura e ferramentas</button>
+        </div>
+        <p class="contagem" aria-live="polite"></p>
+
+        <section class="tema" data-tema="raca-religiao-e-panico-moral" aria-labelledby="t-raca-religiao-e-panico-moral">
+          <h3 id="t-raca-religiao-e-panico-moral">Raça, religião e pânico moral</h3>
+          <ol class="itens">
+            <li class="item">
+              <div class="corpo">
+                <h4><a href="https://github.com/Lucasdoreac/magia-negra-analysis">Racismo Religioso e Pânico Satânico</a></h4>
+                <p>Análise da demonização de práticas espirituais de matriz africana no Brasil, do Caso Evandro ao pânico satânico global. Cobre percepção pública, mecanismos de controle e resistência, perspectivas acadêmicas e depoimentos da comunidade.</p>
+              </div>
+              <aside class="nota" aria-label="Sobre Racismo Religioso e Pânico Satânico">
+                <span class="capa" aria-hidden="true"><img src="capturas/acervo/magia-negra-analysis.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
+                <span class="data">fev/2025</span>
+                <span class="estado" data-estado="no-ar">No ar</span>
+                <a class="abrir" href="https://lucasdoreac.github.io/magia-negra-analysis/">Abrir o site</a>
+              </aside>
+            </li>
+            <li class="item">
+              <div class="corpo">
+                <h4><a href="https://github.com/Lucasdoreac/reddit-language-analysis">Reddit Language Analysis</a></h4>
+                <p>Pesquisa em PLN sobre expressões codificadas: termos aparentemente inócuos que carregam significado oculto e atravessam a moderação automática. Documenta vetores de ofuscação com janela de contexto de cinco palavras como método de detecção.</p>
+              </div>
+              <aside class="nota" aria-label="Sobre Reddit Language Analysis">
+                <span class="capa" aria-hidden="true"><img src="capturas/acervo/reddit-language-analysis.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
+                <span class="data">fev/2025</span>
+                <a class="abrir" href="trabalho/linguagem/">Nota metodológica</a>
+                <a class="abrir" href="https://lucasdoreac.github.io/reddit-language-analysis/">Abrir o site</a>
+              </aside>
+            </li>
+          </ol>
+        </section>
+
+        <section class="tema" data-tema="classe-trabalho-e-acesso" aria-labelledby="t-classe-trabalho-e-acesso">
+          <h3 id="t-classe-trabalho-e-acesso">Classe, trabalho e acesso</h3>
+          <ol class="itens">
+            <li class="item">
+              <div class="corpo">
+                <h4><a href="https://github.com/Lucasdoreac/guia-financeiro-etico-computacao">Guia Financeiro e Ético para Carreiras em Computação</a></h4>
+                <p>Escrito para o estudante que é o primeiro da família a chegar na universidade e não tem quem explique salário, trabalho autônomo ou o custo ético do que ele vai construir.</p>
+              </div>
+              <aside class="nota" aria-label="Sobre Guia Financeiro e Ético">
+                <span class="capa" aria-hidden="true"><img src="capturas/acervo/guia-financeiro-etico-computacao.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
+                <span class="data">mar/2025</span>
+                <span class="estado" data-estado="no-ar">No ar</span>
+                <a class="abrir" href="https://lucasdoreac.github.io/guia-financeiro-etico-computacao/">Abrir o site</a>
+              </aside>
+            </li>
+            <li class="item">
+              <div class="corpo">
+                <h4><a href="https://github.com/Lucasdoreac/teste-vocacional-computacao">Teste Vocacional para Computação</a></h4>
+                <p>Orientação de carreira gratuita para calouros que não têm acesso a consultoria paga.</p>
+              </div>
+              <aside class="nota" aria-label="Sobre Teste Vocacional para Computação">
+                <span class="capa" aria-hidden="true"><img src="capturas/acervo/teste-vocacional-computacao.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
+                <span class="data">mar/2025</span>
+                <span class="estado" data-estado="no-ar">No ar</span>
+                <a class="abrir" href="https://lucasdoreac.github.io/teste-vocacional-computacao/">Abrir o site</a>
+              </aside>
+            </li>
+            <li class="item">
+              <div class="corpo">
+                <h4><a href="https://github.com/Lucasdoreac/blackboard-mcp">Blackboard MCP</a></h4>
+                <p>Conector local via protocolo MCP para consulta de disciplinas e prazos acadêmicos com autenticação no navegador do usuário e extração verificada por testes.</p>
+              </div>
+              <aside class="nota" aria-label="Sobre Blackboard MCP">
+                <span class="data">dez/2026</span>
+                <a class="abrir" href="trabalho/blackboard/">Ver demonstração</a>
+              </aside>
+            </li>
+          </ol>
+        </section>
+
+        <section class="tema" data-tema="genero-e-afeto" aria-labelledby="t-genero-e-afeto">
+          <h3 id="t-genero-e-afeto">Gênero e afeto</h3>
+          <ol class="itens">
+            <li class="item">
+              <div class="corpo">
+                <h4><a href="https://github.com/Lucasdoreac/Alfabetiza-o-Emocional-em-Lares-Tradicionais">Ninguém nasce sem palavras</a></h4>
+                <p>Analfabetismo afetivo não é natureza masculina, é currículo. Como lares tradicionais ensinam meninos a não nomear medo, tristeza e afeto — com dados citados e leitura crítica.</p>
+              </div>
+              <aside class="nota" aria-label="Sobre Ninguém nasce sem palavras">
+                <span class="capa" aria-hidden="true"><img src="capturas/acervo/Alfabetiza-o-Emocional-em-Lares-Tradicionais.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
+                <span class="data">ago/2026</span>
+                <span class="estado">Em manutenção</span>
+                <a class="abrir" href="https://lucasdoreac.github.io/Alfabetiza-o-Emocional-em-Lares-Tradicionais/">Abrir o site</a>
+              </aside>
+            </li>
+          </ol>
+        </section>
+
+        <section class="tema" data-tema="letramento-politico-e-ideologia" aria-labelledby="t-letramento-politico-e-ideologia">
+          <h3 id="t-letramento-politico-e-ideologia">Letramento político e ideologia</h3>
+          <ol class="itens">
+            <li class="item">
+              <div class="corpo">
+                <h4><a href="https://github.com/Lucasdoreac/guerra-cultural">Bússola Comunitária</a></h4>
+                <p>Mapa político interativo feito para quem não tem letramento político, com apoio de áudio e acessibilidade.</p>
+              </div>
+              <aside class="nota" aria-label="Sobre Bússola Comunitária">
+                <span class="data">jun/2026</span>
+              </aside>
+            </li>
+            <li class="item">
+              <div class="corpo">
+                <h4><a href="https://github.com/Lucasdoreac/guia-cultivo-cannabis">Cannabis no Brasil: o racismo da proibição</a></h4>
+                <p>Informação técnica sobre cultivo legal em português — com a origem histórica da proibição documentada a partir da pesquisa de Luísa Saad.</p>
+              </div>
+              <aside class="nota" aria-label="Sobre Cannabis no Brasil">
+                <span class="capa" aria-hidden="true"><img src="capturas/acervo/guia-cultivo-cannabis.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
+                <span class="data">out/2025</span>
+                <span class="estado" data-estado="no-ar">No ar</span>
+                <a class="abrir" href="https://lucasdoreac.github.io/guia-cultivo-cannabis/">Abrir o site</a>
+              </aside>
+            </li>
+          </ol>
+        </section>
+
+        <section class="tema" data-tema="alienacao-e-consciencia" aria-labelledby="t-alienacao-e-consciencia">
+          <h3 id="t-alienacao-e-consciencia">Alienação e consciência</h3>
+          <ol class="itens">
+            <li class="item">
+              <div class="corpo">
+                <h4><a href="https://github.com/Lucasdoreac/neurodivergencia-diagnostico-tardio">O nome que chegou tarde</a></h4>
+                <p>Manual de psicoeducação sobre diagnóstico tardio, camuflagem social, exaustão autista e barreiras de acesso no Brasil, com fontes citadas.</p>
+              </div>
+              <aside class="nota" aria-label="Sobre O nome que chegou tarde">
+                <span class="capa" aria-hidden="true"><img src="capturas/acervo/neurodivergencia-diagnostico-tardio.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
+                <span class="data">ago/2026</span>
+                <span class="estado">Em manutenção</span>
+                <a class="abrir" href="https://lucasdoreac.github.io/neurodivergencia-diagnostico-tardio/">Abrir o site</a>
+              </aside>
+            </li>
+            <li class="item">
+              <div class="corpo">
+                <h4><a href="https://github.com/Lucasdoreac/DNP">DNP — Desempenho Não é Performance</a></h4>
+                <p>Protocolo e ecossistema sobre a diferença entre velocidade superficial e entrega real, com auditoria independente e infraestrutura fora da nuvem central.</p>
+              </div>
+              <aside class="nota" aria-label="Sobre DNP">
+                <span class="data">mar/2026</span>
+              </aside>
+            </li>
+            <li class="item">
+              <div class="corpo">
+                <h4><a href="https://github.com/Lucasdoreac/autoavaliacao-autossabotagem">Autoavaliação de Autossabotagem</a></h4>
+                <p>50 perguntas em 9 áreas, com fontes citadas e execução 100% local — nenhum dado sai do navegador.</p>
+              </div>
+              <aside class="nota" aria-label="Sobre Autoavaliação de Autossabotagem">
+                <span class="capa" aria-hidden="true"><img src="capturas/acervo/autoavaliacao-autossabotagem.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
+                <span class="data">mar/2025</span>
+                <span class="estado" data-estado="no-ar">No ar</span>
+                <a class="abrir" href="https://lucasdoreac.github.io/autoavaliacao-autossabotagem/">Abrir o site</a>
+              </aside>
+            </li>
+            <li class="item">
+              <div class="corpo">
+                <h4><a href="https://github.com/Lucasdoreac/Question-rio-de-Perspectiva">Mapeamento de Perspectiva</a></h4>
+                <p>Mapa em seis dimensões com dois polos legítimos sem pontuação moralista, apoiado em literatura sobre sobrecarga informacional. Execução 100% local.</p>
+              </div>
+              <aside class="nota" aria-label="Sobre Mapeamento de Perspectiva">
+                <span class="capa" aria-hidden="true"><img src="capturas/acervo/Question-rio-de-Perspectiva.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
+                <span class="data">ago/2026</span>
+                <span class="estado" data-estado="no-ar">No ar</span>
+                <a class="abrir" href="https://lucasdoreac.github.io/Question-rio-de-Perspectiva/">Abrir o site</a>
+              </aside>
+            </li>
+            <li class="item">
+              <div class="corpo">
+                <h4><a href="https://github.com/Lucasdoreac/o-terminal">O-Terminal</a></h4>
+                <p>Narrativa ficcional sobre vigilância preditiva e coleta automatizada de comportamento.</p>
+              </div>
+              <aside class="nota" aria-label="Sobre O-Terminal">
+                <span class="data">jan/2026</span>
+              </aside>
+            </li>
+          </ol>
+        </section>
+
+        <section class="tema" data-tema="infraestrutura-soberana" aria-labelledby="t-infraestrutura-soberana">
+          <h3 id="t-infraestrutura-soberana">Infraestrutura e ferramentas</h3>
+          <ol class="itens">
+            <li class="item">
+              <div class="corpo">
+                <h4>LUDOC — Orquestrador Soberano de Agentes</h4>
+                <p>Experimento de orquestração local de agentes com protocolos abertos sem nuvem centralizada. Ciclo encerrado; os aprendizados viraram os estudos públicos atuais.</p>
+              </div>
+              <aside class="nota" aria-label="Sobre LUDOC">
+                <span class="data">até jun/2026</span>
+              </aside>
+            </li>
+            <li class="item">
+              <div class="corpo">
+                <h4><a href="https://github.com/Lucasdoreac/Core-Forense-Secure-Ledger-">Core-Forense-Secure-Ledger</a></h4>
+                <p>Governança de dados e defesa contra sabotagem interna em bancos relacionais.</p>
+              </div>
+              <aside class="nota" aria-label="Sobre Core-Forense-Secure-Ledger">
+                <span class="data">jun/2026</span>
+              </aside>
+            </li>
+          </ol>
+        </section>
       </div>
-      <p class="contagem" aria-live="polite"></p>
-
-      <section class="tema" data-tema="raca-religiao-e-panico-moral" aria-labelledby="t-raca-religiao-e-panico-moral">
-        <h3 id="t-raca-religiao-e-panico-moral">Raça, religião e pânico moral</h3>
-        <ol class="itens" role="list">
-          <li class="item">
-            <div class="corpo">
-              <h4><a href="https://github.com/Lucasdoreac/magia-negra-analysis">Racismo Religioso e Pânico Satânico</a></h4>
-              <p>Análise da demonização de práticas espirituais de matriz africana no Brasil, do Caso Evandro ao pânico satânico global. Cobre percepção pública, mecanismos de controle e resistência, perspectivas acadêmicas e depoimentos da comunidade.</p>
-            </div>
-            <aside class="nota" aria-label="Sobre Racismo Religioso e Pânico Satânico">
-              <a class="capa" href="https://lucasdoreac.github.io/magia-negra-analysis/" tabindex="-1" aria-hidden="true"><img src="capturas/acervo/magia-negra-analysis.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></a>
-              <span class="data">fev/2025</span>
-              <span class="estado" data-estado="no-ar">No ar</span>
-              <a class="abrir" href="https://lucasdoreac.github.io/magia-negra-analysis/">Abrir o site</a>
-            </aside>
-          </li>
-          <li class="item">
-            <div class="corpo">
-              <h4><a href="https://github.com/Lucasdoreac/reddit-language-analysis">Reddit Language Analysis</a></h4>
-              <p>Pesquisa em PLN sobre <em>dog whistles</em>: termos aparentemente inócuos que carregam significado oculto e atravessam a moderação automática porque não usam as palavras que os filtros procuram. Documenta os vetores de ofuscação — codificação, algospeak, meme multimodal e migração para plataformas sem moderação — como <strong>método de detecção</strong>, não como catálogo.</p>
-            </div>
-            <aside class="nota" aria-label="Sobre Reddit Language Analysis">
-              <a class="capa" href="https://lucasdoreac.github.io/reddit-language-analysis/" tabindex="-1" aria-hidden="true"><img src="capturas/acervo/reddit-language-analysis.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></a>
-              <span class="data">fev/2025</span>
-              
-              <a class="abrir" href="https://lucasdoreac.github.io/reddit-language-analysis/">Abrir o site</a>
-            </aside>
-          </li>
-        </ol>
-      </section>
-      <section class="tema" data-tema="classe-trabalho-e-acesso" aria-labelledby="t-classe-trabalho-e-acesso">
-        <h3 id="t-classe-trabalho-e-acesso">Classe, trabalho e acesso</h3>
-        <ol class="itens" role="list">
-          <li class="item">
-            <div class="corpo">
-              <h4><a href="https://github.com/Lucasdoreac/guia-financeiro-etico-computacao">Guia Financeiro e Ético para Carreiras em Computação</a></h4>
-              <p>Escrito para o estudante que é o primeiro da família a chegar na universidade e não tem quem explique salário, freelance ou o custo ético do que ele vai construir. Perspectivas financeiras reais + reflexão sobre responsabilidade profissional.</p>
-            </div>
-            <aside class="nota" aria-label="Sobre Guia Financeiro e Ético para Carreiras em Computação">
-              <a class="capa" href="https://lucasdoreac.github.io/guia-financeiro-etico-computacao/" tabindex="-1" aria-hidden="true"><img src="capturas/acervo/guia-financeiro-etico-computacao.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></a>
-              <span class="data">mar/2025</span>
-              <span class="estado" data-estado="no-ar">No ar</span>
-              <a class="abrir" href="https://lucasdoreac.github.io/guia-financeiro-etico-computacao/">Abrir o site</a>
-            </aside>
-          </li>
-          <li class="item">
-            <div class="corpo">
-              <h4><a href="https://github.com/Lucasdoreac/teste-vocacional-computacao">Teste Vocacional para Computação</a></h4>
-              <p>Orientação de carreira gratuita para calouros que não têm acesso a consultoria paga.</p>
-            </div>
-            <aside class="nota" aria-label="Sobre Teste Vocacional para Computação">
-              <a class="capa" href="https://lucasdoreac.github.io/teste-vocacional-computacao/" tabindex="-1" aria-hidden="true"><img src="capturas/acervo/teste-vocacional-computacao.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></a>
-              <span class="data">mar/2025</span>
-              <span class="estado" data-estado="no-ar">No ar</span>
-              <a class="abrir" href="https://lucasdoreac.github.io/teste-vocacional-computacao/">Abrir o site</a>
-            </aside>
-          </li>
-          <li class="item">
-            <div class="corpo">
-              <h4><a href="https://github.com/Lucasdoreac/EcoGov">EcoGov</a></h4>
-              <p>Central de monitoramento para prestação de contas pública. Dinheiro do povo devia ser auditável pelo povo.</p>
-            </div>
-            <aside class="nota" aria-label="Sobre EcoGov">
-              <span class="data">mar/2026</span>
-              <span class="estado" data-estado="em-construcao">Em construção</span>
-              
-            </aside>
-          </li>
-        </ol>
-      </section>
-      <section class="tema" data-tema="genero-e-afeto" aria-labelledby="t-genero-e-afeto">
-        <h3 id="t-genero-e-afeto">Gênero e afeto</h3>
-        <ol class="itens" role="list">
-          <li class="item">
-            <div class="corpo">
-              <h4><a href="https://github.com/Lucasdoreac/Alfabetiza-o-Emocional-em-Lares-Tradicionais">Ninguém nasce sem palavras</a></h4>
-              <p>Analfabetismo afetivo não é natureza masculina, é currículo. Como lares tradicionais ensinam meninos a não nomear medo, tristeza e afeto — a alexitimia masculina normativa de Levant — e quanto isso custa: 77,8% dos suicídios registrados no Brasil em 2021 foram de homens. Com a leitura de bell hooks de que essa amputação é condição da violência de gênero, não contrapeso a ela.</p>
-            </div>
-            <aside class="nota" aria-label="Sobre Ninguém nasce sem palavras">
-              <a class="capa" href="https://lucasdoreac.github.io/Alfabetiza-o-Emocional-em-Lares-Tradicionais/" tabindex="-1" aria-hidden="true"><img src="capturas/acervo/Alfabetiza-o-Emocional-em-Lares-Tradicionais.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></a>
-              <span class="data">ago/2026</span>
-              <span class="estado" data-estado="em-manutencao">Em manutenção</span>
-              <a class="abrir" href="https://lucasdoreac.github.io/Alfabetiza-o-Emocional-em-Lares-Tradicionais/">Abrir o site</a>
-            </aside>
-          </li>
-        </ol>
-      </section>
-      <section class="tema" data-tema="letramento-politico-e-ideologia" aria-labelledby="t-letramento-politico-e-ideologia">
-        <h3 id="t-letramento-politico-e-ideologia">Letramento político e ideologia</h3>
-        <ol class="itens" role="list">
-          <li class="item">
-            <div class="corpo">
-              <h4><a href="https://github.com/Lucasdoreac/guerra-cultural">Bússola Comunitária</a></h4>
-              <p>Mapa de compasso político interativo feito <strong>para quem não tem letramento político</strong>. Atravessa as pautas históricas e as guerras culturais modernas com apoio de IA, áudio e recursos de acessibilidade. Política sem complicação, para todos.</p>
-            </div>
-            <aside class="nota" aria-label="Sobre Bússola Comunitária">
-              <span class="data">jun/2026</span>
-              
-              
-            </aside>
-          </li>
-          <li class="item">
-            <div class="corpo">
-              <h4><a href="https://github.com/Lucasdoreac/guia-cultivo-cannabis">Cannabis no Brasil: o racismo da proibição</a></h4>
-              <p>Informação técnica sobre cultivo legal em português — com a origem racista da proibição documentada a partir da pesquisa de <strong>Luísa Saad</strong>, que mostrou como a lei de 1932 nasceu do pânico moral do pós-abolição, não de argumento científico. A guerra às drogas nunca foi sobre a planta.</p>
-            </div>
-            <aside class="nota" aria-label="Sobre Cannabis no Brasil: o racismo da proibição">
-              <a class="capa" href="https://lucasdoreac.github.io/guia-cultivo-cannabis/" tabindex="-1" aria-hidden="true"><img src="capturas/acervo/guia-cultivo-cannabis.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></a>
-              <span class="data">out/2025</span>
-              <span class="estado" data-estado="no-ar">No ar</span>
-              <a class="abrir" href="https://lucasdoreac.github.io/guia-cultivo-cannabis/">Abrir o site</a>
-            </aside>
-          </li>
-        </ol>
-      </section>
-      <section class="tema" data-tema="alienacao-e-consciencia" aria-labelledby="t-alienacao-e-consciencia">
-        <h3 id="t-alienacao-e-consciencia">Alienação e consciência</h3>
-        <ol class="itens" role="list">
-          <li class="item">
-            <div class="corpo">
-              <h4><a href="https://github.com/Lucasdoreac/neurodivergencia-diagnostico-tardio">O nome que chegou tarde</a></h4>
-              <p>Manual de psicoeducação para quem descobriu adulto que havia uma explicação. Camuflar-se para parecer neurotípico é a dupla consciência de Du Bois no corpo, e o preço está medido. Cobre burnout autista, múltiplos diagnósticos, dores invisíveis e o acesso negado no Brasil. Toda afirmação com fonte.</p>
-            </div>
-            <aside class="nota" aria-label="Sobre O nome que chegou tarde">
-              <a class="capa" href="https://lucasdoreac.github.io/neurodivergencia-diagnostico-tardio/" tabindex="-1" aria-hidden="true"><img src="capturas/acervo/neurodivergencia-diagnostico-tardio.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></a>
-              <span class="data">ago/2026</span>
-              <span class="estado" data-estado="em-manutencao">Em manutenção</span>
-              <a class="abrir" href="https://lucasdoreac.github.io/neurodivergencia-diagnostico-tardio/">Abrir o site</a>
-            </aside>
-          </li>
-          <li class="item">
-            <div class="corpo">
-              <h4><a href="https://github.com/Lucasdoreac/DNP">DNP — Desempenho Não é Performance</a></h4>
-              <p>Performance é velocidade bruta e métrica de visibilidade. Desempenho é chegar onde importa. Um protocolo e ecossistema construído sobre essa distinção — crítica prática à economia da atenção, com auditoria independente e infraestrutura fora da nuvem central.</p>
-            </div>
-            <aside class="nota" aria-label="Sobre DNP — Desempenho Não é Performance">
-              <span class="data">mar/2026</span>
-              
-              
-            </aside>
-          </li>
-          <li class="item">
-            <div class="corpo">
-              <h4><a href="https://github.com/Lucasdoreac/autoavaliacao-autossabotagem">Autoavaliação de Autossabotagem</a></h4>
-              <p>50 perguntas em 9 áreas, com as fontes da literatura citadas e a ressalva de que <strong>não é instrumento validado nem diagnóstico</strong>. As interpretações foram reescritas sem linguagem de culpa: dificuldade persistente de iniciar tarefa não é falta de disciplina. <strong>100% local — nenhum dado sai do seu navegador.</strong></p>
-            </div>
-            <aside class="nota" aria-label="Sobre Autoavaliação de Autossabotagem">
-              <a class="capa" href="https://lucasdoreac.github.io/autoavaliacao-autossabotagem/" tabindex="-1" aria-hidden="true"><img src="capturas/acervo/autoavaliacao-autossabotagem.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></a>
-              <span class="data">mar/2025</span>
-              <span class="estado" data-estado="no-ar">No ar</span>
-              <a class="abrir" href="https://lucasdoreac.github.io/autoavaliacao-autossabotagem/">Abrir o site</a>
-            </aside>
-          </li>
-          <li class="item">
-            <div class="corpo">
-              <h4><a href="https://github.com/Lucasdoreac/Question-rio-de-Perspectiva">Mapeamento de Perspectiva</a></h4>
-              <p>Como você navega a era da sobrecarga. Seis dimensões, cada uma com <strong>dois polos legítimos</strong> — sem nota, sem perfil, sem resposta errada. Cada posição vem com o que dá e o que custa, porque os dois extremos têm custo documentado. Apoiado em necessidade de fechamento cognitivo, evitação de notícias (Reuters 2025) e <em>doomscrolling</em>. <strong>100% local.</strong></p>
-            </div>
-            <aside class="nota" aria-label="Sobre Mapeamento de Perspectiva">
-              <a class="capa" href="https://lucasdoreac.github.io/Question-rio-de-Perspectiva/" tabindex="-1" aria-hidden="true"><img src="capturas/acervo/Question-rio-de-Perspectiva.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></a>
-              <span class="data">ago/2026</span>
-              <span class="estado" data-estado="no-ar">No ar</span>
-              <a class="abrir" href="https://lucasdoreac.github.io/Question-rio-de-Perspectiva/">Abrir o site</a>
-            </aside>
-          </li>
-          <li class="item">
-            <div class="corpo">
-              <h4><a href="https://github.com/Lucasdoreac/o-terminal">O-Terminal</a></h4>
-              <p>ARG no universo SCP sobre uma máquina que prevê você com 94,7% de precisão e conhece o que você nunca contou. Ficção sobre vigilância preditiva — e sobre o que é mais assustador que a vigilância: ela se importar.</p>
-            </div>
-            <aside class="nota" aria-label="Sobre O-Terminal">
-              <span class="data">jan/2026</span>
-              
-              
-            </aside>
-          </li>
-        </ol>
-      </section>
-      <section class="tema" data-tema="infraestrutura-soberana" aria-labelledby="t-infraestrutura-soberana">
-        <h3 id="t-infraestrutura-soberana">Infraestrutura soberana (encerrado)</h3>
-        <ol class="itens" role="list">
-          <li class="item">
-            <div class="corpo">
-              <h4>LUDOC — Orquestrador Soberano de Agentes</h4>
-              <p>Foi minha tentativa de provar que dá para rodar orquestração de agentes localmente, com protocolos abertos, sem depender de nuvem estrangeira — partindo da ideia de que órgãos públicos brasileiros não deveriam depender de IA de empresas americanas. <strong>Não é mais mantido</strong>, e o trabalho que faço hoje nessa área seguiu outro caminho.</p>
-            </div>
-            <aside class="nota" aria-label="Sobre LUDOC — Orquestrador Soberano de Agentes">
-              <span class="data">até jun/2026</span>
-              
-              
-            </aside>
-          </li>
-          <li class="item">
-            <div class="corpo">
-              <h4><a href="https://github.com/Lucasdoreac/Core-Forense-Secure-Ledger-">Core-Forense-Secure-Ledger</a></h4>
-              <p>Governança de dados e defesa contra sabotagem interna em bancos relacionais.</p>
-            </div>
-            <aside class="nota" aria-label="Sobre Core-Forense-Secure-Ledger">
-              <span class="data">jun/2026</span>
-              
-              
-            </aside>
-          </li>
-        </ol>
-      </section>
     </section>
 
-    <section id="engenharia" class="engenharia" aria-labelledby="eng-t">
-      <h2 id="eng-t">Engenharia em andamento</h2>
-      <p>O que sustenta o resto hoje, em repositórios privados.</p>
-      <dl class="sistemas">
-        <div><dt>SOBER</dt><dd>Assistente pessoal e plataforma de agentes de IA que eu mesmo hospedo. Recebe pedidos por mensagem, executa com aprovação humana nas ações de risco e deixa trilha de auditoria.</dd></div>
-        <div><dt>Harness de desenvolvimento</dt><dd>Regras, guardas e gates que governam agentes que escrevem código (Claude, Codex, Antigravity, Kiro). Cada falha encontrada vira guarda permanente, com um teste que prova que ela morde.</dd></div>
-      </dl>
-      <figure class="fluxo">
-        <svg viewBox="0 0 720 150" role="img" aria-labelledby="fluxo-t">
-          <title id="fluxo-t">Um pedido passa pelo coordenador; ação de risco espera aprovação humana; o agente executa; o gate faz revisão por outro modelo e testes; tudo fica na trilha de auditoria.</title>
-          <defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
-          <g class="nos">
-            <rect x="4" y="52" width="104" height="46" rx="6"/><text x="56" y="80">Pedido</text>
-            <rect x="140" y="52" width="122" height="46" rx="6"/><text x="201" y="80">Coordenador</text>
-            <rect x="294" y="4" width="132" height="46" rx="6" class="humano"/><text x="360" y="32">Aprovação humana</text>
-            <rect x="294" y="100" width="132" height="46" rx="6"/><text x="360" y="128">Agente executa</text>
-            <rect x="458" y="52" width="122" height="46" rx="6"/><text x="519" y="74">Gate</text><text x="519" y="90" class="miudo">outro modelo + testes</text>
-            <rect x="612" y="52" width="104" height="46" rx="6" class="trilha"/><text x="664" y="80">Auditoria</text>
-          </g>
-          <g class="setas">
-            <path d="M108 75 H140"/><path d="M262 70 L294 30"/><path d="M262 80 L294 122"/><path d="M360 50 V98"/><path d="M426 122 L458 82"/><path d="M580 75 H612"/>
-          </g>
-        </svg>
-      </figure>
+    <section id="principios" class="secao">
+      <div class="casca">
+        <p class="etiqueta">Critério de trabalho</p>
+        <h2>Como eu trabalho</h2>
+        <p class="subtitulo">Escrevo código para tornar visível o que ficou escondido nos sistemas — e para aumentar autonomia de quem usa e mantém.</p>
+        <ul class="principios-lista">
+          <li>Automatizo o trabalho repetitivo, mantendo revisão e controle humano nas decisões de risco.</li>
+          <li>Entrego sistemas com testes, especificação e passos claros para o time manter sem dependência.</li>
+          <li>Documento limites reais e fico longe de números sem medição ou promessa vaga de IA.</li>
+          <li class="nao">Não trabalho em projetos desenhados apenas para reduzir quadro sem ganho de qualidade.</li>
+          <li class="nao">Não construo ferramentas de vigilância abusiva ou captura indevida de dados pessoais.</li>
+        </ul>
+      </div>
     </section>
 
-    <section id="academy" class="academy" aria-labelledby="ac-t">
-      <h2 id="ac-t">LUDOC Academy</h2>
-      <p>Uma newsletter diária com a pesquisa do estado da arte em agentes de IA, sempre com fonte e data, e com o que aprendemos construindo. A LUDOC de antes, o orquestrador, foi encerrada. A Academy é o que ficou dela: estudo público.</p>
-      <p><a href="academy/">Acessar a LUDOC Academy →</a> · <a href="academy/edicoes/">Edições</a></p>
-      <figure class="academy-print">
-        <a href="academy/"><img src="academy/capturas/academia-home-1280.png" width="1280" height="900" loading="lazy" alt="Página inicial da LUDOC Academy: trilhas, Agentes e Verificação em destaque e a edição de 06/12/2026"></a>
-        <figcaption>A LUDOC Academy hoje: a edição de 06/12 e as trilhas.</figcaption>
-      </figure>
-    </section>
-
-    <section class="principios" aria-labelledby="pr-t">
-      <h2 id="pr-t">Princípios de trabalho</h2>
-      <p>Minhas ferramentas existem para aumentar autonomia, não para cortar quadro.</p>
-      <ul role="list">
-        <li>Automatizo o trabalho repetitivo, não a experiência humana.</li>
-        <li>Entrego algo que funciona e que você entende como manter sem mim.</li>
-        <li>Sou honesto sobre o que a IA faz e o que ela não faz.</li>
-        <li class="nao">Não trabalho em projeto cujo objetivo seja só reduzir quadro.</li>
-        <li class="nao">Não construo sistema de vigilância ou opressão.</li>
-      </ul>
-    </section>
-
-    <section id="contato" class="contato" aria-labelledby="ct-t">
-      <h2 id="ct-t">Contato</h2>
-      <p>Converso com trabalhadores que querem entender o que a IA está fazendo com o seu ofício, com quem empreende e quer modernizar sem demitir, com o serviço público que precisa de soberania tecnológica e com quem escreveu um livro e quer <a href="https://lucasdoreac.github.io/editorial/">publicá-lo com acabamento profissional</a>.</p>
-      <p><a class="acao" href="https://github.com/Lucasdoreac/Lucasdoreac/issues/new">Escrever para mim no GitHub</a></p>
+    <section id="contato" class="secao">
+      <div class="casca">
+        <p class="etiqueta">Contratação e projetos em 2027</p>
+        <h2>Vamos conversar</h2>
+        <p class="subtitulo">Disponível para posições em Segurança digital, Engenharia de IA e Sistemas/Plataforma, além de projetos sob medida de auditoria, automação com controle humano, integrações MCP e publicação independente.</p>
+        <div class="acoes">
+          <a class="botao botao--principal" href="https://github.com/Lucasdoreac/Lucasdoreac/issues/new">Abrir conversa no GitHub →</a>
+          <a class="botao" href="cv/">Ver currículo completo (/cv/)</a>
+          <a class="botao" href="https://github.com/Lucasdoreac">Perfil no GitHub</a>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="rodape">
-    <p>Transparência é soberania. Um trabalhador que aprende a programar tem o dever de usar isso para empoderar outros trabalhadores, não para substituí-los.</p>
+    <div class="casca rodape-inner">
+      <span>Lucas Dórea Cardoso (Hako) · Segurança digital, IA e Sistemas · Brasília</span>
+      <span><a href="cv/">Currículo</a> · <a href="agora/">Agora</a> · <a href="academy/">Academy</a></span>
+    </div>
   </footer>
+
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
   <script src="site.js" defer></script>
+  <script src="movimento.js" defer></script>
 </body>
 </html>

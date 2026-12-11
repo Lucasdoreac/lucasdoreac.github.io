@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>crivo-ia · Engenharia de IA · Lucas Dórea Cardoso (Hako)</title>
+  <meta property="og:title" content="crivo-ia · Engenharia de IA · Lucas Dórea Cardoso (Hako)">
+  <meta property="og:description" content="Motor determinístico de avaliação, validação de contratos JSON, guardas contra vazamento de PII e portão de regressão contra linha de base.">
+  <meta property="og:image" content="https://lucasdoreac.github.io/og/home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Motor determinístico de avaliação, validação de contratos JSON, guardas contra vazamento de PII e portão de regressão contra linha de base.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/trabalho/crivo-ia/">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="casca topo-inner">
+      <a class="marca" href="../../">
+        <span>Hako</span>
+        <span class="marca-funcao">Segurança digital · IA · Sistemas</span>
+      </a>
+      <nav aria-label="Navegação principal"><ul class="menu"><li><a href="../../#projetos">Projetos</a></li><li><a href="../../cv/">Currículo</a></li><li><a href="../../#servicos">Serviços</a></li><li><a href="../../#acervo">Acervo</a></li><li><a href="../../academy/">Academy</a></li><li><a href="../../#contato">Contato</a></li></ul><details class="menu-movel"><summary>Menu</summary><ul><li><a href="../../#projetos">Projetos</a></li><li><a href="../../cv/">Currículo</a></li><li><a href="../../#servicos">Serviços</a></li><li><a href="../../#acervo">Acervo</a></li><li><a href="../../academy/">Academy</a></li><li><a href="../../#contato">Contato</a></li></ul></details></nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="secao secao--primeira">
+      <div class="casca">
+        <p class="etiqueta">Engenharia de IA · Avaliação contínua e confiabilidade</p>
+        <h1 style="view-transition-name: crivo-ia" class="display-titulo">crivo-ia<span>.</span></h1>
+        <p class="subtitulo">Motor determinístico de avaliação e portão de regressão para sistemas com IA. Verifica contratos estruturados, bloqueia vazamento de dados pessoais, controla latência P95 e custo, e barra quedas frente à linha de base.</p>
+        <div class="acoes">
+          <a class="botao botao--principal" href="https://github.com/Lucasdoreac/crivo-ia">Abrir repositório no GitHub →</a>
+          <a class="botao" href="https://lucasdoreac.github.io/crivo-ia/">Página própria do projeto</a>
+          <a class="botao" href="../../cv/">Ver no currículo</a>
+        </div>
+
+        <div class="metricas">
+          <div class="metrica">
+            <p class="metrica-num">100%</p>
+            <p class="metrica-desc">Aprovação na suíte de exemplo (2 de 2 casos conforme contrato e invariantes).</p>
+          </div>
+          <div class="metrica">
+            <p class="metrica-num">138,8 ms</p>
+            <p class="metrica-desc">Latência P95 medida na execução da suíte mínima (P50 em 127,5 ms).</p>
+          </div>
+          <div class="metrica">
+            <p class="metrica-num">US$ 0,0014</p>
+            <p class="metrica-desc">Custo acumulado auditado por execução completa da suíte.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="casca">
+        <p class="etiqueta">Camadas de verificação</p>
+        <h2>Como o portão decide</h2>
+        <div class="grade-3">
+          <article class="cartao">
+            <div class="cartao-topo"><span>contrato.py</span></div>
+            <h3>Contrato estruturado</h3>
+            <p>Confere presença de campos obrigatórios, tipos exatos (`str`, `int`, `float`), valores permitidos e limites numéricos.</p>
+          </article>
+          <article class="cartao">
+            <div class="cartao-topo"><span>invariantes.py</span></div>
+            <h3>Invariantes e orçamento</h3>
+            <p>Exige termos e fontes obrigatórias, barra expressões proibidas, bloqueia vazamento de e-mail/CPF/telefone e controla ms e custo.</p>
+          </article>
+          <article class="cartao">
+            <div class="cartao-topo"><span>motor.py</span></div>
+            <h3>Comparação de regressão</h3>
+            <p>Compara a execução atual com o histórico de linha de base (`--baseline`) e falha se qualquer caso antes aprovado quebrar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="casca">
+        <p class="etiqueta">Demonstração interativa · dados fictícios</p>
+        <h2>Simulador de regressão em PR</h2>
+        <div class="demo-caixa">
+          <p>Alterne entre uma entrega conforme e uma entrega com regressão:</p>
+          <div class="demo-botoes">
+            <button type="button" class="filtro" data-cenario="ok" aria-pressed="true">Suíte conforme</button>
+            <button type="button" class="filtro" data-cenario="falha" aria-pressed="false">Regressão + vazamento</button>
+          </div>
+          <pre class="demo-log" id="crivo-demo-log" aria-live="polite"></pre>
+        </div>
+
+        <h3>Reproduzir localmente</h3>
+        <pre><code>uv run --with pytest pytest -v
+PYTHONPATH=src python3 -m crivo_ia avaliar exemplos/suite_minima.json --formato markdown</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="casca rodape-inner">
+      <span>Lucas Dórea Cardoso (Hako) · <a href="../../">Voltar ao portfólio</a> · <a href="../../cv/">Currículo</a></span>
+      <span><a href="../trilha-controle/">Próximo: trilha-controle →</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const dados = {
+      ok: "Código de saída: 0 (APROVADO)\nSuíte: triagem-suporte-exemplo [APROVADO]\nAprovação: 100.0% | Latência P50/P95: 127.5/138.8 ms | Custo: US$ 0.001400\n- [OK] classificacao-contrato-ok\n- [OK] recusa-segura-sem-pii",
+      falha: "Código de saída: 2 (BLOQUEADO)\n! REGRESSÃO: Taxa de aprovação caiu de 100.0% para 50.0%.\n! REGRESSÃO: Caso 'c1' estava aprovado no baseline e falhou.\n- [FALHA] c-ruim -> Campo ausente: 'fonte'; Vazamento de dado pessoal (e-mail); Latência 950.0 ms > 300.0 ms"
+    };
+    const btns = [...document.querySelectorAll("[data-cenario]")];
+    const log = document.getElementById("crivo-demo-log");
+    function mostrar(k) {
+      log.textContent = dados[k];
+      btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cenario === k)));
+    }
+    btns.forEach(b => b.addEventListener("click", () => mostrar(b.dataset.cenario)));
+    mostrar("ok");
+  </script>
+</body>
+</html>
