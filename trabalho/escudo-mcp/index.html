@@ -41,16 +41,16 @@
 
         <div class="metricas">
           <div class="metrica">
-            <p class="metrica-num">4 / 4</p>
-            <p class="metrica-desc">Testes automáticos aprovados cobrindo segredos, manifesto MCP, PII e código de saída.</p>
+            <p class="metrica-num">25 de 25</p>
+            <p class="metrica-desc">Defeitos e casos limpos plantados com o resultado certo. A versão anterior acertava 12 de 21. Medido em 11/12/2026.</p>
           </div>
           <div class="metrica">
-            <p class="metrica-num">0</p>
-            <p class="metrica-desc">Achados na autoauditoria do próprio repositório (18 arquivos verificados).</p>
+            <p class="metrica-num">4,1 s</p>
+            <p class="metrica-desc">Para conferir 43 repositórios públicos reais, com 751 arquivos. Medido em 11/12/2026.</p>
           </div>
           <div class="metrica">
-            <p class="metrica-num">SARIF 2.1</p>
-            <p class="metrica-desc">Formato nativo lido pelo painel de segurança do GitHub em cada Pull Request.</p>
+            <p class="metrica-num">36</p>
+            <p class="metrica-desc">Achados nesses 43 repositórios, todos conferidos à mão: 32 contatos publicados e 4 chaves de exemplo. Antes eram 711, quase todos falsos. Medido em 11/12/2026.</p>
           </div>
         </div>
       </div>
@@ -64,17 +64,17 @@
           <article class="cartao">
             <div class="cartao-topo"><span>ESC-SEC-001..005</span></div>
             <h3>Segredos com máscara</h3>
-            <p>Detecta chaves PEM, tokens de API e literais de alta entropia sem jamais imprimir o valor integral no terminal ou no relatório.</p>
+            <p>Chave privada, tokens do GitHub, chaves de IA, nuvem e pagamento, senha escrita com ou sem aspas e texto aleatório que parece chave. O relatório mostra só o começo e o fim.</p>
           </article>
           <article class="cartao">
-            <div class="cartao-topo"><span>ESC-MCP-001..004</span></div>
-            <h3>Manifestos MCP</h3>
-            <p>Acusa invocação direta de shell, HTTP externo sem TLS, autoaprovação total de ferramentas e instruções suspeitas em descrições.</p>
+            <div class="cartao-topo"><span>ESC-MCP-001..006</span></div>
+            <h3>Configuração MCP</h3>
+            <p>Servidor que chama shell, http fora do computador, aprovação humana desligada, instrução escondida em português ou inglês, pacote sem versão fixa e manifesto que não abre.</p>
           </article>
           <article class="cartao">
             <div class="cartao-topo"><span>ESC-PUB-001..003</span></div>
-            <h3>Publicação segura</h3>
-            <p>Barra links públicos apontando para repositórios privados declarados em política e exposição de e-mail pessoal ou telefone.</p>
+            <h3>Publicação</h3>
+            <p>E-mail pessoal, telefone, link de WhatsApp e link para repositório que a política diz ser privado.</p>
           </article>
         </div>
       </div>
@@ -104,7 +104,7 @@ PYTHONPATH=src python3 -m escudo_mcp auditar . --formato sarif --falhar-em alta<
   <footer class="rodape">
     <div class="casca rodape-inner">
       <span>Lucas Dórea Cardoso (Hako) · <a href="../../">Voltar ao portfólio</a> · <a href="../../cv/">Currículo</a></span>
-      <span><a href="../crivo-ia/">Próximo: crivo-ia →</a></span>
+      <span><a href="../crivo-ia/">Próximo: crivo-ia →</a> · <a href="https://wa.me/5561993580909?text=Ol%C3%A1%2C%20Hako%21%20Vim%20pelo%20seu%20portf%C3%B3lio.">WhatsApp</a></span>
     </div>
   </footer>
 
