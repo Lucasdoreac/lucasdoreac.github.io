@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="cao">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Atendimento por chat com IA para quem cria conteúdo por assinatura · CAO</title>
+  <meta name="description" content="Rascunhos de mensagem no tom de quem cria, conferidos antes do envio e aprovados por uma pessoa. Atendimento por chat com IA para criadores de conteúdo em qualquer rede ou plataforma de assinatura.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/atendimento/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/ombros-100_900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site.css">
+  <meta property="og:title" content="Atendimento por chat com IA, com você no comando · CAO">
+  <meta property="og:description" content="O CAO escreve o rascunho na sua persona, confere cada mensagem e registra quem aprovou. Para criadores de conteúdo em qualquer plataforma.">
+  <meta property="og:url" content="https://lucasdoreac.github.io/atendimento/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Atendimento por chat com IA para criadores de conteúdo","serviceType":"Assistente de mensagens com revisão humana","provider":{"@type":"Person","name":"Lucas Dórea Cardoso","alternateName":"Hako","url":"https://lucasdoreac.github.io/"},"areaServed":"BR","audience":{"@type":"Audience","audienceType":"Criadores de conteúdo por assinatura"},"url":"https://lucasdoreac.github.io/atendimento/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Funciona em qual rede ou plataforma?","acceptedAnswer":{"@type":"Answer","text":"Em qualquer uma em que você conversa com fãs por mensagem. O CAO não entra na sua conta: ele prepara o rascunho e você ou sua equipe envia pela própria plataforma."}},
+    {"@type":"Question","name":"A IA manda mensagem sozinha?","acceptedAnswer":{"@type":"Answer","text":"Não. Toda mensagem passa por uma pessoa antes de sair. Pedido personalizado e assinante de gasto alto vão direto para você."}},
+    {"@type":"Question","name":"Como o CAO aprende o meu jeito de falar?","acceptedAnswer":{"@type":"Answer","text":"Você define a persona: vocabulário, nível de intimidade, assuntos permitidos e limites. O que nunca pode entrar na conversa vira regra fixa, conferida em cada rascunho."}},
+    {"@type":"Question","name":"Quanto custa?","acceptedAnswer":{"@type":"Answer","text":"O serviço está em montagem. O formato e o preço vão ser combinados com as primeiras pessoas que testarem junto."}}
+  ]}</script>
+  <style>
+    html[data-tema="cao"] {
+      color-scheme: dark;
+      --chao: #0B0D0C; --cartao: #141917; --tinta: #ECEFEA; --apagado: #B4BEB7;
+      --linha: rgba(236, 239, 234, .16); --acento: #FFA51F;
+      --cobre: #E39A5F; --ambar: #FFA51F; --ciano: #4FD8C8; --vermelha: #FF6358;
+    }
+    [data-tema="cao"] body { background: var(--chao); color: var(--tinta); }
+    .at-abre { padding-block: clamp(4rem, 12vh, 9rem) clamp(3rem, 8vh, 6rem); }
+    .at-abre h1 { font: 800 clamp(2.6rem, 8vw, 6.4rem)/.92 var(--display); letter-spacing: -.01em; max-width: 14ch; margin: .6rem 0 1.4rem; text-transform: uppercase; }
+    .at-abre h1 em { font-style: normal; color: var(--ambar); }
+    .at-abre .subtitulo { max-width: 56ch; }
+    .at-trio { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin-top: 2rem; }
+    .persona { --lente: var(--ambar); background: var(--cartao); border: 1px solid var(--linha); border-top: 3px solid var(--lente); padding: 1.25rem; display: grid; gap: .75rem; align-content: start; }
+    .persona[data-lente="ciano"] { --lente: var(--ciano); }
+    .persona[data-lente="vermelha"] { --lente: var(--vermelha); }
+    .persona img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: radial-gradient(60% 55% at 50% 45%, color-mix(in srgb, var(--lente) 16%, transparent), transparent 70%); }
+    .persona h3 { font: 800 1.6rem/1 var(--display); text-transform: uppercase; margin: 0; }
+    .persona .lente { font: 600 .8125rem/1.3 var(--mono); color: var(--lente); letter-spacing: .04em; }
+    .persona p { margin: 0; color: var(--apagado); }
+    .at-passos { list-style: none; padding: 0; margin: 2rem 0 0; counter-reset: p; display: grid; gap: 0; max-width: 62ch; }
+    .at-passos li { counter-increment: p; display: grid; grid-template-columns: 3rem 1fr; gap: .75rem; padding: 1rem 0; border-top: 1px solid var(--linha); }
+    .at-passos li::before { content: counter(p, decimal-leading-zero); font: 800 1.5rem/1 var(--display); color: var(--cobre); }
+    .at-passos strong { display: block; margin-bottom: .25rem; }
+    .at-passos p { margin: 0; color: var(--apagado); }
+    .at-duas { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin-top: 1.5rem; }
+    .at-duas ul { margin: .75rem 0 0; padding-left: 1.2rem; }
+    .at-duas li { margin: .5rem 0; }
+    .at-duas li::marker { color: var(--cobre); }
+    .at-fora li::marker { color: var(--vermelha); }
+    .at-faq details { border-top: 1px solid var(--linha); padding: 1rem 0; max-width: 66ch; }
+    .at-faq summary { cursor: pointer; font-weight: 700; }
+    .at-faq summary:focus-visible { outline: 2px solid var(--ambar); outline-offset: 4px; }
+    .at-faq p { margin: .6rem 0 0; color: var(--apagado); }
+    .at-estado { font: 600 .875rem/1.4 var(--mono); color: var(--ambar); }
+  </style>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="casca topo-inner">
+      <a class="marca" href="../"><span>Hako</span><span class="marca-funcao">Segurança digital · IA · Sistemas</span></a>
+      <nav aria-label="Navegação principal"><ul class="menu"><li><a href="#personas">Os três CAOs</a></li><li><a href="#como">Como funciona</a></li><li><a href="#perguntas">Perguntas</a></li><li><a href="../cao/">CAO</a></li><li><a href="#contato">Contato</a></li></ul></nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="secao at-abre">
+      <div class="casca">
+        <p class="etiqueta">Atendimento por chat · para quem cria conteúdo</p>
+        <h1>Conversa no seu tom, <em>com você no comando.</em></h1>
+        <p class="subtitulo">O CAO escreve o rascunho de cada resposta com a persona que você define: vocabulário, nível de intimidade e limites. Ele lê o histórico da conversa, o status da assinatura e o que a pessoa já comprou. Você ou sua equipe revisa e envia, em qualquer rede ou plataforma onde você conversa com fãs.</p>
+        <div class="acoes">
+          <a class="botao botao--acento" href="https://wa.me/5561993580909?text=Ol%C3%A1%2C%20Hako%21%20Vim%20pelo%20atendimento%20por%20chat.">Conversar sobre o atendimento →</a>
+          <a class="botao" href="#como">Ver como funciona</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="personas" class="secao" aria-labelledby="personas-t">
+      <div class="casca">
+        <p class="etiqueta">Um rosto, três funções</p>
+        <h2 id="personas-t">Os três CAOs do atendimento</h2>
+        <p class="subtitulo">O mesmo CAO trabalha em três turnos. A cor da lente diz qual deles está com a conversa.</p>
+        <div class="at-trio">
+          <article class="persona" data-lente="ambar">
+            <img src="../marca/persona-escreve.png" width="512" height="512" alt="O CAO de lente âmbar, com expressão atenta">
+            <span class="lente">Lente âmbar</span>
+            <h3>O que escreve</h3>
+            <p>Lê a conversa e prepara o rascunho no seu jeito de falar. Boas-vindas, resposta a pergunta, retorno sobre conteúdo pago por mensagem e lembrete de renovação.</p>
+          </article>
+          <article class="persona" data-lente="ciano">
+            <img src="../marca/persona-confere.png" width="512" height="512" alt="O CAO de lente ciano, com a pálpebra semicerrada de quem examina">
+            <span class="lente">Lente ciano · crivo-ia e escudo-mcp</span>
+            <h3>O que confere</h3>
+            <p>Reprova o rascunho que fura um limite seu, promete o que você não faz ou traz dado pessoal. Barra chave, contato e documento antes de qualquer envio.</p>
+          </article>
+          <article class="persona" data-lente="vermelha">
+            <img src="../marca/persona-registra.png" width="512" height="512" alt="O CAO de lente vermelha, com olhar firme">
+            <span class="lente">Lente vermelha · trilha-controle</span>
+            <h3>O que registra</h3>
+            <p>Anota quem aprovou cada mensagem e quando, numa trilha que acusa se alguém mexer depois. Você sabe o que saiu em seu nome.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="como" class="secao" aria-labelledby="como-t">
+      <div class="casca">
+        <p class="etiqueta">Do primeiro oi ao envio</p>
+        <h2 id="como-t">Como funciona</h2>
+        <ol class="at-passos">
+          <li><div><strong>Você define a persona</strong><p>Tom, apelidos, nível de intimidade, assuntos permitidos e o que nunca entra na conversa.</p></div></li>
+          <li><div><strong>A mensagem chega</strong><p>O CAO lê o histórico, há quanto tempo a pessoa assina e o que ela já comprou.</p></div></li>
+          <li><div><strong>O rascunho é conferido</strong><p>Antes de chegar a você, cada rascunho passa pelas regras fixas da persona e pela busca de dado pessoal.</p></div></li>
+          <li><div><strong>Uma pessoa aprova e envia</strong><p>Você ou sua equipe edita, aprova e manda pela própria plataforma. Pedido personalizado e assinante de gasto alto vão direto para você.</p></div></li>
+          <li><div><strong>Fica registrado</strong><p>Quem aprovou, quando e qual versão saiu.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao" aria-labelledby="fluxos-t">
+      <div class="casca">
+        <p class="etiqueta">O que entra e o que fica de fora</p>
+        <h2 id="fluxos-t">Fluxos combinados, limites claros</h2>
+        <div class="at-duas">
+          <div>
+            <h3>Entra</h3>
+            <ul>
+              <li>Boas-vindas a quem acabou de assinar.</li>
+              <li>Retorno sobre conteúdo pago por mensagem.</li>
+              <li>Lembrete de renovação perto do vencimento.</li>
+              <li>Convite a quem sumiu, sem insistência.</li>
+              <li>Triagem: o que é rotina fica com o CAO, o que pede você vai para você.</li>
+            </ul>
+          </div>
+          <div class="at-fora">
+            <h3>Fica de fora</h3>
+            <ul>
+              <li>Extensão não oficial ou robô no navegador da sua conta, que é o caminho mais curto para bloqueio.</li>
+              <li>Mensagem enviada sem uma pessoa aprovar.</li>
+              <li>Fluxo para empurrar compra a quem mostra sinal de gasto descontrolado.</li>
+              <li>Venda ou repasse dos dados de quem conversa com você.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="perguntas" class="secao at-faq" aria-labelledby="perguntas-t">
+      <div class="casca">
+        <p class="etiqueta">Perguntas</p>
+        <h2 id="perguntas-t">Antes de conversar</h2>
+        <details><summary>Funciona em qual rede ou plataforma?</summary><p>Em qualquer uma em que você conversa com fãs por mensagem. O CAO não entra na sua conta: ele prepara o rascunho e você ou sua equipe envia pela própria plataforma.</p></details>
+        <details><summary>A IA manda mensagem sozinha?</summary><p>Não. Toda mensagem passa por uma pessoa antes de sair. Pedido personalizado e assinante de gasto alto vão direto para você.</p></details>
+        <details><summary>Como o CAO aprende o meu jeito de falar?</summary><p>Você define a persona: vocabulário, nível de intimidade, assuntos permitidos e limites. O que nunca pode entrar na conversa vira regra fixa, conferida em cada rascunho.</p></details>
+        <details><summary>Quanto custa?</summary><p>O serviço está em montagem. O formato e o preço vão ser combinados com as primeiras pessoas que testarem junto.</p></details>
+      </div>
+    </section>
+
+    <section id="contato" class="secao" aria-labelledby="contato-t">
+      <div class="casca">
+        <p class="at-estado">Em montagem · procuro as primeiras pessoas criadoras para testar junto</p>
+        <h2 id="contato-t">Vamos conversar</h2>
+        <div class="acoes">
+          <a class="botao botao--acento" href="https://wa.me/5561993580909?text=Ol%C3%A1%2C%20Hako%21%20Vim%20pelo%20atendimento%20por%20chat.">Conversar no WhatsApp →</a>
+          <a class="botao" href="../cao/">Conhecer o CAO</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="casca rodape-inner">
+      <span>Atendimento por chat · um serviço do CAO, por Lucas Dórea Cardoso (Hako)</span>
+      <span><a href="../">Início</a> · <a href="../cao/">CAO</a> · <a href="../cv/">Currículo</a></span>
+    </div>
+  </footer>
+</body>
+</html>
