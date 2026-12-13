@@ -41,8 +41,6 @@
     .at-abre .subtitulo { max-width: 56ch; }
     .at-trio { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin-top: 2rem; }
     .persona { --lente: var(--ambar); background: var(--cartao); border: 1px solid var(--linha); border-top: 3px solid var(--lente); padding: 1.25rem; display: grid; gap: .75rem; align-content: start; }
-    .persona[data-lente="ciano"] { --lente: var(--ciano); }
-    .persona[data-lente="vermelha"] { --lente: var(--vermelha); }
     .persona img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: radial-gradient(60% 55% at 50% 45%, color-mix(in srgb, var(--lente) 16%, transparent), transparent 70%); }
     .persona h3 { font: 800 1.6rem/1 var(--display); text-transform: uppercase; margin: 0; }
     .persona .lente { font: 600 .8125rem/1.3 var(--mono); color: var(--lente); letter-spacing: .04em; }
@@ -93,23 +91,23 @@
       <div class="casca">
         <p class="etiqueta">Um rosto, três funções</p>
         <h2 id="personas-t">Os três CAOs do atendimento</h2>
-        <p class="subtitulo">O mesmo CAO trabalha em três turnos. A cor da lente diz qual deles está com a conversa.</p>
+        <p class="subtitulo">O mesmo CAO trabalha em três turnos. A expressão diz qual deles está com a conversa.</p>
         <div class="at-trio">
-          <article class="persona" data-lente="ambar">
-            <img src="../marca/persona-escreve.webp" width="512" height="512" alt="O CAO de lente âmbar, com expressão atenta">
-            <span class="lente">Lente âmbar</span>
+          <article class="persona">
+            <img src="../marca/expressao-atento.webp" width="512" height="512" alt="O CAO de farol âmbar, com o olhar atento">
+            <span class="lente">Expressão atenta</span>
             <h3>O que escreve</h3>
             <p>Lê a conversa e prepara o rascunho no seu jeito de falar. Boas-vindas, resposta a pergunta, retorno sobre conteúdo pago por mensagem e lembrete de renovação.</p>
           </article>
-          <article class="persona" data-lente="ciano">
-            <img src="../marca/persona-confere.webp" width="512" height="512" alt="O CAO de lente ciano, com a pálpebra semicerrada de quem examina">
-            <span class="lente">Lente ciano · crivo-ia e escudo-mcp</span>
+          <article class="persona">
+            <img src="../marca/expressao-examinando.webp" width="512" height="512" alt="O CAO de farol âmbar, com a pálpebra semicerrada de quem examina">
+            <span class="lente">Expressão examinando · crivo-ia e escudo-mcp</span>
             <h3>O que confere</h3>
             <p>Reprova o rascunho que fura um limite seu, promete o que você não faz ou traz dado pessoal. Barra chave, contato e documento antes de qualquer envio.</p>
           </article>
-          <article class="persona" data-lente="vermelha">
-            <img src="../marca/persona-registra.webp" width="512" height="512" alt="O CAO de lente vermelha, com olhar firme">
-            <span class="lente">Lente vermelha · trilha-controle</span>
+          <article class="persona">
+            <img src="../marca/expressao-firme.webp" width="512" height="512" alt="O CAO de farol âmbar, com o olhar firme">
+            <span class="lente">Expressão firme · trilha-controle</span>
             <h3>O que registra</h3>
             <p>Anota quem aprovou cada mensagem e quando, numa trilha que acusa se alguém mexer depois. Você sabe o que saiu em seu nome.</p>
           </article>
