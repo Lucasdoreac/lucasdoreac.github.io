@@ -7,12 +7,15 @@
   <title>Atendimento por chat com IA para quem cria conteúdo por assinatura · CAO</title>
   <meta name="description" content="Rascunhos de mensagem no tom de quem cria, conferidos antes do envio e aprovados por uma pessoa. Atendimento por chat com IA para criadores de conteúdo em qualquer rede ou plataforma de assinatura.">
   <link rel="canonical" href="https://lucasdoreac.github.io/atendimento/">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../marca/apple-touch-icon.png">
   <link rel="preload" href="../fonts/ombros-100_900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../site.css">
   <meta property="og:title" content="Atendimento por chat com IA, com você no comando · CAO">
   <meta property="og:description" content="O CAO escreve o rascunho na sua persona, confere cada mensagem e registra quem aprovou. Para criadores de conteúdo em qualquer plataforma.">
   <meta property="og:url" content="https://lucasdoreac.github.io/atendimento/">
+  <meta property="og:image" content="https://lucasdoreac.github.io/marca/cao-avatar-512.webp">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Atendimento por chat com IA para criadores de conteúdo","serviceType":"Assistente de mensagens com revisão humana","provider":{"@type":"Person","name":"Lucas Dórea Cardoso","alternateName":"Hako","url":"https://lucasdoreac.github.io/"},"areaServed":"BR","audience":{"@type":"Audience","audienceType":"Criadores de conteúdo por assinatura"},"url":"https://lucasdoreac.github.io/atendimento/"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -30,6 +33,9 @@
     }
     [data-tema="cao"] body { background: var(--chao); color: var(--tinta); }
     .at-abre { padding-block: clamp(4rem, 12vh, 9rem) clamp(3rem, 8vh, 6rem); }
+    .at-abre-grade { display: grid; gap: 1.5rem; align-items: center; }
+    .at-rosto { width: min(100%, 22rem); height: auto; justify-self: center; filter: drop-shadow(0 1.5rem 3rem rgba(255, 165, 31, .14)); }
+    @media (min-width: 900px) { .at-abre-grade { grid-template-columns: 1fr minmax(18rem, 30rem); } .at-rosto { order: 2; width: 100%; } }
     .at-abre h1 { font: 800 clamp(2.6rem, 8vw, 6.4rem)/.92 var(--display); letter-spacing: -.01em; max-width: 14ch; margin: .6rem 0 1.4rem; text-transform: uppercase; }
     .at-abre h1 em { font-style: normal; color: var(--ambar); }
     .at-abre .subtitulo { max-width: 56ch; }
@@ -69,13 +75,16 @@
 
   <main id="conteudo" tabindex="-1">
     <section class="secao at-abre">
-      <div class="casca">
+      <div class="casca at-abre-grade">
+        <img class="at-rosto" src="../marca/cao-avatar-512.webp" width="512" height="512" alt="O CAO, rosto de metal e cobre com chapéu, olhos C e O e o nariz A" fetchpriority="high">
+        <div>
         <p class="etiqueta">Atendimento por chat · para quem cria conteúdo</p>
         <h1>Conversa no seu tom, <em>com você no comando.</em></h1>
         <p class="subtitulo">O CAO escreve o rascunho de cada resposta com a persona que você define: vocabulário, nível de intimidade e limites. Ele lê o histórico da conversa, o status da assinatura e o que a pessoa já comprou. Você ou sua equipe revisa e envia, em qualquer rede ou plataforma onde você conversa com fãs.</p>
         <div class="acoes">
           <a class="botao botao--acento" href="https://wa.me/5561993580909?text=Ol%C3%A1%2C%20Hako%21%20Vim%20pelo%20atendimento%20por%20chat.">Conversar sobre o atendimento →</a>
           <a class="botao" href="#como">Ver como funciona</a>
+        </div>
         </div>
       </div>
     </section>
@@ -87,19 +96,19 @@
         <p class="subtitulo">O mesmo CAO trabalha em três turnos. A cor da lente diz qual deles está com a conversa.</p>
         <div class="at-trio">
           <article class="persona" data-lente="ambar">
-            <img src="../marca/persona-escreve.png" width="512" height="512" alt="O CAO de lente âmbar, com expressão atenta">
+            <img src="../marca/persona-escreve.webp" width="512" height="512" alt="O CAO de lente âmbar, com expressão atenta">
             <span class="lente">Lente âmbar</span>
             <h3>O que escreve</h3>
             <p>Lê a conversa e prepara o rascunho no seu jeito de falar. Boas-vindas, resposta a pergunta, retorno sobre conteúdo pago por mensagem e lembrete de renovação.</p>
           </article>
           <article class="persona" data-lente="ciano">
-            <img src="../marca/persona-confere.png" width="512" height="512" alt="O CAO de lente ciano, com a pálpebra semicerrada de quem examina">
+            <img src="../marca/persona-confere.webp" width="512" height="512" alt="O CAO de lente ciano, com a pálpebra semicerrada de quem examina">
             <span class="lente">Lente ciano · crivo-ia e escudo-mcp</span>
             <h3>O que confere</h3>
             <p>Reprova o rascunho que fura um limite seu, promete o que você não faz ou traz dado pessoal. Barra chave, contato e documento antes de qualquer envio.</p>
           </article>
           <article class="persona" data-lente="vermelha">
-            <img src="../marca/persona-registra.png" width="512" height="512" alt="O CAO de lente vermelha, com olhar firme">
+            <img src="../marca/persona-registra.webp" width="512" height="512" alt="O CAO de lente vermelha, com olhar firme">
             <span class="lente">Lente vermelha · trilha-controle</span>
             <h3>O que registra</h3>
             <p>Anota quem aprovou cada mensagem e quando, numa trilha que acusa se alguém mexer depois. Você sabe o que saiu em seu nome.</p>
