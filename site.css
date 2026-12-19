@@ -1344,10 +1344,6 @@ mark {
 }
 
 /* ---- Menu no celular, respostas e acervo em linhas ---- */
-.menu-movel {
-  display: none;
-}
-
 .marca:hover span:first-child {
   background: var(--tinta);
   color: var(--chao);
@@ -1424,33 +1420,6 @@ mark {
   .marca-funcao {
     display: none;
   }
-  .menu-movel {
-    display: block;
-  }
-  .menu-movel summary {
-    display: flex;
-    align-items: center;
-    min-block-size: 44px;
-    font: 600 0.9375rem/1.2 var(--mono);
-    cursor: pointer;
-    list-style: none;
-  }
-  .menu-movel ul {
-    position: absolute;
-    inset-inline: 0;
-    z-index: 40;
-    margin: 0;
-    padding: 0.5rem 1rem 1rem;
-    list-style: none;
-    background: var(--chao);
-    border-bottom: 2px solid var(--tinta);
-  }
-  .menu-movel a {
-    display: flex;
-    align-items: center;
-    min-block-size: 48px;
-    font: 600 1rem/1.2 var(--mono);
-  }
   .item {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.35rem 1rem;
@@ -1490,5 +1459,381 @@ mark {
   }
   .cv-cabecalho .acoes {
     margin-top: 0;
+  }
+}
+
+/* ---- Menu de todas as páginas (gerado por scripts/mapa.mjs) ---- */
+.topo nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.menu-abrir {
+  anchor-name: --menu-abrir;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1.5px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  font: 600 0.875rem/1.2 var(--mono);
+  cursor: pointer;
+}
+
+.menu-abrir:hover,
+nav:has(.menu-painel:popover-open) .menu-abrir {
+  background: var(--tinta);
+  color: var(--chao);
+}
+
+.menu-abrir .curto {
+  display: none;
+}
+
+.menu-painel {
+  position: fixed;
+  inset: 4.5rem 0 auto;
+  inset-block-start: calc(anchor(--menu-abrir bottom) + 0.75rem);
+  inline-size: 100%;
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 5rem);
+  margin: 0;
+  padding: 1.75rem max(1rem, (100% - 74rem) / 2) 1.25rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-block: 2px solid var(--tinta);
+  background: var(--chao);
+  color: var(--tinta);
+}
+
+.menu-painel::backdrop {
+  background: color-mix(in srgb, var(--chao-escuro) 45%, transparent);
+}
+
+.menu-diretos {
+  display: none;
+}
+
+.menu-grupos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.menu-grupos h2 {
+  margin: 0 0 0.25rem;
+  font: 800 1.3rem/1.15 var(--display);
+  letter-spacing: 0;
+}
+
+.menu-grupos h2 a {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.45rem;
+  border-bottom: 1.5px solid var(--tinta);
+  text-decoration: none;
+}
+
+.menu-grupos h2 span,
+.indice span {
+  font: 600 0.8125rem/1.6 var(--mono);
+  color: var(--acento);
+}
+
+.menu-grupos ul,
+.menu-diretos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-grupos li a {
+  display: flex;
+  align-items: center;
+  min-block-size: 34px;
+  font: 400 0.9375rem/1.3 var(--texto);
+  text-decoration: none;
+}
+
+.menu-painel a:hover {
+  color: var(--acento);
+}
+
+.menu-painel li a:hover,
+.menu-painel a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.menu-mapa {
+  max-width: none;
+  margin: 1.25rem 0 0;
+  font: 600 0.9375rem/1.3 var(--mono);
+}
+
+.menu-mapa a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
+@media (max-width: 64rem) {
+  .menu-grupos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 46rem) {
+  .menu-abrir .longo {
+    display: none;
+  }
+  .menu-abrir .curto {
+    display: inline;
+  }
+  .menu-painel {
+    padding: 0.5rem 1rem 0.75rem;
+  }
+  .menu-diretos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.5rem;
+    margin-block-end: 0.75rem;
+  }
+  .menu-diretos a {
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+    font: 600 1rem/1.2 var(--mono);
+    text-decoration: none;
+  }
+  /* No celular a categoria leva ao trecho dela no mapa; a lista completa fica lá. */
+  .menu-grupos {
+    display: block;
+    border-top: 2px solid var(--tinta);
+  }
+  .menu-grupos ul {
+    display: none;
+  }
+  .menu-grupos h2 {
+    margin: 0;
+  }
+  .menu-grupos h2 a {
+    align-items: center;
+    min-block-size: 46px;
+    padding-block: 0;
+    border-bottom: 1px solid var(--linha);
+  }
+  .menu-mapa {
+    margin-top: 0.25rem;
+  }
+}
+
+/* ---- Mapa do site ---- */
+.mapa-titulo {
+  font-size: clamp(3.4rem, 1rem + 9.4vw, 8rem);
+  line-height: 0.96;
+  margin-bottom: 1.25rem;
+}
+
+.indice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.indice a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  font: 600 0.9375rem/1.2 var(--mono);
+}
+
+.busca {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+}
+
+.busca[hidden],
+.ramo[hidden],
+.folha[hidden] {
+  display: none;
+}
+
+.busca label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.busca input {
+  width: 100%;
+  min-block-size: 48px;
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid var(--tinta);
+  border-radius: 0;
+  background: var(--chao);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.3 var(--texto);
+}
+
+.busca output {
+  display: block;
+  min-height: 1.5em;
+  margin-top: 0.4rem;
+  color: var(--apagado);
+}
+
+.ramo {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: 1rem 3rem;
+  padding: 2.5rem 0;
+  border-top: 2px solid var(--tinta);
+  scroll-margin-top: 4.5rem;
+}
+
+.ramo-topo h2 {
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+}
+
+.ramo-topo p {
+  color: var(--apagado);
+}
+
+@media (min-width: 60rem) {
+  .ramo-topo {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+  }
+}
+
+.folhas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.folha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+  gap: 0.15rem 2rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.folha:first-child {
+  padding-block-start: 0.35rem;
+}
+
+.folha h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.folha h3 a:hover {
+  color: var(--acento);
+}
+
+.folha p {
+  grid-column: 1;
+  margin: 0;
+  color: var(--apagado);
+}
+
+.folha .endereco {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  overflow-wrap: anywhere;
+  font: 400 0.8125rem/1.6 var(--mono);
+  color: var(--apagado);
+}
+
+.partes {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partes a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 60rem) {
+  .ramo {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2rem 0;
+  }
+}
+
+@media (max-width: 46rem) {
+  .folha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .folha .endereco {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .partes a {
+    min-block-size: 44px;
+  }
+}
+
+@media print {
+  .menu-abrir,
+  .busca {
+    display: none;
+  }
+}
+
+/* ---- Menu antigo do celular ----
+   /editorial/ é servido pelo repositório Lucasdoreac/editorial e usa este arquivo.
+   Pode sair quando o espelho de lá receber o menu novo (scripts/publicar.sh). */
+.menu-movel {
+  display: none;
+}
+
+@media (max-width: 46rem) {
+  .menu-movel {
+    display: block;
+  }
+  .menu-movel summary {
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+    font: 600 0.9375rem/1.2 var(--mono);
+    cursor: pointer;
+    list-style: none;
+  }
+  .menu-movel ul {
+    position: absolute;
+    inset-inline: 0;
+    z-index: 40;
+    margin: 0;
+    padding: 0.5rem 1rem 1rem;
+    list-style: none;
+    background: var(--chao);
+    border-bottom: 2px solid var(--tinta);
+  }
+  .menu-movel a {
+    display: flex;
+    align-items: center;
+    min-block-size: 48px;
+    font: 600 1rem/1.2 var(--mono);
   }
 }
