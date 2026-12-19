@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Guardião: segurança para a sua base no Minecraft</title>
+  <meta name="description" content="Mod para Minecraft Java com Fabric: câmeras, sentinela, mina, jaula e laser que obedecem ao dono e ignoram quem ele confia.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/guardiao/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucas Doreac">
+  <meta property="og:title" content="Guardião: segurança para a sua base no Minecraft">
+  <meta property="og:description" content="Câmeras, sentinela, mina, jaula e laser, com modelos 3D próprios. Mod para Minecraft Java 26.4.1 com Fabric.">
+  <meta property="og:url" content="https://lucasdoreac.github.io/guardiao/">
+  <meta property="og:image" content="https://lucasdoreac.github.io/guardiao/capturas/paredao.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="capturas/paredao.webp" imagesrcset="capturas/paredao-640.webp 640w, capturas/paredao.webp 1280w" imagesizes="(max-width: 1100px) 100vw, 1100px" fetchpriority="high">
+  <link rel="stylesheet" href="guardiao.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra">
+    <a class="marca" href="../">Hako</a>
+    <nav class="menu-site" aria-label="Navegação principal"><a href="../#projetos">Projetos</a> <a href="../cv/">Currículo</a> <a href="../#contato">Contato</a></nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="abertura" aria-labelledby="titulo">
+      <p class="selo"><span class="led" aria-hidden="true"></span> Mod para Minecraft Java 26.4.1 · Fabric</p>
+      <h1 id="titulo">Sua base vigiada, e só você no controle.</h1>
+      <p class="apoio">O Guardião põe câmeras, sentinela, mina, jaula e laser no jogo. Cada peça sabe quem é o dono: protege contra estranhos e deixa passar quem você confia.</p>
+    </section>
+
+    <figure class="destaque">
+      <img src="capturas/paredao.webp" srcset="capturas/paredao-640.webp 640w, capturas/paredao.webp 1280w" sizes="(max-width: 1100px) 100vw, 1100px" width="1280" height="720" alt="Parede de pedra com dezoito câmeras de segurança em duas fileiras, cada uma com faixa e LED de uma cor.">
+      <figcaption>As 18 câmeras no jogo. A cor muda só a faixa e o LED; o corpo é o mesmo.</figcaption>
+    </figure>
+
+    <section class="peca" aria-labelledby="cam-t">
+      <div class="texto">
+        <h2 id="cam-t">Câmera que parece câmera</h2>
+        <p>Placa de parede, braço curto, corpo inclinado para baixo, cobertura sobre a lente e um LED. Funciona na parede, no teto e no chão.</p>
+        <ul class="fatos">
+          <li>Você assiste pelo monitor, de longe, com visão noturna.</li>
+          <li>Cada passagem fica registrada com a hora, e o dono recebe o aviso.</li>
+          <li><code>/camera renomear</code> troca o nome; <code>/camera inclinar</code> ajusta o ângulo da visão de −60 a 60 graus.</li>
+        </ul>
+      </div>
+      <img loading="lazy" src="capturas/camera.webp" width="1280" height="720" alt="Três câmeras numa parede de pedra vistas de perto, uma de frente mostrando a lente funda e o LED azul.">
+    </section>
+
+    <section class="peca invertida" aria-labelledby="def-t">
+      <div class="texto">
+        <h2 id="def-t">Defesas com estado à vista</h2>
+        <p>O LED conta o estado sem abrir menu: <span class="cor vermelho">vermelho</span> é armado, <span class="cor ciano">ciano</span> é desarmado.</p>
+        <dl class="regras">
+          <dt>Sentinela</dt><dd>Ataca monstros a até 12 blocos. Nunca mira no dono.</dd>
+          <dt>Mina</dt><dd>Disco rente ao chão. Explode quando um estranho passa por cima. Item caído, XP e flecha não disparam.</dd>
+          <dt>Emissor de laser</dt><dd>Caixa de parede que lança o feixe e aciona o alarme.</dd>
+          <dt>Jaula</dt><dd>Prende quem pisa e monta grades em volta, maiores para mob grande. O dono escolhe quem ela prende: todos, jogadores, hostis, pacíficos ou ninguém.</dd>
+        </dl>
+      </div>
+      <img loading="lazy" src="capturas/leva1.webp" width="1280" height="720" alt="Sentinela com cano e sensor em primeiro plano, outra sentinela e uma mina baixa ao lado, e emissores de laser numa parede ao fundo.">
+    </section>
+
+    <section class="estado" aria-labelledby="est-t">
+      <h2 id="est-t">Onde ele está hoje</h2>
+      <p>Em desenvolvimento. Os 27 testes automáticos rodam num servidor de teste e passam. Explosão não derruba sentinela, laser nem cerca. Modelos e texturas foram desenhados do zero para este mod.</p>
+      <p>O código ainda está num repositório privado. Quer testar quando abrir? <a href="https://github.com/Lucasdoreac/Lucasdoreac/issues/new">Deixe seu nome numa issue</a>.</p>
+    </section>
+  </main>
+
+  <footer class="barra"><p class="dica">Guardião · capturas do cliente real do Minecraft, sem retoque.</p></footer>
+</body>
+</html>
