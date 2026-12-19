@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "verificar": "node scripts/links-privados.mjs && node scripts/a-confirmar.mjs && node scripts/links-quebrados.mjs"
+    "mapa": "node scripts/mapa.mjs",
+    "verificar": "node scripts/mapa.mjs --conferir && node scripts/links-privados.mjs && node scripts/a-confirmar.mjs && node scripts/links-quebrados.mjs"
   },
   "dependencies": {
     "next": "14.1.0",

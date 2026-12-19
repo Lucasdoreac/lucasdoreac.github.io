@@ -1,0 +1,642 @@
+{
+ "conferido": "2026-12-19",
+ "categorias": [
+  {
+   "id": "cao",
+   "nome": "CAO",
+   "assunto": "O personagem-guia e o que ele faz."
+  },
+  {
+   "id": "portao",
+   "nome": "Portão e sistemas",
+   "assunto": "Ferramentas que conferem o trabalho de agentes de IA e param antes do risco."
+  },
+  {
+   "id": "jogos",
+   "nome": "Jogos e mods",
+   "assunto": "Mods para Minecraft, enigmas e uma brincadeira."
+  },
+  {
+   "id": "estudos",
+   "nome": "Academia e estudos",
+   "assunto": "Material de aula, guias de computação e apresentações."
+  },
+  {
+   "id": "sociedade",
+   "nome": "Sociedade e cuidado",
+   "assunto": "Pesquisa e guias sobre racismo, gênero, linguagem e saúde mental."
+  },
+  {
+   "id": "ferramentas",
+   "nome": "Ferramentas",
+   "assunto": "Páginas que fazem uma conta, uma busca ou uma comparação."
+  },
+  {
+   "id": "portfolio",
+   "nome": "Portfólio e serviços",
+   "assunto": "Quem é o Hako, o que está fazendo e o que faz para outras pessoas."
+  }
+ ],
+ "paginas": [
+  {
+   "url": "https://lucasdoreac.github.io/cao/",
+   "titulo": "CAO",
+   "assunto": "O CAO se desmonta em peças enquanto a página rola.",
+   "categoria": "cao",
+   "situacao": "viva",
+   "menu": "Conhecer o CAO"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/atendimento/",
+   "titulo": "Atendimento por chat com o CAO",
+   "assunto": "O bot conversa, engaja e vende no tom de quem cria conteúdo. Em montagem.",
+   "categoria": "cao",
+   "situacao": "viva",
+   "menu": "Atendimento por chat"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/escudo-mcp/",
+   "titulo": "escudo-mcp",
+   "assunto": "Confere uma pasta antes de publicar: senhas esquecidas, configuração MCP perigosa e contato pessoal exposto.",
+   "categoria": "portao",
+   "situacao": "viva",
+   "menu": "escudo-mcp",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/trabalho/escudo-mcp/",
+     "nome": "Estudo e simulação"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/crivo-ia/",
+   "titulo": "crivo-ia",
+   "assunto": "Confere respostas de IA com regras fixas e acusa o que piorou desde a rodada anterior.",
+   "categoria": "portao",
+   "situacao": "viva",
+   "menu": "crivo-ia",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/trabalho/crivo-ia/",
+     "nome": "Estudo e simulação"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/trilha-controle/",
+   "titulo": "trilha-controle",
+   "assunto": "Executa um plano por etapas, espera o sim de uma pessoa no risco e registra tudo.",
+   "categoria": "portao",
+   "situacao": "viva",
+   "menu": "trilha-controle",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/trabalho/trilha-controle/",
+     "nome": "Estudo e simulação"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/harness/",
+   "titulo": "Harness de desenvolvimento",
+   "assunto": "Demonstração de um portão que barra código com defeito escrito por agente.",
+   "categoria": "portao",
+   "situacao": "viva",
+   "menu": "Harness",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/trabalho/harness/",
+     "nome": "Estudo de caso"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/sober/",
+   "titulo": "SOBER",
+   "assunto": "Um assistente que faz tarefas por mensagem e pergunta antes de enviar, pagar ou apagar.",
+   "categoria": "portao",
+   "situacao": "viva",
+   "menu": "SOBER",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/trabalho/sober/",
+     "nome": "Estudo de caso"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/sober/privacidade/",
+     "nome": "Privacidade"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/sober/termos/",
+     "nome": "Termos de uso"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/trabalho/blackboard/",
+   "titulo": "Blackboard MCP",
+   "assunto": "Conector que consulta os prazos da faculdade pelo assistente.",
+   "categoria": "portao",
+   "situacao": "viva"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/minecraft-addons-java-fabric/",
+   "titulo": "Marreta e Guardião para Minecraft",
+   "assunto": "Os dois mods do Hako, para Bedrock e para Java, com instalação.",
+   "categoria": "jogos",
+   "situacao": "viva",
+   "menu": "Marreta e Guardião",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/minecraft-addons-java-fabric/marreta-bedrock.html",
+     "nome": "Marreta Bedrock"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/minecraft-addons-java-fabric/marreta-java.html",
+     "nome": "Marreta Java"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/minecraft-addons-java-fabric/guardiao-bedrock.html",
+     "nome": "Guardião Bedrock"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/minecraft-addons-java-fabric/guardiao-java.html",
+     "nome": "Guardião Java"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/hako-team/",
+   "titulo": "HAKO Team",
+   "assunto": "Baixar os mods para Minecraft Java (Fabric) e mandar ideia ou problema.",
+   "categoria": "jogos",
+   "situacao": "viva",
+   "menu": "HAKO Team: baixar",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/hako-team/guardiao/",
+     "nome": "Guardião"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/gravity-falls-arg/",
+   "titulo": "Gravity Falls ARG",
+   "assunto": "Enciclopédia das cifras e dos enigmas de Gravity Falls.",
+   "categoria": "jogos",
+   "situacao": "viva",
+   "menu": "Gravity Falls ARG",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/gravity-falls-arg/cifras/",
+     "nome": "Cifras"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/gravity-falls-arg/episodios/",
+     "nome": "Episódios"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/gravity-falls-arg/zodiac/",
+     "nome": "Zodíaco"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/gravity-falls-arg/cipher-hunt/",
+     "nome": "Cipher Hunt"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/gravity-falls-arg/journal-3/",
+     "nome": "Journal 3"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/gravity-falls-arg/book-of-bill/",
+     "nome": "Book of Bill"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/gravity-falls-arg/ferramentas/",
+     "nome": "Ferramentas"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/gravity-falls-arg/en/",
+     "nome": "Em inglês"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/ASSASSINASSEMOS/",
+   "titulo": "ASSASSINASSEMOS",
+   "assunto": "Dossiê de brincadeira sobre a palavra com mais letras S do que precisava.",
+   "categoria": "jogos",
+   "situacao": "viva"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/academy/",
+   "titulo": "LUDOC Academy",
+   "assunto": "Edições de pesquisa sobre agentes de IA, trilhas de estudo e glossário.",
+   "categoria": "estudos",
+   "situacao": "viva",
+   "menu": "LUDOC Academy",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/trabalho/academy/",
+     "nome": "Como a pesquisa roda"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/guia-definitivo-redes/",
+   "titulo": "Guia de redes de computadores",
+   "assunto": "O caminho da informação, do clique à resposta, camada por camada.",
+   "categoria": "estudos",
+   "situacao": "viva",
+   "menu": "Guia de redes"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/programacao-orientada-objetos/",
+   "titulo": "Programação orientada a objetos",
+   "assunto": "Conceitos, os quatro pilares, exemplos e perguntas para treinar.",
+   "categoria": "estudos",
+   "situacao": "viva",
+   "menu": "Orientação a objetos",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/programacao-orientada-objetos/conceitos.html",
+     "nome": "Conceitos"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/programacao-orientada-objetos/pilares.html",
+     "nome": "Pilares"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/programacao-orientada-objetos/exemplos.html",
+     "nome": "Exemplos"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/programacao-orientada-objetos/quiz.html",
+     "nome": "Perguntas"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/programacao-orientada-objetos/recursos.html",
+     "nome": "Recursos"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/fundamentos-uml/",
+   "titulo": "Fundamentos da UML",
+   "assunto": "Os diagramas da UML, as relações entre classes e perguntas para treinar.",
+   "categoria": "estudos",
+   "situacao": "viva"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/uml/",
+   "titulo": "UML do QR Sala",
+   "assunto": "Trabalho da UDF: os diagramas de um sistema de perguntas por QR Code.",
+   "categoria": "estudos",
+   "situacao": "viva"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/InteligenciaArtificial_LinguagensFormais_Automatos/",
+   "titulo": "Linguagens formais e autômatos",
+   "assunto": "Cronograma, atividades e a hierarquia de Chomsky.",
+   "categoria": "estudos",
+   "situacao": "viva"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/udf-computacao-noturno/",
+   "titulo": "Computação na UDF, turno da noite",
+   "assunto": "Grade de horários e material por disciplina.",
+   "categoria": "estudos",
+   "situacao": "viva",
+   "menu": "Computação na UDF",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/udf-computacao-noturno/poo.html",
+     "nome": "POO"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/udf-computacao-noturno/estrutura.html",
+     "nome": "Estrutura de dados"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/udf-computacao-noturno/banco.html",
+     "nome": "Banco de dados"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/udf-computacao-noturno/calculo.html",
+     "nome": "Cálculo 1"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/udf-computacao-noturno/sistema.html",
+     "nome": "Cliente e servidor"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/udf-computacao-noturno/diario.html",
+     "nome": "Diário"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/udf-computacao-noturno-diario/",
+   "titulo": "Diário de bordo da UDF",
+   "assunto": "Anotações de aula. Por enquanto, só Cálculo 1.",
+   "categoria": "estudos",
+   "situacao": "viva",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/udf-computacao-noturno-diario/disciplinas/calculo/",
+     "nome": "Cálculo 1"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/estagio-publico/",
+   "titulo": "Quadro do estágio",
+   "assunto": "O andamento do sistema de reserva de salas da UDF, aberto para quem quiser ler.",
+   "categoria": "estudos",
+   "situacao": "viva",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/estagio-publico/modelo.html",
+     "nome": "Modelo do sistema"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/estagio-publico/evidencias.html",
+     "nome": "Evidências de testes"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/teste-vocacional-computacao/",
+   "titulo": "Teste vocacional de computação",
+   "assunto": "Perguntas para calouros acharem a área que combina com eles.",
+   "categoria": "estudos",
+   "situacao": "viva",
+   "menu": "Teste vocacional"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/guia-financeiro-etico-computacao/",
+   "titulo": "Guia financeiro e ético",
+   "assunto": "Salário, trabalho autônomo e ética para quem estuda computação.",
+   "categoria": "estudos",
+   "situacao": "viva",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/guia-financeiro-etico-computacao/carreiras/desenvolvimento-web-mobile.html",
+     "nome": "Web e celular"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/guia-financeiro-etico-computacao/carreiras/ciencia-dados-analytics.html",
+     "nome": "Dados"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/guia-financeiro-etico-computacao/carreiras/inteligencia-artificial.html",
+     "nome": "IA"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/guia-financeiro-etico-computacao/carreiras/ciberseguranca.html",
+     "nome": "Cibersegurança"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/guia-financeiro-etico-computacao/carreiras/devops-cloud.html",
+     "nome": "Nuvem"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/guia-financeiro-etico-computacao/etico/consideracoes-eticas.html",
+     "nome": "Ética"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/guia-financeiro-etico-computacao/recursos/recursos-aprendizado.html",
+     "nome": "Onde aprender"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/imagens-melhores-de-ia/",
+   "titulo": "Imagens melhores de IA",
+   "assunto": "Por que o robô azul dos bancos de fotos engana, e desenhos para pôr no lugar.",
+   "categoria": "estudos",
+   "situacao": "viva",
+   "menu": "Imagens melhores de IA",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/imagens-melhores-de-ia/glossario.html",
+     "nome": "Glossário"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/documentacao-4.0-campus-party-2025/",
+   "titulo": "Documentação 4.0",
+   "assunto": "Material da apresentação na Campus Party 2025, com Aulus Diniz.",
+   "categoria": "estudos",
+   "situacao": "viva",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/documentacao-4.0-campus-party-2025/doc40-slides-atualizados.html",
+     "nome": "Apresentação"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/cpbr-2025-ai-documentation-demo/",
+   "titulo": "Documentação em tempo real",
+   "assunto": "Apresentação de 2025. A demonstração ao vivo rodava no computador do palco.",
+   "categoria": "estudos",
+   "situacao": "viva",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/cpbr-2025-ai-documentation-demo/didactic-viewer.html",
+     "nome": "Explicação passo a passo"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/ai-quality-assurance-cpbr2025/",
+   "titulo": "IA na garantia da qualidade",
+   "assunto": "Apresentação de Aulus Diniz na Campus Party 2025. O sistema rodava no computador do palco.",
+   "categoria": "estudos",
+   "situacao": "viva"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/magia-negra-analysis/",
+   "titulo": "Racismo religioso e pânico satânico",
+   "assunto": "Como práticas de matriz africana foram demonizadas no Brasil, do Caso Evandro em diante.",
+   "categoria": "sociedade",
+   "situacao": "viva",
+   "menu": "Racismo religioso"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/reddit-language-analysis/",
+   "titulo": "Análise de linguagem no Reddit",
+   "assunto": "Como expressões de duplo sentido passam pela moderação, e como detectar.",
+   "categoria": "sociedade",
+   "situacao": "viva",
+   "menu": "Linguagem no Reddit",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/reddit-language-analysis/methodology.html",
+     "nome": "Metodologia"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/reddit-language-analysis/vetores.html",
+     "nome": "Vetores de ofuscação"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/reddit-language-analysis/technical_details.html",
+     "nome": "Detalhes técnicos"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/trabalho/linguagem/",
+     "nome": "Nota metodológica"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/Alfabetiza-o-Emocional-em-Lares-Tradicionais/",
+   "titulo": "Ninguém nasce sem palavras",
+   "assunto": "Como lares tradicionais ensinam meninos a não nomear o que sentem.",
+   "categoria": "sociedade",
+   "situacao": "viva",
+   "menu": "Ninguém nasce sem palavras"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/guia-cultivo-cannabis/",
+   "titulo": "Cannabis no Brasil: o racismo da proibição",
+   "assunto": "De onde vem a lei de 1932, onde ela está hoje e como cultivar dentro dela.",
+   "categoria": "sociedade",
+   "situacao": "viva",
+   "menu": "Cannabis no Brasil"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/neurodivergencia-diagnostico-tardio/",
+   "titulo": "O nome que chegou tarde",
+   "assunto": "Manual para quem recebeu o diagnóstico de neurodivergência já adulto.",
+   "categoria": "sociedade",
+   "situacao": "viva",
+   "menu": "O nome que chegou tarde"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/autoavaliacao-autossabotagem/",
+   "titulo": "Autoavaliação de autossabotagem",
+   "assunto": "Cinquenta perguntas em nove áreas. As respostas ficam no navegador.",
+   "categoria": "sociedade",
+   "situacao": "viva"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/Question-rio-de-Perspectiva/",
+   "titulo": "Como você navega a era da sobrecarga",
+   "assunto": "Um mapa em seis dimensões, sem nota e sem resposta errada.",
+   "categoria": "sociedade",
+   "situacao": "viva"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/alternativas-software-ptbr/",
+   "titulo": "Troca Justa",
+   "assunto": "Digite o programa que você usa e veja opções gratuitas ou de código aberto.",
+   "categoria": "ferramentas",
+   "situacao": "viva",
+   "menu": "Troca Justa"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/catalogo/",
+   "titulo": "Catálogo de servidores",
+   "assunto": "Custo mensal de servidores e nuvem, com fonte e data da consulta.",
+   "categoria": "ferramentas",
+   "situacao": "viva",
+   "menu": "Catálogo de servidores"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/guias/mercado-pago-mcp/",
+   "titulo": "Conectar o Mercado Pago a um assistente",
+   "assunto": "Passo a passo para ligar o MCP do Mercado Pago sem expor a chave.",
+   "categoria": "ferramentas",
+   "situacao": "viva",
+   "menu": "Mercado Pago MCP",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/guias/mercado-pago-mcp/seguranca.html",
+     "nome": "Segurança"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/marketplace-conectores/",
+   "titulo": "TACOS em foco",
+   "assunto": "Calcula quanto o anúncio pesa nas vendas no Mercado Livre e na Amazon.",
+   "categoria": "ferramentas",
+   "situacao": "viva",
+   "menu": "TACOS em foco",
+   "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/marketplace-conectores/integracao.html",
+     "nome": "O que falta para integrar"
+    }
+   ]
+  },
+  {
+   "url": "https://lucasdoreac.github.io/tonnetz/",
+   "titulo": "Tonnetz geométrico",
+   "assunto": "Os acordes musicais desenhados como formas geométricas.",
+   "categoria": "ferramentas",
+   "situacao": "viva",
+   "menu": "Tonnetz"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/",
+   "titulo": "Início",
+   "assunto": "Projetos, serviços, acervo e contato.",
+   "categoria": "portfolio",
+   "situacao": "viva",
+   "menu": "Início"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/cv/",
+   "titulo": "Currículo",
+   "assunto": "Formação, experiência e projetos, pronto para imprimir.",
+   "categoria": "portfolio",
+   "situacao": "viva",
+   "menu": "Currículo"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/agora/",
+   "titulo": "Agora",
+   "assunto": "O que está em construção neste mês.",
+   "categoria": "portfolio",
+   "situacao": "viva",
+   "menu": "Agora"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/editorial/",
+   "titulo": "Editorial",
+   "assunto": "Preparação de livro para publicar sem editora.",
+   "categoria": "portfolio",
+   "situacao": "viva",
+   "menu": "Editorial"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/mutley-motos-site/",
+   "titulo": "Mutley Motos",
+   "assunto": "Site de uma loja de peças para motos em Brasília.",
+   "categoria": "portfolio",
+   "situacao": "viva"
+  },
+  {
+   "titulo": "Portão",
+   "assunto": "As três ferramentas juntas: conferem um projeto pela linha de comando, por MCP ou na integração contínua.",
+   "categoria": "portao",
+   "situacao": "planejada"
+  },
+  {
+   "titulo": "Guardião no portfólio",
+   "assunto": "Página do mod de segurança para Minecraft Java, com imagens do jogo.",
+   "categoria": "jogos",
+   "situacao": "planejada"
+  },
+  {
+   "titulo": "CAO apresentador",
+   "assunto": "O CAO gravando vídeo: rosto, voz e legenda.",
+   "categoria": "cao",
+   "situacao": "planejada"
+  }
+ ]
+}
