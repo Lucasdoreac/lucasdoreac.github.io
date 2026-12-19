@@ -1,0 +1,75 @@
+/* Guardião: aço, vidro fumê e luz de status. Cores de arte/PALETA.md do mod. */
+:root {
+  --fundo: light-dark(#e9ecf0, #15191f);
+  --placa: light-dark(#ffffff, #262b34);
+  --tinta: light-dark(#15191f, #e6eaef);
+  --suave: light-dark(#363d48, #b8c0ca);
+  --linha: light-dark(#b8c0ca, #363d48);
+  --ciano: light-dark(#0f5560, #56dce2);
+  --vermelho: light-dark(#9e1d22, #ff9e80);
+  --ambar: #efb03a;
+  color-scheme: light dark;
+  accent-color: var(--ciano);
+}
+@supports not (color: light-dark(#000, #fff)) {
+  :root { --fundo: #e9ecf0; --placa: #fff; --tinta: #15191f; --suave: #363d48; --linha: #b8c0ca; --ciano: #0f5560; --vermelho: #9e1d22; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fundo: #15191f; --placa: #262b34; --tinta: #e6eaef; --suave: #b8c0ca; --linha: #363d48; --ciano: #56dce2; --vermelho: #ff9e80; }
+  }
+}
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 1.0625rem/1.6 "Atkinson Hyperlegible", system-ui, sans-serif; }
+a { color: var(--ciano); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--ciano); outline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+code { font: .92em ui-monospace, "SF Mono", Menlo, monospace; background: var(--placa); border: 1px solid var(--linha); padding: .05em .35em; }
+
+.pular { position: absolute; left: -999px; }
+.pular:focus { left: 1rem; top: 1rem; background: var(--placa); padding: .5rem 1rem; z-index: 2; }
+
+.barra { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto; padding: 1.25rem 1.25rem; }
+.marca { font-weight: 700; color: var(--tinta); text-decoration: none; font-size: 1.125rem; }
+.menu-site { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.menu-site a { color: var(--suave); text-decoration: none; padding: .5rem 0; }
+.menu-site a:hover { color: var(--tinta); text-decoration: underline; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+.abertura { padding: 3.5rem 0 2rem; max-width: 46rem; }
+.selo { display: inline-flex; align-items: center; gap: .6rem; margin: 0 0 1.25rem; color: var(--suave); font-size: .95rem; letter-spacing: .02em; }
+.led { width: .7rem; height: .7rem; background: var(--vermelho); border: 2px solid var(--linha); }
+h1 { font-size: clamp(2.25rem, 1.4rem + 4vw, 4.25rem); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 1.25rem; text-wrap: balance; }
+.apoio { font-size: 1.25rem; color: var(--suave); margin: 0; max-width: 40rem; }
+h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); line-height: 1.12; margin: 0 0 1rem; text-wrap: balance; }
+
+.destaque { margin: 0 0 5rem; }
+.destaque img { width: 100%; border: 1px solid var(--linha); image-rendering: pixelated; }
+figcaption { color: var(--suave); font-size: .95rem; margin-top: .75rem; padding-left: .9rem; border-left: 3px solid var(--ambar); }
+
+.peca { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin: 0 0 5rem; }
+.peca img { border: 1px solid var(--linha); image-rendering: pixelated; }
+.peca.invertida .texto { order: 2; }
+.peca p { margin: 0 0 1rem; }
+.fatos { margin: 0; padding-left: 1.1rem; color: var(--suave); }
+.fatos li { margin-bottom: .5rem; }
+.regras { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .6rem 1rem; }
+.regras dt { font-weight: 700; }
+.regras dd { margin: 0; color: var(--suave); }
+.cor { font-weight: 700; }
+.cor.vermelho { color: var(--vermelho); }
+.cor.ciano { color: var(--ciano); }
+
+.estado { background: var(--placa); border: 1px solid var(--linha); border-top: 4px solid var(--ciano); padding: clamp(1.25rem, 3vw, 2.25rem); max-width: 52rem; }
+.estado p { margin: 0 0 .75rem; }
+.estado p:last-child { margin: 0; }
+.dica { color: var(--suave); font-size: .95rem; margin: 0; }
+
+@media (max-width: 760px) {
+  .abertura { padding-top: 2rem; }
+  .peca { grid-template-columns: 1fr; }
+  .peca.invertida .texto { order: 0; }
+  .regras { grid-template-columns: 1fr; gap: .15rem; }
+  .regras dd { margin-bottom: .75rem; }
+}
