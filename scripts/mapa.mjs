@@ -36,12 +36,34 @@ const ligar = (url, raiz) => (local(url) ? (raiz + url.slice(BASE.length)) || ".
 const atual = (url, pagina) => (url === pagina ? ' aria-current="page"' : "");
 
 const DIRETOS = [
-  ["Projetos", "#projetos"],
-  ["Serviços", "#servicos"],
-  ["CAO", "cao/"],
+  ["Trabalho", "#trabalho"],
+  ["Produtos", "#produtos"],
+  ["Laboratório", "#laboratorio"],
   ["Currículo", "cv/"],
   ["Contato", "#contato"],
 ];
+
+function portfolio(molde) {
+  const grupos = ["trabalho", "produtos", "laboratorio"];
+  const titulo = { trabalho: "Trabalho e serviços", produtos: "Produtos autorais", laboratorio: "Laboratório e estudos" };
+  const etiqueta = { trabalho: "Trabalho", produtos: "Produtos", laboratorio: "Laboratório" };
+  const descricao = {
+    trabalho: "Sites feitos para marcas e um serviço independente, com a página pública de cada trabalho.",
+    produtos: "Produtos e iniciativas que mantenho, com o estado atual visível em cada página.",
+    laboratorio: "Experimentos, materiais de estudo e ferramentas autorais; esta seção não representa experiência profissional contratada."
+  };
+  const escAttr = (t) => esc(t).replace(/'/g, "&#39;");
+  const render = (grupo) => dados.paginas.filter((p) => p.portfolio?.grupo === grupo).sort((a, b) => (a.portfolio.ordem ?? 999) - (b.portfolio.ordem ?? 999)).map((p) => {
+    const href = ligar(p.url, "");
+    const imgAttrs = `alt="" width="${p.portfolio.largura ?? 1280}" height="${p.portfolio.altura ?? 800}" loading="lazy" decoding="async"`;
+    const imagem = p.portfolio.imagem ? `<div class="vitrine-imagem"><picture>${p.portfolio.imagemMobile ? `<source media="(max-width: 46rem)" srcset="${escAttr(p.portfolio.imagemMobile)}">` : ""}<img src="${escAttr(p.portfolio.imagem)}" ${imgAttrs}></picture></div>` : "";
+    const legenda = p.portfolio.estado ? `<span class="vitrine-estado">${esc(p.portfolio.estado)}</span>` : "";
+    const detalhe = p.portfolio.detalheUrl ? `<a class="vitrine-abrir" href="${ligar(p.portfolio.detalheUrl, "")}">${esc(p.portfolio.detalheTexto)}</a>` : "";
+    return `<article class="vitrine-item">${imagem}<div class="vitrine-texto">${legenda}<h3>${esc(p.titulo)}</h3><p>${esc(p.portfolio.resumo)}</p><a class="vitrine-abrir" href="${href}" aria-label="Abrir ${escAttr(p.titulo)}">Abrir página →</a>${detalhe}</div></article>`;
+  }).join("\n");
+  const html = grupos.map((grupo) => `<section class="secao vitrine-secao" id="${grupo}" aria-labelledby="vitrine-${grupo}"><div class="casca"><p class="etiqueta">${etiqueta[grupo]}</p><h2 id="vitrine-${grupo}">${titulo[grupo]}</h2><p class="subtitulo">${descricao[grupo]}</p><div class="vitrine-grade">${render(grupo)}</div></div></section>`).join("\n");
+  return molde.replace(/<!-- portfolio:inicio -->[\s\S]*?<!-- portfolio:fim -->/, `<!-- portfolio:inicio -->\n${html}\n<!-- portfolio:fim -->`);
+}
 
 function menu(pagina, raiz, listaPropria) {
   const direto = DIRETOS.map(([nome, destino]) => {
@@ -106,6 +128,7 @@ const pular = new Set([".git", "node_modules", "app", "components", "capturas", 
       let html = readFileSync(p, "utf8");
       const marca = /<nav aria-label="Navegação principal">[\s\S]*?<\/nav>/;
       if (p === "mapa/index.html") html = paginaMapa(html);
+      if (p === "index.html") html = portfolio(html);
       if (marca.test(html)) {
         const raiz = p === "404.html" ? "/" : "../".repeat(p.split("/").length - 1);
         const propria = p === "atendimento/index.html" ? html.match(/<ul class="menu">([\s\S]*?)<\/ul>/)[1] : undefined;
