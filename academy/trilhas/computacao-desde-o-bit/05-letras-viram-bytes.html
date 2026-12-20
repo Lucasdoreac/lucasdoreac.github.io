@@ -67,10 +67,12 @@
 </tbody>
 </table></div>
 <p>As letras sem acento do inglês usam 1 byte. As letras acentuadas do português usam 2. Muitos emojis usam 4 ou mais, porque alguns são montados com vários pontos de código.</p>
+<h2 id="por-que-o-inglês-ocupa-menos">Por que o inglês ocupa menos?</h2>
+<p>Não é porque a língua seja mais simples. A tabela que deu origem a essas regras foi criada nos Estados Unidos, nos anos 1960, com as letras do inglês. O UTF-8 manteve essas letras em 1 byte para continuar abrindo os arquivos antigos. Português, árabe, hindi e chinês entraram depois e usam 2 ou 3 bytes na maioria das suas letras próprias. Uma escolha técnica também guarda a história de quem a fez.</p>
 <h2 id="de-onde-vem-o-ã">De onde vem o <code>Ã£</code></h2>
 <p>Os dois bytes do <code>ã</code> são uma coisa só em UTF-8. Um programa que usa uma regra antiga, de um byte por letra, lê dois símbolos separados: <code>Ã</code> e <code>£</code>. Os bytes estão intactos. Basta abrir com a regra certa.</p>
 <h2 id="onde-você-encontra-isso">Onde você encontra isso</h2>
-<p>Modelos de linguagem, como os que respondem em um bate-papo, não leem letras como nós. O texto é cortado em pedaços chamados <em>tokens</em>, e cada pedaço vira um número. Os cortes dependem do modelo. Por isso textos do mesmo tamanho podem custar quantidades diferentes de <em>tokens</em>.</p>
+<p>Modelos de linguagem, como os que respondem em um bate-papo, não leem letras como nós. O texto é cortado em pedaços chamados <em>tokens</em>, e cada pedaço vira um número. Os cortes dependem do modelo. Um estudo de 2023 mediu o efeito: a mesma mensagem, traduzida para outras línguas, pode precisar de muito mais <em>tokens</em>; no pior caso medido, a diferença chegou a 15 vezes. Como alguns serviços cobram por <em>token</em>, a língua muda o preço.</p>
 <h2 id="experimente">Experimente</h2>
 <ol type="1">
 <li>Quantos bytes a palavra <code>pão</code> ocupa em UTF-8?</li>
@@ -91,6 +93,8 @@ Ver resposta
 <p><a href="06-um-apelido-para-quatro.html">Lição 06 · Um apelido para quatro bits</a></p>
 <h2 id="fontes">Fontes</h2>
 <ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc3629">RFC 3629, definição do UTF-8</a>. Acesso em 20/12/2026.</li>
+<li><a href="https://arxiv.org/abs/2305.15425">Petrov e outros, estudo sobre <em>tokens</em> e desigualdade entre línguas</a>. Acesso em 20/12/2026.</li>
 <li><a href="https://unicode.org/faq/utf_bom.html">Unicode, perguntas sobre UTF-8, UTF-16 e UTF-32</a>. Acesso em 07/12/2026.</li>
 </ul>
 

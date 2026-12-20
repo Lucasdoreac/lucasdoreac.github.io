@@ -26,15 +26,15 @@
    {
     "edicao": "2026-12-20",
     "noticia": "cisa-22-falhas",
-    "titulo": "Agência dos Estados Unidos lista mais 22 falhas já usadas em ataques",
-    "porque": "Explica o que é memória. Parte das falhas listadas permite ler ou escrever fora do espaço de memória previsto."
+    "titulo": "Agência dos Estados Unidos põe mais 22 falhas na lista das usadas em ataques",
+    "porque": "Explica o que é memória. Pelo catálogo, 5 das 22 falhas envolvem leitura ou escrita indevida nela."
    }
   ],
   "computacao-desde-o-bit/12-receita-e-panelas-no-fogo": [
    {
     "edicao": "2026-12-20",
     "noticia": "azure-armazenamento",
-    "titulo": "Verificação de segurança acionou defeito e derrubou armazenamento da Microsoft",
+    "titulo": "Armazenamento da nuvem da Microsoft falha, e empresa aponta defeito próprio",
     "porque": "Explica o que é um programa em execução, como o que parou em cada servidor."
    }
   ]

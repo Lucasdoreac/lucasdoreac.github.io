@@ -2,13 +2,14 @@
 """Academia LUDOC: monta lições e edições diárias, confere as ligações e publica.
 
   academia.py contexto             o que quem escreve a edição precisa saber (lições, palavras, notícias anteriores)
-  academia.py conferir AAAA-MM-DD  confere a edição; tira a notícia que não passa e diz o motivo
+  academia.py conferir AAAA-MM-DD  confere a edição e diz o motivo de cada recusa, sem mudar o arquivo
   academia.py montar               refaz as páginas a partir dos dados
   academia.py publicar AAAA-MM-DD  atualiza, confere, monta, grava e envia para a gh-pages
 
 Dados: edicoes/dados/AAAA-MM-DD.json (edição) e trilhas/<trilha>/*.md (lições). Formato em ferramentas/EDICAO.md.
 """
 import datetime as dt
+import functools
 import html
 import json
 import os
@@ -37,6 +38,8 @@ ASSUNTOS = {
     "seguranca": "Segurança",
     "engenharia-software": "Engenharia de software",
 }
+VIESES = {"linguistico": "Linguístico", "politico": "Político ou ideológico", "cultural": "Cultural ou moral"}
+SITUACAO = {"confirmado": "Confirmado em fonte independente", "registro-oficial": "Registro oficial de quem decidiu", "repetido": "Outra fonte repete, sem prova própria", "so-a-fonte": "Só a parte interessada afirma"}
 MESES = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
 DIAS = "segunda-feira terça-feira quarta-feira quinta-feira sexta-feira sábado domingo".split()
 e = lambda t: html.escape(str(t), quote=True)
@@ -132,6 +135,7 @@ def normal(t):
     return re.sub(r"[^\w]+", " ", t).strip()
 
 
+@functools.cache
 def baixar(url):
     ped = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; leitor-de-fontes)", "Accept-Language": "en,pt;q=0.8"})
     try:
@@ -145,7 +149,7 @@ def baixar(url):
 
 def problema(n, dia, lic, pal, ant, urls_antigas, baixa=baixar):
     """Primeiro motivo para a notícia não ser publicada, ou None."""
-    for campo in ("id", "titulo", "assunto", "data", "aconteceu", "importa", "fontes", "trecho"):
+    for campo in ("id", "titulo", "assunto", "data", "aconteceu", "importa", "fontes", "trecho", "fatos", "vieses"):
         if not n.get(campo):
             return f"falta o campo {campo}"
     n.setdefault("entender", [])
@@ -180,6 +184,23 @@ def problema(n, dia, lic, pal, ant, urls_antigas, baixa=baixar):
             return "fonte sem link https, título ou data"
         if f["url"].rstrip("/") in urls_antigas:
             return f"fonte já usada em outra edição: {f['url']}"
+    for k in VIESES:
+        if len(str(n.get("vieses", {}).get(k, "")).split()) < 6:
+            return f"falta a análise de viés {k}"
+    if not 1 <= len(n.get("fatos", [])) <= 4:
+        return "são necessários de 1 a 4 fatos conferidos"
+    sites = [f["url"].split("/")[2].removeprefix("www.") for f in n["fontes"]]
+    for x in n["fatos"]:
+        if not x.get("afirmacao") or x.get("situacao") not in SITUACAO or not str(x.get("url", "")).startswith("https://"):
+            return f"fato incompleto: {x.get('afirmacao')}"
+        if x["situacao"] in ("confirmado", "repetido") and x["url"].split("/")[2].removeprefix("www.") == sites[0]:
+            return f"fato marcado como confirmado com a própria fonte principal: {x['afirmacao']}"
+        t = normal(x.get("trecho", ""))
+        if not 4 <= len(t.split()) <= 45:
+            return f"o trecho do fato deve ter de 4 a 45 palavras: {x['afirmacao']}"
+        pag, erro = baixa(x["url"])
+        if pag is None or t not in pag:
+            return f"trecho do fato não encontrado em {x['url']} ({erro or 'abriu, mas o trecho não está lá'}): {x['afirmacao']}"
     alvo = normal(n["trecho"])
     if not 4 <= len(alvo.split()) <= 45:
         return "o trecho deve ter de 4 a 45 palavras"
@@ -195,7 +216,7 @@ def problema(n, dia, lic, pal, ant, urls_antigas, baixa=baixar):
     return "trecho não encontrado na fonte: " + "; ".join(erros)
 
 
-def conferir(dia, baixa=baixar):
+def conferir(dia, baixa=baixar, retirar=False):
     arq = DADOS / f"{dia}.json"
     ed = json.loads(arq.read_text(encoding="utf-8"))
     novas, velhas = edicoes()
@@ -228,7 +249,7 @@ def conferir(dia, baixa=baixar):
     perdidas = citadas - {n["id"] for n, _ in boas}
     if perdidas:
         raise SystemExit(f"RECUSADA: o editorial fala de notícia que saiu: {', '.join(sorted(perdidas))}. Reescreva o editorial ou corrija a notícia.")
-    if fora:
+    if fora and retirar:
         ed["noticias"] = [n for n, _ in boas]
         arq.write_text(json.dumps(ed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return ed
@@ -316,6 +337,8 @@ def noticia_html(d, n, num, lic, tit, retomada):
     lingua = n.get("trecho_lingua", "en")
     pt = f"<p>{e(n['trecho_pt'])}</p>" if n.get("trecho_pt") and lingua != "pt-BR" else ""
     fontes = "".join(f'<li><a href="{e(f["url"])}" rel="noopener">{e(f["titulo"])}</a>, {curta(f["data"])}</li>' for f in n["fontes"])
+    fatos = "".join(f'<li data-situacao="{x["situacao"]}">{e(x["afirmacao"])} <a href="{e(x["url"])}" rel="noopener">{SITUACAO[x["situacao"]]}</a></li>' for x in n["fatos"])
+    vies = "".join(f"<div><dt>{nome}</dt><dd>{e(n['vieses'][k])}</dd></div>" for k, nome in VIESES.items())
     return f"""      <article class="noticia" id="{n['id']}" aria-labelledby="t-{n['id']}">
         <div class="noticia-texto">
           <p class="noticia-assunto"><a href="assuntos.html#{n['assunto']}">{e(ASSUNTOS[n['assunto']])}</a> <time datetime="{n['data']}">{curta(n['data'])}</time></p>
@@ -324,6 +347,10 @@ def noticia_html(d, n, num, lic, tit, retomada):
           <h3>Por que importa</h3>
           <p>{e(n['importa'])}</p>
           <figure class="trecho"><blockquote cite="{e(n['fontes'][0]['url'])}" lang="{e(lingua)}"><p>{e(n['trecho'])}</p></blockquote>{f'<figcaption>{pt}</figcaption>' if pt else ''}</figure>
+          <h3>Fatos conferidos</h3>
+          <ul class="fatos">{fatos}</ul>
+          <h3>Vieses para notar</h3>
+          <dl class="vieses">{vies}</dl>
           <h3>Fontes</h3>
           <ul class="fontes">{fontes}</ul>
         </div>
@@ -416,7 +443,7 @@ def montar():
         faltam = "".join(f"<li><strong>{e(x['tema'])}</strong> {e(x['porque'])}</li>" for x in v.get("licoes_que_faltam", []))
         gravar(ED / f"{d}.html", pagina(v["editorial"]["titulo"], v["editorial"]["texto"][0][:180], f"edicoes/{d}.html", f"""    <header class="capa editorial">
       <div><p class="dia"><time datetime="{d}">{por_extenso(d)}</time></p><h1>{e(v['editorial']['titulo'])}</h1>{texto}
-      <p class="assina">Editorial e notícias escritos por IA a partir das fontes citadas. Um programa conferiu se cada trecho citado está na página de origem.</p></div>
+      <p class="assina">Editorial e notícias escritos por IA a partir das fontes citadas. Um programa conferiu se cada trecho citado está na página de origem. A análise de vieses é uma leitura, não uma medição: discorde quando tiver motivo.</p></div>
       <nav aria-label="Nesta edição"><h2>Nesta edição</h2><ol>{sumario}</ol></nav>
     </header>
 {ns}
@@ -535,7 +562,7 @@ def publicar(dia):
     # Só a edição do dia entra: qualquer outra mudança feita nesta cópia é descartada.
     git("checkout", "-q", "--force", "--detach", "origin/gh-pages")
     arq.write_text(texto, encoding="utf-8")
-    conferir(dia)
+    conferir(dia, retirar=True)
     montar()
     verificar_links()
     git("add", "academy", "dados", "mapa", "sitemap.xml")

@@ -2,9 +2,9 @@
 
 ![A mesma pilha de papéis é medida por duas réguas com marcas um pouco diferentes.](img/07.webp)
 
-Você compra um disco de 512 GB. O computador mostra cerca de 477. Faltou alguma coisa?
+Você compra um disco de 512 GB. Em alguns computadores, ele aparece com cerca de 477. Faltou alguma coisa?
 
-Provavelmente não. O fabricante e o computador usaram réguas diferentes.
+Provavelmente não. O fabricante e o sistema usaram réguas diferentes.
 
 ## Uma régua conta de mil em mil
 
@@ -28,7 +28,7 @@ O **i** no meio da sigla avisa que é a segunda régua.
 
 512 GB são 512.000.000.000 bytes. Um GiB tem 1.073.741.824 bytes. Dividindo, dá cerca de 476,8 GiB. A quantidade de bytes é a mesma.
 
-A confusão aumenta porque alguns sistemas fazem a conta em GiB e escrevem "GB" na tela.
+A confusão aumenta porque alguns sistemas fazem a conta em GiB e escrevem "GB" na tela. Segundo a Apple, os iPhones faziam assim até o iOS 10; depois passaram a usar a régua do fabricante.
 
 ## Onde você encontra isso
 
@@ -57,4 +57,5 @@ kB, MB e GB contam de mil em mil. KiB, MiB e GiB contam de 1.024 em 1.024. Confi
 
 ## Fontes
 
+- [Apple, como a capacidade de armazenamento é medida](https://support.apple.com/en-us/102119). Acesso em 20/12/2026.
 - [NIST, prefixos para múltiplos binários](https://physics.nist.gov/cuu/Units/binary.html). Acesso em 07/12/2026.

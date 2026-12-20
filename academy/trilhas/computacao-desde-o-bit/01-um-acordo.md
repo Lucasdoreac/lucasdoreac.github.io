@@ -14,7 +14,7 @@ Sim ou não, aceso ou apagado, vazio ou cheio: qualquer par serve.
 
 ## E dentro do computador?
 
-O computador precisa de algo físico que fique em um de dois estados e que ele consiga distinguir. Em um circuito, pode ser uma tensão elétrica mais alta ou mais baixa. Em um disco magnético, a direção de um ímã minúsculo. Quem projeta a peça decide qual estado será lido como `1`.
+O computador precisa de algo físico que fique em um de dois estados e que ele consiga distinguir. Em um circuito, pode ser uma tensão elétrica mais alta ou mais baixa. Em um disco magnético, trechos minúsculos magnetizados em um sentido ou no outro. Quem projeta a peça decide qual estado será lido como `1`.
 
 > **Onde a comparação para:** as caixas ajudam a entender o acordo. Elas não mostram como uma peça eletrônica mede tensão nem como evita erros de leitura.
 

@@ -80,3 +80,12 @@
   .arquivo > li { grid-template-columns: minmax(0, 1fr); }
   .noticia { padding-block: 2.25rem; }
 }
+
+.fatos { margin: 0; padding-left: 1.2rem; }
+.fatos li { padding-block: .3rem; }
+.fatos a { color: var(--verde-ok); }
+.fatos :is([data-situacao="so-a-fonte"], [data-situacao="repetido"]) a { color: var(--ambar); }
+.vieses { margin: 0; }
+.vieses div { padding-block: .35rem; }
+.vieses dt { font-weight: 700; }
+.vieses dd { margin: 0; max-width: var(--medida); }
