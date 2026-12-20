@@ -1,34 +1,3 @@
----
-titulo: "Bits representam números e texto"
-numero: "02"
-slug: "02-bits-numeros-e-texto"
-objetivo: "Converter números pequenos entre decimal, binário e hexadecimal e explicar como bytes representam texto sob uma codificação."
-pre_requisitos:
-  - "Lição 01 · Do estado ao bit"
-rf:
-  - "Ler pesos posicionais em binário e converter um número pequeno para decimal."
-  - "Agrupar quatro bits para obter um dígito hexadecimal."
-  - "Distinguir byte, caractere, ponto de código e sequência de bytes."
-  - "Usar prefixos decimais e binários sem confundi-los."
-rnf:
-  - "Toda conversão mostra os pesos e as somas intermediárias."
-  - "Os exemplos distinguem texto de sua codificação."
-demonstracao: "Conversão anotada de 1101 para 13 e de 1101 0010 para D2, seguida de A e ã em UTF-8."
-exercicio: "Converta 10110 para decimal, agrupe 1101 0010 em hexadecimal e diga quantos bytes UTF-8 os exemplos A e ã usam."
-resposta_exercicio: "10110 vale 16+4+2=22. 1101 0010 é D2. A usa um byte (41); ã usa dois bytes (C3 A3)."
-verificacao: "Explique por que um byte não significa, por si só, uma letra."
-o_que_testar: "A resposta distingue dados, convenção de codificação, bytes e unidade decimal/binária."
-fontes:
-  - url: "https://physics.nist.gov/cuu/Units/binary.html"
-    titulo: "NIST · Prefixos para múltiplos binários"
-    data_acesso: "2026-12-07"
-    lida: "sim"
-  - url: "https://unicode.org/faq/utf_bom.html"
-    titulo: "Unicode · UTF-8, UTF-16, UTF-32 e BOM"
-    data_acesso: "2026-12-07"
-    lida: "sim"
----
-
 # Lição 02 · Bits representam números e texto
 
 **Objetivo:** descobrir como uma sequência de bits pode representar números e texto quando adotamos uma regra de codificação.

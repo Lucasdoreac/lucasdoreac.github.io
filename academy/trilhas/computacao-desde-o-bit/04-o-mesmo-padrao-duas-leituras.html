@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>O mesmo padrão, duas leituras | LUDOC Academy</title>
+  <meta name="description" content="Entender o que é um byte e por que ele não diz sozinho o que guarda.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/04-o-mesmo-padrao-duas-leituras.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="O mesmo padrão, duas leituras">
+  <meta property="og:description" content="Entender o que é um byte e por que ele não diz sozinho o que guarda.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Edições da LUDOC Academy" href="https://lucasdoreac.github.io/academy/edicoes/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../academy.css">
+  <link rel="stylesheet" href="../../edicoes/edicoes.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../../">LUDOC Academy</a>
+    <nav aria-label="Navegação principal da Academia">
+      <a href="../../edicoes/">Edições</a>
+      <a href="../../edicoes/assuntos.html">Assuntos</a>
+      <a href="../../trilhas/computacao-desde-o-bit/" aria-current="page">Aulas</a>
+      <a href="../../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="licao-layout">
+      <article class="licao-corpo aula">
+        <p class="aula-lugar"><a href="./">Computação desde o bit</a>, lição 4 de 15</p>
+        <h1>O mesmo padrão, duas leituras</h1>
+        <p class="aula-objetivo">Entender o que é um byte e por que ele não diz sozinho o que guarda.</p>
+<img class="cena" src="img/04.webp" srcset="img/04-720.webp 720w, img/04.webp 1440w" sizes="(max-width: 56rem) 92vw, 46rem" width="1440" height="960" alt="Uma fila de oito lâmpadas, com a segunda e a oitava acesas, leva a uma calculadora que mostra 65 e a uma página que mostra a letra A." fetchpriority="high">
+<p>Alguém lhe entrega esta fila de oito bits: <code>01000001</code>. É um número? Uma letra? Um pedaço de foto?</p>
+<p>Só pela fila, não dá para saber.</p>
+<h2 id="leia-de-dois-jeitos">Leia de dois jeitos</h2>
+<p><strong>Como número.</strong> Com oito posições, os pesos são 128, 64, 32, 16, 8, 4, 2 e 1. Há <code>1</code> no 64 e no 1. A soma é 65.</p>
+<p><strong>Como letra.</strong> Existe uma tabela, usada no mundo todo, que liga números a letras. Nela, o 65 é o <code>A</code> maiúsculo.</p>
+<p>A fila não mudou. Mudou a pergunta que o programa fez a ela.</p>
+<h2 id="o-grupo-de-oito-tem-nome">O grupo de oito tem nome</h2>
+<p>Oito bits juntos formam um <strong>byte</strong> (lê-se "baite"). Com oito posições existem 256 padrões, de <code>00000000</code> a <code>11111111</code>.</p>
+<p>O byte é a medida mais comum de arquivos e memória. Bit e byte têm nomes parecidos, mas um byte são oito bits.</p>
+<h2 id="como-o-programa-sabe-qual-leitura-usar">Como o programa sabe qual leitura usar?</h2>
+<p>Alguém avisa. O aviso pode estar no final do nome do arquivo, como <code>.txt</code> ou <code>.jpg</code>, em um trecho no começo do arquivo ou no próprio programa, que foi feito para abrir só um tipo. Se o aviso estiver errado, o programa lê letras onde havia foto e mostra símbolos sem sentido.</p>
+<h2 id="onde-você-encontra-isso">Onde você encontra isso</h2>
+<p>A internet costuma ser vendida em mega<strong>bits</strong> por segundo, e os arquivos são medidos em mega<strong>bytes</strong>. Uma conexão de 100 megabits por segundo traz, no máximo, 12,5 megabytes por segundo, porque 100 ÷ 8 = 12,5.</p>
+<p>Em segurança, há ataques que fazem um programa tratar um texto recebido como se fosse uma ordem. A raiz é parecida: dados lidos com a regra errada.</p>
+<h2 id="experimente">Experimente</h2>
+<ol type="1">
+<li><code>01000010</code> é o próximo padrão depois do <code>A</code>. Que número ele vale? Que letra você espera?</li>
+<li>Quantos bits há em 4 bytes?</li>
+</ol>
+<details>
+<summary>
+Ver resposta
+</summary>
+<ol type="1">
+<li>64 + 2 = 66, a letra <code>B</code>.</li>
+<li>32, porque 4 × 8 = 32.</li>
+</ol>
+</details>
+<h2 id="guarde-isto">Guarde isto</h2>
+<p>Um byte são oito bits. O mesmo byte pode ser número, letra ou parte de uma imagem, conforme a regra de leitura.</p>
+<h2 id="próxima-lição">Próxima lição</h2>
+<p><a href="05-letras-viram-bytes.html">Lição 05 · Letras viram bytes</a></p>
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://unicode.org/faq/utf_bom.html">Unicode, perguntas sobre UTF-8, UTF-16 e UTF-32</a>. Acesso em 07/12/2026.</li>
+</ul>
+
+      </article>
+      <aside class="licao-sidebar" aria-label="Lições da trilha"><details class="indice-aulas" open><summary>Lições da trilha</summary><ol><li><a href="01-um-acordo.html">Um acordo</a></li><li><a href="02-cada-posicao-dobra.html">Cada posição dobra</a></li><li><a href="03-cartoes-que-somam.html">Cartões que somam</a></li><li><a href="04-o-mesmo-padrao-duas-leituras.html" aria-current="page">O mesmo padrão, duas leituras</a></li><li><a href="05-letras-viram-bytes.html">Letras viram bytes</a></li><li><a href="06-um-apelido-para-quatro.html">Um apelido para quatro bits</a></li><li><a href="07-duas-reguas.html">Duas réguas para medir arquivos</a></li><li><a href="08-regras-de-passagem.html">Regras de passagem</a></li><li><a href="09-um-mais-um-passa-adiante.html">Um mais um passa adiante</a></li><li><a href="10-uma-instrucao-por-vez.html">Uma instrução por vez</a></li><li><a href="11-mao-bancada-e-estante.html">Mão, bancada e estante</a></li><li><a href="12-receita-e-panelas-no-fogo.html">Receita e panelas no fogo</a></li><li><a href="13-o-balcao.html">O balcão</a></li><li><a href="14-dois-jeitos-de-pedir.html">Dois jeitos de pedir</a></li><li><a href="15-a-viagem-da-mensagem.html">Projeto: a viagem da mensagem</a></li></ol></details></aside>
+    </div>
+    <script>if (matchMedia("(max-width: 56rem)").matches) document.querySelector(".indice-aulas").open = false;</script>
+  </main>
+  <footer class="rodape-academy"><p>LUDOC Academy · <a href="../../edicoes/">Edições</a> · <a href="../../edicoes/assuntos.html">Assuntos</a> · <a href="../../trilhas/computacao-desde-o-bit/">Aulas</a></p></footer>
+</body>
+</html>

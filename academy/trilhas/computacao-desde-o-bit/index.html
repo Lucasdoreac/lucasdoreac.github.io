@@ -4,57 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Computação desde o bit — LUDOC Academy</title>
-  <meta name="description" content="Uma trilha para começar do zero: estados, bits, representação, lógica, CPU, memória e sistema operacional.">
+  <title>Computação desde o bit | LUDOC Academy</title>
+  <meta name="description" content="Quinze lições curtas e ilustradas: do primeiro sinal 0 ou 1 até uma mensagem guardada em um arquivo.">
   <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Computação desde o bit">
+  <meta property="og:description" content="Quinze lições curtas e ilustradas: do primeiro sinal 0 ou 1 até uma mensagem guardada em um arquivo.">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Edições da LUDOC Academy" href="https://lucasdoreac.github.io/academy/edicoes/feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
   <link rel="stylesheet" href="../../academy.css">
+  <link rel="stylesheet" href="../../edicoes/edicoes.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="barra-academy">
     <a class="marca-academy" href="../../">LUDOC Academy</a>
-    <nav aria-label="Navegação da trilha"><a href="./" aria-current="page">Computação desde o bit</a><a href="../../">Início</a><a href="../agentes-e-verificacao/">Agentes e verificação</a><a href="../../../">Site</a></nav>
+    <nav aria-label="Navegação principal da Academia">
+      <a href="../../edicoes/">Edições</a>
+      <a href="../../edicoes/assuntos.html">Assuntos</a>
+      <a href="../../trilhas/computacao-desde-o-bit/" aria-current="page">Aulas</a>
+      <a href="../../../">Site</a>
+    </nav>
   </header>
   <main id="conteudo">
-    <section class="abertura-academy" aria-labelledby="titulo-trilha">
-      <div class="abertura-layout">
-        <div class="abertura-texto">
-          <span class="abertura-rotulo">Trilha · começa do zero</span>
-          <h1 id="titulo-trilha">Computação desde o bit</h1>
-          <p class="abertura-desc">Como uma distinção vira representação, como as representações viram operações e como as camadas de software organizam o computador que você usa.</p>
-          <p class="abertura-desc">Não precisa saber programar nem eletrônica. Cada lição começa com uma pergunta concreta, mostra cada etapa e termina com prática e critério de domínio.</p>
-          <p class="abertura-desc"><strong>Formato atual:</strong> páginas estáticas com respostas recolhidas. Esta trilha não cria conta nem salva progresso entre dispositivos.</p>
-        </div>
-        <aside class="nota-margem" aria-label="Como estudar">
-          <p><strong>Como estudar:</strong> tente prever, acompanhe o exemplo resolvido, faça a prática sem olhar o gabarito e explique o conceito com outro exemplo.</p>
-        </aside>
-      </div>
-    </section>
-    <section class="trilhas-secao" aria-labelledby="titulo-percurso">
-      <h2 id="titulo-percurso">Percurso</h2>
-      <div class="trilhas-grid">
-        <article class="trilha-card"><span class="trilha-estado" data-estado="pronta">01 · fundamento</span><h3 class="trilha-titulo"><a href="01-do-estado-ao-bit.html">Do estado ao bit</a></h3><p class="trilha-desc">Duas possibilidades, símbolos e combinações. Atividade com cartões 1, 2, 4 e 8.</p><p class="trilha-meta">Pré-requisito: nenhum</p></article>
-        <article class="trilha-card"><span class="trilha-estado" data-estado="pronta">02 · representação</span><h3 class="trilha-titulo"><a href="02-bits-numeros-e-texto.html">Bits representam números e texto</a></h3><p class="trilha-desc">Binário, hexadecimal, bytes, UTF-8 e prefixos de tamanho sem misturar convenções.</p><p class="trilha-meta">Pré-requisito: lição 01</p></article>
-        <article class="trilha-card"><span class="trilha-estado" data-estado="pronta">03 · operações</span><h3 class="trilha-titulo"><a href="03-regras-viram-circuitos.html">Regras viram circuitos</a></h3><p class="trilha-desc">Tabelas-verdade e um meio-somador, com soma e transporte separados.</p><p class="trilha-meta">Pré-requisitos: lições 01–02</p></article>
-        <article class="trilha-card"><span class="trilha-estado" data-estado="pronta">04 · execução</span><h3 class="trilha-titulo"><a href="04-instrucao-cpu-memoria.html">Da instrução à CPU</a></h3><p class="trilha-desc">Siga uma instrução e diferencie registradores, RAM e armazenamento.</p><p class="trilha-meta">Pré-requisitos: lições 02–03</p></article>
-        <article class="trilha-card"><span class="trilha-estado" data-estado="pronta">05 · sistema</span><h3 class="trilha-titulo"><a href="05-sistema-operacional.html">O sistema operacional organiza o uso</a></h3><p class="trilha-desc">Processos, serviços do sistema, arquivos, permissões e interfaces.</p><p class="trilha-meta">Pré-requisito: lição 04</p></article>
-        <article class="trilha-card"><span class="trilha-estado" data-estado="pronta">06 · projeto</span><h3 class="trilha-titulo"><a href="06-projeto-mensagem.html">Projeto: siga uma mensagem</a></h3><p class="trilha-desc">Rastreie `Aã` de pontos de código a bytes, bits, processo e arquivo.</p><p class="trilha-meta">Pré-requisitos: lições 01–05</p></article>
-      </div>
-    </section>
-    <section class="principios-secao" aria-labelledby="titulo-criterios">
-      <h2 id="titulo-criterios">O que conta como aprendizagem</h2>
-      <ul class="principios-lista">
-        <li><strong>Explicar a convenção.</strong> Uma sequência não recebe significado automaticamente; diga como está sendo interpretada.</li>
-        <li><strong>Mostrar o caminho.</strong> Conversões e circuitos exibem as etapas para que você possa conferir o resultado.</li>
-        <li><strong>Distinguir modelo e realidade.</strong> Analogias ajudam a começar, mas cada lição mostra onde elas param.</li>
-        <li><strong>Aplicar em exemplo novo.</strong> Saber repetir uma definição não basta para demonstrar domínio.</li>
-      </ul>
-    </section>
+    <header class="capa"><h1>Computação desde o bit</h1>
+      <p>Quinze lições curtas, com uma ideia e uma ilustração em cada uma. Você não precisa saber programar.</p>
+      <p>Cada lição mostra também em quais notícias aquela ideia apareceu. <a href="01-um-acordo.html">Começar pela primeira</a></p></header>
+<section class="parte"><div><h2>Sinais e números</h2><p>Como dois sinais bastam para contar, escrever números e guardar letras.</p></div><ol class="cenas"><li><a href="01-um-acordo.html"><img src="img/01-720.webp" width="720" height="480" alt="" loading="lazy"><span class="n">1</span><strong>Um acordo</strong><span>Entender que 0 e 1 são sinais combinados entre quem escreve e quem lê.</span></a></li><li><a href="02-cada-posicao-dobra.html"><img src="img/02-720.webp" width="720" height="480" alt="" loading="lazy"><span class="n">2</span><strong>Cada posição dobra</strong><span>Contar quantos padrões diferentes cabem em uma fila de bits.</span></a></li><li><a href="03-cartoes-que-somam.html"><img src="img/03-720.webp" width="720" height="480" alt="" loading="lazy"><span class="n">3</span><strong>Cartões que somam</strong><span>Ler e escrever números pequenos em binário.</span></a></li><li><a href="04-o-mesmo-padrao-duas-leituras.html"><img src="img/04-720.webp" width="720" height="480" alt="" loading="lazy"><span class="n">4</span><strong>O mesmo padrão, duas leituras</strong><span>Entender o que é um byte e por que ele não diz sozinho o que guarda.</span></a></li><li><a href="05-letras-viram-bytes.html"><img src="img/05-720.webp" width="720" height="480" alt="" loading="lazy"><span class="n">5</span><strong>Letras viram bytes</strong><span>Entender como um texto é guardado e por que algumas letras ocupam mais espaço.</span></a></li><li><a href="06-um-apelido-para-quatro.html"><img src="img/06-720.webp" width="720" height="480" alt="" loading="lazy"><span class="n">6</span><strong>Um apelido para quatro bits</strong><span>Ler valores como D2 sem se assustar.</span></a></li><li><a href="07-duas-reguas.html"><img src="img/07-720.webp" width="720" height="480" alt="" loading="lazy"><span class="n">7</span><strong>Duas réguas para medir arquivos</strong><span>Entender por que o mesmo disco aparece com dois tamanhos.</span></a></li></ol></section>
+<section class="parte"><div><h2>Contas e instruções</h2><p>Como regras simples viram contas, e como o processador segue uma lista de instruções.</p></div><ol class="cenas"><li><a href="08-regras-de-passagem.html"><img src="img/08-720.webp" width="720" height="480" alt="" loading="lazy"><span class="n">8</span><strong>Regras de passagem</strong><span>Prever o resultado das regras E, OU, OU exclusivo e NÃO.</span></a></li><li><a href="09-um-mais-um-passa-adiante.html"><img src="img/09-720.webp" width="720" height="480" alt="" loading="lazy"><span class="n">9</span><strong>Um mais um passa adiante</strong><span>Ver como duas regras simples conseguem somar.</span></a></li><li><a href="10-uma-instrucao-por-vez.html"><img src="img/10-720.webp" width="720" height="480" alt="" loading="lazy"><span class="n">10</span><strong>Uma instrução por vez</strong><span>Acompanhar o que o processador faz com uma instrução.</span></a></li><li><a href="11-mao-bancada-e-estante.html"><img src="img/11-720.webp" width="720" height="480" alt="" loading="lazy"><span class="n">11</span><strong>Mão, bancada e estante</strong><span>Diferenciar registrador, memória e armazenamento.</span></a></li></ol></section>
+<section class="parte"><div><h2>O sistema e você</h2><p>Como os programas dividem a máquina e pedem permissão para usar seus arquivos.</p></div><ol class="cenas"><li><a href="12-receita-e-panelas-no-fogo.html"><img src="img/12-720.webp" width="720" height="480" alt="" loading="lazy"><span class="n">12</span><strong>Receita e panelas no fogo</strong><span>Diferenciar programa de processo.</span></a></li><li><a href="13-o-balcao.html"><img src="img/13-720.webp" width="720" height="480" alt="" loading="lazy"><span class="n">13</span><strong>O balcão</strong><span>Acompanhar o que acontece quando um programa abre um arquivo.</span></a></li><li><a href="14-dois-jeitos-de-pedir.html"><img src="img/14-720.webp" width="720" height="480" alt="" loading="lazy"><span class="n">14</span><strong>Dois jeitos de pedir</strong><span>Comparar comandos escritos e telas com botões sem achar que um é sempre melhor.</span></a></li></ol></section>
+<section class="parte"><div><h2>Juntando tudo</h2><p>Um projeto para explicar com as suas palavras.</p></div><ol class="cenas"><li><a href="15-a-viagem-da-mensagem.html"><img src="img/15-720.webp" width="720" height="480" alt="" loading="lazy"><span class="n">15</span><strong>Projeto: a viagem da mensagem</strong><span>Juntar a trilha inteira para explicar como uma mensagem é gravada e lida.</span></a></li></ol></section>
+
   </main>
-  <footer class="rodape-academy"><p>LUDOC Academy · <a href="../../">Início</a> · <a href="../agentes-e-verificacao/">Agentes e verificação</a> · <a href="../../../">Site</a></p></footer>
+  <footer class="rodape-academy"><p>LUDOC Academy · <a href="../../edicoes/">Edições</a> · <a href="../../edicoes/assuntos.html">Assuntos</a> · <a href="../../trilhas/computacao-desde-o-bit/">Aulas</a></p></footer>
 </body>
 </html>

@@ -1,0 +1,62 @@
+{
+ "licoes": {
+  "agentes-e-verificacao/01-o-que-e-um-agente": [
+   {
+    "edicao": "2026-12-20",
+    "noticia": "reino-unido-agentes-whatsapp",
+    "titulo": "Reino Unido manda a Meta manter agentes de outras empresas no WhatsApp",
+    "porque": "Explica o que é o tipo de programa que a decisão protege."
+   },
+   {
+    "edicao": "2026-12-20",
+    "noticia": "anthropic-arm-aparelhos",
+    "titulo": "Anthropic e Arm ampliam padrão para agentes operarem aparelhos físicos",
+    "porque": "Explica o ciclo de observar e agir que o agente aplica ao aparelho."
+   }
+  ],
+  "agentes-e-verificacao/06-mcp-ferramenta-como-contrato": [
+   {
+    "edicao": "2026-12-20",
+    "noticia": "anthropic-arm-aparelhos",
+    "titulo": "Anthropic e Arm ampliam padrão para agentes operarem aparelhos físicos",
+    "porque": "Mostra, com outro padrão (o MCP), por que descrever cada ferramenta por regras claras ajuda o agente a usá-la."
+   }
+  ],
+  "computacao-desde-o-bit/11-mao-bancada-e-estante": [
+   {
+    "edicao": "2026-12-20",
+    "noticia": "cisa-22-falhas",
+    "titulo": "Agência dos Estados Unidos põe mais 22 falhas na lista das usadas em ataques",
+    "porque": "Explica o que é memória. Pelo catálogo, 5 das 22 falhas envolvem leitura ou escrita indevida nela."
+   }
+  ],
+  "computacao-desde-o-bit/12-receita-e-panelas-no-fogo": [
+   {
+    "edicao": "2026-12-20",
+    "noticia": "azure-armazenamento",
+    "titulo": "Armazenamento da nuvem da Microsoft falha, e empresa aponta defeito próprio",
+    "porque": "Explica o que é um programa em execução, como o que parou em cada servidor."
+   }
+  ]
+ },
+ "noticias": {
+  "2026-12-07#cve-2026-145693-microsoft-exchange-server-xss-no-outlook-on": [
+   {
+    "edicao": "2026-12-20",
+    "noticia": "cisa-22-falhas"
+   }
+  ]
+ },
+ "faltam": [
+  {
+   "edicao": "2026-12-20",
+   "tema": "O que é uma falha de segurança e por que atualizar programas",
+   "porque": "Catálogo de falhas exploradas da CISA"
+  },
+  {
+   "edicao": "2026-12-20",
+   "tema": "O que é a nuvem e como um serviço depende de outro",
+   "porque": "Falha de armazenamento do Azure"
+  }
+ ]
+}

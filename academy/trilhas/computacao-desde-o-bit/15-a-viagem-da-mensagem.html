@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Projeto: a viagem da mensagem | LUDOC Academy</title>
+  <meta name="description" content="Juntar a trilha inteira para explicar como uma mensagem é gravada e lida.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/15-a-viagem-da-mensagem.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Projeto: a viagem da mensagem">
+  <meta property="og:description" content="Juntar a trilha inteira para explicar como uma mensagem é gravada e lida.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Edições da LUDOC Academy" href="https://lucasdoreac.github.io/academy/edicoes/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../academy.css">
+  <link rel="stylesheet" href="../../edicoes/edicoes.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../../">LUDOC Academy</a>
+    <nav aria-label="Navegação principal da Academia">
+      <a href="../../edicoes/">Edições</a>
+      <a href="../../edicoes/assuntos.html">Assuntos</a>
+      <a href="../../trilhas/computacao-desde-o-bit/" aria-current="page">Aulas</a>
+      <a href="../../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="licao-layout">
+      <article class="licao-corpo aula">
+        <p class="aula-lugar"><a href="./">Computação desde o bit</a>, lição 15 de 15</p>
+        <h1>Projeto: a viagem da mensagem</h1>
+        <p class="aula-objetivo">Juntar a trilha inteira para explicar como uma mensagem é gravada e lida.</p>
+<img class="cena" src="img/15.webp" srcset="img/15-720.webp 720w, img/15.webp 1440w" sizes="(max-width: 56rem) 92vw, 46rem" width="1440" height="960" alt="Um papel com as letras Aã, três blocos iguais, uma caixa de arquivo que guarda os blocos e uma tela que mostra Aã outra vez." fetchpriority="high">
+<p>Você digita <code>Aã</code>, salva, desliga o computador e abre o arquivo no dia seguinte. As duas letras estão lá. O que aconteceu no caminho?</p>
+<p>Pegue uma folha. Tente escrever a viagem em oito passos antes de continuar.</p>
+<h2 id="a-ida-da-tecla-ao-arquivo">A ida: da tecla ao arquivo</h2>
+<ol type="1">
+<li>Cada letra tem um número no Unicode: <code>A</code> é 65 e <code>ã</code> é 227. (<a href="05-letras-viram-bytes.html">Lição 05</a>)</li>
+<li>O UTF-8 transforma esses números em três bytes: <code>41</code>, <code>C3</code> e <code>A3</code>, em hexadecimal. (<a href="06-um-apelido-para-quatro.html">Lição 06</a>)</li>
+<li>Cada byte são oito bits. Os três juntos: <code>01000001 11000011 10100011</code>. (<a href="04-o-mesmo-padrao-duas-leituras.html">Lição 04</a>)</li>
+<li>O processador executa as instruções do editor, com os dados na memória RAM. (<a href="11-mao-bancada-e-estante.html">Lição 11</a>)</li>
+<li>O processo do editor pede ao sistema operacional para gravar. O sistema confere a permissão. (<a href="13-o-balcao.html">Lição 13</a>)</li>
+<li>Os três bytes vão para o armazenamento, que os mantém sem energia.</li>
+</ol>
+<h2 id="a-volta-do-arquivo-à-tela">A volta: do arquivo à tela</h2>
+<ol start="7" type="1">
+<li>No dia seguinte, um novo processo pede o arquivo. O sistema confere a permissão e entrega os mesmos três bytes.</li>
+<li>O programa lê os bytes com a regra UTF-8 e mostra <code>Aã</code>.</li>
+</ol>
+<p>Se no passo 8 o programa usar outra regra, aparecerá <code>AÃ£</code>. O arquivo está certo; a leitura, não. Voltamos à primeira lição: quem grava e quem lê precisam do mesmo acordo.</p>
+<h2 id="sua-vez">Sua vez</h2>
+<p>Faça a mesma viagem com a palavra <code>pé</code>. O <code>é</code> ocupa dois bytes em UTF-8: <code>C3 A9</code>. O <code>p</code> ocupa um: <code>70</code>.</p>
+<p>Escreva:</p>
+<ol type="1">
+<li>quantos bytes o arquivo terá, se contiver só essa palavra;</li>
+<li>os bits do byte <code>70</code>;</li>
+<li>em que passo o sistema poderia recusar a gravação;</li>
+<li>uma parte que você não sabe como acontece dentro da máquina.</li>
+</ol>
+<details>
+<summary>
+Ver resposta possível
+</summary>
+<ol type="1">
+<li>Três bytes: <code>70 C3 A9</code>. Alguns editores acrescentam uma quebra de linha no fim, o que soma mais um.</li>
+<li><code>7</code> é <code>0111</code> e <code>0</code> é <code>0000</code>: <code>01110000</code>.</li>
+<li>Quando confere a permissão, no passo 5.</li>
+<li>Um exemplo: em que ponto físico do SSD os bytes ficaram. Isso depende da peça e do sistema. Reconhecer o que falta saber faz parte da resposta.</li>
+</ol>
+</details>
+<h2 id="confira-o-que-você-aprendeu">Confira o que você aprendeu</h2>
+<div class="tabela-deslizante"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Eu consigo…</th>
+<th>Se ainda não, volte para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>explicar por que <code>0</code> e <code>1</code> não têm significado sozinhos</td>
+<td><a href="01-um-acordo.html">Lição 01</a></td>
+</tr>
+<tr>
+<td>ler um número pequeno em binário</td>
+<td><a href="03-cartoes-que-somam.html">Lição 03</a></td>
+</tr>
+<tr>
+<td>dizer por que <code>ã</code> ocupa dois bytes</td>
+<td><a href="05-letras-viram-bytes.html">Lição 05</a></td>
+</tr>
+<tr>
+<td>diferenciar programa e processo</td>
+<td><a href="12-receita-e-panelas-no-fogo.html">Lição 12</a></td>
+</tr>
+<tr>
+<td>dizer quem confere a permissão</td>
+<td><a href="13-o-balcao.html">Lição 13</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="onde-você-encontra-isso">Onde você encontra isso</h2>
+<p>Agora abra uma das <a href="../../edicoes/">edições diárias</a>. Escolha uma notícia e procure nela um destes pontos: um acordo entre sistemas, um limite de memória ou uma permissão. A maior parte das notícias de tecnologia passa por pelo menos um deles.</p>
+<h2 id="guarde-isto">Guarde isto</h2>
+<p>Uma mensagem é guardada como bits, mas só volta a ser mensagem porque cada etapa segue uma regra conhecida.</p>
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://unicode.org/faq/utf_bom.html">Unicode, perguntas sobre UTF-8, UTF-16 e UTF-32</a>. Acesso em 07/12/2026.</li>
+<li><a href="https://classic.csunplugged.org/activities/binary-numbers/">CS Unplugged, atividade "Binary Numbers"</a>. Acesso em 07/12/2026.</li>
+</ul>
+
+      </article>
+      <aside class="licao-sidebar" aria-label="Lições da trilha"><details class="indice-aulas" open><summary>Lições da trilha</summary><ol><li><a href="01-um-acordo.html">Um acordo</a></li><li><a href="02-cada-posicao-dobra.html">Cada posição dobra</a></li><li><a href="03-cartoes-que-somam.html">Cartões que somam</a></li><li><a href="04-o-mesmo-padrao-duas-leituras.html">O mesmo padrão, duas leituras</a></li><li><a href="05-letras-viram-bytes.html">Letras viram bytes</a></li><li><a href="06-um-apelido-para-quatro.html">Um apelido para quatro bits</a></li><li><a href="07-duas-reguas.html">Duas réguas para medir arquivos</a></li><li><a href="08-regras-de-passagem.html">Regras de passagem</a></li><li><a href="09-um-mais-um-passa-adiante.html">Um mais um passa adiante</a></li><li><a href="10-uma-instrucao-por-vez.html">Uma instrução por vez</a></li><li><a href="11-mao-bancada-e-estante.html">Mão, bancada e estante</a></li><li><a href="12-receita-e-panelas-no-fogo.html">Receita e panelas no fogo</a></li><li><a href="13-o-balcao.html">O balcão</a></li><li><a href="14-dois-jeitos-de-pedir.html">Dois jeitos de pedir</a></li><li><a href="15-a-viagem-da-mensagem.html" aria-current="page">Projeto: a viagem da mensagem</a></li></ol></details></aside>
+    </div>
+    <script>if (matchMedia("(max-width: 56rem)").matches) document.querySelector(".indice-aulas").open = false;</script>
+  </main>
+  <footer class="rodape-academy"><p>LUDOC Academy · <a href="../../edicoes/">Edições</a> · <a href="../../edicoes/assuntos.html">Assuntos</a> · <a href="../../trilhas/computacao-desde-o-bit/">Aulas</a></p></footer>
+</body>
+</html>

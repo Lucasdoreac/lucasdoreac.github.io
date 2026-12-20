@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Edição de 07/12/2026 | LUDOC Academy</title>
+  <meta name="description" content="Pesquisa publicada em segunda-feira, 7 de dezembro de 2026.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/edicoes/2026-12-07.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Edição de 07/12/2026">
+  <meta property="og:description" content="Pesquisa publicada em segunda-feira, 7 de dezembro de 2026.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Edições da LUDOC Academy" href="https://lucasdoreac.github.io/academy/edicoes/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../academy.css">
+  <link rel="stylesheet" href="../edicoes/edicoes.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../">LUDOC Academy</a>
+    <nav aria-label="Navegação principal da Academia">
+      <a href="../edicoes/" aria-current="page">Edições</a>
+      <a href="../edicoes/assuntos.html">Assuntos</a>
+      <a href="../trilhas/computacao-desde-o-bit/">Aulas</a>
+      <a href="../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="edicao-antiga">
+      <header class="capa"><p class="dia">segunda-feira, 7 de dezembro de 2026</p><h1>Edição de 07/12/2026</h1><p>Pesquisa do primeiro formato da Academia, mantida como foi publicada.</p></header>
+      <section class="nas-noticias"><h2>Assuntos retomados depois</h2><h3>CVE-2026-145693, Microsoft Exchange Server (XSS no Outlook on the Web), no catálogo KEV</h3><ul class="elos"><li><a href="2026-12-20.html#cisa-22-falhas">Agência dos Estados Unidos põe mais 22 falhas na lista das usadas em ataques</a> <time datetime="2026-12-20">20/12/2026</time><span>Em 7 de dezembro, o mesmo catálogo já havia recebido uma falha do servidor de e-mail da Microsoft.</span></li></ul></section>
+      <div class="licao-corpo"><h2>Estado da arte em agentes</h2>
+<p><strong>Estado da arte em agentes — 2026-12-07</strong></p>
+<p>Janela: 2026-12-04 a 2026-12-07 (últimas 72 h). Só fontes primárias. Estado da evidência: <strong>medido</strong> (texto lido na fonte oficial), <strong>claim externo</strong> (afirmação de fornecedor ou terceiro, não testada) ou <strong>hipótese</strong>.</p>
+<h2 id="claude-code-2-1-337-changelog-oficial">1. 2026-12-04 — Claude Code 2.1.337 (changelog oficial)</h2>
+<ul>
+<li><strong>Link:</strong> https://code.claude.com/docs/en/changelog
+</li>
+<li><strong>Estado:</strong> medido (texto literal da página oficial).
+</li>
+<li><strong>O que é:</strong> versão 2.1.337 do Claude Code. Três mudanças: <code>/plugin install</code> no terminal aceita <code>git@</code>, <code>https://</code> ou <code>owner/repo</code>; skills podem rodar em segundo plano em sessões Desktop, cloud e Remote Control (<code>background: false</code> no frontmatter mantém a skill na conversa); <code>claude -p</code> e o SDK saem com <code>is_error: true</code> e código 1 quando o modo automático não consegue verificar uma ação.
+</li>
+<li><strong>Por que importa:</strong> a mudança de código de saída em modo headless afeta quem automatiza o CLI. Um script que só olha se o processo terminou pode passar a tratar falha de verificação como sucesso se não checar o código.
+</li>
+<li><strong>O que vale fazer:</strong> localizar no <a href="../#/glossario/harness">harness</a> e nos scripts do assistente pessoal qualquer chamada a <code>claude -p</code> ou ao SDK em modo automático e confirmar que tratam saída 1 como falha. Medir antes de adotar a variável de desligamento que a versão menciona. Estado: hipótese até rodar a chamada real na versão nova.
+</li></ul>
+<h2 id="codex-cli-0-174-0-changelog-oficial-espelho-em-learn-chatgpt">2. 2026-12-04 — Codex CLI 0.174.0 (changelog oficial, espelho em learn.chatgpt.com)</h2>
+<ul>
+<li><strong>Link:</strong> https://learn.chatgpt.com/docs/changelog (a página <code>developers.openai.com/codex/changelog</code> redireciona para ela). Comparação de tags: https://github.com/openai/codex/compare/rust-v0.173.0...rust-v0.174.0
+</li>
+<li><strong>Estado:</strong> medido em parte (leitura do texto; trechos finais da página não lidos, parte do resumo veio de modelo). Os itens abaixo foram conferidos no texto literal.
+</li>
+<li><strong>O que é:</strong> versão 0.174.0 do Codex CLI. Destaques: <code>codex --cloud</code> para iniciar chat na nuvem e <code>codex resume --cloud</code> para reabrir; Agent Command Center mostra tarefas locais e da nuvem juntas; <code>/diff</code> ao lado do chat; resumo de raciocínio configurável em <code>/config</code>; <code>/status</code> com uso e limites ao vivo. Correção: <code>codex exec</code> passa a respeitar as aprovações configuradas.
+</li>
+<li><strong>Por que importa:</strong> a correção em <code>codex exec</code> mexe no modo não interativo, usado em automação. Além disso, o changelog de 2026-12-02 (0.173.0) registra que <a href="../#/glossario/mcp">MCP</a> passa a ser compartilhado por padrão, e que GPT-5.6 Sol e Terra saem do seletor com troca automática a partir de 23 de dezembro. Esse último ponto é fora da janela, mas muda a escolha de modelo de quem usa o Codex.
+</li>
+<li><strong>O que vale fazer:</strong> rodar uma chamada <code>codex exec</code> com aprovação configurada na máquina de teste e confirmar o comportamento antes de depender dele. Revisar qualquer config que cite os modelos Sol ou Terra antes de 23 de dezembro. Estado: claim externo até a medição.
+</li></ul>
+<h2 id="declaracao-conjunta-anthropic-e-openai-sobre-avancos-em-crip">3. 2026-12-05 — Declaração conjunta Anthropic e OpenAI sobre avanços em criptografia</h2>
+<ul>
+<li><strong>Links:</strong> https://www.anthropic.com/news/joint-statement-cryptography e https://openai.com/index/joint-statement-recent-advances-cryptography/
+</li>
+<li><strong>Estado:</strong> medido (leitura integral do texto da Anthropic; os dois textos são a mesma declaração).
+</li>
+<li><strong>O que é:</strong> pesquisadores das duas empresas, testando modelos não lançados, acharam fraquezas na matemática de parte da criptografia que protege a internet. Segundo o texto, as fraquezas não afetam os padrões pós-quânticos do NIST. Foram reportadas ao governo dos EUA em divulgação coordenada, sem publicar métodos nem cronograma exato. As empresas vão antecipar a migração dos próprios sistemas para pós-quântico no primeiro semestre de 2027, com sistemas críticos antes.
+</li>
+<li><strong>Por que importa:</strong> é um caso medido de modelo de IA usado para achar falha criptográfica. Para agentes, aumenta a importância de inventariar onde o agente guarda ou transmite segredos e com que algoritmo.
+</li>
+<li><strong>O que vale fazer:</strong> registrar na trilha de segurança a lista de pontos que usam criptografia clássica no assistente pessoal e no harness, com a data de migração prevista pelas empresas como referência. Não tratar como ameaça imediata: o próprio texto diz que os padrões pós-quânticos não foram afetados. Estado: claim de fornecedor sobre resultados que não foram publicados; só a declaração é verificável.
+</li></ul>
+<h2>Protocolos (MCP, A2A)</h2>
+<p><strong>Sem novidade verificada.</strong> O blog oficial do MCP tem como post mais recente "Two Years of MCP Builders" (2026-11-24). O changelog de rascunho da especificação tem duas mudanças pendentes sem data (referência OAuth Client ID Metadata Document de -00 para -03; restauração de <code>_meta</code> em cinco tipos, removido por engano na 2026-07-28, pedido de alteração). Essas mudanças não contam como novidade da janela por não terem data. A <a href="../#/glossario/a2a">A2A</a> teve a versão 1.0 em abril de 2026, fora da janela.</p>
+<p><strong>Buscas:</strong> "MCP Model Context Protocol specification update December 2026"; "A2A agent-to-agent protocol release news"; leitura de https://blog.modelcontextprotocol.io/ e https://modelcontextprotocol.io/specification/draft/changelog.</p>
+<h2>Harnesses, coordenação e frameworks</h2>
+<p><strong>Sem novidade verificada.</strong> Nenhuma release datada da janela em LangGraph, CrewAI ou AG2 foi encontrada em <a href="../#/glossario/fonte-primaria">fonte primária</a>. A busca devolveu uma página sem data sobre CrewAI Enterprise, que não foi contada.</p>
+<p><strong>Buscas:</strong> "multi-agent orchestration framework release LangGraph CrewAI AutoGen news this week".</p>
+<h2>Avaliação de agentes</h2>
+<p><strong>Sem novidade verificada</strong> para benchmarks publicados na janela. Os artigos encontrados (AgencyBench, General Agent Evaluation, Holistic Agent Leaderboard) são de 2025 ou fevereiro a maio de 2026. O artigo de 2026-12-04 da Anthropic sobre métricas de capacidade está na trilha de deep learning.</p>
+<p><strong>Buscas:</strong> "agent evaluation benchmark new paper arXiv December 2026 agents".</p>
+<h2>Segurança de agentes</h2>
+<p>Sem item próprio nesta trilha. Os itens de segurança com data na janela (KEV da CISA, lista de dezembro de 2026) estão na trilha de segurança. Buscas de vulnerabilidade específica de MCP ou de agente não retornaram nada datado de dezembro de 2026; os resultados são de 2025 a abril de 2026.</p>
+<p><strong>Buscas:</strong> "AI agent security vulnerability disclosure MCP server prompt injection 2026-12".</p>
+<h2>Modelos e ferramentas de código</h2>
+<p>Os itens de Claude Code e Codex estão nos números 1 e 2 acima.</p>
+<p><strong>Buscas:</strong> "Anthropic Claude Code release changelog December 2026"; "OpenAI Codex CLI release notes December 2026"; leitura de https://www.anthropic.com/news e https://openai.com/news/ (anúncios de 2026-12-04 a 2026-12-05 conferidos; nenhum sobre agentes ou ferramentas de código além do que já está listado).</p>
+<h2>Pistas não verificadas</h2>
+<ul>
+<li>Versão 2.1.335 do Claude Code citada por um agregador (Releasebot, 2026-12-03). Não confirmada no changelog oficial; a leitura direta do changelog não chegou às entradas anteriores à 2.1.336.
+</li>
+<li>Versão 0.174.0 do Codex citada por um rastreador de terceiros: já confirmada no changelog oficial, listada acima.
+</li></ul>
+<h2>O que vale testar no assistente pessoal</h2>
+<ol>
+<li>Verificar scripts que chamam <code>claude -p</code> ou o SDK em modo automático, e a tratativa do código de saída 1 (item 1).
+</li>
+<li>Testar <code>codex exec</code> com aprovação configurada antes de confiar nele em automação (item 2).
+</li>
+<li>Inventariar o uso de criptografia clássica e de segredos que passam por agentes (item 3).
+</li></ol>
+<h2>Deep learning</h2>
+<p><strong>Deep learning — 2026-12-07</strong></p>
+<p>Janela: 2026-12-04 a 2026-12-07 (últimas 72 h). Só fontes primárias. Estado da evidência: <strong>medido</strong>, <strong>claim externo</strong> ou <strong>hipótese</strong>.</p>
+<h2 id="measuring-model-capabilities-for-pacing-the-frontier-anthrop">1. 2026-12-04 — "Measuring model capabilities for pacing the frontier" (Anthropic)</h2>
+<ul>
+<li><strong>Link:</strong> https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+</li>
+<li><strong>Estado:</strong> medido na leitura do texto (integral). A posição é do autor, não um experimento novo.
+</li>
+<li><strong>O que é:</strong> texto de Jared Kaplan, CSO da Anthropic, que responde a uma proposta de Jakub Pachocki (OpenAI) de usar a loss de pré-treinamento como limite para o avanço da fronteira. O argumento central: a loss não capta o ganho de RL, que trouxe grandes saltos de capacidade com quase nenhuma mudança na loss ("Loss misses a lot about what makes models capable"). O texto também alerta que a loss pode ser manipulada (Goodhart) e que limitar só o pré-treino pode empurrar os laboratórios para mais RL. Propõe combinar várias medidas (capacidade geral, como ECI; capacidade de evadir monitores; quanto a IA acelera a própria pesquisa) e avaliadores independentes com amplo acesso aos modelos.
+</li>
+<li><strong>Por que importa:</strong> mostra que a métrica de loss, usada como proxy de capacidade, falha quando o treino inclui RL. Para quem mede modelos, é um argumento para não usar um número só.
+</li>
+<li><strong>O que vale estudar:</strong> desenho de avaliação com várias métricas e separação entre capacidade medida e capacidade inferida. Começar pela leitura do texto e depois pelas referências citadas por ele (ECI e as medidas de monitor evasion). Estado: posição de laboratório; não serve de prova de nenhum resultado empírico sem os dados.
+</li></ul>
+<h2>Pistas não verificadas (não contadas como itens)</h2>
+<ul>
+<li>Cinco lançamentos de modelos de quatro provedores em dezembro de 2026, incluindo o agente de navegação MolmoWeb 2 e o DR-Tulu2-4B, num rastreador de terceiros (https://www.nocode.mba/ai-release-tracker/2026/12). Pista, não prova: nenhuma das datas foi conferida na fonte do laboratório.
+</li>
+<li>Pesos do Kimi K3 e do Ling 3.0 descritos como "a qualquer dia" num post de Sebastian Raschka sem data visível. Não contado.
+</li>
+<li>Arquitetura híbrida MoE (Solar Open 2) descrita no mesmo post. Sem data, não contado.
+</li></ul>
+<h2>Arquitetura, treino, inferência e quantização</h2>
+<p><strong>Sem novidade verificada</strong> além do item 1. As releases de vLLM e llama.cpp encontradas são de 2026 anterior a dezembro (o vLLM v0.25.x é de julho). A página de notas do vLLM não tinha entrada datada da janela.</p>
+<p><strong>Buscas:</strong> "deep learning new model architecture release December 2026"; "LLM inference quantization vLLM llama.cpp release December 2026".</p>
+<h2>Dados e aprendizado de máquina aplicado</h2>
+<p><strong>Sem novidade verificada.</strong></p>
+<p><strong>Buscas:</strong> as mesmas buscas de arquitetura acima, sem resultado datado da janela.</p>
+<h2>O que vale estudar</h2>
+<ol>
+<li>Ler o texto de pacing de forma integral e separar, para cada métrica citada, o que foi medido e o que é argumento (item 1).
+</li>
+<li>Antes de usar a loss de pré-treino como indicador de capacidade em qualquer análise, checar se o treino tem RL. Hipótese: quanto mais RL, menos a loss representa capacidade.
+</li></ol>
+<h2>Infraestrutura de datacenter</h2>
+<p><strong>Infraestrutura de datacenter — 2026-12-07</strong></p>
+<p>Janela: 2026-12-04 a 2026-12-07 (últimas 72 h). Só fontes primárias.</p>
+<h2>Redes, armazenamento, virtualização, containers, Kubernetes e observabilidade</h2>
+<p><strong>Sem novidade verificada.</strong></p>
+<ul>
+<li>Blog oficial do Kubernetes: a data mais recente visível é 2026-12-01 ("Beyond CPU Utilization: Using PSI to Diagnose Kubernetes Resource Contention", https://kubernetes.io/blog/2026/12/01/using-psi-to-diagnose-kubernetes-resource-contention/). Está fora da janela de 72 h; fica registrada como contexto e vale para observabilidade de contenção de recursos. Estado: medido na página, não testado.
+</li>
+<li>Kubernetes v1.36 saiu em 2026-04-22 (fora da janela).
+</li>
+<li>Redes de IA: os anúncios encontrados são de outubro de 2026 (OCP Summit, USFP e ESUN). Não há data da janela.
+</li>
+<li>CXL: Marvell anunciou a segunda geração do Structera X em 2026-10-14 (fora da janela).
+</li></ul>
+<p><strong>Buscas:</strong> "Kubernetes v1.36 release news December 2026"; "datacenter networking storage announcement December 2026 Ethernet UEC CXL"; leitura de https://kubernetes.io/blog/.</p>
+<p><strong>Pista não verificada:</strong> nenhuma adicional.</p>
+<h2>O que vale estudar</h2>
+<p>Se o tema for aprofundado, começar pelo post de PSI do Kubernetes (2026-12-01): diagnóstico de contenção por pressão de recurso, em vez de só uso de CPU. Medir antes de adotar, num cluster de teste.</p>
+<h2>Operações e confiabilidade</h2>
+<p><strong>Operações e confiabilidade — 2026-12-07</strong></p>
+<p>Janela: 2026-12-04 a 2026-12-07 (últimas 72 h). Só fontes primárias.</p>
+<h2>SRE, incidentes, backup e recuperação, capacidade e custo, práticas de plantão</h2>
+<p><strong>Sem novidade verificada.</strong> Nenhum postmortem ou relatório de incidente de dezembro de 2026 apareceu em fonte primária. Os resultados foram de 2025 ou de 2026 anterior a dezembro. Dois posts do dev.to sobre incidentes de 2026 (Slack e Dropbox) não foram usados por não terem fonte primária confirmada.</p>
+<p><strong>Buscas:</strong> "SRE incident postmortem outage report December 2026".</p>
+<p><strong>Pistas não verificadas:</strong> nenhuma.</p>
+<h2>O que vale estudar</h2>
+<p>Sem item novo na janela. Para o plantão, o material de referência mais útil continua sendo o próprio postmortem do provedor quando houver incidente. Quando sair um, ler o timeline e a seção de ação corretiva, não só o resumo.</p>
+<h2>Energia e refrigeração</h2>
+<p><strong>Energia e refrigeração — 2026-12-07</strong></p>
+<p>Janela: 2026-12-04 a 2026-12-07 (últimas 72 h). Só fontes primárias.</p>
+<h2>Energia elétrica, refrigeração e eficiência de datacenters, projeto físico e manutenção</h2>
+<p><strong>Sem novidade verificada.</strong> As buscas devolveram material de 2023 a 2025 sobre refrigeração líquida, e nenhum anúncio datado da janela. Uma notícia sobre a aquisição da Stellar Energy Digital pela Trane não tem data visível e não foi contada.</p>
+<p><strong>Buscas:</strong> "datacenter power cooling liquid cooling news December 2026".</p>
+<p><strong>Pistas não verificadas:</strong> aquisição Trane–Stellar Energy Digital (sem data); padrão de CDU do Open Compute Project (sem data).</p>
+<h2>O que vale estudar</h2>
+<p>Sem item novo na janela. O tema de maior prazo é a restrição de energia para construção de datacenters de IA, citada em manchete do The Register sem data. Procurar a fonte primária (concessionária ou operador) antes de tratar como fato.</p>
+<h2>Segurança</h2>
+<p><strong>Segurança — 2026-12-07</strong></p>
+<p>Janela: 2026-12-04 a 2026-12-07 (últimas 72 h). Fonte primária: catálogo KEV da CISA, lido nas primeiras 20 de 1.815 entradas, ordenadas da mais recente para a mais antiga (a página tem 90 páginas de resultados; as entradas da janela estão na primeira). Estado: <strong>medido</strong> (texto literal da página lido pelo subagente de coleta).</p>
+<h2 id="cve-2026-145693-microsoft-exchange-server-xss-no-outlook-on">1. 2026-12-07 — CVE-2026-145693, Microsoft Exchange Server (XSS no Outlook on the Web), no catálogo KEV</h2>
+<ul>
+<li><strong>Link:</strong> https://www.cve.org/CVERecord?id=CVE-2026-145693 (catálogo: https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+</li>
+<li><strong>O que é:</strong> cross-site scripting no Outlook on the Web. Um e-mail malicioso pode executar script na sessão do usuário. A CISA a inclui no KEV, ou seja, há exploração conhecida. Prazo de correção indicado: 2026-12-10.
+</li>
+<li><strong>Por que importa:</strong> exploração ativa em produto de e-mail corporativo. Basta abrir o e-mail.
+</li>
+<li><strong>O que vale fazer:</strong> quem usa Exchange ou OWA deve aplicar o patch do fornecedor até o prazo. Quem não usa não precisa agir. Antes de agir, confirmar a versão em uso no próprio ambiente.
+</li></ul>
+<h2 id="cve-2026-139934-microsoft-azure-api-management-apim-classic">2. 2026-12-04 — CVE-2026-139934, Microsoft Azure API Management (APIM Classic), no catálogo KEV</h2>
+<ul>
+<li><strong>Link:</strong> https://www.cve.org/CVERecord?id=CVE-2026-139934
+</li>
+<li><strong>O que é:</strong> atacante remoto não autenticado pode executar operações administrativas, incluindo gerenciamento de segredos, em instâncias APIM Classic. A Microsoft recomenda rotacionar as credenciais afetadas. Prazo: 2026-12-07.
+</li>
+<li><strong>Por que importa:</strong> quem usa APIM Classic pode ter segredos expostos sem precisar de login.
+</li>
+<li><strong>O que vale fazer:</strong> verificar se há instância APIM Classic no próprio ambiente. Se houver, aplicar o patch e rotacionar as credenciais guardadas nela. Essa rotação é o passo que o fornecedor pede explicitamente.
+</li></ul>
+<h2 id="cve-2026-80325-e-cve-2026-80326-ping-identity-pingidm-no-cat">3. 2026-12-04 — CVE-2026-80325 e CVE-2026-80326, Ping Identity PingIDM, no catálogo KEV</h2>
+<ul>
+<li><strong>Links:</strong> https://www.cve.org/CVERecord?id=CVE-2026-80325 e https://www.cve.org/CVERecord?id=CVE-2026-80326
+</li>
+<li><strong>O que é:</strong> 80326 permite que usuário de privilégio baixo contorne controles de acesso a campos e obtenha privilégios elevados. 80325 permite que usuário autenticado execute scripts arbitrários no servidor IDM pela validação de objetos de política. Prazo: 2026-12-07.
+</li>
+<li><strong>Por que importa:</strong> caminho de escalada de privilégio em produto de gestão de identidade.
+</li>
+<li><strong>O que vale fazer:</strong> verificar se há PingIDM no ambiente. Se houver, aplicar o patch e revisar contas com privilégio baixo que tenham acesso ao servidor.
+</li></ul>
+<h2>Cadeia de suprimento, segredos e identidade, dados e privacidade</h2>
+<p><strong>Sem novidade verificada.</strong> As buscas de ataque à cadeia de suprimento (npm e PyPI) devolveram campanhas de junho a julho de 2026 (Mini Shai-Hulud, Hades, pacotes de SDK de pagamento tipo typosquatting), todas fora da janela. Nenhuma data de dezembro de 2026.</p>
+<p><strong>Buscas:</strong> "supply chain attack npm PyPI malicious package December 2026"; "CVE critical vulnerability disclosed December 4 2026" (esta última não trouxe nada datado de 4 de dezembro; os itens acima vieram da leitura direta do catálogo KEV).</p>
+<p><strong>Pistas não verificadas:</strong> o relatório de 2026 do GitGuardian sobre campanhas de junho a julho; o resumo de 2026-07-14 da Safety. Não contados.</p>
+<h2>Declaração conjunta de criptografia (2026-12-05)</h2>
+<p>Item de modelos e criptografia, também listado na trilha de agentes. Link: https://www.anthropic.com/news/joint-statement-cryptography. Pontos: fraquezas em partes da criptografia clássica encontradas por modelos não lançados, reportadas ao governo dos EUA; padrões pós-quânticos do NIST não afetados; migração pós-quântica antecipada para o primeiro semestre de 2027.</p>
+<h2>O que vale estudar</h2>
+<ol>
+<li>Para cada item do KEV, separar: o produto está no ambiente? A versão é afetada? Qual o prazo? Essa triagem leva minutos.
+</li>
+<li>Revisar onde segredos ficam guardados em serviços de API gerenciada, já que o item 2 mostra o vetor de acesso não autenticado.
+</li>
+<li>Inventariar criptografia clássica (TLS, tokens, assinatura) e marcar o que precisa de migração pós-quântica.
+</li></ol>
+<h2>Engenharia de software</h2>
+<p><strong>Engenharia de software — 2026-12-07</strong></p>
+<p>Janela: 2026-12-04 a 2026-12-07 (últimas 72 h). Só fontes primárias.</p>
+<h2>Linguagens (como Rust), ferramentas, testes, compiladores e sistemas de build</h2>
+<p><strong>Sem novidade verificada.</strong></p>
+<ul>
+<li>Blog oficial do Rust: a data mais recente visível é 2026-11-27 ("Announcing Rust 1.100.1", https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/, release de correção). Está fora da janela. Anterior a ele: 2026-11-16, "Enabling the parallel frontend on nightly" (https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly/). Estado: medido na página.
+</li>
+<li>Python: a página de downloads tem como data mais recente 2026-10-25 (3.15.2 e séries 3.14, 3.13, 3.12, 3.11). Não há release de dezembro.
+</li>
+<li>Codex CLI 0.174.0 (2026-12-04) é escrito em Rust, mas o changelog dele está na trilha de agentes, não aqui.
+</li></ul>
+<p><strong>Buscas:</strong> "Rust language release 1.9 December 2026 announcement" (as respostas foram sobre o Rust 1.9 de 2016, sem relação com a data pedida); leitura de https://blog.rust-lang.org/ e https://www.python.org/downloads/.</p>
+<h2>O que vale estudar</h2>
+<p>Sem item novo na janela. O parallel frontend do Rust no nightly (2026-11-16) é o item mais próximo do tema de compiladores e vale acompanhar quando sair em estável.</p>
+<h2>O que aprendemos construindo</h2>
+<ul>
+<li><strong>Um provedor esgotado não pode virar edição vazia.</strong> Hoje o job chamou uma única conta. A <a href="../#/glossario/cota">cota</a> acabou, e o script seguiu sem pesquisa. Sem o relatório, a edição parou sem aviso. A correção é uma cadeia de provedores com falha terminal visível.
+</li>
+<li><strong>Agendamento não garante execução.</strong> O GitHub documenta atraso e descarte em horários de carga alta. Quem publica precisa guardar o próprio <a href="../#/glossario/recibo">recibo</a>, com o <a href="../#/glossario/sha">SHA</a> e o resultado do build.
+</li>
+<li><strong>Trecho lido por resumo não é citação.</strong> Ao escrever com fonte, copie a frase literal ou marque que a leitura foi por resumo.
+</li></ul>
+<h2>Veja também</h2>
+<ul>
+<li><a href="../#/trilhas/index">Trilhas</a>
+</li>
+<li><a href="../#/engenharia">Engenharia</a>
+</li>
+<li><a href="../#/portfolio">Portfólio</a>
+</li></ul>
+</div>
+    </div>
+    <nav class="vizinhas" aria-label="Outras edições"><a rel="prev" href="2026-12-06.html">← Edição de 06/12/2026</a><a rel="next" href="2026-12-20.html">Edição de 20/12/2026 →</a></nav>
+  </main>
+  <footer class="rodape-academy"><p>LUDOC Academy · <a href="../edicoes/">Edições</a> · <a href="../edicoes/assuntos.html">Assuntos</a> · <a href="../trilhas/computacao-desde-o-bit/">Aulas</a></p></footer>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Cada posição dobra | LUDOC Academy</title>
+  <meta name="description" content="Contar quantos padrões diferentes cabem em uma fila de bits.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/02-cada-posicao-dobra.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cada posição dobra">
+  <meta property="og:description" content="Contar quantos padrões diferentes cabem em uma fila de bits.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Edições da LUDOC Academy" href="https://lucasdoreac.github.io/academy/edicoes/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../academy.css">
+  <link rel="stylesheet" href="../../edicoes/edicoes.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../../">LUDOC Academy</a>
+    <nav aria-label="Navegação principal da Academia">
+      <a href="../../edicoes/">Edições</a>
+      <a href="../../edicoes/assuntos.html">Assuntos</a>
+      <a href="../../trilhas/computacao-desde-o-bit/" aria-current="page">Aulas</a>
+      <a href="../../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="licao-layout">
+      <article class="licao-corpo aula">
+        <p class="aula-lugar"><a href="./">Computação desde o bit</a>, lição 2 de 15</p>
+        <h1>Cada posição dobra</h1>
+        <p class="aula-objetivo">Contar quantos padrões diferentes cabem em uma fila de bits.</p>
+<img class="cena" src="img/02.webp" srcset="img/02-720.webp 720w, img/02.webp 1440w" sizes="(max-width: 56rem) 92vw, 46rem" width="1440" height="960" alt="Três grupos de quadradinhos: duas fileiras de um, quatro fileiras de dois e oito fileiras de três, todas diferentes entre si." fetchpriority="high">
+<p>Um bit separa duas coisas: vazio ou cheio. E se você precisar separar quatro, como norte, sul, leste e oeste? Um bit só não basta. Coloque dois lado a lado.</p>
+<h2 id="conte-as-filas">Conte as filas</h2>
+<p>Com <strong>um</strong> bit existem 2 padrões: <code>0</code> e <code>1</code>.</p>
+<p>Com <strong>dois</strong> bits existem 4:</p>
+<div class="tabela-deslizante"><table>
+<thead>
+<tr>
+<th>Padrão</th>
+<th>Direção que combinamos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00</code></td>
+<td>norte</td>
+</tr>
+<tr>
+<td><code>01</code></td>
+<td>sul</td>
+</tr>
+<tr>
+<td><code>10</code></td>
+<td>leste</td>
+</tr>
+<tr>
+<td><code>11</code></td>
+<td>oeste</td>
+</tr>
+</tbody>
+</table></div>
+<p>Com <strong>três</strong> bits existem 8. Veja por quê: pegue os 4 padrões anteriores e ponha um <code>0</code> na frente de cada um. Depois pegue os mesmos 4 e ponha um <code>1</code> na frente. São 4 + 4.</p>
+<p>Cada bit novo repete a lista inteira duas vezes. Por isso a quantidade <strong>dobra</strong>.</p>
+<div class="tabela-deslizante"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Bits na fila</th>
+<th style="text-align: right;">Padrões diferentes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">256</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1.024</td>
+</tr>
+</tbody>
+</table></div>
+<p>O jeito curto de escrever isso é 2ⁿ, lido "dois elevado a n". O <strong>n</strong> é o número de bits na fila. Então 2³ quer dizer 2 × 2 × 2, que dá 8.</p>
+<h2 id="onde-você-encontra-isso">Onde você encontra isso</h2>
+<p>Em notícias de segurança aparece "chave de 128 bits". Com 128 posições, a quantidade de chaves possíveis é 2 multiplicado por si mesmo 128 vezes. É tanto que experimentar uma por uma deixa de ser um caminho prático. Isso não protege contra outros problemas, como alguém entregar a chave por engano.</p>
+<h2 id="experimente">Experimente</h2>
+<ol type="1">
+<li>Quantos bits você precisa para dar um padrão diferente a cada dia da semana?</li>
+<li>Sobram padrões? Quantos?</li>
+</ol>
+<details>
+<summary>
+Ver resposta
+</summary>
+<ol type="1">
+<li>Três. Dois bits dão só 4 padrões; três dão 8, e a semana tem 7 dias.</li>
+<li>Sobra 1, porque 8 − 7 = 1. Ele fica sem uso ou recebe outro sentido combinado.</li>
+</ol>
+</details>
+<h2 id="guarde-isto">Guarde isto</h2>
+<p>Cada bit a mais dobra o número de padrões possíveis.</p>
+<h2 id="próxima-lição">Próxima lição</h2>
+<p><a href="03-cartoes-que-somam.html">Lição 03 · Cartões que somam</a></p>
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://classic.csunplugged.org/activities/binary-numbers/">CS Unplugged, atividade "Binary Numbers"</a>. Acesso em 07/12/2026.</li>
+</ul>
+
+      </article>
+      <aside class="licao-sidebar" aria-label="Lições da trilha"><details class="indice-aulas" open><summary>Lições da trilha</summary><ol><li><a href="01-um-acordo.html">Um acordo</a></li><li><a href="02-cada-posicao-dobra.html" aria-current="page">Cada posição dobra</a></li><li><a href="03-cartoes-que-somam.html">Cartões que somam</a></li><li><a href="04-o-mesmo-padrao-duas-leituras.html">O mesmo padrão, duas leituras</a></li><li><a href="05-letras-viram-bytes.html">Letras viram bytes</a></li><li><a href="06-um-apelido-para-quatro.html">Um apelido para quatro bits</a></li><li><a href="07-duas-reguas.html">Duas réguas para medir arquivos</a></li><li><a href="08-regras-de-passagem.html">Regras de passagem</a></li><li><a href="09-um-mais-um-passa-adiante.html">Um mais um passa adiante</a></li><li><a href="10-uma-instrucao-por-vez.html">Uma instrução por vez</a></li><li><a href="11-mao-bancada-e-estante.html">Mão, bancada e estante</a></li><li><a href="12-receita-e-panelas-no-fogo.html">Receita e panelas no fogo</a></li><li><a href="13-o-balcao.html">O balcão</a></li><li><a href="14-dois-jeitos-de-pedir.html">Dois jeitos de pedir</a></li><li><a href="15-a-viagem-da-mensagem.html">Projeto: a viagem da mensagem</a></li></ol></details></aside>
+    </div>
+    <script>if (matchMedia("(max-width: 56rem)").matches) document.querySelector(".indice-aulas").open = false;</script>
+  </main>
+  <footer class="rodape-academy"><p>LUDOC Academy · <a href="../../edicoes/">Edições</a> · <a href="../../edicoes/assuntos.html">Assuntos</a> · <a href="../../trilhas/computacao-desde-o-bit/">Aulas</a></p></footer>
+</body>
+</html>

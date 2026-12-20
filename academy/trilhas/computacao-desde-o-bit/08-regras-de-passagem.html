@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Regras de passagem | LUDOC Academy</title>
+  <meta name="description" content="Prever o resultado das regras E, OU, OU exclusivo e NÃO.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/08-regras-de-passagem.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Regras de passagem">
+  <meta property="og:description" content="Prever o resultado das regras E, OU, OU exclusivo e NÃO.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Edições da LUDOC Academy" href="https://lucasdoreac.github.io/academy/edicoes/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../academy.css">
+  <link rel="stylesheet" href="../../edicoes/edicoes.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../../">LUDOC Academy</a>
+    <nav aria-label="Navegação principal da Academia">
+      <a href="../../edicoes/">Edições</a>
+      <a href="../../edicoes/assuntos.html">Assuntos</a>
+      <a href="../../trilhas/computacao-desde-o-bit/" aria-current="page">Aulas</a>
+      <a href="../../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="licao-layout">
+      <article class="licao-corpo aula">
+        <p class="aula-lugar"><a href="./">Computação desde o bit</a>, lição 8 de 15</p>
+        <h1>Regras de passagem</h1>
+        <p class="aula-objetivo">Prever o resultado das regras E, OU, OU exclusivo e NÃO.</p>
+<img class="cena" src="img/08.webp" srcset="img/08-720.webp 720w, img/08.webp 1440w" sizes="(max-width: 56rem) 92vw, 46rem" width="1440" height="960" alt="Três passagens com cancela e duas alavancas cada. Com a mesma alavanca baixada, uma abre e outra continua fechada, porque as regras são diferentes." fetchpriority="high">
+<p>Um portão tem duas alavancas. Quando ele abre? Depende da regra que alguém construiu.</p>
+<h2 id="quatro-regras">Quatro regras</h2>
+<p>Vamos combinar: <code>1</code> é alavanca baixada ou portão aberto; <code>0</code> é alavanca levantada ou portão fechado.</p>
+<ul>
+<li><strong>E</strong>: abre só quando as duas alavancas estão baixadas.</li>
+<li><strong>OU</strong>: abre quando pelo menos uma está baixada.</li>
+<li><strong>OU exclusivo</strong>: abre quando exatamente uma está baixada. Com as duas, fecha.</li>
+<li><strong>NÃO</strong>: tem uma alavanca só e faz o contrário. Baixou, fecha; levantou, abre.</li>
+</ul>
+<p>Em inglês, e nos manuais, elas aparecem como AND, OR, XOR e NOT.</p>
+<h2 id="todos-os-casos-em-uma-tabela">Todos os casos em uma tabela</h2>
+<p>Com duas alavancas há só quatro situações. Dá para listar todas:</p>
+<div class="tabela-deslizante"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Alavanca 1</th>
+<th style="text-align: right;">Alavanca 2</th>
+<th style="text-align: right;">E</th>
+<th style="text-align: right;">OU</th>
+<th style="text-align: right;">OU exclusivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Uma lista completa como essa chama-se <strong>tabela-verdade</strong>. Ela responde a qualquer dúvida sobre a regra sem precisar de interpretação.</p>
+<h2 id="no-computador">No computador</h2>
+<p>Uma <strong>porta lógica</strong> é um pequeno circuito que aplica uma dessas regras a sinais elétricos. Ligando a saída de uma na entrada de outra, formam-se circuitos que comparam, escolhem e somam.</p>
+<blockquote>
+<p><strong>Onde a comparação para:</strong> o portão mostra a regra. Ele não mostra que o circuito leva um tempo para responder nem que pode haver ruído no sinal.</p>
+</blockquote>
+<h2 id="onde-você-encontra-isso">Onde você encontra isso</h2>
+<p>Regras de acesso usam a mesma lógica. "Entra com senha <strong>e</strong> código do celular" é mais difícil de burlar do que "entra com senha <strong>ou</strong> código do celular". Uma palavra trocada na regra muda quem passa.</p>
+<h2 id="experimente">Experimente</h2>
+<ol type="1">
+<li>Uma luz de escada tem um interruptor embaixo e outro em cima. Mexer em qualquer um deles muda a luz. Com qual regra isso se parece?</li>
+<li>"Pode entrar quem tem convite ou está na lista." Ana tem as duas coisas. Ela entra?</li>
+</ol>
+<details>
+<summary>
+Ver resposta
+</summary>
+<ol type="1">
+<li>OU exclusivo: se os dois interruptores estiverem em posições diferentes, a luz acende; se estiverem iguais, apaga. A instalação também pode ser feita ao contrário.</li>
+<li>Sim. No OU comum, basta uma condição, e ter as duas também vale.</li>
+</ol>
+</details>
+<h2 id="guarde-isto">Guarde isto</h2>
+<p>Uma porta lógica transforma entradas em saída por uma regra fixa. A tabela-verdade mostra todos os casos.</p>
+<h2 id="próxima-lição">Próxima lição</h2>
+<p><a href="09-um-mais-um-passa-adiante.html">Lição 09 · Um mais um passa adiante</a></p>
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://www.nand2tetris.org/project01">Nand2Tetris, Projeto 1: portas lógicas</a>. Acesso em 07/12/2026.</li>
+</ul>
+
+      </article>
+      <aside class="licao-sidebar" aria-label="Lições da trilha"><details class="indice-aulas" open><summary>Lições da trilha</summary><ol><li><a href="01-um-acordo.html">Um acordo</a></li><li><a href="02-cada-posicao-dobra.html">Cada posição dobra</a></li><li><a href="03-cartoes-que-somam.html">Cartões que somam</a></li><li><a href="04-o-mesmo-padrao-duas-leituras.html">O mesmo padrão, duas leituras</a></li><li><a href="05-letras-viram-bytes.html">Letras viram bytes</a></li><li><a href="06-um-apelido-para-quatro.html">Um apelido para quatro bits</a></li><li><a href="07-duas-reguas.html">Duas réguas para medir arquivos</a></li><li><a href="08-regras-de-passagem.html" aria-current="page">Regras de passagem</a></li><li><a href="09-um-mais-um-passa-adiante.html">Um mais um passa adiante</a></li><li><a href="10-uma-instrucao-por-vez.html">Uma instrução por vez</a></li><li><a href="11-mao-bancada-e-estante.html">Mão, bancada e estante</a></li><li><a href="12-receita-e-panelas-no-fogo.html">Receita e panelas no fogo</a></li><li><a href="13-o-balcao.html">O balcão</a></li><li><a href="14-dois-jeitos-de-pedir.html">Dois jeitos de pedir</a></li><li><a href="15-a-viagem-da-mensagem.html">Projeto: a viagem da mensagem</a></li></ol></details></aside>
+    </div>
+    <script>if (matchMedia("(max-width: 56rem)").matches) document.querySelector(".indice-aulas").open = false;</script>
+  </main>
+  <footer class="rodape-academy"><p>LUDOC Academy · <a href="../../edicoes/">Edições</a> · <a href="../../edicoes/assuntos.html">Assuntos</a> · <a href="../../trilhas/computacao-desde-o-bit/">Aulas</a></p></footer>
+</body>
+</html>

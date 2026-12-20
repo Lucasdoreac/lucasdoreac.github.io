@@ -1,38 +1,3 @@
----
-titulo: "Projeto: siga uma mensagem"
-numero: "06"
-slug: "06-projeto-mensagem"
-objetivo: "Aplicar as ideias das cinco lições anteriores para explicar como um texto pode ser representado, processado e salvo."
-pre_requisitos:
-  - "Lições 01 a 05 de Computação desde o bit"
-rf:
-  - "Rastrear um caractere da convenção de texto até bytes e bits."
-  - "Explicar onde entram instruções, CPU, processo, sistema operacional e armazenamento."
-  - "Identificar ao menos dois lugares em que uma convenção ou camada muda a interpretação."
-  - "Avaliar a própria explicação com critérios observáveis."
-rnf:
-  - "Pode ser feito com papel, sem conta, instalação ou programação."
-  - "A resposta-modelo mostra uma cadeia possível sem afirmar um único caminho físico universal."
-demonstracao: "Rastreamento de A e ã desde o ponto de código até os bytes UTF-8, a escrita de arquivo e a leitura posterior."
-exercicio: "Escreva como o texto ã pode passar de um ponto de código para bytes, bits e um arquivo que depois é lido por um processo."
-resposta_exercicio: "ã é U+00E3; em UTF-8 é C3 A3, ou 11000011 10100011. Um processo solicita a escrita ao sistema operacional, que verifica acesso e encaminha dados pelo sistema de arquivos e dispositivo. A implementação física varia."
-verificacao: "A pessoa consegue mostrar as transformações e indicar quais partes são regras, abstrações e implementações."
-o_que_testar: "Use a rubrica de quatro critérios: representação, cálculo, camadas e limites. Cada etapa deve ser explicada com os próprios termos."
-fontes:
-  - url: "https://unicode.org/faq/utf_bom.html"
-    titulo: "Unicode · UTF-8, UTF-16, UTF-32 e BOM"
-    data_acesso: "2026-12-07"
-    lida: "sim"
-  - url: "https://physics.nist.gov/cuu/Units/binary.html"
-    titulo: "NIST · prefixos binários"
-    data_acesso: "2026-12-07"
-    lida: "sim"
-  - url: "https://classic.csunplugged.org/activities/binary-numbers/"
-    titulo: "CS Unplugged · Binary Numbers"
-    data_acesso: "2026-12-07"
-    lida: "sim"
----
-
 # Lição 06 · Projeto: siga uma mensagem
 
 **Objetivo:** contar uma história técnica completa sem pular as convenções entre texto, bits, programa e armazenamento.

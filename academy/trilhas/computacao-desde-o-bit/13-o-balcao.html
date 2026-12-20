@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>O balcão | LUDOC Academy</title>
+  <meta name="description" content="Acompanhar o que acontece quando um programa abre um arquivo.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/13-o-balcao.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="O balcão">
+  <meta property="og:description" content="Acompanhar o que acontece quando um programa abre um arquivo.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Edições da LUDOC Academy" href="https://lucasdoreac.github.io/academy/edicoes/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../academy.css">
+  <link rel="stylesheet" href="../../edicoes/edicoes.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../../">LUDOC Academy</a>
+    <nav aria-label="Navegação principal da Academia">
+      <a href="../../edicoes/">Edições</a>
+      <a href="../../edicoes/assuntos.html">Assuntos</a>
+      <a href="../../trilhas/computacao-desde-o-bit/" aria-current="page">Aulas</a>
+      <a href="../../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="licao-layout">
+      <article class="licao-corpo aula">
+        <p class="aula-lugar"><a href="./">Computação desde o bit</a>, lição 13 de 15</p>
+        <h1>O balcão</h1>
+        <p class="aula-objetivo">Acompanhar o que acontece quando um programa abre um arquivo.</p>
+<img class="cena" src="img/13.webp" srcset="img/13-720.webp 720w, img/13.webp 1440w" sizes="(max-width: 56rem) 92vw, 46rem" width="1440" height="960" alt="Uma pessoa pede uma pasta em um balcão. A atendente confere o crachá antes de buscar a pasta no arquivo atrás dela." fetchpriority="high">
+<p>Em um arquivo público, você não entra na sala das pastas. Você vai ao balcão, diz o que quer e mostra um documento. Alguém confere se você pode ver aquilo e traz a pasta.</p>
+<p>Os programas comuns também não mexem direto no disco. Eles pedem ao sistema operacional.</p>
+<h2 id="abrindo-anotacoes.txt">Abrindo <code>anotacoes.txt</code></h2>
+<ol type="1">
+<li>Você clica no arquivo.</li>
+<li>O programa pede ao sistema: "abra <code>documentos/anotacoes.txt</code> para leitura".</li>
+<li>O sistema confere a permissão.</li>
+<li>Se puder, o sistema localiza os dados no armazenamento.</li>
+<li>Os bytes são entregues ao programa.</li>
+<li>O programa transforma os bytes em letras e mostra na tela.</li>
+</ol>
+<p><code>documentos/anotacoes.txt</code> é o <strong>caminho</strong> do arquivo: o nome que diz onde ele está na organização das pastas. Ele não é um endereço físico dentro da peça do disco.</p>
+<h2 id="permissão-é-a-regra-do-balcão">Permissão é a regra do balcão</h2>
+<p><strong>Permissões</strong> dizem quem pode ler, alterar ou executar cada arquivo. Um programa normalmente age com as permissões da pessoa que o abriu. Se você pode apagar um arquivo, o programa que você abriu talvez também possa.</p>
+<p>Por isso vale a regra do menor acesso: dê só o que a tarefa exige. Um programa que precisa ler uma pasta não precisa poder apagar o resto.</p>
+<blockquote>
+<p><strong>Onde a comparação para:</strong> a atendente pode desconfiar de um pedido estranho. O sistema só aplica as regras que recebeu.</p>
+</blockquote>
+<h2 id="onde-você-encontra-isso">Onde você encontra isso</h2>
+<p>Muitas falhas noticiadas são de permissão: alguém consegue ler ou mudar o que não deveria. Com agentes de inteligência artificial o cuidado é o mesmo. Se o agente pode ler seus e-mails e também enviar mensagens, um texto malicioso em um e-mail pode tentar usar os dois poderes juntos.</p>
+<h2 id="experimente">Experimente</h2>
+<ol type="1">
+<li>Um aplicativo de lanterna pede acesso aos seus contatos. Que pergunta você faz?</li>
+<li>Em que passo da lista um arquivo protegido é recusado?</li>
+</ol>
+<details>
+<summary>
+Ver resposta
+</summary>
+<ol type="1">
+<li>"Para que uma lanterna precisa dos meus contatos?" Se não houver motivo claro, recuse.</li>
+<li>No passo 3, antes de os dados serem entregues.</li>
+</ol>
+</details>
+<h2 id="guarde-isto">Guarde isto</h2>
+<p>O programa pede, o sistema confere a permissão e só depois entrega os bytes.</p>
+<h2 id="próxima-lição">Próxima lição</h2>
+<p><a href="14-dois-jeitos-de-pedir.html">Lição 14 · Dois jeitos de pedir</a></p>
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/windows-kernel-mode-memory-manager">Microsoft, gerenciador de memória do Windows</a>. Acesso em 07/12/2026.</li>
+<li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/virtual-address-spaces">Microsoft, espaços virtuais de endereço</a>. Acesso em 07/12/2026.</li>
+</ul>
+
+      </article>
+      <aside class="licao-sidebar" aria-label="Lições da trilha"><details class="indice-aulas" open><summary>Lições da trilha</summary><ol><li><a href="01-um-acordo.html">Um acordo</a></li><li><a href="02-cada-posicao-dobra.html">Cada posição dobra</a></li><li><a href="03-cartoes-que-somam.html">Cartões que somam</a></li><li><a href="04-o-mesmo-padrao-duas-leituras.html">O mesmo padrão, duas leituras</a></li><li><a href="05-letras-viram-bytes.html">Letras viram bytes</a></li><li><a href="06-um-apelido-para-quatro.html">Um apelido para quatro bits</a></li><li><a href="07-duas-reguas.html">Duas réguas para medir arquivos</a></li><li><a href="08-regras-de-passagem.html">Regras de passagem</a></li><li><a href="09-um-mais-um-passa-adiante.html">Um mais um passa adiante</a></li><li><a href="10-uma-instrucao-por-vez.html">Uma instrução por vez</a></li><li><a href="11-mao-bancada-e-estante.html">Mão, bancada e estante</a></li><li><a href="12-receita-e-panelas-no-fogo.html">Receita e panelas no fogo</a></li><li><a href="13-o-balcao.html" aria-current="page">O balcão</a></li><li><a href="14-dois-jeitos-de-pedir.html">Dois jeitos de pedir</a></li><li><a href="15-a-viagem-da-mensagem.html">Projeto: a viagem da mensagem</a></li></ol></details></aside>
+    </div>
+    <script>if (matchMedia("(max-width: 56rem)").matches) document.querySelector(".indice-aulas").open = false;</script>
+  </main>
+  <footer class="rodape-academy"><p>LUDOC Academy · <a href="../../edicoes/">Edições</a> · <a href="../../edicoes/assuntos.html">Assuntos</a> · <a href="../../trilhas/computacao-desde-o-bit/">Aulas</a></p></footer>
+</body>
+</html>

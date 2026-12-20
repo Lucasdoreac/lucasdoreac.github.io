@@ -1,0 +1,164 @@
+{
+ "licoes": [
+  {
+   "slug": "01-um-acordo",
+   "titulo": "Um acordo",
+   "objetivo": "Entender que 0 e 1 são sinais combinados entre quem escreve e quem lê.",
+   "conceitos": [
+    "bit",
+    "convenção"
+   ]
+  },
+  {
+   "slug": "02-cada-posicao-dobra",
+   "titulo": "Cada posição dobra",
+   "objetivo": "Contar quantos padrões diferentes cabem em uma fila de bits.",
+   "conceitos": [
+    "padrão",
+    "potência de dois"
+   ]
+  },
+  {
+   "slug": "03-cartoes-que-somam",
+   "titulo": "Cartões que somam",
+   "objetivo": "Ler e escrever números pequenos em binário.",
+   "conceitos": [
+    "binário",
+    "peso da posição"
+   ]
+  },
+  {
+   "slug": "04-o-mesmo-padrao-duas-leituras",
+   "titulo": "O mesmo padrão, duas leituras",
+   "objetivo": "Entender o que é um byte e por que ele não diz sozinho o que guarda.",
+   "conceitos": [
+    "byte",
+    "interpretação"
+   ]
+  },
+  {
+   "slug": "05-letras-viram-bytes",
+   "titulo": "Letras viram bytes",
+   "objetivo": "Entender como um texto é guardado e por que algumas letras ocupam mais espaço.",
+   "conceitos": [
+    "ponto de código",
+    "UTF-8"
+   ]
+  },
+  {
+   "slug": "06-um-apelido-para-quatro",
+   "titulo": "Um apelido para quatro bits",
+   "objetivo": "Ler valores como D2 sem se assustar.",
+   "conceitos": [
+    "hexadecimal"
+   ]
+  },
+  {
+   "slug": "07-duas-reguas",
+   "titulo": "Duas réguas para medir arquivos",
+   "objetivo": "Entender por que o mesmo disco aparece com dois tamanhos.",
+   "conceitos": [
+    "kB e KiB",
+    "GB e GiB"
+   ]
+  },
+  {
+   "slug": "08-regras-de-passagem",
+   "titulo": "Regras de passagem",
+   "objetivo": "Prever o resultado das regras E, OU, OU exclusivo e NÃO.",
+   "conceitos": [
+    "porta lógica",
+    "tabela-verdade"
+   ]
+  },
+  {
+   "slug": "09-um-mais-um-passa-adiante",
+   "titulo": "Um mais um passa adiante",
+   "objetivo": "Ver como duas regras simples conseguem somar.",
+   "conceitos": [
+    "meio-somador",
+    "vai um"
+   ]
+  },
+  {
+   "slug": "10-uma-instrucao-por-vez",
+   "titulo": "Uma instrução por vez",
+   "objetivo": "Acompanhar o que o processador faz com uma instrução.",
+   "conceitos": [
+    "processador",
+    "registrador",
+    "instrução"
+   ]
+  },
+  {
+   "slug": "11-mao-bancada-e-estante",
+   "titulo": "Mão, bancada e estante",
+   "objetivo": "Diferenciar registrador, memória e armazenamento.",
+   "conceitos": [
+    "memória RAM",
+    "armazenamento",
+    "GHz"
+   ]
+  },
+  {
+   "slug": "12-receita-e-panelas-no-fogo",
+   "titulo": "Receita e panelas no fogo",
+   "objetivo": "Diferenciar programa de processo.",
+   "conceitos": [
+    "programa",
+    "processo",
+    "sistema operacional"
+   ]
+  },
+  {
+   "slug": "13-o-balcao",
+   "titulo": "O balcão",
+   "objetivo": "Acompanhar o que acontece quando um programa abre um arquivo.",
+   "conceitos": [
+    "permissão",
+    "arquivo",
+    "caminho"
+   ]
+  },
+  {
+   "slug": "14-dois-jeitos-de-pedir",
+   "titulo": "Dois jeitos de pedir",
+   "objetivo": "Comparar comandos escritos e telas com botões sem achar que um é sempre melhor.",
+   "conceitos": [
+    "linha de comando",
+    "interface gráfica",
+    "código aberto"
+   ]
+  },
+  {
+   "slug": "15-a-viagem-da-mensagem",
+   "titulo": "Projeto: a viagem da mensagem",
+   "objetivo": "Juntar a trilha inteira para explicar como uma mensagem é gravada e lida.",
+   "conceitos": [
+    "revisão da trilha"
+   ]
+  }
+ ],
+ "partes": [
+  {
+   "titulo": "Sinais e números",
+   "resumo": "Como dois sinais bastam para contar, escrever números e guardar letras.",
+   "quantas": 7
+  },
+  {
+   "titulo": "Contas e instruções",
+   "resumo": "Como regras simples viram contas, e como o processador segue uma lista de instruções.",
+   "quantas": 4
+  },
+  {
+   "titulo": "O sistema e você",
+   "resumo": "Como os programas dividem a máquina e pedem permissão para usar seus arquivos.",
+   "quantas": 3
+  },
+  {
+   "titulo": "Juntando tudo",
+   "resumo": "Um projeto para explicar com as suas palavras.",
+   "quantas": 1
+  }
+ ]
+}

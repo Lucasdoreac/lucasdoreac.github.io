@@ -36,3 +36,4 @@ next-env.d.ts
 infra/
 RELATORIO-*.md
 PEDIDO-DONO.md
+__pycache__/

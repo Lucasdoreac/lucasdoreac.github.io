@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Duas réguas para medir arquivos | LUDOC Academy</title>
+  <meta name="description" content="Entender por que o mesmo disco aparece com dois tamanhos.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/07-duas-reguas.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Duas réguas para medir arquivos">
+  <meta property="og:description" content="Entender por que o mesmo disco aparece com dois tamanhos.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Edições da LUDOC Academy" href="https://lucasdoreac.github.io/academy/edicoes/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../academy.css">
+  <link rel="stylesheet" href="../../edicoes/edicoes.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../../">LUDOC Academy</a>
+    <nav aria-label="Navegação principal da Academia">
+      <a href="../../edicoes/">Edições</a>
+      <a href="../../edicoes/assuntos.html">Assuntos</a>
+      <a href="../../trilhas/computacao-desde-o-bit/" aria-current="page">Aulas</a>
+      <a href="../../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="licao-layout">
+      <article class="licao-corpo aula">
+        <p class="aula-lugar"><a href="./">Computação desde o bit</a>, lição 7 de 15</p>
+        <h1>Duas réguas para medir arquivos</h1>
+        <p class="aula-objetivo">Entender por que o mesmo disco aparece com dois tamanhos.</p>
+<img class="cena" src="img/07.webp" srcset="img/07-720.webp 720w, img/07.webp 1440w" sizes="(max-width: 56rem) 92vw, 46rem" width="1440" height="960" alt="A mesma pilha de papéis é medida por duas réguas com marcas um pouco diferentes." fetchpriority="high">
+<p>Você compra um disco de 512 GB. Em alguns computadores, ele aparece com cerca de 477. Faltou alguma coisa?</p>
+<p>Provavelmente não. O fabricante e o sistema usaram réguas diferentes.</p>
+<h2 id="uma-régua-conta-de-mil-em-mil">Uma régua conta de mil em mil</h2>
+<p>É a mesma ideia de quilo e quilômetro:</p>
+<ul>
+<li>1 kB (quilobyte) = 1.000 bytes</li>
+<li>1 MB (megabyte) = 1.000 kB</li>
+<li>1 GB (gigabyte) = 1.000 MB</li>
+</ul>
+<h2 id="a-outra-conta-de-1.024-em-1.024">A outra conta de 1.024 em 1.024</h2>
+<p>O número 1.024 é o resultado de dobrar dez vezes a partir do 1. Ele combina com a forma como a memória é organizada:</p>
+<ul>
+<li>1 KiB (kibibyte) = 1.024 bytes</li>
+<li>1 MiB (mebibyte) = 1.024 KiB</li>
+<li>1 GiB (gibibyte) = 1.024 MiB</li>
+</ul>
+<p>O <strong>i</strong> no meio da sigla avisa que é a segunda régua.</p>
+<h2 id="faça-a-conta-do-disco">Faça a conta do disco</h2>
+<p>512 GB são 512.000.000.000 bytes. Um GiB tem 1.073.741.824 bytes. Dividindo, dá cerca de 476,8 GiB. A quantidade de bytes é a mesma.</p>
+<p>A confusão aumenta porque alguns sistemas fazem a conta em GiB e escrevem "GB" na tela. Segundo a Apple, os iPhones faziam assim até o iOS 10; depois passaram a usar a régua do fabricante.</p>
+<h2 id="onde-você-encontra-isso">Onde você encontra isso</h2>
+<p>Notícias sobre placas e centros de dados citam memória em GB, TB e PB. Cada degrau multiplica por mil. Antes de comparar dois produtos, veja se a unidade é a mesma e se o número fala de memória, de armazenamento ou de velocidade de transferência.</p>
+<h2 id="experimente">Experimente</h2>
+<ol type="1">
+<li>Um arquivo tem 3.000.000 de bytes. Quantos MB são?</li>
+<li>O que é maior: 1 MB ou 1 MiB?</li>
+</ol>
+<details>
+<summary>
+Ver resposta
+</summary>
+<ol type="1">
+<li>3 MB.</li>
+<li>1 MiB. Ele tem 1.048.576 bytes; 1 MB tem 1.000.000.</li>
+</ol>
+</details>
+<h2 id="guarde-isto">Guarde isto</h2>
+<p>kB, MB e GB contam de mil em mil. KiB, MiB e GiB contam de 1.024 em 1.024. Confira a unidade antes de comparar.</p>
+<h2 id="próxima-lição">Próxima lição</h2>
+<p><a href="08-regras-de-passagem.html">Lição 08 · Regras de passagem</a></p>
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://support.apple.com/en-us/102119">Apple, como a capacidade de armazenamento é medida</a>. Acesso em 20/12/2026.</li>
+<li><a href="https://physics.nist.gov/cuu/Units/binary.html">NIST, prefixos para múltiplos binários</a>. Acesso em 07/12/2026.</li>
+</ul>
+
+      </article>
+      <aside class="licao-sidebar" aria-label="Lições da trilha"><details class="indice-aulas" open><summary>Lições da trilha</summary><ol><li><a href="01-um-acordo.html">Um acordo</a></li><li><a href="02-cada-posicao-dobra.html">Cada posição dobra</a></li><li><a href="03-cartoes-que-somam.html">Cartões que somam</a></li><li><a href="04-o-mesmo-padrao-duas-leituras.html">O mesmo padrão, duas leituras</a></li><li><a href="05-letras-viram-bytes.html">Letras viram bytes</a></li><li><a href="06-um-apelido-para-quatro.html">Um apelido para quatro bits</a></li><li><a href="07-duas-reguas.html" aria-current="page">Duas réguas para medir arquivos</a></li><li><a href="08-regras-de-passagem.html">Regras de passagem</a></li><li><a href="09-um-mais-um-passa-adiante.html">Um mais um passa adiante</a></li><li><a href="10-uma-instrucao-por-vez.html">Uma instrução por vez</a></li><li><a href="11-mao-bancada-e-estante.html">Mão, bancada e estante</a></li><li><a href="12-receita-e-panelas-no-fogo.html">Receita e panelas no fogo</a></li><li><a href="13-o-balcao.html">O balcão</a></li><li><a href="14-dois-jeitos-de-pedir.html">Dois jeitos de pedir</a></li><li><a href="15-a-viagem-da-mensagem.html">Projeto: a viagem da mensagem</a></li></ol></details></aside>
+    </div>
+    <script>if (matchMedia("(max-width: 56rem)").matches) document.querySelector(".indice-aulas").open = false;</script>
+  </main>
+  <footer class="rodape-academy"><p>LUDOC Academy · <a href="../../edicoes/">Edições</a> · <a href="../../edicoes/assuntos.html">Assuntos</a> · <a href="../../trilhas/computacao-desde-o-bit/">Aulas</a></p></footer>
+</body>
+</html>
