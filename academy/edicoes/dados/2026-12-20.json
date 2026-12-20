@@ -1,262 +1,253 @@
 {
   "data": "2026-12-20",
   "editorial": {
-    "titulo": "Agentes de IA avançam, e falhas em programas já atingem sistemas em uso",
+    "titulo": "Mais tarefas para agentes exigem mais verificação",
     "texto": [
-      "Um agente de IA é um programa que recebe um objetivo e escolhe ações para cumpri-lo. No Reino Unido, um órgão de concorrência decidiu que o WhatsApp, por enquanto, deve continuar aceitando agentes de outras empresas. A Meta discorda. A Anthropic e a Arm querem levar agentes a aparelhos físicos, como sensores e robôs, e dizem que o padrão permite definir limites de segurança para cada um.",
-      "Programas comuns também falham. A Microsoft diz que uma verificação de segurança da própria empresa acionou um defeito que deixou dados temporariamente inacessíveis. Nos Estados Unidos, a agência de segurança digital acrescentou 22 falhas à lista das que considera já usadas em ataques.",
-      "Ainda não se sabe se a Meta violou a lei britânica. O relatório final da Microsoft não havia saído na versão consultada. Não achamos confirmação independente sobre o funcionamento do padrão para aparelhos.",
-      "Esta edição parte de um órgão britânico, um órgão dos Estados Unidos e grandes empresas de tecnologia. Ela não mostra como esses assuntos são tratados no Brasil."
+      "Nesta edição, empresas e órgãos descrevem agentes de IA ajudando em pesquisa científica e tomando decisões durante experimentos. Também aparecem esforços para testar ferramentas que detectam vídeos e áudios falsos.",
+      "Os anúncios não provam que as ferramentas funcionem em todos os casos. Uma pesquisa interna da OpenAI encontrou limites na compreensão dos pesquisadores sobre decisões de agentes; a Anthropic diz que suas pistas biológicas ainda precisam de experimentos.",
+      "As notícias vêm de organizações dos Estados Unidos e do Reino Unido e de duas empresas de IA. Elas não mostram como esses assuntos afetam instituições brasileiras."
     ],
     "cita": [
-      "reino-unido-agentes-whatsapp",
-      "anthropic-arm-aparelhos",
-      "azure-armazenamento",
-      "cisa-22-falhas"
+      "openai-mede-supervisao-de-agentes-em-pesquisa",
+      "nist-inicia-avaliacao-de-detectores-de-deepfake",
+      "anthropic-abre-catalogo-de-conjecturas-biologicas",
+      "anthropic-anuncia-bloqueios-para-pesquisa-de-llm"
     ]
   },
   "noticias": [
     {
-      "id": "azure-armazenamento",
-      "titulo": "Armazenamento da nuvem da Microsoft falha, e empresa aponta defeito próprio",
-      "assunto": "operacoes",
-      "data": "2026-12-13",
-      "aconteceu": "Entre 17h20 de 13 de dezembro e 04h30 de 14 de dezembro, no horário universal (UTC), parte do armazenamento do Azure, o serviço de nuvem da Microsoft, falhou em várias regiões. Segundo o relatório preliminar, um programa que cuida da saúde de cada servidor parou por causa de um defeito, acionado por uma verificação de segurança interna autorizada. Às 04h30, mais de 99,9% do acesso afetado havia voltado. O restante voltou até 11h55.",
-      "importa": "Vários serviços que dependem desse armazenamento foram afetados. Fora da Microsoft, a companhia aérea indiana IndiGo atribuiu transtornos em seus voos a uma falha da empresa, mas a ligação técnica com o armazenamento não foi demonstrada. A Microsoft diz que os dados não correram risco de perda e que não achou sinal de ação maliciosa. O limite: a causa vem de um relatório preliminar da própria Microsoft.",
-      "trecho": "Our analysis determined that the defect was triggered by one of our internal authorized security scans.",
-      "trecho_lingua": "en",
-      "trecho_pt": "Nossa análise concluiu que o defeito foi acionado por uma de nossas verificações de segurança internas e autorizadas.",
-      "entender": [
-        {
-          "licao": "computacao-desde-o-bit/12-receita-e-panelas-no-fogo",
-          "porque": "Explica o que é um programa em execução, como o que parou em cada servidor."
-        }
-      ],
-      "palavras": [
-        {
-          "termo": "servidor",
-          "explica": "Computador que presta serviço a outros computadores pela rede."
-        },
-        {
-          "termo": "UTC",
-          "explica": "Horário de referência mundial; o de Brasília fica três horas atrás."
-        }
-      ],
-      "continua": [],
-      "fontes": [
-        {
-          "titulo": "Histórico de status do Azure, relatório preliminar YG6T-SK8, Microsoft",
-          "url": "https://azure.status.microsoft/en-us/status/history/",
-          "data": "2026-12-13"
-        }
-      ],
-      "fatos": [
-        {
-          "afirmacao": "A companhia aérea IndiGo atribuiu transtornos em sua operação a uma falha mundial de serviços da Microsoft.",
-          "situacao": "repetido",
-          "url": "https://www.dqindia.com/news/indigo-outage-when-the-cloud-goes-down-planes-stay-grounded-12906279",
-          "trecho": "IndiGo attributed the disruption to a global Microsoft service outage"
-        },
-        {
-          "afirmacao": "O defeito foi acionado por uma verificação de segurança interna e autorizada.",
-          "situacao": "so-a-fonte",
-          "url": "https://azure.status.microsoft/en-us/status/history/",
-          "trecho": "the defect was triggered by one of our internal authorized security scans"
-        },
-        {
-          "afirmacao": "Mais de 99,9% do acesso afetado havia voltado às 04h30 (UTC) de 14 de dezembro.",
-          "situacao": "so-a-fonte",
-          "url": "https://azure.status.microsoft/en-us/status/history/",
-          "trecho": "By 04:30 UTC on 14 December, more than 99.9% of affected data access was restored"
-        }
-      ],
-      "vieses": {
-        "linguistico": "O relatório diz que um subconjunto da infraestrutura falhou, expressão que não dá o tamanho do problema. Trocamos por parte do armazenamento, em várias regiões, e não repetimos a ideia de uma verificação feita para proteger clientes.",
-        "politico": "A Microsoft investiga a própria falha e tem interesse em destacar a recuperação e a segurança dos dados. Os clientes prejudicados não falam no relatório. Por isso o título atribui a causa à empresa.",
-        "cultural": "O relatório usa só o horário universal e trata o impacto em termos técnicos. Pessoas atingidas, como passageiros na Índia, não aparecem nele. Não achamos dado sobre efeitos no Brasil."
-      }
-    },
-    {
-      "id": "reino-unido-agentes-whatsapp",
-      "titulo": "Reino Unido manda a Meta manter agentes de outras empresas no WhatsApp",
+      "id": "openai-mede-supervisao-de-agentes-em-pesquisa",
+      "titulo": "OpenAI mede o quanto pesquisadores acompanham decisões de agentes",
       "assunto": "agentes",
-      "data": "2026-12-14",
-      "aconteceu": "Em 14 de dezembro, a CMA, órgão britânico de concorrência, impôs medidas provisórias à Meta. A empresa deve deixar outros agentes de IA funcionarem no WhatsApp nas mesmas condições de antes de 9 de dezembro, quando a investigação foi aberta. A CMA teme que a Meta esteja favorecendo o próprio agente, chamado Muse.",
-      "importa": "Quem usa o WhatsApp no Reino Unido continua podendo escolher outros agentes enquanto a investigação durar. A Meta discorda: um porta-voz disse que a decisão parte da ideia errada de que o canal comercial do WhatsApp é essencial para distribuir esses agentes, já que há outros caminhos. O limite: a decisão é provisória, vale para o Reino Unido e não conclui que a Meta descumpriu a lei.",
-      "trecho": "The interim measures require Meta to let other AI agents operate on WhatsApp on the same terms as immediately before the CMA opened its investigation.",
+      "data": "2026-12-18",
+      "aconteceu": "Em 18 de dezembro, a OpenAI publicou um estudo sobre agentes usados em sua própria pesquisa. Entre abril e novembro, o número de decisões de desenho de pesquisa tomadas pelo Codex aumentou 16 vezes. Em uma pesquisa com funcionários, pesquisadores acertaram 51% das perguntas sobre decisões que eles próprios classificaram como muito importantes.",
+      "importa": "O estudo mostra que um agente pode influenciar o que um experimento mede, e que os pesquisadores nem sempre sabem o que ele decidiu. Os números vêm de dados e funcionários da OpenAI; não medem outros laboratórios e não provam que os mesmos resultados ocorram fora da empresa.",
+      "trecho": "For the decisions researchers gave the highest possible importance rating (7 on a scale of 1 to 7), they were much less likely to report being unsure (9 percent). Yet their accuracy did not meaningfully improve, with 51 percent of attempted questions answered correctly.",
       "trecho_lingua": "en",
-      "trecho_pt": "As medidas provisórias exigem que a Meta deixe outros agentes de IA funcionarem no WhatsApp nas mesmas condições de imediatamente antes de a CMA abrir a investigação.",
+      "trecho_pt": "Nas decisões que os pesquisadores classificaram com a maior importância possível, eles relataram menos incerteza, mas a precisão não melhorou de forma relevante: acertaram 51% das perguntas tentadas.",
+      "fatos": [
+        {
+          "afirmacao": "O número de decisões de desenho de pesquisa feitas pelo Codex aumentou 16 vezes de abril a novembro.",
+          "situacao": "so-a-fonte",
+          "url": "https://openai.com/index/human-oversight-of-ai-research/",
+          "trecho": "Due to the increased adoption of agents, Codex made 16× more design decisions in November than in April."
+        },
+        {
+          "afirmacao": "Pesquisadores acertaram 51% das perguntas tentadas sobre as decisões que consideraram mais importantes.",
+          "situacao": "so-a-fonte",
+          "url": "https://openai.com/index/human-oversight-of-ai-research/",
+          "trecho": "with 51 percent of attempted questions answered correctly"
+        }
+      ],
+      "vieses": {
+        "linguistico": "O título original usa “staying in the loop”, expressão positiva sobre manter pessoas informadas. Resumi os números sem tratar a supervisão como garantida.",
+        "politico": "A OpenAI avaliou seus próprios pesquisadores e sistemas, e tem interesse em demonstrar que monitora riscos. O estudo declara limites de escopo e usa dados internos; não há comparação independente com outros laboratórios.",
+        "cultural": "A pesquisa reflete práticas de uma empresa dos Estados Unidos e não inclui trabalhadores ou instituições brasileiras. Não permite concluir como pesquisadores de outros países acompanham agentes."
+      },
       "entender": [
         {
-          "licao": "agentes-e-verificacao/01-o-que-e-um-agente",
-          "porque": "Explica o que é o tipo de programa que a decisão protege."
+          "licao": "agentes-e-verificacao/02-verificacao-e-o-gargalo",
+          "porque": "A notícia mede se pessoas conseguem revisar decisões tomadas por agentes."
+        },
+        {
+          "licao": "agentes-e-verificacao/05-evals-de-agente",
+          "porque": "O estudo usa perguntas e medidas para avaliar o acompanhamento humano."
         }
       ],
       "palavras": [
         {
-          "termo": "medida provisória",
-          "explica": "Ordem que vale enquanto a investigação não termina."
+          "termo": "decisão de desenho de pesquisa",
+          "explica": "Escolha que define como um experimento será feito ou interpretado."
         }
       ],
       "continua": [],
       "fontes": [
         {
-          "titulo": "CMA orders Meta to allow rival AI agents access to WhatsApp, Competition and Markets Authority",
-          "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
-          "data": "2026-12-14"
+          "titulo": "Staying in the loop: Measuring human oversight of agent-mediated AI research — OpenAI",
+          "url": "https://openai.com/index/human-oversight-of-ai-research/",
+          "data": "2026-12-18"
         }
-      ],
-      "fatos": [
-        {
-          "afirmacao": "A CMA mandou a Meta manter as condições que valiam antes da abertura da investigação.",
-          "situacao": "registro-oficial",
-          "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
-          "trecho": "The interim measures require Meta to let other AI agents operate on WhatsApp on the same terms as immediately before the CMA opened its investigation."
-        },
-        {
-          "afirmacao": "A Meta contesta que o canal comercial do WhatsApp seja essencial para distribuir esses agentes.",
-          "situacao": "so-a-fonte",
-          "url": "https://www.timeslive.co.za/news/sci-tech/2026-12-15-british-competition-watchdog-orders-meta-to-allow-rival-ai-agents-to-operate-on-whatsapp/",
-          "trecho": "this logic incorrectly assumes the WhatsApp business API is a key distribution channel for these chatbots"
-        }
-      ],
-      "vieses": {
-        "linguistico": "O comunicado fala em ameaça iminente da Meta e em agir com rapidez, palavras que reforçam o papel do órgão. Trocamos por uma descrição da ordem e do que a CMA teme.",
-        "politico": "A CMA é parte do caso: investiga e apresenta a própria medida como proteção ao consumidor. O comunicado não traz a resposta da Meta, que acrescentamos. A Meta tem interesse comercial, pois oferece o agente Muse.",
-        "cultural": "A decisão trata o usuário britânico e o mercado britânico como foco. Ela não diz o que muda para quem usa o WhatsApp no Brasil, e não conferimos regras brasileiras sobre o tema."
-      }
+      ]
     },
     {
-      "id": "cisa-22-falhas",
-      "titulo": "Agência dos Estados Unidos põe mais 22 falhas na lista das usadas em ataques",
+      "id": "nist-inicia-avaliacao-de-detectores-de-deepfake",
+      "titulo": "NIST pede métodos para avaliar detectores de imagens e áudios falsos",
       "assunto": "seguranca",
-      "data": "2026-12-16",
-      "aconteceu": "Em 16 de dezembro, a CISA, agência de segurança digital dos Estados Unidos, acrescentou 22 falhas ao catálogo KEV, a lista de falhas que ela considera ter prova de uso em ataques. A relação inclui produtos de Apple, Cisco, Fortinet, Microsoft, SAP e outros. Pelo catálogo, 5 das 22 são erros ao ler ou escrever na memória do computador. Algumas falhas têm identificadores de 2022.",
-      "importa": "Os órgãos civis do governo federal americano são obrigados a priorizar a correção. A CISA recomenda que as demais organizações façam o mesmo. Falhas antigas na lista mostram que vale conferir também atualizações atrasadas. O limite: o aviso não diz quem atacou nem quantas vítimas houve.",
-      "trecho": "CISA has added 22 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
+      "data": "2026-12-17",
+      "aconteceu": "Em 17 de dezembro, o instituto de padrões dos Estados Unidos, NIST, iniciou um projeto para ajudar peritos a reconhecer imagens, vídeos e áudios falsos. O órgão pediu relatos de peritos sobre seus métodos e anunciou um conjunto de exercícios e orientações para 2027, com o qual laboratórios poderão avaliar seus próprios detectores.",
+      "importa": "O NIST diz que não existe uma técnica única para detectar deepfakes e que há poucas orientações claras para avaliar esses sistemas. O projeto pode ajudar laboratórios forenses, mas ainda está em fase inicial e não estabelece que um detector específico seja confiável.",
+      "trecho": "There is no single technique for detecting deepfakes.",
       "trecho_lingua": "en",
-      "trecho_pt": "A CISA acrescentou 22 novas falhas ao catálogo de falhas exploradas conhecidas (KEV), com base em provas de exploração ativa.",
-      "entender": [
-        {
-          "licao": "computacao-desde-o-bit/11-mao-bancada-e-estante",
-          "porque": "Explica o que é memória. Pelo catálogo, 5 das 22 falhas envolvem leitura ou escrita indevida nela."
-        }
-      ],
-      "palavras": [
-        {
-          "termo": "falha explorada",
-          "explica": "Defeito que alguém já usou para atacar, e não só um risco em teoria."
-        }
-      ],
-      "continua": [
-        {
-          "edicao": "2026-12-07",
-          "noticia": "cve-2026-145693-microsoft-exchange-server-xss-no-outlook-on",
-          "como": "Em 7 de dezembro, o mesmo catálogo já havia recebido uma falha do servidor de e-mail da Microsoft."
-        }
-      ],
-      "fontes": [
-        {
-          "titulo": "CISA Adds 22 Known Exploited Vulnerabilities to Catalog, CISA",
-          "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
-          "data": "2026-12-16"
-        }
-      ],
+      "trecho_pt": "Não existe uma única técnica para detectar deepfakes.",
       "fatos": [
         {
-          "afirmacao": "A falha da Cisco incluída na lista está sendo explorada, segundo a própria fabricante, citada pela agência de Singapura.",
-          "situacao": "repetido",
-          "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-184/",
-          "trecho": "Cisco has reported that this vulnerability is currently being actively exploited"
-        },
-        {
-          "afirmacao": "A falha da Cisco é um estouro de memória, quando o programa grava além do espaço reservado.",
-          "situacao": "repetido",
-          "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-184/",
-          "trecho": "Successful exploitation of the heap-based buffer overflow vulnerability could allow an unauthenticated, remote attacker"
-        },
-        {
-          "afirmacao": "Uma das falhas, no Windows, permite ler fora do espaço de memória previsto.",
+          "afirmacao": "O NIST está reunindo métodos de peritos para desenvolver orientações e um conjunto de exercícios de avaliação.",
           "situacao": "so-a-fonte",
-          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "trecho": "Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys"
+          "url": "https://www.nist.gov/news-events/news/2026/12/nist-initiates-effort-help-distinguish-deepfakes-real-evidence",
+          "trecho": "First, it will obtain insights from examiners across the country on how they approach deepfake detection in their own labs; second, it will use those insights to develop and create an evaluation framework that consists of a challenge kit and guidelines."
         },
         {
-          "afirmacao": "A CISA acrescentou 22 falhas ao catálogo com base em provas de exploração.",
-          "situacao": "registro-oficial",
-          "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
-          "trecho": "CISA has added 22 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation."
+          "afirmacao": "O NIST planeja lançar o conjunto de exercícios em 2027.",
+          "situacao": "so-a-fonte",
+          "url": "https://www.nist.gov/news-events/news/2026/12/nist-initiates-effort-help-distinguish-deepfakes-real-evidence",
+          "trecho": "the NIST team is also putting out what it calls a “challenge kit” in 2027"
         }
       ],
       "vieses": {
-        "linguistico": "O aviso fala em atores maliciosos e riscos significativos sem dizer quem são nem quantificar. Não repetimos essas expressões e explicamos o que é a lista.",
-        "politico": "A CISA é um órgão do governo dos Estados Unidos e define a prioridade dos órgãos federais do país. O aviso não mostra as provas de exploração nem ouve os fabricantes. Por isso escrevemos que a agência considera haver prova.",
-        "cultural": "O aviso toma os órgãos americanos como referência. Organizações brasileiras usam muitos desses produtos, mas o prazo obrigatório não vale para elas, e o aviso não trata de outros países."
-      }
-    },
-    {
-      "id": "anthropic-arm-aparelhos",
-      "titulo": "Anthropic e Arm ampliam padrão para agentes operarem aparelhos físicos",
-      "assunto": "agentes",
-      "data": "2026-12-16",
-      "aconteceu": "Em 16 de dezembro, a Anthropic informou que trabalha há um ano com a Arm e o instituto de pesquisa HHMI Janelia no Model Hardware Standard (MHS). É um conjunto de regras para agentes de IA operarem aparelhos, de sensores a robôs, por uma mesma forma de comunicação. O padrão está em fase de teste.",
-      "importa": "Se funcionar como descrito, um agente poderá coordenar equipamentos de fabricantes diferentes, o que interessa a laboratórios e fábricas. O limite: só as empresas envolvidas descrevem o resultado, o anúncio não traz medições de segurança e a abertura do código ainda não tem data.",
-      "trecho": "MHS, currently in research preview, lets agents control different devices from a single interface, with safety limits set for each device.",
-      "trecho_lingua": "en",
-      "trecho_pt": "O MHS, hoje em fase de teste, permite que agentes controlem aparelhos diferentes por uma única interface, com limites de segurança definidos para cada um.",
+        "linguistico": "O NIST chama os materiais de “challenge kit”, nome que pode soar como produto pronto. Expliquei que são exercícios planejados e que ainda não foram lançados.",
+        "politico": "O NIST é um órgão federal dos Estados Unidos e orienta principalmente peritos daquele país. O anúncio não apresenta resultados de avaliação nem compara ferramentas comerciais.",
+        "cultural": "A iniciativa parte de laboratórios forenses dos Estados Unidos, que têm recursos diferentes entre si. Não informa se laboratórios brasileiros participarão ou poderão usar os materiais."
+      },
       "entender": [
         {
-          "licao": "agentes-e-verificacao/06-mcp-ferramenta-como-contrato",
-          "porque": "Mostra, com outro padrão (o MCP), por que descrever cada ferramenta por regras claras ajuda o agente a usá-la."
+          "licao": "agentes-e-verificacao/05-evals-de-agente",
+          "porque": "Explica por que ferramentas precisam ser avaliadas com casos e limites conhecidos."
         },
         {
-          "licao": "agentes-e-verificacao/01-o-que-e-um-agente",
-          "porque": "Explica o ciclo de observar e agir que o agente aplica ao aparelho."
+          "licao": "agentes-e-verificacao/02-verificacao-e-o-gargalo",
+          "porque": "A proposta trata de validar detectores antes de confiar em seus resultados como evidência."
         }
       ],
       "palavras": [
         {
-          "termo": "interface",
-          "explica": "A forma combinada de um sistema se comunicar com outro."
+          "termo": "deepfake",
+          "explica": "Imagem, vídeo ou áudio alterado ou criado para parecer verdadeiro."
+        },
+        {
+          "termo": "perito forense",
+          "explica": "Especialista que examina evidências usadas em investigações ou processos judiciais."
         }
       ],
       "continua": [],
       "fontes": [
         {
-          "titulo": "Advancing the Model Hardware Standard with Arm, Anthropic",
-          "url": "https://anthropic.com/news/model-hardware-standard-arm",
-          "data": "2026-12-16"
+          "titulo": "NIST Initiates Effort to Help Distinguish Deepfakes From Real Evidence — NIST",
+          "url": "https://www.nist.gov/news-events/news/2026/12/nist-initiates-effort-help-distinguish-deepfakes-real-evidence",
+          "data": "2026-12-17"
         }
-      ],
+      ]
+    },
+    {
+      "id": "anthropic-abre-catalogo-de-conjecturas-biologicas",
+      "titulo": "Anthropic publica pistas biológicas geradas com equipes de agentes",
+      "assunto": "agentes",
+      "data": "2026-12-17",
+      "aconteceu": "Em 17 de dezembro, a Anthropic abriu um catálogo com centenas de pistas biológicas selecionadas entre dezenas de milhares encontradas por equipes de agentes Claude em dados públicos. A empresa anunciou bolsas e créditos para pesquisadores investigarem essas pistas.",
+      "importa": "O catálogo permite examinar as evidências e escolher pistas para testar. A empresa relata evidência preliminar de testes internos para quatro delas, mas as propostas ainda precisam de experimentos; algumas podem estar erradas ou já ser conhecidas.",
+      "trecho": "We’re now sharing a curated list of several hundred of these candidates as Claude Conjectures",
+      "trecho_lingua": "en",
+      "trecho_pt": "Agora estamos compartilhando uma lista selecionada de várias centenas dessas candidatas como Claude Conjectures.",
       "fatos": [
         {
-          "afirmacao": "O padrão está em fase de teste e prevê limites de segurança definidos para cada aparelho.",
+          "afirmacao": "As equipes de agentes analisaram dados públicos de genomas e estruturas de proteínas para encontrar pistas.",
           "situacao": "so-a-fonte",
-          "url": "https://anthropic.com/news/model-hardware-standard-arm",
-          "trecho": "MHS, currently in research preview, lets agents control different devices from a single interface, with safety limits set for each device."
+          "url": "https://www.anthropic.com/conjectures",
+          "trecho": "The agents analyzed publicly available genomics data, using existing techniques and new ones developed with our team."
         },
         {
-          "afirmacao": "O padrão pode rodar no chip de um sensor de temperatura, sem outro computador no meio.",
+          "afirmacao": "As pistas ainda não foram confirmadas por experimentos.",
           "situacao": "so-a-fonte",
-          "url": "https://anthropic.com/news/model-hardware-standard-arm",
-          "trecho": "MHS can run on the chip inside a temperature sensor"
+          "url": "https://www.anthropic.com/conjectures",
+          "trecho": "statements that are supported by strong evidence, but that haven’t been confirmed by experiment"
         }
       ],
       "vieses": {
-        "linguistico": "O anúncio diz que os agentes operam aparelhos com segurança, sem apresentar medida disso. Trocamos por limites de segurança definidos para cada aparelho, como algo previsto pelo padrão.",
-        "politico": "A Anthropic criou o padrão e a Arm é codesenvolvedora: as duas ganham se ele for adotado. O anúncio não ouve críticos, trabalhadores de fábricas nem quem avalia riscos, e não compara com outros padrões.",
-        "cultural": "O texto trata mais automação em fábricas e laboratórios como avanço desejável. Não fala de emprego nem de quem responde por acidentes, e não traz exemplo do Brasil."
-      }
+        "linguistico": "O nome “Claude Conjectures” e a expressão “candidate discoveries” aproximam pistas de descobertas. Mantive “pistas” e deixei claro que faltam experimentos.",
+        "politico": "A Anthropic descreve o próprio trabalho e oferece financiamento, então tem interesse em destacar sua utilidade. A confirmação experimental ainda precisa ser feita por laboratórios.",
+        "cultural": "A pesquisa se apoia em bases públicas e em equipes ligadas à empresa e a instituições parceiras. O anúncio não informa participação de instituições brasileiras nem efeitos específicos no Brasil."
+      },
+      "entender": [
+        {
+          "licao": "agentes-e-verificacao/01-o-que-e-um-agente",
+          "porque": "Explica as equipes de agentes que procuram padrões e dividem tarefas."
+        },
+        {
+          "licao": "agentes-e-verificacao/05-evals-de-agente",
+          "porque": "A notícia destaca crítica, reprodução de análises e necessidade de testes para avaliar pistas."
+        }
+      ],
+      "palavras": [
+        {
+          "termo": "genômica",
+          "explica": "Estudo do conjunto de informações genéticas de um ser vivo."
+        },
+        {
+          "termo": "conjectura",
+          "explica": "Afirmação apoiada por evidências que ainda precisa ser confirmada por experimento."
+        }
+      ],
+      "continua": [],
+      "fontes": [
+        {
+          "titulo": "Claude Conjectures — Anthropic",
+          "url": "https://www.anthropic.com/conjectures",
+          "data": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-anuncia-bloqueios-para-pesquisa-de-llm",
+      "titulo": "Anthropic diz que próximo Opus bloqueará parte da pesquisa de modelos de linguagem",
+      "assunto": "modelos",
+      "data": "2026-12-18",
+      "aconteceu": "Em 18 de dezembro, a Anthropic anunciou que seu próximo modelo Opus bloqueará tarefas de pré-treinamento de modelos de linguagem, incluindo trabalho com dados, arquiteturas e métodos de escala. A empresa também diz ter alterado o treinamento de modelos públicos para limitar avanços em pesquisa e desenvolvimento de modelos de linguagem.",
+      "importa": "A empresa afirma que os bloqueios serão visíveis e que algumas tarefas barradas poderão continuar em um modelo Claude anterior. Também reconhece que trabalho legítimo ou não relacionado pode ser sinalizado por engano. O anúncio descreve planos da Anthropic e não prova como os bloqueios funcionarão em todos os casos.",
+      "trecho": "Starting with our next Opus model, we will block research on pretraining, the first stage of building large language models (LLMs).",
+      "trecho_lingua": "en",
+      "trecho_pt": "A partir do nosso próximo modelo Opus, vamos bloquear pesquisas sobre pré-treinamento, a primeira etapa da criação de grandes modelos de linguagem.",
+      "fatos": [
+        {
+          "afirmacao": "A Anthropic planeja bloquear trabalho com dados de pré-treinamento, tokenizadores, arquiteturas, otimizadores e escala no próximo Opus.",
+          "situacao": "so-a-fonte",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "trecho": "Starting with our next Opus model, we’ll block work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes."
+        },
+        {
+          "afirmacao": "A empresa reconhece que a regra pode barrar pesquisa legítima ou trabalho não relacionado.",
+          "situacao": "so-a-fonte",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "trecho": "That means some legitimate research will be blocked, and sometimes some unrelated work, as well."
+        }
+      ],
+      "vieses": {
+        "linguistico": "O texto da empresa chama as mudanças de salvaguardas, palavra que sugere proteção. Descrevi também o efeito concreto: bloqueios e possíveis erros.",
+        "politico": "A Anthropic define a política para seus modelos e argumenta em favor dela; também admite custos comerciais e bloqueios indevidos. Não há avaliação externa do impacto publicado junto ao anúncio.",
+        "cultural": "O texto discute laboratórios e governos dos Estados Unidos e da China. Não demonstra como a política afeta pesquisadores brasileiros ou usuários de outros países."
+      },
+      "entender": [
+        {
+          "licao": "agentes-e-verificacao/02-verificacao-e-o-gargalo",
+          "porque": "A notícia trata de uma barreira que tenta impedir certos usos e pode bloquear casos legítimos."
+        }
+      ],
+      "palavras": [
+        {
+          "termo": "pré-treinamento",
+          "explica": "Etapa inicial em que um modelo aprende padrões a partir de grandes conjuntos de dados."
+        },
+        {
+          "termo": "modelo de linguagem",
+          "explica": "Programa treinado para reconhecer e produzir sequências de texto."
+        }
+      ],
+      "continua": [],
+      "fontes": [
+        {
+          "titulo": "Expanding our safeguards on AI research — Anthropic",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+          "data": "2026-12-18"
+        }
+      ]
     }
   ],
   "licoes_que_faltam": [
     {
-      "tema": "O que é uma falha de segurança e por que atualizar programas",
-      "porque": "Catálogo de falhas exploradas da CISA"
+      "tema": "Como validar detectores de conteúdo falso em evidências forenses",
+      "porque": "A notícia do NIST explica que faltam métodos claros para avaliar ferramentas de detecção de deepfakes."
     },
     {
-      "tema": "O que é a nuvem e como um serviço depende de outro",
-      "porque": "Falha de armazenamento do Azure"
+      "tema": "Como confirmar por experimento uma pista biológica gerada por agentes",
+      "porque": "O catálogo da Anthropic reúne conjecturas que precisam de testes laboratoriais."
     }
   ]
 }

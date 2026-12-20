@@ -3,60 +3,63 @@
   "agentes-e-verificacao/01-o-que-e-um-agente": [
    {
     "edicao": "2026-12-20",
-    "noticia": "reino-unido-agentes-whatsapp",
-    "titulo": "Reino Unido manda a Meta manter agentes de outras empresas no WhatsApp",
-    "porque": "Explica o que é o tipo de programa que a decisão protege."
+    "noticia": "anthropic-abre-catalogo-de-conjecturas-biologicas",
+    "titulo": "Anthropic publica pistas biológicas geradas com equipes de agentes",
+    "porque": "Explica as equipes de agentes que procuram padrões e dividem tarefas."
+   }
+  ],
+  "agentes-e-verificacao/02-verificacao-e-o-gargalo": [
+   {
+    "edicao": "2026-12-20",
+    "noticia": "openai-mede-supervisao-de-agentes-em-pesquisa",
+    "titulo": "OpenAI mede o quanto pesquisadores acompanham decisões de agentes",
+    "porque": "A notícia mede se pessoas conseguem revisar decisões tomadas por agentes."
    },
    {
     "edicao": "2026-12-20",
-    "noticia": "anthropic-arm-aparelhos",
-    "titulo": "Anthropic e Arm ampliam padrão para agentes operarem aparelhos físicos",
-    "porque": "Explica o ciclo de observar e agir que o agente aplica ao aparelho."
-   }
-  ],
-  "agentes-e-verificacao/06-mcp-ferramenta-como-contrato": [
+    "noticia": "nist-inicia-avaliacao-de-detectores-de-deepfake",
+    "titulo": "NIST pede métodos para avaliar detectores de imagens e áudios falsos",
+    "porque": "A proposta trata de validar detectores antes de confiar em seus resultados como evidência."
+   },
    {
     "edicao": "2026-12-20",
-    "noticia": "anthropic-arm-aparelhos",
-    "titulo": "Anthropic e Arm ampliam padrão para agentes operarem aparelhos físicos",
-    "porque": "Mostra, com outro padrão (o MCP), por que descrever cada ferramenta por regras claras ajuda o agente a usá-la."
+    "noticia": "anthropic-anuncia-bloqueios-para-pesquisa-de-llm",
+    "titulo": "Anthropic diz que próximo Opus bloqueará parte da pesquisa de modelos de linguagem",
+    "porque": "A notícia trata de uma barreira que tenta impedir certos usos e pode bloquear casos legítimos."
    }
   ],
-  "computacao-desde-o-bit/11-mao-bancada-e-estante": [
+  "agentes-e-verificacao/05-evals-de-agente": [
    {
     "edicao": "2026-12-20",
-    "noticia": "cisa-22-falhas",
-    "titulo": "Agência dos Estados Unidos põe mais 22 falhas na lista das usadas em ataques",
-    "porque": "Explica o que é memória. Pelo catálogo, 5 das 22 falhas envolvem leitura ou escrita indevida nela."
-   }
-  ],
-  "computacao-desde-o-bit/12-receita-e-panelas-no-fogo": [
+    "noticia": "openai-mede-supervisao-de-agentes-em-pesquisa",
+    "titulo": "OpenAI mede o quanto pesquisadores acompanham decisões de agentes",
+    "porque": "O estudo usa perguntas e medidas para avaliar o acompanhamento humano."
+   },
    {
     "edicao": "2026-12-20",
-    "noticia": "azure-armazenamento",
-    "titulo": "Armazenamento da nuvem da Microsoft falha, e empresa aponta defeito próprio",
-    "porque": "Explica o que é um programa em execução, como o que parou em cada servidor."
+    "noticia": "nist-inicia-avaliacao-de-detectores-de-deepfake",
+    "titulo": "NIST pede métodos para avaliar detectores de imagens e áudios falsos",
+    "porque": "Explica por que ferramentas precisam ser avaliadas com casos e limites conhecidos."
+   },
+   {
+    "edicao": "2026-12-20",
+    "noticia": "anthropic-abre-catalogo-de-conjecturas-biologicas",
+    "titulo": "Anthropic publica pistas biológicas geradas com equipes de agentes",
+    "porque": "A notícia destaca crítica, reprodução de análises e necessidade de testes para avaliar pistas."
    }
   ]
  },
- "noticias": {
-  "2026-12-07#cve-2026-145693-microsoft-exchange-server-xss-no-outlook-on": [
-   {
-    "edicao": "2026-12-20",
-    "noticia": "cisa-22-falhas"
-   }
-  ]
- },
+ "noticias": {},
  "faltam": [
   {
    "edicao": "2026-12-20",
-   "tema": "O que é uma falha de segurança e por que atualizar programas",
-   "porque": "Catálogo de falhas exploradas da CISA"
+   "tema": "Como validar detectores de conteúdo falso em evidências forenses",
+   "porque": "A notícia do NIST explica que faltam métodos claros para avaliar ferramentas de detecção de deepfakes."
   },
   {
    "edicao": "2026-12-20",
-   "tema": "O que é a nuvem e como um serviço depende de outro",
-   "porque": "Falha de armazenamento do Azure"
+   "tema": "Como confirmar por experimento uma pista biológica gerada por agentes",
+   "porque": "O catálogo da Anthropic reúne conjecturas que precisam de testes laboratoriais."
   }
  ]
 }
