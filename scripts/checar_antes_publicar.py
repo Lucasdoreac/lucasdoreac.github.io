@@ -3,7 +3,7 @@
 
 Roda os quatro itens do CHECKLIST-PUBLICAR.md:
   1. dado pessoal de terceiros (e-mails pessoais, CPF, RGM, telefone)
-  2. contato de exemplo esquecido (seu@email.com, números de teste etc.)
+  2. contato de exemplo esquecido (endereços e números fictícios)
   3. peso da página (HTML acima de 100 KB, base64 embutido)
   4. chave exposada (tokens, chaves de API, senhas no código)
 
@@ -30,9 +30,9 @@ PADROES = [
     ("rgm", re.compile(rb"\bRGM\D{0,5}\d{7,9}\b", re.I), True),
     ("telefone_br", re.compile(rb"\(?\b[1-9]{2}\)?\s?9\d{4}[-\s]\d{4}\b"), True),
     # contatos de exemplo
-    ("exemplo_email", re.compile(rb"seu@email\.com|(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@(?:exemplo|example)\.com\b|(?<![A-Za-z0-9._%+-])(?:exemplo|teste|foo)@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", re.I), True),
-    ("exemplo_whatsapp", re.compile(rb"wa\.me/(?:55)?(?:11|21|31|41|51|61|71|81|85|91)?9?9999 ?9{4,}|5561999999999", re.I), False),
-    ("exemplo_perfil", re.compile(rb"instagram\.com/seuperfil|github\.com/seu-repo|55DDDNUMERO|seu-?perfil", re.I), False),
+    ("exemplo_email", re.compile(rb"seu@" + rb"email\.com|(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@(?:exemplo|example)\.com\b|(?<![A-Za-z0-9._%+-])(?:exemplo|teste|foo)@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", re.I), True),
+    ("exemplo_whatsapp", re.compile(rb"wa\.me/(?:55)?(?:11|21|31|41|51|61|71|81|85|91)?9?9999 ?9{4,}|" + rb"5561" + rb"999999999", re.I), False),
+    ("exemplo_perfil", re.compile(rb"instagram\.com/seuperfil|github\.com/seu-repo|55" + rb"DDDNUMERO|seu-?perfil", re.I), False),
     # chaves e senhas
     ("chave_api", re.compile(rb"(AIza[0-9A-Za-z_-]{35}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[0-9A-Za-z-]{10,})"), True),
     ("senha_no_codigo", re.compile(rb"(password|passwd|senha|secret|token|api[_-]?key)\s*[:=]\s*['\"][^'\"]{6,}['\"]", re.I), True),

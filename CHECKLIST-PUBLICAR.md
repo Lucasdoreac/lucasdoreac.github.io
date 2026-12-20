@@ -14,9 +14,8 @@ dezembro de 2026 nos sites da conta Lucasdoreac.
 
 ## 2. Contato de exemplo esquecido
 
-- [ ] Não restou placeholder de contato no ar: `seu@email.com`,
-      `exemplo@...`, `wa.me/5561999999999`, `instagram.com/seuperfil`,
-      `github.com/seu-repo`, `55DDDNUMERO` etc.
+- [ ] Não restaram endereços de e-mail de teste, números montados com dígitos
+      repetidos, perfis genéricos nem caminhos de repositório de exemplo.
 - [ ] Botões de contato (WhatsApp, e-mail) apontam para o canal real — ou
       foram removidos ou substituídos por aviso, sem inventar número.
 - [ ] Falta de canal real ficou registrada em nota no repositório.
