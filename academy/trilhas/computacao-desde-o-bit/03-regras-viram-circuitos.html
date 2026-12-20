@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Regras viram circuitos — LUDOC Academy</title>
+  <meta name="description" content="Ler operações booleanas em
+tabelas-verdade e explicar como duas regras de circuito produzem a soma
+de dois bits.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/03-regras-viram-circuitos.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Regras viram
+circuitos — LUDOC Academy">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../academy.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../../">LUDOC Academy</a>
+    <nav aria-label="Navegação da lição">
+      <a href="./">Computação desde o bit</a>
+      <a href="../../">Início</a>
+      <a href="../../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="licao-layout">
+      <article class="licao-corpo">
+        <span class="abertura-rotulo">Lição 03 de 06 · Computação desde o bit</span>
+        <h1 id="lição-03-regras-viram-circuitos">Lição 03 · Regras viram
+        circuitos</h1>
+        <p><strong>Objetivo:</strong> usar regras explícitas para
+        transformar entradas em saídas.</p>
+        <h2 id="uma-tabela-verdade-é-uma-tabela-de-casos">Uma
+        tabela-verdade é uma tabela de casos</h2>
+        <p>Uma tabela-verdade registra o resultado de uma operação
+        lógica para cada combinação possível de entradas. Chamamos os
+        valores de <code>0</code> e <code>1</code>; aqui, por convenção,
+        eles serão interpretados como falso e verdadeiro. Em outro
+        contexto, os bits podem significar outra coisa.</p>
+        <table>
+        <thead>
+        <tr>
+        <th style="text-align: right;">A</th>
+        <th style="text-align: right;">NOT A</th>
+        <th></th>
+        <th style="text-align: right;">A</th>
+        <th style="text-align: right;">B</th>
+        <th style="text-align: right;">AND</th>
+        <th style="text-align: right;">OR</th>
+        <th style="text-align: right;">XOR</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">1</td>
+        <td></td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">0</td>
+        </tr>
+        <tr>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">0</td>
+        <td></td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        </tr>
+        <tr>
+        <td style="text-align: right;"></td>
+        <td style="text-align: right;"></td>
+        <td></td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        </tr>
+        <tr>
+        <td style="text-align: right;"></td>
+        <td style="text-align: right;"></td>
+        <td></td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">0</td>
+        </tr>
+        </tbody>
+        </table>
+        <ul>
+        <li><strong>NOT</strong> inverte um valor.</li>
+        <li><strong>AND</strong> produz 1 quando as duas entradas são
+        1.</li>
+        <li><strong>OR</strong> produz 1 quando pelo menos uma entrada é
+        1.</li>
+        <li><strong>XOR</strong> produz 1 quando as entradas são
+        diferentes.</li>
+        </ul>
+        <p>Essas definições são regras formais. A analogia de duas
+        condições para acender uma lâmpada pode ajudar, mas não
+        transforma toda decisão humana em uma porta lógica.</p>
+        <h2 id="um-meio-somador">Um meio-somador</h2>
+        <p>Vamos somar dois bits, <code>A</code> e <code>B</code>. O
+        resultado pode precisar de dois bits: um para a soma desta
+        posição e outro para o transporte para a próxima posição.</p>
+        <table>
+        <thead>
+        <tr>
+        <th style="text-align: right;">A</th>
+        <th style="text-align: right;">B</th>
+        <th style="text-align: right;">Soma</th>
+        <th style="text-align: right;">Transporte</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">0</td>
+        </tr>
+        <tr>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">0</td>
+        </tr>
+        <tr>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">0</td>
+        </tr>
+        <tr>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">1</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>Na coluna soma, a regra é XOR. Na coluna transporte, a regra
+        é AND. Para <code>1 + 1</code>, a soma da coluna atual é zero, e
+        o <code>1</code> passa para a próxima coluna: <code>10₂</code>,
+        que vale dois.</p>
+        <pre class="text"><code>   1
++  1
+----
+  10</code></pre>
+        <p>Esse circuito é um <strong>meio-somador</strong>: ele soma
+        duas entradas sem receber transporte de uma coluna anterior. Um
+        somador completo inclui também essa entrada adicional. A
+        distinção importa quando os circuitos são conectados para somar
+        números com vários bits.</p>
+        <h2 id="de-portas-a-uma-máquina">De portas a uma máquina</h2>
+        <p>Uma porta recebe sinais e aplica uma regra. Compor portas
+        cria circuitos que implementam funções maiores. O curso
+        Nand2Tetris começa com portas NAND e constrói outras portas;
+        mais adiante, monta somadores, memória e uma plataforma de
+        computador. Esse caminho transforma uma abstração em componentes
+        concretos, mas não significa que todo computador real tenha
+        exatamente a mesma implementação.</p>
+        <p>Em software, uma expressão como
+        <code>temperatura &gt; limite</code> também pode produzir um
+        valor verdadeiro ou falso. O código pode usar esse valor para
+        escolher um caminho. Isso é uma conexão útil com a lógica, mas
+        um programa completo contém muitas camadas, dados e operações;
+        não é adequado dizer que cada decisão de uma IA equivale a uma
+        porta AND.</p>
+        <h2 id="prática-guiada">Prática guiada</h2>
+        <p>Para <code>A=1</code> e <code>B=1</code>:</p>
+        <ol type="1">
+        <li>A entrada de soma é XOR. Qual é a saída?</li>
+        <li>A entrada de transporte é AND. Qual é a saída?</li>
+        <li>Escreva o resultado em binário.</li>
+        </ol>
+        <details>
+        <summary>
+        Ver resposta e raciocínio
+        </summary>
+        <ol type="1">
+        <li>XOR(1,1) = 0, pois as entradas são iguais.</li>
+        <li>AND(1,1) = 1, pois ambas são 1.</li>
+        <li><code>10₂</code>, que vale dois.</li>
+        </ol>
+        </details>
+        <h2 id="agora-tente-sem-o-exemplo">Agora tente sem o
+        exemplo</h2>
+        <ol type="1">
+        <li>Preencha soma e transporte para <code>A=0</code>,
+        <code>B=1</code>.</li>
+        <li>Qual operação da tabela retorna 1 para <code>1,0</code> e
+        <code>0</code> para <code>1,1</code>?</li>
+        <li>Por que um meio-somador precisa de duas saídas?</li>
+        </ol>
+        <details>
+        <summary>
+        Gabarito
+        </summary>
+        <ol type="1">
+        <li>Soma <code>1</code>, transporte <code>0</code>.</li>
+        <li>XOR.</li>
+        <li>Porque o resultado pode ter uma parte nesta posição e um
+        transporte para a próxima, como em <code>1+1=10₂</code>.</li>
+        </ol>
+        </details>
+        <h2 id="recupere-de-memória">Recupere de memória</h2>
+        <p>Sem consultar a tabela, explique a diferença entre AND e XOR
+        e use <code>1,1</code> para testar sua explicação.</p>
+        <p><strong>Critério de domínio:</strong> você consegue prever as
+        duas saídas do meio-somador e explicar por que elas não são a
+        mesma coisa.</p>
+        <h2 id="próxima-lição">Próxima lição</h2>
+        <p>Na <a href="04-instrucao-cpu-memoria.html">lição 04</a>,
+        vamos seguir uma instrução em uma CPU didática e ver onde entram
+        registradores, RAM e armazenamento.</p>
+        <h2 id="fontes">Fontes</h2>
+        <ul>
+        <li>Nand2Tetris, <a
+        href="https://www.nand2tetris.org/project01">Projeto 1: portas
+        lógicas</a>. Acesso em 2026-12-07.</li>
+        <li>Nand2Tetris, <a
+        href="https://www.nand2tetris.org/copy-of-cool-stuff">visão do
+        curso</a>. Acesso em 2026-12-07.</li>
+        </ul>
+      </article>
+      <aside class="licao-sidebar" aria-label="Navegação da trilha">
+        <div class="sidebar-bloco">
+          <h2>Trilha</h2>
+          <ol>
+            <li><a href="01-do-estado-ao-bit.html">Do estado ao bit</a></li>
+            <li><a href="02-bits-numeros-e-texto.html">Bits representam números e texto</a></li>
+            <li><a href="03-regras-viram-circuitos.html">Regras viram circuitos</a></li>
+            <li><a href="04-instrucao-cpu-memoria.html">Da instrução à CPU</a></li>
+            <li><a href="05-sistema-operacional.html">O sistema operacional organiza o uso</a></li>
+            <li><a href="06-projeto-mensagem.html">Projeto: siga uma mensagem</a></li>
+          </ol>
+        </div>
+        <div class="sidebar-bloco">
+          <h2>Formato</h2>
+          <p>Texto e exercícios ficam disponíveis sem JavaScript. O progresso ainda não é salvo entre dispositivos.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="rodape-academy">
+    <p>LUDOC Academy · <a href="./">Trilha</a> · <a href="../../">Início</a> · <a href="../../../">Site</a></p>
+  </footer>
+</body>
+</html>

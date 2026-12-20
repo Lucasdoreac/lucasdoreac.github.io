@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Bits representam números e texto — LUDOC Academy</title>
+  <meta name="description" content="Converter números pequenos entre
+decimal, binário e hexadecimal e explicar como bytes representam texto
+sob uma codificação.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/02-bits-numeros-e-texto.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Bits representam números e
+texto — LUDOC Academy">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../academy.css">
+  <script src="../../rolagem-tabelas.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../../">LUDOC Academy</a>
+    <nav aria-label="Navegação da lição">
+      <a href="./">Computação desde o bit</a>
+      <a href="../../">Início</a>
+      <a href="../../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="licao-layout">
+      <article class="licao-corpo">
+        <span class="abertura-rotulo">Lição 02 de 06 · Computação desde o bit</span>
+        <h1 id="lição-02-bits-representam-números-e-texto">Lição 02 ·
+        Bits representam números e texto</h1>
+        <p><strong>Objetivo:</strong> descobrir como uma sequência de
+        bits pode representar números e texto quando adotamos uma regra
+        de codificação.</p>
+        <h2 id="binário-é-valor-posicional">Binário é valor
+        posicional</h2>
+        <p>No sistema decimal, as posições valem potências de dez:
+        <code>1</code>, <code>10</code>, <code>100</code>… O mesmo
+        princípio funciona em binário, mas cada posição vale uma
+        potência de dois.</p>
+        <p>Leia <code>10110₂</code> da direita para a esquerda:</p>
+        <table>
+        <thead>
+        <tr>
+        <th>Posição</th>
+        <th style="text-align: right;">Peso</th>
+        <th style="text-align: right;">Bit</th>
+        <th style="text-align: right;">Contribuição</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td>mais à direita</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">0</td>
+        </tr>
+        <tr>
+        <td></td>
+        <td style="text-align: right;">2</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">2</td>
+        </tr>
+        <tr>
+        <td></td>
+        <td style="text-align: right;">4</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">4</td>
+        </tr>
+        <tr>
+        <td></td>
+        <td style="text-align: right;">8</td>
+        <td style="text-align: right;">0</td>
+        <td style="text-align: right;">0</td>
+        </tr>
+        <tr>
+        <td>mais à esquerda</td>
+        <td style="text-align: right;">16</td>
+        <td style="text-align: right;">1</td>
+        <td style="text-align: right;">16</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>Some as contribuições: <code>16 + 4 + 2 = 22</code>.
+        Portanto, <code>10110₂ = 22₁₀</code>.</p>
+        <p>Com <code>n</code> bits há <code>2ⁿ</code> padrões. Se os
+        padrões forem interpretados como inteiros sem sinal começando em
+        zero, eles vão de <code>0</code> a <code>2ⁿ − 1</code>. Com oito
+        bits, são 256 padrões: de <code>00000000</code> (0) a
+        <code>11111111</code> (255).</p>
+        <h2 id="byte-um-agrupamento-definido">Byte: um agrupamento
+        definido</h2>
+        <p>Nesta trilha, <strong>byte</strong> significa oito bits. É
+        uma unidade comum para descrever armazenamento e dados. O byte
+        não sabe se guarda um número, uma letra, uma cor ou parte de um
+        arquivo: é a regra usada por um sistema que interpreta seus
+        valores.</p>
+        <p>O padrão <code>01000001</code> vale 65 como inteiro binário
+        sem sinal. Em uma codificação compatível com ASCII, a mesma
+        sequência representa a letra <code>A</code>. Não há conflito: a
+        sequência é a mesma; mudou a interpretação.</p>
+        <h2 id="texto-também-precisa-de-uma-codificação">Texto também
+        precisa de uma codificação</h2>
+        <p>Unicode atribui pontos de código a caracteres. UTF-8
+        transforma cada ponto de código em uma sequência de um a quatro
+        bytes. Assim, não é correto supor que cada letra visual sempre
+        ocupa um byte.</p>
+        <p>Exemplos em UTF-8:</p>
+        <div class="tabela-deslizante" role="region" tabindex="0" aria-label="Tabela: codificação de texto" aria-keyshortcuts="ArrowLeft ArrowRight Home End">
+<table>
+        <thead>
+        <tr>
+        <th>Texto</th>
+        <th>Ponto de código</th>
+        <th>Bytes (hexadecimal)</th>
+        <th>Bits</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td><code>A</code></td>
+        <td>U+0041</td>
+        <td><code>41</code></td>
+        <td><code>01000001</code></td>
+        </tr>
+        <tr>
+        <td><code>ã</code></td>
+        <td>U+00E3</td>
+        <td><code>C3 A3</code></td>
+        <td><code>11000011 10100011</code></td>
+        </tr>
+        </tbody>
+        </table>
+</div>
+        <p>O primeiro exemplo usa um byte; o segundo, dois. Um texto
+        visível como <code>á</code> pode ainda ser representado por um
+        caractere pré-composto ou por uma letra seguida de marca
+        combinante. Ao estudar strings em programação, “caractere”,
+        ponto de código e byte não são sempre a mesma contagem.</p>
+        <h2 id="hexadecimal-encurta-sequências">Hexadecimal encurta
+        sequências</h2>
+        <p>Um dígito hexadecimal representa quatro bits. Os símbolos vão
+        de <code>0</code> a <code>9</code> e depois de <code>A</code> a
+        <code>F</code>.</p>
+        <p>Agrupe <code>11010010</code> em blocos de quatro:</p>
+        <pre class="text"><code>1101 0010
+  D    2</code></pre>
+        <p>Logo, <code>11010010₂ = D2₁₆</code>. Para converter cada
+        grupo, <code>1101</code> vale <code>8 + 4 + 1 = 13</code>, que é
+        <code>D</code>; <code>0010</code> vale <code>2</code>.</p>
+        <h2 id="tamanho-de-dados-decimal-e-binário">Tamanho de dados:
+        decimal e binário</h2>
+        <p>Prefixos SI seguem potências de dez:
+        <code>1 kB = 1 000 B</code> e <code>1 MB = 1 000 000 B</code>.
+        Prefixos binários seguem potências de dois:
+        <code>1 KiB = 1 024 B</code> e <code>1 MiB = 1 048 576 B</code>.
+        Nomes e símbolos diferentes evitam ambiguidade. Um produto ou
+        sistema pode exibir unidades de formas distintas; confira a
+        unidade indicada antes de comparar capacidades.</p>
+        <h2 id="prática-guiada">Prática guiada</h2>
+        <ol type="1">
+        <li>Leia <code>1101₂</code> em decimal.</li>
+        <li>Qual é o hexadecimal de <code>1101 0010₂</code>?</li>
+        <li>Quantos bytes UTF-8 aparecem nos exemplos de <code>A</code>
+        e <code>ã</code>?</li>
+        </ol>
+        <details>
+        <summary>
+        Ver resposta e raciocínio
+        </summary>
+        <ol type="1">
+        <li><code>8 + 4 + 0 + 1 = 13</code>.</li>
+        <li><code>D2₁₆</code>: <code>1101</code> vale 13
+        (<code>D</code>) e <code>0010</code> vale 2.</li>
+        <li><code>A</code> usa um byte (<code>41</code>); <code>ã</code>
+        usa dois (<code>C3 A3</code>).</li>
+        </ol>
+        </details>
+        <h2 id="agora-tente-sem-o-exemplo">Agora tente sem o
+        exemplo</h2>
+        <ol type="1">
+        <li>Converta <code>10110₂</code> para decimal, mostrando as
+        posições.</li>
+        <li>Represente treze em binário com quatro bits.</li>
+        <li>Um arquivo tem 2 000 000 bytes. Quantos MB decimais são?
+        Quantos MiB aproximados?</li>
+        <li>Por que <code>01000001</code> não é “a letra A” em toda
+        situação?</li>
+        </ol>
+        <details>
+        <summary>
+        Gabarito
+        </summary>
+        <ol type="1">
+        <li><code>16 + 4 + 2 = 22</code>.</li>
+        <li><code>1101</code>, pois <code>8 + 4 + 1 = 13</code>.</li>
+        <li><code>2 MB</code>; em MiB,
+        <code>2 000 000 ÷ 1 048 576 ≈ 1,91 MiB</code>.</li>
+        <li>Porque a sequência só vira texto quando uma codificação a
+        interpreta; como número sem sinal, ela vale 65.</li>
+        </ol>
+        </details>
+        <h2 id="recupere-de-memória">Recupere de memória</h2>
+        <p>Explique com um exemplo por que bit, byte, caractere e
+        unidade de arquivo são conceitos relacionados, mas
+        diferentes.</p>
+        <p><strong>Critério de domínio:</strong> você consegue converter
+        uma sequência curta e explicar sua interpretação sem chamar os
+        símbolos de significado universal.</p>
+        <h2 id="próxima-lição">Próxima lição</h2>
+        <p>Na <a href="03-regras-viram-circuitos.html">lição 03</a>,
+        vamos combinar entradas com regras lógicas e acompanhar um
+        circuito que soma dois bits.</p>
+        <h2 id="fontes">Fontes</h2>
+        <ul>
+        <li>NIST, <a
+        href="https://physics.nist.gov/cuu/Units/binary.html">prefixos
+        binários</a>. Acesso em 2026-12-07.</li>
+        <li>Unicode, <a
+        href="https://unicode.org/faq/utf_bom.html">UTF-8, UTF-16,
+        UTF-32 e BOM</a>. Acesso em 2026-12-07.</li>
+        </ul>
+      </article>
+      <aside class="licao-sidebar" aria-label="Navegação da trilha">
+        <div class="sidebar-bloco">
+          <h2>Trilha</h2>
+          <ol>
+            <li><a href="01-do-estado-ao-bit.html">Do estado ao bit</a></li>
+            <li><a href="02-bits-numeros-e-texto.html">Bits representam números e texto</a></li>
+            <li><a href="03-regras-viram-circuitos.html">Regras viram circuitos</a></li>
+            <li><a href="04-instrucao-cpu-memoria.html">Da instrução à CPU</a></li>
+            <li><a href="05-sistema-operacional.html">O sistema operacional organiza o uso</a></li>
+            <li><a href="06-projeto-mensagem.html">Projeto: siga uma mensagem</a></li>
+          </ol>
+        </div>
+        <div class="sidebar-bloco">
+          <h2>Formato</h2>
+          <p>Texto e exercícios ficam disponíveis sem JavaScript. O progresso ainda não é salvo entre dispositivos.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="rodape-academy">
+    <p>LUDOC Academy · <a href="./">Trilha</a> · <a href="../../">Início</a> · <a href="../../../">Site</a></p>
+  </footer>
+</body>
+</html>

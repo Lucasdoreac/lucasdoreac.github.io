@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Da instrução à CPU — LUDOC Academy</title>
+  <meta name="description" content="Seguir uma instrução simples em uma
+CPU didática e distinguir registradores, memória RAM e armazenamento.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/04-instrucao-cpu-memoria.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Da instrução à
+CPU — LUDOC Academy">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../academy.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../../">LUDOC Academy</a>
+    <nav aria-label="Navegação da lição">
+      <a href="./">Computação desde o bit</a>
+      <a href="../../">Início</a>
+      <a href="../../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="licao-layout">
+      <article class="licao-corpo">
+        <span class="abertura-rotulo">Lição 04 de 06 · Computação desde o bit</span>
+        <h1 id="lição-04-da-instrução-à-cpu">Lição 04 · Da instrução à
+        CPU</h1>
+        <p><strong>Objetivo:</strong> seguir uma operação pequena e
+        localizar onde dados e instruções podem ficar enquanto o
+        computador trabalha.</p>
+        <h2
+        id="programa-é-uma-lista-de-instruções-interpretáveis">Programa
+        é uma lista de instruções interpretáveis</h2>
+        <p>Um programa pode ser descrito como dados e instruções
+        codificadas conforme uma arquitetura. Para aprender, vamos
+        imaginar uma CPU minúscula com registradores chamados
+        <code>R1</code>, <code>R2</code> e <code>R3</code> e uma
+        instrução de soma:</p>
+        <pre class="text"><code>ADD R3, R1, R2</code></pre>
+        <p>Leia: some os valores de <code>R1</code> e <code>R2</code> e
+        escreva o resultado em <code>R3</code>. Se <code>R1=6</code> e
+        <code>R2=7</code>, então <code>R3</code> passa a valer 13.</p>
+        <p>O texto <code>ADD R3, R1, R2</code> é uma notação que nós
+        lemos. Uma CPU real recebe uma codificação de instrução definida
+        por sua arquitetura. A documentação Intel descreve uma
+        arquitetura real x86; ela é um exemplo, não a descrição de todas
+        as CPUs.</p>
+        <h2 id="um-modelo-de-busca-e-execução">Um modelo de busca e
+        execução</h2>
+        <p>Um modelo introdutório costuma separar o trabalho em buscar
+        uma instrução, decodificá-la e executá-la:</p>
+        <ol type="1">
+        <li><strong>Buscar:</strong> obter a próxima instrução indicada
+        pelo contador de programa.</li>
+        <li><strong>Decodificar:</strong> descobrir qual operação e
+        quais operandos a codificação descreve.</li>
+        <li><strong>Executar:</strong> realizar a operação e atualizar
+        registradores ou outros destinos.</li>
+        <li><strong>Avançar:</strong> atualizar o contador para que a
+        próxima instrução possa ser localizada.</li>
+        </ol>
+        <p>No exemplo, a execução lê <code>R1=6</code> e
+        <code>R2=7</code>, calcula <code>6+7</code> e escreve
+        <code>13</code> em <code>R3</code>.</p>
+        <p>Esse ciclo é um modelo para aprender. CPUs modernas podem
+        buscar e executar várias instruções em paralelo ou fora de
+        ordem, prever caminhos, consultar a memória de acesso rápido e reorganizar o trabalho
+        preservando o comportamento definido pela arquitetura. Por isso,
+        “um ciclo de clock por instrução” não é uma regra geral.</p>
+        <h2 id="três-lugares-com-papéis-diferentes">Três lugares com
+        papéis diferentes</h2>
+        <ul>
+        <li><strong>Registradores</strong> são locais pequenos de
+        trabalho dentro do processador, usados por instruções de forma
+        direta. O conjunto e o papel deles dependem da arquitetura.</li>
+        <li><strong>RAM</strong> guarda temporariamente instruções e
+        dados que programas estão usando. Ela é memória volátil:
+        normalmente, seu conteúdo não é preservado quando a energia é
+        desligada.</li>
+        <li><strong>Armazenamento</strong> mantém dados para uso
+        posterior, como arquivos e programas. SSD e HDD são tecnologias
+        diferentes; velocidade, consumo, preço e durabilidade variam por
+        modelo e tarefa.</li>
+        </ul>
+        <p>Um programa precisa ser carregado e coordenado pelo sistema
+        operacional. A CPU não faz uma busca universal e direta no
+        “armário” de arquivos a cada soma. Há camadas de memória,
+        sistemas operacionais e mecanismos de armazenamento entre a
+        aplicação e o dispositivo físico.</p>
+        <h2 id="o-que-significa-ghz">O que significa GHz</h2>
+        <p>Hertz conta ciclos por segundo; GHz significa bilhões de
+        ciclos de clock por segundo. Isso não conta diretamente
+        instruções concluídas nem trabalho útil. Duas CPUs com
+        frequências diferentes podem ter arquiteturas, número de
+        núcleos, memória e limites térmicos distintos. Compare
+        dispositivos usando a tarefa que importa e medições
+        adequadas.</p>
+        <h2 id="prática-guiada">Prática guiada</h2>
+        <p>Estado inicial:</p>
+        <pre class="text"><code>R1 = 6
+R2 = 7
+R3 = 0
+PC = 100</code></pre>
+        <p>Execute <code>ADD R3, R1, R2</code> no modelo didático:</p>
+        <ol type="1">
+        <li>A instrução diz para ler quais registradores?</li>
+        <li>Qual resultado deve ser gravado?</li>
+        <li>O que o contador de programa ajuda a localizar?</li>
+        </ol>
+        <details>
+        <summary>
+        Ver resposta e raciocínio
+        </summary>
+        <ol type="1">
+        <li><code>R1</code> e <code>R2</code>.</li>
+        <li><code>6 + 7 = 13</code>, então <code>R3=13</code>.</li>
+        <li>A posição da próxima instrução no fluxo de execução do
+        modelo.</li>
+        </ol>
+        </details>
+        <h2 id="agora-tente-sem-o-exemplo">Agora tente sem o
+        exemplo</h2>
+        <p>Com <code>R1=9</code>, <code>R2=4</code> e <code>R3=0</code>,
+        siga <code>ADD R3, R1, R2</code>. Depois, explique por que o
+        valor de GHz não basta para dizer se esta máquina é mais rápida
+        que outra.</p>
+        <details>
+        <summary>
+        Gabarito
+        </summary>
+        <p><code>R3=13</code>. GHz conta ciclos de clock; não informa
+        sozinho quantas instruções ou quanto trabalho útil cada ciclo
+        produz, nem a contribuição da memória, dos núcleos ou do
+        software.</p>
+        </details>
+        <h2 id="recupere-de-memória">Recupere de memória</h2>
+        <p>Desenhe três caixas — registrador, RAM e armazenamento — e
+        mova o valor 13 entre elas em uma situação inventada. Escreva o
+        que cada local está fazendo.</p>
+        <p><strong>Critério de domínio:</strong> você identifica o papel
+        de cada camada e consegue explicar que o modelo de ciclo ajuda a
+        raciocinar, mas simplifica a execução física.</p>
+        <h2 id="próxima-lição">Próxima lição</h2>
+        <p>Na <a href="05-sistema-operacional.html">lição 05</a>, vamos
+        ver como o sistema operacional organiza processos, arquivos,
+        memória e acesso.</p>
+        <h2 id="fontes">Fontes</h2>
+        <ul>
+        <li>Nand2Tetris, <a
+        href="https://www.nand2tetris.org/copy-of-cool-stuff">sobre o
+        curso</a>. Acesso em 2026-12-07.</li>
+        <li>Intel, <a
+        href="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html">manuais
+        de arquitetura</a>. Acesso em 2026-12-07.</li>
+        </ul>
+      </article>
+      <aside class="licao-sidebar" aria-label="Navegação da trilha">
+        <div class="sidebar-bloco">
+          <h2>Trilha</h2>
+          <ol>
+            <li><a href="01-do-estado-ao-bit.html">Do estado ao bit</a></li>
+            <li><a href="02-bits-numeros-e-texto.html">Bits representam números e texto</a></li>
+            <li><a href="03-regras-viram-circuitos.html">Regras viram circuitos</a></li>
+            <li><a href="04-instrucao-cpu-memoria.html">Da instrução à CPU</a></li>
+            <li><a href="05-sistema-operacional.html">O sistema operacional organiza o uso</a></li>
+            <li><a href="06-projeto-mensagem.html">Projeto: siga uma mensagem</a></li>
+          </ol>
+        </div>
+        <div class="sidebar-bloco">
+          <h2>Formato</h2>
+          <p>Texto e exercícios ficam disponíveis sem JavaScript. O progresso ainda não é salvo entre dispositivos.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="rodape-academy">
+    <p>LUDOC Academy · <a href="./">Trilha</a> · <a href="../../">Início</a> · <a href="../../../">Site</a></p>
+  </footer>
+</body>
+</html>

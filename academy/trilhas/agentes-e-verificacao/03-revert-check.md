@@ -16,14 +16,6 @@ resposta_exercicio: "Depende do motivo da falha. Se o teste cai com AssertionErr
 verificacao: "Descreva, em duas frases, o que distingue um teste que morde de um teste que cai pelo motivo errado."
 o_que_testar: "Tab percorre os três botões de estado; Enter ou Espaço dispara a troca; aria-live anuncia o resultado do teste; a seção de código e saída são legíveis sem cor (use border/ícone, não só cor)."
 fontes:
-  - url: "privado: personal-dev-harness/scripts/revert_check.py"
-    titulo: "revert_check.py — script do harness"
-    data_acesso: "2026-12-01"
-    lida: "não lida (mencionada no SKILL.md e na página harness/)"
-  - url: "privado: personal-dev-harness/skills/personal-dev-harness/SKILL.md"
-    titulo: "SKILL.md — seção Risk-adaptive engineering quality"
-    data_acesso: "2026-12-01"
-    lida: "sim"
   - url: "https://lucasdoreac.github.io/harness/"
     titulo: "Harness — seção Revert-check na demonstração do site"
     data_acesso: "2026-12-01"
@@ -40,7 +32,7 @@ Imagine: você corrige um defeito e o teste fica verde. Mas o teste estava passa
 
 O **revert-check** resolve isso. Ele faz uma pergunta simples:
 
-> "Se eu desfizer a correção, o teste cai? E ele cai pelo defeito — não por um problema de setup?"
+> "Se eu desfizer a correção, o teste cai? E ele cai pelo defeito — não por um problema de configuração?"
 
 ---
 
@@ -187,6 +179,4 @@ def test_permissao_config():
 
 ## Fontes
 
-- Lucas Doreac, `revert_check.py` — script do harness. `personal-dev-harness/scripts/revert_check.py` (repositório privado). Acesso: 2026-12-01. Lida: não lida (mencionada no SKILL.md e na página harness/).
-- Lucas Doreac, SKILL.md — seção "Risk-adaptive engineering quality". `personal-dev-harness/skills/personal-dev-harness/SKILL.md` (repositório privado). Acesso: 2026-12-01. Lida: sim.
 - Harness — seção Revert-check. <https://lucasdoreac.github.io/harness/>. Acesso: 2026-12-01. Lida: sim (HTML lido diretamente).

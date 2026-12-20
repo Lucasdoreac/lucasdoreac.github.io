@@ -1,35 +1,27 @@
 ---
-titulo: "Verificação é o gargalo: gate e revisor de outro modelo"
-objetivo: "Entender por que verificação independente é o custo dominante em sistemas de agentes e como um gate com revisor de outro modelo resolve o problema."
+titulo: "Verificação é o gargalo: barreira de verificação e revisor independente"
+objetivo: "Entender por que verificação independente é o custo dominante em sistemas de agentes e como uma barreira de verificação com revisor independente resolve o problema."
 rf:
   - "Explicar por que escrever código ficou barato enquanto verificar ainda é caro."
-  - "Descrever o que é um gate e o que ele verifica antes de um merge."
+  - "Descrever o que é uma barreira de verificação e o que ela confere antes da integração."
   - "Explicar por que o revisor deve ser de um modelo diferente do autor."
 rnf:
   - "Demonstração navegável por teclado."
   - "Contraste AA em modo claro e escuro."
   - "prefers-reduced-motion: animação desativada, funcionalidade mantida."
 demonstracao: "Painel mostrando a mesma revisão sendo feita pelo mesmo modelo (resultado: passa) e por um modelo diferente (resultado: barra com achado real). Clique alterna entre os dois cenários."
-exercicio: "Por que revisar o próprio trabalho é menos eficaz do que ter outro modelo como revisor?"
-resposta_exercicio: "O modelo que escreveu o código conhece a intenção — e tende a ler o que pretendia escrever, não o que está escrito. Um segundo modelo não carrega essa intenção e lê o que está ali. Os dados do gate do harness em 2026-12-01 mostram: 28 de 129 revisões foram feitas pelo Codex sobre trabalho do próprio Codex, e 29 não sabiam o autor; apenas 5 vieram do Claude. Revisão do mesmo fornecedor não é verificação independente."
-verificacao: "Descreva, em duas frases, o que um gate verifica e por que o revisor precisa ser de outro modelo."
+exercicio: "Por que revisar o próprio trabalho é menos eficaz do que pedir uma revisão independente?"
+resposta_exercicio: "O modelo que escreveu o código conhece a intenção — e tende a ler o que pretendia escrever, não o que está escrito. Um segundo modelo não carrega essa intenção e lê o que está ali. Por isso, revisão independente deve envolver um modelo que não produziu a alteração."
+verificacao: "Descreva, em duas frases, como funciona uma barreira de verificação e por que o revisor precisa ser de outro modelo."
 o_que_testar: "Tab alcança os botões de cenário; Enter dispara a troca; aria-live anuncia o resultado da revisão."
 fontes:
   - url: "https://www.anthropic.com/engineering/building-effective-agents"
     titulo: "Building effective agents — Anthropic Engineering"
     data_acesso: "2026-12-01"
     lida: "sim"
-  - url: "privado: personal-dev-harness/issues/357"
-    titulo: "Issue #357 — dados de revisões no gate do harness em 2026-12-01"
-    data_acesso: "2026-12-01"
-    lida: "não lida (mencionada no log da lição 2026-12-01.md)"
-  - url: "privado: personal-dev-harness/skills/personal-dev-harness/SKILL.md"
-    titulo: "SKILL.md — seção Agent and workflow boundaries"
-    data_acesso: "2026-12-01"
-    lida: "sim"
 ---
 
-# Lição 02 · Verificação é o gargalo: gate e revisor de outro modelo
+# Lição 02 · Verificação é o gargalo: barreira de verificação e revisor independente
 
 ## O problema
 
@@ -37,24 +29,24 @@ Escrever código ficou barato. Um agente pode produzir centenas de linhas em seg
 
 Resultado: o gargalo mudou. Antes era a escrita; agora é a prova.
 
-> **Medido no harness em 2026-12-01:** de 129 revisões no gate, 28 foram feitas pelo Codex sobre trabalho do próprio Codex e 29 não sabiam quem escreveu. Apenas 5 vieram do Claude. Revisão do mesmo fornecedor não é verificação independente — o modelo conhece seu próprio estilo e tende a aprovar o que ele mesmo escreveria.
+Os exemplos desta lição são didáticos e não representam dados de serviço real.
 
 ---
 
-## O que é um gate
+## O que é uma barreira de verificação
 
-Um **gate** é um ponto de verificação obrigatório antes de um merge. Ele não é opcional: o agente não consegue mesclar sem passar pelo gate.
+Uma **barreira de verificação** é uma etapa obrigatória antes da integração. Ela impede que alterações entrem sem passar pelas verificações.
 
-O gate do harness verifica, nessa ordem:
+Uma barreira de verificação pode conferir, nessa ordem:
 
-1. **Testes automatizados** — a suíte passa com o diff aplicado.
-2. **Revisão por outro modelo** — um modelo diferente do autor lê o diff inteiro e procura defeitos bloqueantes.
-3. **Revert-check** — o defeito apontado pelo revisor volta ao código e o teste correspondente deve cair pelo motivo certo (ver lição 03).
+1. **Testes automatizados** — a suíte passa com as alterações propostas.
+2. **Revisão por outro modelo** — um modelo diferente do autor lê o conjunto completo de alterações e procura defeitos bloqueantes.
+3. **Teste revert-check (teste de reversão)** — o defeito apontado pelo revisor volta ao código e o teste correspondente deve falhar pelo motivo certo (ver lição 03).
 
-Se qualquer um falha, o merge não entra até o agente corrigir e o gate rodar de novo.
+Se uma falha, as alterações não são integradas até a correção e uma nova rodada de verificações.
 
 ```
-Agente → PR → [testes] → [revisor B] → [revert-check] → merge
+Agente → [alterações] → [testes] → [revisor B] → [reversão] → integração
                  ↑ falhou? agente corrige e tenta de novo
 ```
 
@@ -64,15 +56,13 @@ Agente → PR → [testes] → [revisor B] → [revert-check] → merge
 
 Um modelo que revisa o próprio trabalho carrega a **intenção** de quem escreveu. Ele lê o que pretendia escrever, não o que está escrito.
 
-Um segundo modelo, de outro fornecedor ou família, não carrega essa intenção. Ele lê o diff como um texto novo.
+Um segundo modelo, de outro fornecedor ou família, não carrega essa intenção. Ele lê o conjunto de alterações como um texto novo.
 
-Na prática, o revisor independente encontrou, em um dia de operação do harness:
+Em situações fictícias, um revisor pode encontrar autorização ampla demais, validação que depende do formato textual do comando ou proteção ausente em um caminho alternativo. São exemplos didáticos, sem ligação com uma ocorrência real.
 
-- **Permissão de arquivo alargada** numa troca atômica (0644 em vez de 0600 — qualquer processo local conseguia ler o arquivo).
-- **Guarda textual vendida como segurança** (procurar uma palavra no comando não impede o efeito; o mesmo comando escrito de outro jeito passaria).
-- **Cliente liberado sem a guarda** (a guarda foi instalada no servidor mas não no cliente que chamava o servidor).
-
-Nenhum dos três teria sido pego pelo modelo que escreveu o código.
+- **Autorização ampla demais** — uma operação permite mais acesso do que a tarefa exige.
+- **Validação dependente do texto** — a proteção reconhece um formato, mas pode deixar passar outro formato equivalente.
+- **Proteção incompleta** — um caminho alternativo não aplica a mesma verificação.
 
 ---
 
@@ -87,10 +77,10 @@ Nenhum dos três teria sido pego pelo modelo que escreveu o código.
   </div>
 
   <div class="demo-painel">
-    <div class="demo-diff" aria-label="Diff em revisão">
-      <h3>Diff (PR #214)</h3>
+    <div class="demo-diff" aria-label="Alterações em revisão">
+      <h3>Alteração revisada</h3>
       <pre id="diff-conteudo">- salvar(caminho, conteudo)
-+ salvar(caminho, conteudo, modo=0o644)</pre>
++ salvar(caminho, conteudo, modo="aberto")</pre>
     </div>
     <div class="demo-resultado" aria-label="Resultado da revisão">
       <h3>Revisão</h3>
@@ -110,11 +100,11 @@ Nenhum dos três teria sido pego pelo modelo que escreveu o código.
   const cenarios = {
     mesmo: {
       status: "aprovado",
-      texto: "Revisão (Codex sobre Codex): APROVADO.\n\nO parâmetro modo=0o644 é uma escolha explícita. Sem achados bloqueantes."
+      texto: "Revisão (mesmo modelo): APROVADA.\n\nNenhum problema foi identificado no conjunto de alterações."
     },
     outro: {
       status: "barrado",
-      texto: "Revisão (Claude sobre Codex): BARRADO.\n\nAchado bloqueante: modo=0o644 deixa o arquivo legível para qualquer processo no sistema. Este arquivo contém credenciais. Use modo=0o600.\n\nMerge bloqueado até a correção."
+      texto: "Revisão (outro modelo): BLOQUEADA.\n\nA permissão sugerida amplia o acesso além do necessário.\nUse a menor permissão adequada.\n\nA integração aguarda a correção."
     }
   };
 
@@ -143,18 +133,18 @@ Nenhum dos três teria sido pego pelo modelo que escreveu o código.
 
 ## Exercício
 
-**Situação:** um agente usa GPT-4 para escrever código e GPT-4 para revisar o diff antes do merge. O revisor aprova. Um bug chega à produção.
+**Situação:** um agente usa o mesmo modelo para escrever e revisar as alterações antes da integração. O revisor aprova. Um defeito chega à produção.
 
-Identifique o problema e proponha uma correção para o processo de gate.
+Identifique o problema e proponha uma correção para a barreira de verificação.
 
 <details>
 <summary>Resposta</summary>
 
 O problema é que o revisor é do mesmo fornecedor e família do autor. Mesmo sendo instâncias diferentes, eles compartilham vieses e padrões de treinamento — o revisor tende a aprovar o que o autor escreveria.
 
-Correção: o revisor deve ser de um modelo de outro fornecedor (por exemplo, Claude revisando trabalho do Codex, ou vice-versa). Assim, a probabilidade de compartilhar o mesmo ponto cego diminui.
+Correção: o revisor deve ser de um modelo de outro fornecedor (por exemplo, um modelo de outro fornecedor). Assim, a probabilidade de compartilhar o mesmo ponto cego diminui.
 
-Correção adicional: o revert-check (lição 03) garante que o teste não está apenas passando por acidente — ele verifica que o teste cai quando o defeito volta.
+Correção adicional: o teste revert-check (lição 03) garante que o teste não está apenas passando por acidente — ele verifica que o teste cai quando o defeito volta.
 
 </details>
 
@@ -163,5 +153,3 @@ Correção adicional: o revert-check (lição 03) garante que o teste não está
 ## Fontes
 
 - Anthropic Engineering, "Building effective agents". <https://www.anthropic.com/engineering/building-effective-agents>. Acesso: 2026-12-01. Lida: sim.
-- Issue #357 — dados de revisões no gate do harness em 2026-12-01. `personal-dev-harness/issues/357` (repositório privado). Acesso: 2026-12-01. Lida: não lida (mencionada no log 2026-12-01.md do SOBER).
-- SKILL.md — seção "Agent and workflow boundaries". `personal-dev-harness/skills/personal-dev-harness/SKILL.md` (repositório privado). Acesso: 2026-12-01. Lida: sim.

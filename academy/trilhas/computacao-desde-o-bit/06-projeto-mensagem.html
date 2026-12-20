@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Projeto: siga uma mensagem — LUDOC Academy</title>
+  <meta name="description" content="Aplicar as ideias das cinco lições
+anteriores para explicar como um texto pode ser representado, processado
+e salvo.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/06-projeto-mensagem.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Projeto: siga uma
+mensagem — LUDOC Academy">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../academy.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../../">LUDOC Academy</a>
+    <nav aria-label="Navegação da lição">
+      <a href="./">Computação desde o bit</a>
+      <a href="../../">Início</a>
+      <a href="../../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="licao-layout">
+      <article class="licao-corpo">
+        <span class="abertura-rotulo">Lição 06 de 06 · Computação desde o bit</span>
+        <h1 id="lição-06-projeto-siga-uma-mensagem">Lição 06 · Projeto:
+        siga uma mensagem</h1>
+        <p><strong>Objetivo:</strong> contar uma história técnica
+        completa sem pular as convenções entre texto, bits, programa e
+        armazenamento.</p>
+        <h2 id="desafio">Desafio</h2>
+        <p>Explique como um processo poderia gravar a mensagem
+        <code>Aã</code> em um arquivo e como outro processo poderia
+        lê-la depois. Use papel e siga a ordem. Você pode consultar as
+        lições anteriores, mas tente completar cada etapa antes de olhar
+        a solução.</p>
+        <p>Inclua no seu desenho:</p>
+        <ol type="1">
+        <li>o caractere e seu ponto de código;</li>
+        <li>a codificação escolhida e os bytes resultantes;</li>
+        <li>os bits de cada byte;</li>
+        <li>um programa e uma instrução que façam parte do
+        trabalho;</li>
+        <li>CPU, registrador e RAM em uma etapa de execução;</li>
+        <li>processo, sistema operacional, permissão, arquivo e
+        dispositivo;</li>
+        <li>como os bytes voltam a aparecer como texto.</li>
+        </ol>
+        <p>Você não precisa fingir que sabe qual circuito ou endereço
+        físico específico um computador real usará. Marque essas partes
+        como “depende da implementação”.</p>
+        <h2 id="comece-pela-codificação">Comece pela codificação</h2>
+        <p>Usaremos UTF-8, uma codificação definida pelo padrão
+        Unicode:</p>
+        <table>
+        <thead>
+        <tr>
+        <th>Símbolo</th>
+        <th>Ponto de código</th>
+        <th>UTF-8 (hex)</th>
+        <th>Bits</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td><code>A</code></td>
+        <td>U+0041</td>
+        <td><code>41</code></td>
+        <td><code>01000001</code></td>
+        </tr>
+        <tr>
+        <td><code>ã</code></td>
+        <td>U+00E3</td>
+        <td><code>C3 A3</code></td>
+        <td><code>11000011 10100011</code></td>
+        </tr>
+        </tbody>
+        </table>
+        <p>O ponto importante: texto, ponto de código, byte e bit são
+        níveis relacionados, mas diferentes. <code>A</code> é
+        representado por um byte nessa codificação; <code>ã</code> por
+        dois. A representação depende da codificação combinada entre
+        quem grava e quem lê.</p>
+        <h2 id="trace-a-escrita">Trace a escrita</h2>
+        <p>Uma resposta possível:</p>
+        <ol type="1">
+        <li>A aplicação mantém o texto em sua representação de
+        memória.</li>
+        <li>O programa codifica os caracteres como bytes UTF-8:
+        <code>41 C3 A3</code>.</li>
+        <li>A CPU executa instruções do programa. O modelo da lição 04
+        ajuda a entender operações, mas uma CPU real pode executá-las
+        com otimizações e paralelismo.</li>
+        <li>O processo solicita ao sistema operacional que escreva os
+        bytes em um arquivo.</li>
+        <li>O sistema verifica identidade e permissão e encaminha a
+        escrita pelo sistema de arquivos.</li>
+        <li>O dispositivo armazena os dados conforme sua tecnologia. O
+        caminho e os blocos físicos não são a mesma coisa.</li>
+        </ol>
+        <h2 id="trace-a-leitura">Trace a leitura</h2>
+        <ol type="1">
+        <li>Outro processo pede ao sistema que abra o arquivo.</li>
+        <li>O sistema verifica o acesso e recupera os bytes.</li>
+        <li>A aplicação interpreta os bytes como UTF-8.</li>
+        <li>Os bytes <code>41 C3 A3</code> são decodificados para U+0041
+        e U+00E3.</li>
+        <li>A interface mostra <code>Aã</code>.</li>
+        </ol>
+        <p>Se a leitura usar uma codificação diferente, o resultado pode
+        ficar incorreto ou falhar. O arquivo continua contendo bytes; é
+        a interpretação que mudou.</p>
+        <h2 id="sua-entrega">Sua entrega</h2>
+        <p>Faça um diagrama ou escreva uma explicação de 8 a 12 passos.
+        Para cada passo, marque uma destas categorias:</p>
+        <ul>
+        <li><strong>regra:</strong> especificação como UTF-8 ou uma
+        operação lógica;</li>
+        <li><strong>abstração:</strong> processo, arquivo ou endereço
+        visto pela aplicação;</li>
+        <li><strong>implementação:</strong> componente físico ou decisão
+        específica de uma máquina;</li>
+        <li><strong>observação:</strong> resultado que você poderia
+        verificar na tela ou no arquivo.</li>
+        </ul>
+        <p>Depois, escolha uma afirmação de sua explicação e escreva
+        como poderia verificá-la. Exemplo: “o arquivo tem três bytes em
+        UTF-8” pode ser verificado lendo os bytes; “o programa está
+        seguro” precisa de evidências diferentes e não decorre apenas da
+        leitura bem-sucedida.</p>
+        <details>
+        <summary>
+        Ver uma solução possível
+        </summary>
+        <ol type="1">
+        <li>A pessoa digita <code>Aã</code> na aplicação.</li>
+        <li>A aplicação codifica o texto em UTF-8:
+        <code>41 C3 A3</code>.</li>
+        <li>Os bytes correspondem aos bits
+        <code>01000001 11000011 10100011</code>.</li>
+        <li>O processo solicita ao sistema operacional a escrita em
+        <code>mensagem.txt</code>.</li>
+        <li>O sistema confere a permissão do processo.</li>
+        <li>A CPU executa instruções; registradores mantêm valores
+        imediatos, e a RAM participa do trabalho em andamento.</li>
+        <li>O sistema de arquivos coordena a escrita para o dispositivo.
+        A organização física varia por sistema e dispositivo.</li>
+        <li>Mais tarde, um processo lê os mesmos bytes.</li>
+        <li>A aplicação decodifica com UTF-8 e obtém os pontos de código
+        U+0041 e U+00E3.</li>
+        <li>A interface apresenta <code>Aã</code>.</li>
+        </ol>
+        </details>
+        <h2 id="rubrica-de-domínio">Rubrica de domínio</h2>
+        <p>Marque cada critério como <strong>consegui explicar</strong>,
+        <strong>preciso revisar</strong> ou <strong>ainda não
+        sei</strong>:</p>
+        <table>
+        <colgroup>
+        <col style="width: 50%" />
+        <col style="width: 50%" />
+        </colgroup>
+        <thead>
+        <tr>
+        <th>Critério</th>
+        <th>Evidência na sua explicação</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td>Representação</td>
+        <td>Distingui ponto de código, codificação, byte e bit.</td>
+        </tr>
+        <tr>
+        <td>Cálculo</td>
+        <td>Converti pelo menos um byte de hexadecimal para
+        binário.</td>
+        </tr>
+        <tr>
+        <td>Camadas</td>
+        <td>Localizei processo, sistema operacional, CPU, memória e
+        armazenamento.</td>
+        </tr>
+        <tr>
+        <td>Limites</td>
+        <td>Marquei pelo menos uma parte que depende da arquitetura ou
+        implementação.</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>Se marcou “preciso revisar” em representação ou cálculo,
+        volte à <a href="02-bits-numeros-e-texto.html">lição 02</a>.
+        Para lógica, retome a <a
+        href="03-regras-viram-circuitos.html">lição 03</a>; para CPU e
+        sistema operacional, retome as <a
+        href="04-instrucao-cpu-memoria.html">lições 04</a> e <a
+        href="05-sistema-operacional.html">05</a>.</p>
+        <h2 id="próximo-caminho">Próximo caminho</h2>
+        <p>Você concluiu uma introdução à representação e às camadas de
+        um computador. Próximas trilhas podem avançar para programação,
+        redes, segurança, engenharia de software e construção de um
+        sistema completo. Cada uma deve declarar o que já espera que
+        você saiba; o objetivo não é correr para ferramentas antes de
+        entender os conceitos que elas escondem.</p>
+        <h2 id="fontes">Fontes</h2>
+        <ul>
+        <li>Unicode, <a
+        href="https://unicode.org/faq/utf_bom.html">UTF-8, UTF-16,
+        UTF-32 e BOM</a>. Acesso em 2026-12-07.</li>
+        <li>NIST, <a
+        href="https://physics.nist.gov/cuu/Units/binary.html">prefixos
+        binários</a>. Acesso em 2026-12-07.</li>
+        <li>CS Unplugged, <a
+        href="https://classic.csunplugged.org/activities/binary-numbers/">Binary
+        Numbers</a>. Acesso em 2026-12-07.</li>
+        </ul>
+      </article>
+      <aside class="licao-sidebar" aria-label="Navegação da trilha">
+        <div class="sidebar-bloco">
+          <h2>Trilha</h2>
+          <ol>
+            <li><a href="01-do-estado-ao-bit.html">Do estado ao bit</a></li>
+            <li><a href="02-bits-numeros-e-texto.html">Bits representam números e texto</a></li>
+            <li><a href="03-regras-viram-circuitos.html">Regras viram circuitos</a></li>
+            <li><a href="04-instrucao-cpu-memoria.html">Da instrução à CPU</a></li>
+            <li><a href="05-sistema-operacional.html">O sistema operacional organiza o uso</a></li>
+            <li><a href="06-projeto-mensagem.html">Projeto: siga uma mensagem</a></li>
+          </ol>
+        </div>
+        <div class="sidebar-bloco">
+          <h2>Formato</h2>
+          <p>Texto e exercícios ficam disponíveis sem JavaScript. O progresso ainda não é salvo entre dispositivos.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="rodape-academy">
+    <p>LUDOC Academy · <a href="./">Trilha</a> · <a href="../../">Início</a> · <a href="../../../">Site</a></p>
+  </footer>
+</body>
+</html>
