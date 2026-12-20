@@ -24,10 +24,6 @@ fontes:
     titulo: "Building effective agents — Anthropic Engineering"
     data_acesso: "2026-12-01"
     lida: "sim"
-  - url: "privado: personal-dev-harness/skills/personal-dev-harness/SKILL.md"
-    titulo: "SKILL.md — seção First-class tools"
-    data_acesso: "2026-12-01"
-    lida: "sim"
 ---
 
 # Lição 06 · MCP: ferramenta como contrato
@@ -92,7 +88,7 @@ O servidor **valida os argumentos antes de executar**. Se o argumento está erra
 
 ## Ferramenta como primeira classe
 
-O SKILL.md do harness tem uma regra: "A capability that a person or an agent uses more than once ships as a tool, not a loose script: a `tool.toml` manifest, install and launcher, local human UI, deterministic CLI, API or MCP for agents, health check, metrics and real-use evidence."
+Uma capacidade usada repetidamente merece uma ferramenta com interface e contrato claros, validação, acompanhamento de saúde e evidência de uso; não apenas um roteiro solto.
 
 Isso significa: se o agente precisa chamar algo mais de uma vez, esse algo vira uma ferramenta com contrato, não um script sem interface. A diferença é rastreabilidade, validação e substituição — você pode trocar a implementação da ferramenta sem mudar o agente, desde que o contrato se mantenha.
 
@@ -188,4 +184,3 @@ O contrato ambíguo é um defeito da ferramenta, não do agente — mas o agente
 
 - Anthropic, "Model Context Protocol — Introduction". <https://modelcontextprotocol.io/introduction>. Acesso: 2026-12-01. Lida: sim.
 - Anthropic Engineering, "Building effective agents". <https://www.anthropic.com/engineering/building-effective-agents>. Acesso: 2026-12-01. Lida: sim.
-- Lucas Doreac, SKILL.md — seção "First-class tools". `personal-dev-harness/skills/personal-dev-harness/SKILL.md` (repositório privado). Acesso: 2026-12-01. Lida: sim.

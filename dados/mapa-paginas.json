@@ -231,11 +231,67 @@
   {
    "url": "https://lucasdoreac.github.io/academy/",
    "titulo": "LUDOC Academy",
-   "assunto": "Edições de pesquisa sobre agentes de IA, trilhas de estudo e glossário.",
+   "assunto": "Trilhas de estudo com aulas, demonstrações, pesquisa editorial e glossário.",
    "categoria": "estudos",
    "situacao": "viva",
    "menu": "LUDOC Academy",
    "partes": [
+    {
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/",
+     "nome": "Computação desde o bit"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/01-do-estado-ao-bit.html",
+     "nome": "01 · Do estado ao bit"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/02-bits-numeros-e-texto.html",
+     "nome": "02 · Bits, números e texto"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/03-regras-viram-circuitos.html",
+     "nome": "03 · Regras viram circuitos"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/04-instrucao-cpu-memoria.html",
+     "nome": "04 · Da instrução à CPU"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/05-sistema-operacional.html",
+     "nome": "05 · O sistema operacional organiza o uso"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/06-projeto-mensagem.html",
+     "nome": "06 · Projeto: siga uma mensagem"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/academy/trilhas/agentes-e-verificacao/",
+     "nome": "Agentes e verificação"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/academy/trilhas/agentes-e-verificacao/01-o-que-e-um-agente.html",
+     "nome": "01 · O que é um agente e o laço ferramenta-observação"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/academy/trilhas/agentes-e-verificacao/02-verificacao-e-o-gargalo.html",
+     "nome": "02 · Verificação é o gargalo"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/academy/trilhas/agentes-e-verificacao/03-revert-check.html",
+     "nome": "03 · Revert-check: o teste que morde"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/academy/trilhas/agentes-e-verificacao/04-posse-e-estado.html",
+     "nome": "04 · Posse e estado"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/academy/trilhas/agentes-e-verificacao/05-evals-de-agente.html",
+     "nome": "05 · Evals de agente"
+    },
+    {
+     "url": "https://lucasdoreac.github.io/academy/trilhas/agentes-e-verificacao/06-mcp-ferramenta-como-contrato.html",
+     "nome": "06 · MCP: ferramenta como contrato"
+    },
     {
      "url": "https://lucasdoreac.github.io/trabalho/academy/",
      "nome": "Como a pesquisa roda"
