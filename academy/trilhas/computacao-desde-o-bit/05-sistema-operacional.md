@@ -1,38 +1,3 @@
----
-titulo: "O sistema operacional organiza o uso"
-numero: "05"
-slug: "05-sistema-operacional"
-objetivo: "Explicar como processos usam serviços do sistema operacional e por que arquivos, permissões e interfaces são abstrações diferentes do hardware."
-pre_requisitos:
-  - "Lição 04 · Da instrução à CPU"
-rf:
-  - "Descrever processo como programa em execução com estado e recursos associados."
-  - "Explicar que o kernel é uma parte central do sistema operacional e não a totalidade do sistema."
-  - "Separar nome de arquivo, bytes do arquivo e organização física do dispositivo."
-  - "Reconhecer permissões e a CLI como interfaces com características e riscos próprios."
-rnf:
-  - "Não presume Windows, macOS ou Linux do estudante."
-  - "Não atribui segurança, soberania ou eficiência automaticamente a uma interface ou licença."
-demonstracao: "Rastreamento de um comando que lê um arquivo: shell, processo, verificação de acesso, serviço do sistema e bytes devolvidos."
-exercicio: "Ao executar um comando para ler um arquivo, identifique pelo menos três etapas e diga por que a CLI não torna a ação automaticamente segura."
-resposta_exercicio: "O shell interpreta o comando; o processo solicita a abertura; o sistema verifica permissões e acessa o arquivo; bytes retornam ao processo. A segurança depende de identidade, permissões, implementação e efeitos do comando."
-verificacao: "Explique a diferença entre o caminho de um arquivo, seu conteúdo em bytes e o dispositivo que o armazena."
-o_que_testar: "A pessoa separa a abstração lógica do arquivo da representação física e reconhece limites do modelo."
-fontes:
-  - url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/windows-kernel-mode-memory-manager"
-    titulo: "Microsoft Learn · gerenciador de memória do kernel do Windows"
-    data_acesso: "2026-12-07"
-    lida: "sim"
-  - url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/virtual-address-spaces"
-    titulo: "Microsoft Learn · espaços virtuais de endereço"
-    data_acesso: "2026-12-07"
-    lida: "sim"
-  - url: "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
-    titulo: "Intel · manuais de arquitetura x86-64"
-    data_acesso: "2026-12-07"
-    lida: "sim"
----
-
 # Lição 05 · O sistema operacional organiza o uso
 
 **Objetivo:** entender o que um sistema operacional coordena e como essa coordenação aparece numa ação cotidiana.

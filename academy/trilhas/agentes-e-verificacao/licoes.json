@@ -1,0 +1,34 @@
+{
+ "licoes": [
+  {
+   "slug": "01-o-que-e-um-agente",
+   "titulo": "O que é um agente e o laço ferramenta-observação",
+   "objetivo": "Entender o que distingue um agente de um script e como o laço perceber–decidir–agir–observar funciona na prática."
+  },
+  {
+   "slug": "02-verificacao-e-o-gargalo",
+   "titulo": "Verificação é o gargalo: barreira de verificação e revisor independente",
+   "objetivo": "Entender por que verificação independente é o custo dominante em sistemas de agentes e como uma barreira de verificação com revisor independente resolve o problema."
+  },
+  {
+   "slug": "03-revert-check",
+   "titulo": "Revert-check: o teste que morde vs. o motivo errado",
+   "objetivo": "Entender o que torna um teste uma prova real de correção: ele precisa falhar quando o defeito volta, e pelo motivo certo."
+  },
+  {
+   "slug": "04-posse-e-estado",
+   "titulo": "Posse e estado: missão, ramo, worktree e registro de eventos",
+   "objetivo": "Entender como um agente mantém o rastro do que fez, onde está trabalhando e como evitar que duas sessões pisem uma na outra."
+  },
+  {
+   "slug": "05-evals-de-agente",
+   "titulo": "Avaliações de agente: casos dourados e cenários reproduzíveis",
+   "objetivo": "Entender como avaliar o comportamento de um agente além de um único caso de sucesso, usando casos dourados e cenários reproduzíveis."
+  },
+  {
+   "slug": "06-mcp-ferramenta-como-contrato",
+   "titulo": "MCP: ferramenta como contrato",
+   "objetivo": "Entender o que é o Model Context Protocol, por que ele trata a ferramenta como um contrato explícito e como isso muda a relação entre agente e executor."
+  }
+ ]
+}

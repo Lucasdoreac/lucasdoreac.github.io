@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Um apelido para quatro bits | LUDOC Academy</title>
+  <meta name="description" content="Ler valores como D2 sem se assustar.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/06-um-apelido-para-quatro.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Um apelido para quatro bits">
+  <meta property="og:description" content="Ler valores como D2 sem se assustar.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Edições da LUDOC Academy" href="https://lucasdoreac.github.io/academy/edicoes/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../academy.css">
+  <link rel="stylesheet" href="../../edicoes/edicoes.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../../">LUDOC Academy</a>
+    <nav aria-label="Navegação principal da Academia">
+      <a href="../../edicoes/">Edições</a>
+      <a href="../../edicoes/assuntos.html">Assuntos</a>
+      <a href="../../trilhas/computacao-desde-o-bit/" aria-current="page">Aulas</a>
+      <a href="../../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="licao-layout">
+      <article class="licao-corpo aula">
+        <p class="aula-lugar"><a href="./">Computação desde o bit</a>, lição 6 de 15</p>
+        <h1>Um apelido para quatro bits</h1>
+        <p class="aula-objetivo">Ler valores como D2 sem se assustar.</p>
+<img class="cena" src="img/06.webp" srcset="img/06-720.webp 720w, img/06.webp 1440w" sizes="(max-width: 56rem) 92vw, 46rem" width="1440" height="960" alt="Oito quadradinhos separados em dois grupos de quatro. O primeiro grupo recebe a etiqueta D; o segundo, a etiqueta 2." fetchpriority="high">
+<p>Copie este número à mão: <code>1101001011110000</code>. É fácil pular um algarismo. Agora copie este: <code>D2F0</code>. É a mesma informação, escrita de um jeito mais curto.</p>
+<h2 id="um-símbolo-para-cada-grupo-de-quatro">Um símbolo para cada grupo de quatro</h2>
+<p>Quatro bits formam 16 padrões. Se tivermos 16 símbolos, cada grupo de quatro bits ganha o seu. Os algarismos de 0 a 9 dão dez. Para os outros seis, usamos as letras de A a F.</p>
+<div class="tabela-deslizante"><table>
+<thead>
+<tr>
+<th>Valor</th>
+<th>0 a 9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Símbolo</td>
+<td>o próprio algarismo</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+</tr>
+</tbody>
+</table></div>
+<p>Essa escrita chama-se <strong>hexadecimal</strong>. "Hexa" é seis e "decimal" é dez: dezesseis símbolos.</p>
+<h2 id="faça-a-troca">Faça a troca</h2>
+<p>Pegue <code>11010010</code> e separe em grupos de quatro, a partir da direita:</p>
+<pre class="text"><code>1101   0010
+ 13      2
+  D      2</code></pre>
+<p>O primeiro grupo vale 8 + 4 + 1 = 13, que é <code>D</code>. O segundo vale 2. Resultado: <code>D2</code>.</p>
+<p>Um byte tem oito bits, então sempre cabe em dois símbolos.</p>
+<h2 id="o-computador-guarda-em-hexadecimal">O computador guarda em hexadecimal?</h2>
+<p>Não. Ele continua guardando bits. O hexadecimal é um apelido para pessoas lerem e copiarem com menos erro.</p>
+<h2 id="onde-você-encontra-isso">Onde você encontra isso</h2>
+<ul>
+<li>Cores em páginas: <code>#BE5538</code> são três bytes, um para vermelho, um para verde e um para azul.</li>
+<li>Versões de um programa: códigos como <code>c774dd4</code> identificam uma alteração exata.</li>
+<li>Conferência de arquivos: uma longa sequência hexadecimal publicada pelo autor permite verificar se o arquivo que você baixou é o mesmo.</li>
+</ul>
+<h2 id="experimente">Experimente</h2>
+<ol type="1">
+<li>Escreva <code>1111 1111</code> em hexadecimal.</li>
+<li>Que padrão de bits é <code>A3</code>?</li>
+</ol>
+<details>
+<summary>
+Ver resposta
+</summary>
+<ol type="1">
+<li><code>FF</code>, porque cada grupo vale 15.</li>
+<li><code>A</code> vale 10, então <code>1010</code>; <code>3</code> é <code>0011</code>. Juntos: <code>10100011</code>.</li>
+</ol>
+</details>
+<h2 id="guarde-isto">Guarde isto</h2>
+<p>Cada símbolo hexadecimal representa quatro bits. Dois símbolos representam um byte.</p>
+<h2 id="próxima-lição">Próxima lição</h2>
+<p><a href="07-duas-reguas.html">Lição 07 · Duas réguas para medir arquivos</a></p>
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://classic.csunplugged.org/activities/binary-numbers/">CS Unplugged, atividade "Binary Numbers"</a>. Acesso em 07/12/2026.</li>
+</ul>
+
+      </article>
+      <aside class="licao-sidebar" aria-label="Lições da trilha"><details class="indice-aulas" open><summary>Lições da trilha</summary><ol><li><a href="01-um-acordo.html">Um acordo</a></li><li><a href="02-cada-posicao-dobra.html">Cada posição dobra</a></li><li><a href="03-cartoes-que-somam.html">Cartões que somam</a></li><li><a href="04-o-mesmo-padrao-duas-leituras.html">O mesmo padrão, duas leituras</a></li><li><a href="05-letras-viram-bytes.html">Letras viram bytes</a></li><li><a href="06-um-apelido-para-quatro.html" aria-current="page">Um apelido para quatro bits</a></li><li><a href="07-duas-reguas.html">Duas réguas para medir arquivos</a></li><li><a href="08-regras-de-passagem.html">Regras de passagem</a></li><li><a href="09-um-mais-um-passa-adiante.html">Um mais um passa adiante</a></li><li><a href="10-uma-instrucao-por-vez.html">Uma instrução por vez</a></li><li><a href="11-mao-bancada-e-estante.html">Mão, bancada e estante</a></li><li><a href="12-receita-e-panelas-no-fogo.html">Receita e panelas no fogo</a></li><li><a href="13-o-balcao.html">O balcão</a></li><li><a href="14-dois-jeitos-de-pedir.html">Dois jeitos de pedir</a></li><li><a href="15-a-viagem-da-mensagem.html">Projeto: a viagem da mensagem</a></li></ol></details></aside>
+    </div>
+    <script>if (matchMedia("(max-width: 56rem)").matches) document.querySelector(".indice-aulas").open = false;</script>
+  </main>
+  <footer class="rodape-academy"><p>LUDOC Academy · <a href="../../edicoes/">Edições</a> · <a href="../../edicoes/assuntos.html">Assuntos</a> · <a href="../../trilhas/computacao-desde-o-bit/">Aulas</a></p></footer>
+</body>
+</html>

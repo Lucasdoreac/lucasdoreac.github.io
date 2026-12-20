@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Cartões que somam | LUDOC Academy</title>
+  <meta name="description" content="Ler e escrever números pequenos em binário.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/03-cartoes-que-somam.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cartões que somam">
+  <meta property="og:description" content="Ler e escrever números pequenos em binário.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Edições da LUDOC Academy" href="https://lucasdoreac.github.io/academy/edicoes/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../academy.css">
+  <link rel="stylesheet" href="../../edicoes/edicoes.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../../">LUDOC Academy</a>
+    <nav aria-label="Navegação principal da Academia">
+      <a href="../../edicoes/">Edições</a>
+      <a href="../../edicoes/assuntos.html">Assuntos</a>
+      <a href="../../trilhas/computacao-desde-o-bit/" aria-current="page">Aulas</a>
+      <a href="../../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="licao-layout">
+      <article class="licao-corpo aula">
+        <p class="aula-lugar"><a href="./">Computação desde o bit</a>, lição 3 de 15</p>
+        <h1>Cartões que somam</h1>
+        <p class="aula-objetivo">Ler e escrever números pequenos em binário.</p>
+<img class="cena" src="img/03.webp" srcset="img/03-720.webp 720w, img/03.webp 1440w" sizes="(max-width: 56rem) 92vw, 46rem" width="1440" height="960" alt="Quatro cartões em fila: um com oito pontos, um com quatro, um virado para baixo e um com um ponto. Os pontos visíveis somam treze." fetchpriority="high">
+<p>Faça quatro cartões de papel. Desenhe 8 pontos no primeiro, 4 no segundo, 2 no terceiro e 1 no último. Deixe-os nessa ordem, da esquerda para a direita.</p>
+<p>A regra é esta: cartão com os pontos para cima entra na soma. Cartão virado para baixo não entra.</p>
+<h2 id="mostre-o-número-13">Mostre o número 13</h2>
+<div class="tabela-deslizante"><table>
+<thead>
+<tr>
+<th>Cartão</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Para cima?</td>
+<td style="text-align: right;">sim</td>
+<td style="text-align: right;">sim</td>
+<td style="text-align: right;">não</td>
+<td style="text-align: right;">sim</td>
+</tr>
+<tr>
+<td>Escrevemos</td>
+<td style="text-align: right;"><code>1</code></td>
+<td style="text-align: right;"><code>1</code></td>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: right;"><code>1</code></td>
+</tr>
+<tr>
+<td>Entra na soma</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>8 + 4 + 1 = 13. Escrevendo <code>1</code> para cima e <code>0</code> para baixo, o 13 vira <code>1101</code>.</p>
+<p>Esse jeito de escrever números chama-se <strong>binário</strong>.</p>
+<h2 id="por-que-8-4-2-e-1">Por que 8, 4, 2 e 1?</h2>
+<p>Você já usa posições com valor. Em 352, o 3 vale trezentos, o 5 vale cinquenta e o 2 vale dois. Da direita para a esquerda, cada posição vale <strong>dez</strong> vezes a anterior, porque temos dez algarismos.</p>
+<p>No binário há só dois algarismos. Cada posição vale <strong>duas</strong> vezes a anterior: 1, 2, 4, 8, 16 e assim por diante. O valor de uma posição é o seu <strong>peso</strong>.</p>
+<h2 id="cuidado-com-a-leitura">Cuidado com a leitura</h2>
+<p><code>1101</code> vale treze quando combinamos ler em binário. Se alguém ler como número comum, verá mil cento e um. Os algarismos são os mesmos; mudou a regra.</p>
+<h2 id="onde-você-encontra-isso">Onde você encontra isso</h2>
+<p>Limites estranhos, como 255, vêm daqui. Com oito cartões (128, 64, 32, 16, 8, 4, 2, 1), todos para cima, a soma é 255. Com oito bits lidos desse jeito, não há como escrever 256.</p>
+<h2 id="experimente">Experimente</h2>
+<ol type="1">
+<li>Com os cartões 8, 4, 2 e 1, escreva o número 6.</li>
+<li>Que número é <code>1010</code>?</li>
+<li>Qual é o maior número que quatro cartões mostram?</li>
+</ol>
+<details>
+<summary>
+Ver resposta
+</summary>
+<ol type="1">
+<li>6 = 4 + 2, então <code>0110</code>.</li>
+<li>8 + 2 = 10.</li>
+<li>15, com todos para cima: 8 + 4 + 2 + 1.</li>
+</ol>
+</details>
+<h2 id="guarde-isto">Guarde isto</h2>
+<p>Em binário, cada posição vale o dobro da que está à sua direita. Some os pesos onde há <code>1</code>.</p>
+<h2 id="próxima-lição">Próxima lição</h2>
+<p><a href="04-o-mesmo-padrao-duas-leituras.html">Lição 04 · O mesmo padrão, duas leituras</a></p>
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://classic.csunplugged.org/activities/binary-numbers/">CS Unplugged, atividade "Binary Numbers"</a>. Acesso em 07/12/2026.</li>
+</ul>
+
+      </article>
+      <aside class="licao-sidebar" aria-label="Lições da trilha"><details class="indice-aulas" open><summary>Lições da trilha</summary><ol><li><a href="01-um-acordo.html">Um acordo</a></li><li><a href="02-cada-posicao-dobra.html">Cada posição dobra</a></li><li><a href="03-cartoes-que-somam.html" aria-current="page">Cartões que somam</a></li><li><a href="04-o-mesmo-padrao-duas-leituras.html">O mesmo padrão, duas leituras</a></li><li><a href="05-letras-viram-bytes.html">Letras viram bytes</a></li><li><a href="06-um-apelido-para-quatro.html">Um apelido para quatro bits</a></li><li><a href="07-duas-reguas.html">Duas réguas para medir arquivos</a></li><li><a href="08-regras-de-passagem.html">Regras de passagem</a></li><li><a href="09-um-mais-um-passa-adiante.html">Um mais um passa adiante</a></li><li><a href="10-uma-instrucao-por-vez.html">Uma instrução por vez</a></li><li><a href="11-mao-bancada-e-estante.html">Mão, bancada e estante</a></li><li><a href="12-receita-e-panelas-no-fogo.html">Receita e panelas no fogo</a></li><li><a href="13-o-balcao.html">O balcão</a></li><li><a href="14-dois-jeitos-de-pedir.html">Dois jeitos de pedir</a></li><li><a href="15-a-viagem-da-mensagem.html">Projeto: a viagem da mensagem</a></li></ol></details></aside>
+    </div>
+    <script>if (matchMedia("(max-width: 56rem)").matches) document.querySelector(".indice-aulas").open = false;</script>
+  </main>
+  <footer class="rodape-academy"><p>LUDOC Academy · <a href="../../edicoes/">Edições</a> · <a href="../../edicoes/assuntos.html">Assuntos</a> · <a href="../../trilhas/computacao-desde-o-bit/">Aulas</a></p></footer>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Edição de 01/12/2026 | LUDOC Academy</title>
+  <meta name="description" content="Pesquisa publicada em terça-feira, 1 de dezembro de 2026.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/edicoes/2026-12-01.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Edição de 01/12/2026">
+  <meta property="og:description" content="Pesquisa publicada em terça-feira, 1 de dezembro de 2026.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Edições da LUDOC Academy" href="https://lucasdoreac.github.io/academy/edicoes/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../academy.css">
+  <link rel="stylesheet" href="../edicoes/edicoes.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../">LUDOC Academy</a>
+    <nav aria-label="Navegação principal da Academia">
+      <a href="../edicoes/" aria-current="page">Edições</a>
+      <a href="../edicoes/assuntos.html">Assuntos</a>
+      <a href="../trilhas/computacao-desde-o-bit/">Aulas</a>
+      <a href="../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="edicao-antiga">
+      <header class="capa"><p class="dia">terça-feira, 1 de dezembro de 2026</p><h1>Edição de 01/12/2026</h1><p>Pesquisa do primeiro formato da Academia, mantida como foi publicada.</p></header>
+      
+      <div class="licao-corpo"><h2>Estado da arte em agentes</h2>
+<ul>
+<li><strong id="segredos-fora-do-alcance-dos-agentes">Segredos fora do alcance dos agentes.</strong> A crítica ao <code>.env</code> não é ao arquivo: é ao segredo espalhado por git, imagens, processos filhos, logs e agentes de IA que leem o disco. Fontes: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">OWASP Secrets Management Cheat Sheet</a>, <a href="https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/">GitGuardian, State of Secrets Sprawl 2026</a> (2026-03-17: 28,6 milhões de segredos novos em commits públicos em 2025).
+</li>
+<li><strong id="ataques-de-cadeia-de-suprimentos-via-tokens">Ataques de cadeia de suprimentos via tokens.</strong> O Shai-Hulud (set/2025) e o Shai-Hulud 2.0 (nov/2025) roubaram tokens do <code>.npmrc</code> e se propagaram por eles. Fontes: <a href="https://unit42.paloaltonetworks.com/npm-supply-chain-attack/">Unit 42</a>, <a href="https://jfrog.com/blog/shai-hulud-npm-supply-chain-attack-new-compromised-packages-detected/">JFrog</a>.
+</li>
+<li><strong id="identidade-sem-segredo-estatico">Identidade sem segredo estático.</strong> OIDC dá token de curta duração por job, e a nuvem confia no emissor. Fonte: <a href="https://docs.github.com/en/actions/concepts/security/openid-connect">GitHub Docs, OIDC</a>.
+</li>
+<li><strong id="revisao-independente-cruzada-entre-provedores">Revisão independente cruzada entre provedores.</strong> Um modelo revisa o diff de outro antes do merge; num dia de teste, pegou permissão de arquivo alargada e guarda textual vendida como segurança. Prática do <a href="../#/glossario/harness">harness</a>, aberta como padrão.
+</li>
+<li><strong id="distribuir-agente-local-para-terceiros-exige-cadeia-assinada">Distribuir agente local para terceiros exige cadeia assinada.</strong> Developer ID e notarização no macOS, atualização assinada (Sparkle com EdDSA), SBOM e proveniência SLSA. Fontes: documentação Apple e <a href="https://slsa.dev/">SLSA</a>.
+</li></ul>
+<h2>O que aprendemos construindo</h2>
+<ul>
+<li><strong id="prompt-sem-identidade-gera-trabalho-fantasma">Prompt sem identidade gera trabalho fantasma.</strong> O coordenador gastava rodadas achando que havia "outro coordenador": era ele mesmo. A correção foi dizer no prompt qual processo é a rodada.
+</li>
+<li><strong id="marca-de-controle-nao-se-le-por-substring">Marca de controle não se lê por substring.</strong> "Não há FILA VAZIA" pausava o laço por 10 min. Só o último campo declara.
+</li>
+<li><strong id="posse-e-da-sessao-nao-do-processo">Posse é da sessão, não do processo.</strong> Uma <a href="../#/glossario/lease">lease</a> presa ao PID de cada rodada fazia a própria sessão esperar 15 min pela missão que já era dela.
+</li>
+<li><strong id="prova-de-identidade-precisa-atravessar-a-janela">Prova de identidade precisa atravessar a janela.</strong> Uma janela visível do Terminal não é filha do agente; uma delegação de uso único resolveu sem afrouxar a guarda.
+</li>
+<li><strong id="revisor-independente-pega-o-que-o-autor-nao-ve">Revisor independente pega o que o autor não vê.</strong> Em um dia, ele bloqueou com razão: permissão de arquivo alargada na troca atômica, guarda textual vendida como segurança e cliente liberado sem a guarda.
+</li>
+<li><strong id="aviso-ao-dono-tem-custo-cognitivo">Aviso ao dono tem custo cognitivo.</strong> Voz é o último recurso; primeiro vem a barra, depois a notificação silenciosa.
+</li>
+<li><strong id="env-nao-e-o-problema-espalhar-o-segredo-e"><code>.env</code> não é o problema; espalhar o segredo é.</strong> Para um dono só, o Keychain resolve; cofre servidor é exagero.
+</li>
+<li><strong id="codigo-onde-e-codigo">Código onde é código.</strong> O que um programa faz de graça (reconciliar estado, lançar <a href="../#/glossario/gate">gate</a>) não deve custar 59 mil tokens de LLM por rodada (#347, #348).
+</li>
+<li><strong id="verificacao-e-o-gargalo">Verificação é o gargalo.</strong> Escrever código ficou barato; provar que ele faz o que diz — gate, revisor de outro modelo, revert-check que morde — é onde o tempo vai. Revisão independente ajuda a encontrar problemas que passaram despercebidos por quem escreveu a alteração.
+</li>
+<li><strong id="guarda-textual-nao-e-seguranca">Guarda textual não é segurança.</strong> Procurar uma palavra no comando não impede o efeito: o mesmo comando escrito de outro jeito passa. Guarda de verdade fecha o caminho (permissão, sandbox, credencial escopada).
+</li>
+<li><strong id="deferencia-ao-agente">Deferência ao agente.</strong> Decisões chegam ao dono com recomendação embutida e ele tende a aceitar; a proposta precisa mostrar a alternativa e o custo.
+</li>
+<li><strong id="squash-engana-o-coletor">Squash engana o coletor.</strong> Uma branch de vários commits que entrou por squash parece "não mesclada" para <code>git cherry</code>; confira pelo título, <code>-S</code> e <code>--stat</code>.
+</li>
+<li><strong id="mac-de-8-gb-pede-orcamento-medido">Mac de 8 GB pede orçamento medido.</strong> A memória de cada trabalho vem do manifesto medido, nunca de número escolhido na hora. O mesmo vale para os outros orçamentos: as instruções globais chegaram a 54 KB, acima dos 32 KB que o Codex lê (#349), e 260 lançadores <code>.command</code> velhos ocupavam `[caminho] (#350).
+</li></ul>
+</div>
+    </div>
+    <nav class="vizinhas" aria-label="Outras edições"><span></span><a rel="next" href="2026-12-02.html">Edição de 02/12/2026 →</a></nav>
+  </main>
+  <footer class="rodape-academy"><p>LUDOC Academy · <a href="../edicoes/">Edições</a> · <a href="../edicoes/assuntos.html">Assuntos</a> · <a href="../trilhas/computacao-desde-o-bit/">Aulas</a></p></footer>
+</body>
+</html>

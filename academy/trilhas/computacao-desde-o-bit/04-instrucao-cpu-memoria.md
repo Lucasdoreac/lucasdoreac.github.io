@@ -1,35 +1,3 @@
----
-titulo: "Da instrução à CPU"
-numero: "04"
-slug: "04-instrucao-cpu-memoria"
-objetivo: "Seguir uma instrução simples em uma CPU didática e distinguir registradores, memória RAM e armazenamento."
-pre_requisitos:
-  - "Lição 02 · Bits representam números e texto"
-  - "Lição 03 · Regras viram circuitos"
-rf:
-  - "Explicar a função de uma instrução, de um registrador e do contador de programa no modelo didático."
-  - "Rastrear uma operação simples até seu resultado."
-  - "Distinguir memória de trabalho e armazenamento persistente sem usar um placar universal de velocidade."
-  - "Explicar por que GHz sozinho não determina desempenho."
-rnf:
-  - "O ciclo de instrução é identificado como modelo conceitual, não como cronograma universal de toda CPU."
-  - "O exemplo usa valores pequenos para que o estudante possa verificar cada passo."
-demonstracao: "Execução anotada de ADD R3,R1,R2 em uma CPU de brinquedo."
-exercicio: "Com R1=6 e R2=7, trace ADD R3,R1,R2. Que valor fica em R3?"
-resposta_exercicio: "R3 recebe 13. A CPU obtém a instrução, identifica ADD, lê R1 e R2 e grava o resultado em R3."
-verificacao: "Diferencie registrador, RAM e armazenamento e diga onde uma instrução poderia buscar operandos neste modelo."
-o_que_testar: "A pessoa percorre o exemplo sem afirmar que toda CPU executa uma única instrução por ciclo de clock."
-fontes:
-  - url: "https://www.nand2tetris.org/copy-of-cool-stuff"
-    titulo: "Nand2Tetris · curso de hardware e software do zero"
-    data_acesso: "2026-12-07"
-    lida: "sim"
-  - url: "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
-    titulo: "Intel · manuais de arquitetura x86-64"
-    data_acesso: "2026-12-07"
-    lida: "sim"
----
-
 # Lição 04 · Da instrução à CPU
 
 **Objetivo:** seguir uma operação pequena e localizar onde dados e instruções podem ficar enquanto o computador trabalha.

@@ -1,0 +1,167 @@
+{
+  "data": "2026-12-20",
+  "editorial": {
+    "titulo": "Programas que agem sobre outros sistemas precisam de limites e de vigilância",
+    "texto": [
+      "Um agente de IA é um programa que recebe um objetivo e escolhe ações para cumpri-lo. No Reino Unido, um órgão de concorrência decidiu que o WhatsApp, por enquanto, deve continuar aceitando agentes de outras empresas. A Anthropic e a Arm querem levar agentes a aparelhos físicos, como sensores e robôs, com limites de segurança para cada um.",
+      "Programas comuns também mostram o risco de agir sobre sistemas reais. Na Microsoft, uma verificação de segurança da própria empresa acionou um defeito que deixou dados temporariamente inacessíveis. Nos Estados Unidos, a agência de segurança digital acrescentou 22 falhas à lista das que já estão sendo exploradas em ataques.",
+      "Ainda não se sabe se a Meta violou a lei britânica. O relatório final da Microsoft sobre a falha também não havia saído na versão consultada."
+    ],
+    "cita": [
+      "reino-unido-agentes-whatsapp",
+      "anthropic-arm-aparelhos",
+      "azure-armazenamento",
+      "cisa-22-falhas"
+    ]
+  },
+  "noticias": [
+    {
+      "id": "azure-armazenamento",
+      "titulo": "Verificação de segurança acionou defeito e derrubou armazenamento da Microsoft",
+      "assunto": "operacoes",
+      "data": "2026-12-13",
+      "aconteceu": "Entre 17h20 de 13 de dezembro e 04h30 de 14 de dezembro, no horário universal (UTC), parte do armazenamento do Azure, o serviço de nuvem da Microsoft, falhou em várias regiões. Segundo o relatório preliminar, um programa que cuida da saúde de cada servidor parou por causa de um defeito, acionado por uma verificação de segurança interna autorizada. Às 04h30, mais de 99,9% do acesso afetado havia voltado. O restante voltou até 11h55.",
+      "importa": "Vários serviços que dependem desse armazenamento foram afetados. A Microsoft diz que os dados não correram risco de perda e que não achou sinal de ação maliciosa. O limite: o relatório é preliminar e foi escrito pela própria empresa.",
+      "trecho": "Our analysis determined that the defect was triggered by one of our internal authorized security scans.",
+      "trecho_lingua": "en",
+      "trecho_pt": "Nossa análise concluiu que o defeito foi acionado por uma de nossas verificações de segurança internas e autorizadas.",
+      "entender": [
+        {
+          "licao": "computacao-desde-o-bit/12-receita-e-panelas-no-fogo",
+          "porque": "Explica o que é um programa em execução, como o que parou em cada servidor."
+        }
+      ],
+      "palavras": [
+        {
+          "termo": "servidor",
+          "explica": "Computador que presta serviço a outros computadores pela rede."
+        },
+        {
+          "termo": "UTC",
+          "explica": "Horário de referência mundial; o de Brasília fica três horas atrás."
+        }
+      ],
+      "continua": [],
+      "fontes": [
+        {
+          "titulo": "Histórico de status do Azure, relatório preliminar YG6T-SK8, Microsoft",
+          "url": "https://azure.status.microsoft/en-us/status/history/",
+          "data": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "reino-unido-agentes-whatsapp",
+      "titulo": "Reino Unido manda a Meta manter agentes de outras empresas no WhatsApp",
+      "assunto": "agentes",
+      "data": "2026-12-14",
+      "aconteceu": "Em 14 de dezembro, a CMA, órgão britânico de concorrência, impôs medidas provisórias à Meta. A empresa deve deixar outros agentes de IA funcionarem no WhatsApp nas mesmas condições de antes de 9 de dezembro, quando a investigação foi aberta. A CMA teme que a Meta esteja favorecendo o próprio agente, chamado Muse.",
+      "importa": "Quem usa o WhatsApp no Reino Unido continua podendo escolher outros agentes enquanto a investigação durar. O limite: a decisão é provisória, vale para o Reino Unido e não conclui que a Meta descumpriu a lei.",
+      "trecho": "The interim measures require Meta to let other AI agents operate on WhatsApp on the same terms as immediately before the CMA opened its investigation.",
+      "trecho_lingua": "en",
+      "trecho_pt": "As medidas provisórias exigem que a Meta deixe outros agentes de IA funcionarem no WhatsApp nas mesmas condições de imediatamente antes de a CMA abrir a investigação.",
+      "entender": [
+        {
+          "licao": "agentes-e-verificacao/01-o-que-e-um-agente",
+          "porque": "Explica o que é o tipo de programa que a decisão protege."
+        }
+      ],
+      "palavras": [
+        {
+          "termo": "medida provisória",
+          "explica": "Ordem que vale enquanto a investigação não termina."
+        }
+      ],
+      "continua": [],
+      "fontes": [
+        {
+          "titulo": "CMA orders Meta to allow rival AI agents access to WhatsApp, Competition and Markets Authority",
+          "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
+          "data": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "cisa-22-falhas",
+      "titulo": "Agência dos Estados Unidos lista mais 22 falhas já usadas em ataques",
+      "assunto": "seguranca",
+      "data": "2026-12-16",
+      "aconteceu": "Em 16 de dezembro, a CISA, agência de segurança digital dos Estados Unidos, acrescentou 22 falhas ao catálogo KEV, a lista de falhas com prova de uso em ataques. A relação inclui produtos de Apple, Cisco, Fortinet, Microsoft, SAP e outros. Algumas falhas têm identificadores de 2022.",
+      "importa": "Os órgãos civis do governo federal americano são obrigados a priorizar a correção. A CISA recomenda que as demais organizações façam o mesmo. Falhas antigas na lista mostram que vale conferir também atualizações atrasadas. O limite: o aviso não diz quem atacou nem quantas vítimas houve.",
+      "trecho": "CISA has added 22 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.",
+      "trecho_lingua": "en",
+      "trecho_pt": "A CISA acrescentou 22 novas falhas ao catálogo de falhas exploradas conhecidas (KEV), com base em provas de exploração ativa.",
+      "entender": [
+        {
+          "licao": "computacao-desde-o-bit/11-mao-bancada-e-estante",
+          "porque": "Explica o que é memória. Parte das falhas listadas permite ler ou escrever fora do espaço de memória previsto."
+        }
+      ],
+      "palavras": [
+        {
+          "termo": "falha explorada",
+          "explica": "Defeito que alguém já usou para atacar, e não só um risco em teoria."
+        }
+      ],
+      "continua": [
+        {
+          "edicao": "2026-12-07",
+          "noticia": "cve-2026-145693-microsoft-exchange-server-xss-no-outlook-on",
+          "como": "Em 7 de dezembro, o mesmo catálogo já havia recebido uma falha do servidor de e-mail da Microsoft."
+        }
+      ],
+      "fontes": [
+        {
+          "titulo": "CISA Adds 22 Known Exploited Vulnerabilities to Catalog, CISA",
+          "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/436ab52",
+          "data": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-arm-aparelhos",
+      "titulo": "Anthropic e Arm ampliam padrão para agentes operarem aparelhos físicos",
+      "assunto": "agentes",
+      "data": "2026-12-16",
+      "aconteceu": "Em 16 de dezembro, a Anthropic informou que trabalha há um ano com a Arm e o instituto de pesquisa HHMI Janelia no Model Hardware Standard (MHS). É um conjunto de regras para agentes de IA operarem aparelhos, de sensores a robôs, por uma mesma forma de comunicação. O padrão está em fase de teste.",
+      "importa": "Com uma regra comum, um agente pode coordenar equipamentos de fabricantes diferentes. Isso interessa a laboratórios e fábricas. O limite: o anúncio não traz medições de segurança, e a abertura do código ainda está sendo preparada, sem data.",
+      "trecho": "MHS, currently in research preview, lets agents control different devices from a single interface, with safety limits set for each device.",
+      "trecho_lingua": "en",
+      "trecho_pt": "O MHS, hoje em fase de teste, permite que agentes controlem aparelhos diferentes por uma única interface, com limites de segurança definidos para cada um.",
+      "entender": [
+        {
+          "licao": "agentes-e-verificacao/06-mcp-ferramenta-como-contrato",
+          "porque": "Mostra, com outro padrão (o MCP), por que descrever cada ferramenta por regras claras ajuda o agente a usá-la."
+        },
+        {
+          "licao": "agentes-e-verificacao/01-o-que-e-um-agente",
+          "porque": "Explica o ciclo de observar e agir que o agente aplica ao aparelho."
+        }
+      ],
+      "palavras": [
+        {
+          "termo": "interface",
+          "explica": "A forma combinada de um sistema se comunicar com outro."
+        }
+      ],
+      "continua": [],
+      "fontes": [
+        {
+          "titulo": "Advancing the Model Hardware Standard with Arm, Anthropic",
+          "url": "https://anthropic.com/news/model-hardware-standard-arm",
+          "data": "2026-12-16"
+        }
+      ]
+    }
+  ],
+  "licoes_que_faltam": [
+    {
+      "tema": "O que é uma falha de segurança e por que atualizar programas",
+      "porque": "Catálogo de falhas exploradas da CISA"
+    },
+    {
+      "tema": "O que é a nuvem e como um serviço depende de outro",
+      "porque": "Falha de armazenamento do Azure"
+    }
+  ]
+}

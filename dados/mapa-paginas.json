@@ -237,32 +237,76 @@
    "menu": "LUDOC Academy",
    "partes": [
     {
-     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/",
-     "nome": "Computação desde o bit"
+     "nome": "Edições diárias",
+     "url": "https://lucasdoreac.github.io/academy/edicoes/"
     },
     {
-     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/01-do-estado-ao-bit.html",
-     "nome": "01 · Do estado ao bit"
+     "nome": "Assuntos das edições",
+     "url": "https://lucasdoreac.github.io/academy/edicoes/assuntos.html"
     },
     {
-     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/02-bits-numeros-e-texto.html",
-     "nome": "02 · Bits, números e texto"
+     "nome": "Computação desde o bit",
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/"
     },
     {
-     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/03-regras-viram-circuitos.html",
-     "nome": "03 · Regras viram circuitos"
+     "nome": "Um acordo",
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/01-um-acordo.html"
     },
     {
-     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/04-instrucao-cpu-memoria.html",
-     "nome": "04 · Da instrução à CPU"
+     "nome": "Cada posição dobra",
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/02-cada-posicao-dobra.html"
     },
     {
-     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/05-sistema-operacional.html",
-     "nome": "05 · O sistema operacional organiza o uso"
+     "nome": "Cartões que somam",
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/03-cartoes-que-somam.html"
     },
     {
-     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/06-projeto-mensagem.html",
-     "nome": "06 · Projeto: siga uma mensagem"
+     "nome": "O mesmo padrão, duas leituras",
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/04-o-mesmo-padrao-duas-leituras.html"
+    },
+    {
+     "nome": "Letras viram bytes",
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/05-letras-viram-bytes.html"
+    },
+    {
+     "nome": "Um apelido para quatro bits",
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/06-um-apelido-para-quatro.html"
+    },
+    {
+     "nome": "Duas réguas para medir arquivos",
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/07-duas-reguas.html"
+    },
+    {
+     "nome": "Regras de passagem",
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/08-regras-de-passagem.html"
+    },
+    {
+     "nome": "Um mais um passa adiante",
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/09-um-mais-um-passa-adiante.html"
+    },
+    {
+     "nome": "Uma instrução por vez",
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/10-uma-instrucao-por-vez.html"
+    },
+    {
+     "nome": "Mão, bancada e estante",
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/11-mao-bancada-e-estante.html"
+    },
+    {
+     "nome": "Receita e panelas no fogo",
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/12-receita-e-panelas-no-fogo.html"
+    },
+    {
+     "nome": "O balcão",
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/13-o-balcao.html"
+    },
+    {
+     "nome": "Dois jeitos de pedir",
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/14-dois-jeitos-de-pedir.html"
+    },
+    {
+     "nome": "Projeto: a viagem da mensagem",
+     "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/15-a-viagem-da-mensagem.html"
     },
     {
      "url": "https://lucasdoreac.github.io/academy/trilhas/agentes-e-verificacao/",

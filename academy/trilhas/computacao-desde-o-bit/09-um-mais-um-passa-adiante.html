@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Um mais um passa adiante | LUDOC Academy</title>
+  <meta name="description" content="Ver como duas regras simples conseguem somar.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/09-um-mais-um-passa-adiante.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Um mais um passa adiante">
+  <meta property="og:description" content="Ver como duas regras simples conseguem somar.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Edições da LUDOC Academy" href="https://lucasdoreac.github.io/academy/edicoes/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../../academy.css">
+  <link rel="stylesheet" href="../../edicoes/edicoes.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../../">LUDOC Academy</a>
+    <nav aria-label="Navegação principal da Academia">
+      <a href="../../edicoes/">Edições</a>
+      <a href="../../edicoes/assuntos.html">Assuntos</a>
+      <a href="../../trilhas/computacao-desde-o-bit/" aria-current="page">Aulas</a>
+      <a href="../../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <div class="licao-layout">
+      <article class="licao-corpo aula">
+        <p class="aula-lugar"><a href="./">Computação desde o bit</a>, lição 9 de 15</p>
+        <h1>Um mais um passa adiante</h1>
+        <p class="aula-objetivo">Ver como duas regras simples conseguem somar.</p>
+<img class="cena" src="img/09.webp" srcset="img/09-720.webp 720w, img/09.webp 1440w" sizes="(max-width: 56rem) 92vw, 46rem" width="1440" height="960" alt="Três quadros de um ábaco: duas fichas na casa da direita viram uma ficha, que passa para a casa da esquerda." fetchpriority="high">
+<p>Some 7 + 5 no papel. Você escreve 2 e "vai um" para a casa das dezenas. O computador faz o mesmo, só que o "vai um" aparece mais cedo, porque cada casa só aceita <code>0</code> ou <code>1</code>.</p>
+<h2 id="some-dois-bits">Some dois bits</h2>
+<div class="tabela-deslizante"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Primeiro</th>
+<th style="text-align: right;">Segundo</th>
+<th style="text-align: right;">Fica nesta casa</th>
+<th style="text-align: right;">Vai para a próxima</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>A última linha é a que interessa. Um mais um dá dois, e dois não cabe em uma casa. Então fica <code>0</code> aqui e vai <code>1</code> para a casa da esquerda. O resultado é <code>10</code>, que em binário vale dois.</p>
+<h2 id="compare-com-as-regras-da-lição-anterior">Compare com as regras da lição anterior</h2>
+<p>Olhe a coluna "fica nesta casa": ela vale <code>1</code> quando as entradas são diferentes. É o <strong>OU exclusivo</strong>.</p>
+<p>Olhe a coluna "vai para a próxima": ela vale <code>1</code> só quando as duas entradas valem <code>1</code>. É o <strong>E</strong>.</p>
+<p>Duas portas lógicas, lado a lado, somam dois bits. Esse circuito chama-se <strong>meio-somador</strong>.</p>
+<h2 id="por-que-meio">Por que "meio"?</h2>
+<p>Porque ele não recebe o "vai um" que vem da casa anterior. Para somar números maiores, usa-se o <strong>somador completo</strong>, que aceita três entradas: os dois bits e o que veio da casa ao lado. Enfileirando somadores completos, soma-se um número de muitos bits.</p>
+<h2 id="onde-você-encontra-isso">Onde você encontra isso</h2>
+<p>Placas usadas em inteligência artificial fazem enorme quantidade de multiplicações e somas ao mesmo tempo. A conta de cada uma é simples. O que pesa é a quantidade, a energia gasta e o tempo para levar os números de um lado a outro.</p>
+<h2 id="experimente">Experimente</h2>
+<ol type="1">
+<li>Some <code>01</code> + <code>01</code>, casa por casa, da direita para a esquerda.</li>
+<li>Por que o meio-somador precisa de duas saídas?</li>
+</ol>
+<details>
+<summary>
+Ver resposta
+</summary>
+<ol type="1">
+<li>Na casa da direita, 1 + 1 deixa <code>0</code> e vai <code>1</code>. Na da esquerda, 0 + 0 mais o <code>1</code> que veio dá <code>1</code>. Resultado: <code>10</code>, que é dois.</li>
+<li>Uma diz o que fica na casa; a outra diz o que passa para a próxima.</li>
+</ol>
+</details>
+<h2 id="guarde-isto">Guarde isto</h2>
+<p>Somar bits usa duas regras: OU exclusivo para o que fica e E para o que vai adiante.</p>
+<h2 id="próxima-lição">Próxima lição</h2>
+<p><a href="10-uma-instrucao-por-vez.html">Lição 10 · Uma instrução por vez</a></p>
+<h2 id="fontes">Fontes</h2>
+<ul>
+<li><a href="https://www.nand2tetris.org/project01">Nand2Tetris, Projeto 1: portas lógicas</a>. Acesso em 07/12/2026.</li>
+</ul>
+
+      </article>
+      <aside class="licao-sidebar" aria-label="Lições da trilha"><details class="indice-aulas" open><summary>Lições da trilha</summary><ol><li><a href="01-um-acordo.html">Um acordo</a></li><li><a href="02-cada-posicao-dobra.html">Cada posição dobra</a></li><li><a href="03-cartoes-que-somam.html">Cartões que somam</a></li><li><a href="04-o-mesmo-padrao-duas-leituras.html">O mesmo padrão, duas leituras</a></li><li><a href="05-letras-viram-bytes.html">Letras viram bytes</a></li><li><a href="06-um-apelido-para-quatro.html">Um apelido para quatro bits</a></li><li><a href="07-duas-reguas.html">Duas réguas para medir arquivos</a></li><li><a href="08-regras-de-passagem.html">Regras de passagem</a></li><li><a href="09-um-mais-um-passa-adiante.html" aria-current="page">Um mais um passa adiante</a></li><li><a href="10-uma-instrucao-por-vez.html">Uma instrução por vez</a></li><li><a href="11-mao-bancada-e-estante.html">Mão, bancada e estante</a></li><li><a href="12-receita-e-panelas-no-fogo.html">Receita e panelas no fogo</a></li><li><a href="13-o-balcao.html">O balcão</a></li><li><a href="14-dois-jeitos-de-pedir.html">Dois jeitos de pedir</a></li><li><a href="15-a-viagem-da-mensagem.html">Projeto: a viagem da mensagem</a></li></ol></details></aside>
+    </div>
+    <script>if (matchMedia("(max-width: 56rem)").matches) document.querySelector(".indice-aulas").open = false;</script>
+  </main>
+  <footer class="rodape-academy"><p>LUDOC Academy · <a href="../../edicoes/">Edições</a> · <a href="../../edicoes/assuntos.html">Assuntos</a> · <a href="../../trilhas/computacao-desde-o-bit/">Aulas</a></p></footer>
+</body>
+</html>

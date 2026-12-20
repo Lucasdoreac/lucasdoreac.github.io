@@ -1,0 +1,82 @@
+/* Edições, assuntos e aulas ilustradas. Usa as cores e letras de academy.css.
+   Referência aprovada: Crafting Interpreters, texto em coluna com notas na margem. */
+.capa { max-width: 46rem; padding-block: 1.5rem 2.5rem; }
+.capa h1 { text-wrap: balance; }
+.capa p { font-size: 1.1875rem; }
+.dia { color: var(--apagado); }
+.assina { color: var(--apagado); font-size: 1rem !important; margin-top: 1.25rem; }
+.editorial { max-width: none; display: grid; grid-template-columns: minmax(0, 42rem) minmax(16rem, 22rem); gap: 2rem 5rem; align-items: start; }
+.editorial nav { border-top: 4px solid var(--marca); padding-top: 1rem; }
+.editorial nav h2 { font-size: 1.125rem; margin: 0 0 .5rem; }
+.editorial nav ol { margin: 0; padding-left: 1.4rem; }
+.editorial nav li { padding-block: .3rem; line-height: 1.4; }
+
+.noticia { display: grid; grid-template-columns: minmax(0, 42rem) minmax(16rem, 22rem); gap: 1.5rem 5rem; align-items: start; border-top: 1px solid var(--linha); padding-block: 3rem; scroll-margin-top: 5rem; }
+.noticia h2 { margin: 0 0 1rem; text-wrap: balance; }
+.noticia h3, .margem h3 { font-size: 1.0625rem; margin: 1.5rem 0 .4rem; }
+.noticia-assunto { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-bottom: .5rem; }
+.noticia time, .elos time, .arquivo time, .fontes { color: var(--apagado); }
+.trecho { margin: 1.5rem 0 0; max-width: var(--medida); }
+.trecho blockquote { margin: 0; font-style: italic; }
+.trecho blockquote p::before { content: "“"; }
+.trecho blockquote p::after { content: "”"; }
+.trecho figcaption { color: var(--apagado); margin-top: .35rem; }
+.fontes { margin: 0; padding-left: 1.2rem; }
+.fontes a { overflow-wrap: anywhere; }
+
+.margem { background: color-mix(in srgb, var(--marca) 20%, var(--papel)); padding: 1.25rem 1.5rem 1.5rem; border-radius: 4px; line-height: 1.5; }
+.margem h3:first-child { margin-top: 0; }
+.aulas, .elos { margin: 0; padding: 0; list-style: none; }
+.aulas li, .elos li { padding-block: .5rem; }
+.aulas a { font-weight: 700; }
+.aulas span, .elos span { display: block; }
+.elos time { font-size: .9375rem; white-space: nowrap; }
+.palavras { margin: 1rem 0 0; }
+.palavras div { padding-block: .35rem; }
+.palavras dt { font-weight: 700; }
+.palavras dd { margin: 0; }
+
+.faltam { border-top: 1px solid var(--linha); padding-top: 2rem; max-width: var(--medida); }
+.faltam h2 { margin-top: 0; }
+.faltam strong::after { content: "."; }
+.vizinhas { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--linha); padding-top: 1.5rem; margin-top: 2rem; }
+.edicao-antiga { max-width: var(--medida); }
+.edicao-antiga :is(h2, h3, li, strong) { scroll-margin-top: 5rem; }
+.edicao-antiga { overflow-wrap: anywhere; }
+
+.arquivo { list-style: none; margin: 0; padding: 0; }
+.arquivo > li { display: grid; grid-template-columns: 8rem minmax(0, 46rem); gap: .25rem 2rem; border-top: 1px solid var(--linha); padding-block: 1.75rem; }
+.arquivo h2 { margin: 0 0 .5rem; font-size: 1.5rem; }
+.arquivo ul { margin: 0; padding-left: 1.2rem; }
+.menu-assuntos { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.assunto { display: grid; grid-template-columns: minmax(16rem, 22rem) minmax(0, 42rem); gap: .5rem 4rem; border-top: 1px solid var(--linha); padding-block: 2.25rem; scroll-margin-top: 4rem; }
+.assunto h2 { grid-column: 1 / -1; margin: 0; }
+.assunto h3 { margin: 1rem 0 .25rem; }
+
+/* Aulas */
+.aula { max-width: 46rem; }
+.aula h1 { margin-bottom: .5rem; text-wrap: balance; }
+.aula-lugar { color: var(--apagado); margin-bottom: .5rem; }
+.aula-objetivo { font-size: 1.1875rem; color: var(--apagado); margin-bottom: 1.5rem; }
+.cena { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 4px; margin-bottom: 2rem; background: #f7f3ec; }
+.aula blockquote { margin: 1.5rem 0; padding: 1rem 1.25rem; background: color-mix(in srgb, var(--marca) 20%, var(--papel)); border-radius: 4px; max-width: var(--medida); }
+.nas-noticias { margin-top: 2.5rem; }
+.indice-aulas summary { cursor: pointer; font-weight: 700; color: var(--tinta); }
+.indice-aulas ol { margin: .75rem 0 0; padding-left: 1.6rem; }
+.indice-aulas li { padding-block: .25rem; }
+.indice-aulas a[aria-current] { color: var(--tinta); font-weight: 700; text-decoration: none; }
+.parte { border-top: 1px solid var(--linha); padding-block: 2.5rem; }
+.parte h2 { margin: 0 0 .25rem; }
+.cenas { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 2rem 1.5rem; }
+.cenas a { display: grid; grid-template-columns: auto 1fr; gap: 0 .6rem; color: var(--tinta); text-decoration: none; }
+.cenas img { grid-column: 1 / -1; width: 100%; height: auto; border-radius: 4px; margin-bottom: .75rem; background: #f7f3ec; }
+.cenas .n { color: var(--apagado); font: 600 1.125rem/1.4 var(--titulo); }
+.cenas strong { font: 600 1.125rem/1.4 var(--titulo); }
+.cenas a:hover strong { text-decoration: underline; }
+.cenas a > span:last-child { grid-column: 2; color: var(--apagado); line-height: 1.5; }
+
+@media (max-width: 56rem) {
+  .editorial, .noticia, .assunto { grid-template-columns: minmax(0, 1fr); }
+  .arquivo > li { grid-template-columns: minmax(0, 1fr); }
+  .noticia { padding-block: 2.25rem; }
+}

@@ -1,34 +1,3 @@
----
-titulo: "Regras viram circuitos"
-numero: "03"
-slug: "03-regras-viram-circuitos"
-objetivo: "Ler operações booleanas em tabelas-verdade e explicar como duas regras de circuito produzem a soma de dois bits."
-pre_requisitos:
-  - "Lição 01 · Do estado ao bit"
-  - "Lição 02 · Bits representam números e texto"
-rf:
-  - "Preencher as tabelas de NOT, AND, OR e XOR."
-  - "Acompanhar as saídas de soma e transporte de um meio-somador."
-  - "Separar lógica booleana de uma explicação completa do pensamento ou da IA."
-rnf:
-  - "Cada regra inclui todas as combinações de entradas."
-  - "O circuito é identificado como modelo didático."
-demonstracao: "Tabela de um meio-somador com duas entradas e duas saídas: soma e transporte."
-exercicio: "Complete a saída de soma e transporte para A=1 e B=1."
-resposta_exercicio: "A soma é 0 e o transporte é 1; em binário, 1+1=10."
-verificacao: "Explique por que a soma e o transporte precisam de saídas separadas."
-o_que_testar: "A pessoa diz que XOR produz a soma e AND produz o transporte no meio-somador, sem generalizar para toda CPU."
-fontes:
-  - url: "https://www.nand2tetris.org/project01"
-    titulo: "Nand2Tetris · Projeto 1: portas lógicas"
-    data_acesso: "2026-12-07"
-    lida: "sim"
-  - url: "https://www.nand2tetris.org/copy-of-cool-stuff"
-    titulo: "Nand2Tetris · visão do curso e progressão de projetos"
-    data_acesso: "2026-12-07"
-    lida: "sim"
----
-
 # Lição 03 · Regras viram circuitos
 
 **Objetivo:** usar regras explícitas para transformar entradas em saídas.

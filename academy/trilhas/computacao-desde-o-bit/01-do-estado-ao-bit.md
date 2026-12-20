@@ -1,31 +1,3 @@
----
-titulo: "Do estado ao bit"
-numero: "01"
-slug: "01-do-estado-ao-bit"
-objetivo: "Explicar bit como uma forma de distinguir duas possibilidades e contar os padrões que alguns bits podem formar."
-rf:
-  - "Distinguir o símbolo 0/1 do objeto físico que pode representá-lo."
-  - "Calcular quantas sequências diferentes cabem em um conjunto pequeno de bits."
-  - "Reconhecer que uma sequência de bits só ganha significado quando uma convenção a interpreta."
-rnf:
-  - "Não exige conhecimento de programação ou eletrônica."
-  - "O exemplo pode ser feito com cartões ou objetos, sem tela."
-demonstracao: "Atividade de cartões com valores 1, 2, 4 e 8 para representar quantidades de 0 a 15."
-exercicio: "Com quatro posições binárias, quantas sequências existem? Qual padrão representa treze se as posições valem 8, 4, 2 e 1?"
-resposta_exercicio: "Há 2⁴ = 16 padrões. Treze é 8 + 4 + 1, então o padrão é 1101."
-verificacao: "Explique por que 101 não significa automaticamente o número cinco."
-o_que_testar: "A pessoa explica os pesos das posições e afirma que a interpretação depende da convenção usada."
-fontes:
-  - url: "https://classic.csunplugged.org/activities/binary-numbers/"
-    titulo: "CS Unplugged · Binary Numbers"
-    data_acesso: "2026-12-07"
-    lida: "sim"
-  - url: "https://www.nand2tetris.org/copy-of-cool-stuff"
-    titulo: "Nand2Tetris · sobre o curso e seus projetos"
-    data_acesso: "2026-12-07"
-    lida: "sim"
----
-
 # Lição 01 · Do estado ao bit
 
 **Objetivo:** entender como uma distinção entre duas possibilidades pode ser representada e combinada.
