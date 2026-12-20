@@ -1837,3 +1837,75 @@ nav:has(.menu-painel:popover-open) .menu-abrir {
     font: 600 1rem/1.2 var(--mono);
   }
 }
+
+/* Portfólio integrado: trabalhos, produtos e laboratório */
+.vitrine-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.vitrine-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--linha);
+  background: var(--cartao);
+}
+
+.vitrine-imagem {
+  display: block;
+  overflow: hidden;
+  border-bottom: 1px solid var(--linha);
+  background: var(--chao);
+}
+
+.vitrine-imagem img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.vitrine-texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.15rem;
+}
+
+.vitrine-estado {
+  color: var(--ok);
+  font: 600 .75rem/1.3 var(--mono);
+}
+
+.vitrine-texto h3 {
+  margin: .55rem 0;
+  font: 700 1.35rem/1.2 var(--texto);
+}
+
+.vitrine-texto p {
+  margin: 0 0 1.25rem;
+  color: var(--apagado);
+}
+
+.vitrine-abrir {
+  margin-top: auto;
+  padding-top: .25rem;
+  font: 600 .875rem/1.4 var(--mono);
+}
+
+.vitrine-secao + .vitrine-secao {
+  padding-top: 1rem;
+}
+
+@media (max-width: 46rem) {
+  .vitrine-grade { grid-template-columns: 1fr; }
+  .vitrine-secao + .vitrine-secao { padding-top: 0; }
+}
+
+.vitrine-secao { scroll-margin-top: 6rem; }

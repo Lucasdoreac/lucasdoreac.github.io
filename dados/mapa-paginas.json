@@ -1,5 +1,5 @@
 {
- "conferido": "2026-12-19",
+ "conferido": "2026-12-20",
  "categorias": [
   {
    "id": "cao",
@@ -44,7 +44,13 @@
    "assunto": "O CAO se desmonta em peças enquanto a página rola.",
    "categoria": "cao",
    "situacao": "viva",
-   "menu": "Conhecer o CAO"
+   "menu": "Conhecer o CAO",
+   "portfolio": {
+    "grupo": "produtos",
+    "resumo": "Personagem-guia em 3D que apresenta a identidade e os projetos do ecossistema Hako.",
+    "estado": "Projeto autoral",
+    "ordem": 3
+   }
   },
   {
    "url": "https://lucasdoreac.github.io/atendimento/",
@@ -177,7 +183,13 @@
      "url": "https://lucasdoreac.github.io/hako-team/guardiao/",
      "nome": "Guardião"
     }
-   ]
+   ],
+   "portfolio": {
+    "grupo": "produtos",
+    "resumo": "Página de downloads e missões dos mods Marreta e Guardião para Minecraft.",
+    "estado": "Downloads públicos",
+    "ordem": 2
+   }
   },
   {
    "url": "https://lucasdoreac.github.io/gravity-falls-arg/",
@@ -231,7 +243,7 @@
   {
    "url": "https://lucasdoreac.github.io/academy/",
    "titulo": "LUDOC Academy",
-   "assunto": "Trilhas de estudo com aulas, demonstrações, pesquisa editorial e glossário.",
+   "assunto": "Aulas, trilhas e ambiente de aprendizagem da LUDOC Academy.",
    "categoria": "estudos",
    "situacao": "viva",
    "menu": "LUDOC Academy",
@@ -309,6 +321,10 @@
      "url": "https://lucasdoreac.github.io/academy/trilhas/computacao-desde-o-bit/15-a-viagem-da-mensagem.html"
     },
     {
+     "url": "https://lucasdoreac.github.io/academy/app/",
+     "nome": "Ambiente do LMS"
+    },
+    {
      "url": "https://lucasdoreac.github.io/academy/trilhas/agentes-e-verificacao/",
      "nome": "Agentes e verificação"
     },
@@ -340,7 +356,19 @@
      "url": "https://lucasdoreac.github.io/trabalho/academy/",
      "nome": "Como a pesquisa roda"
     }
-   ]
+   ],
+   "portfolio": {
+    "grupo": "produtos",
+    "resumo": "Aulas e trilhas públicas, com um ambiente de conta e percurso para equipes.",
+    "estado": "Aulas e LMS",
+    "imagem": "capturas/projetos/academy-1280.png",
+    "largura": 1280,
+    "altura": 1041,
+    "imagemMobile": "capturas/projetos/academy-390.png",
+    "detalheUrl": "https://lucasdoreac.github.io/academy/app/#/",
+    "detalheTexto": "Abrir ambiente do LMS →",
+    "ordem": 1
+   }
   },
   {
    "url": "https://lucasdoreac.github.io/guia-definitivo-redes/",
@@ -348,7 +376,13 @@
    "assunto": "O caminho da informação, do clique à resposta, camada por camada.",
    "categoria": "estudos",
    "situacao": "viva",
-   "menu": "Guia de redes"
+   "menu": "Guia de redes",
+   "portfolio": {
+    "grupo": "laboratorio",
+    "resumo": "Material didático que acompanha o caminho da informação, do cabo ao aplicativo.",
+    "estado": "Material de estudo",
+    "ordem": 2
+   }
   },
   {
    "url": "https://lucasdoreac.github.io/programacao-orientada-objetos/",
@@ -522,7 +556,17 @@
      "url": "https://lucasdoreac.github.io/imagens-melhores-de-ia/glossario.html",
      "nome": "Glossário"
     }
-   ]
+   ],
+   "portfolio": {
+    "grupo": "laboratorio",
+    "resumo": "Estudo visual que compara imagens comuns de IA com composições desenhadas por código.",
+    "estado": "Experimento",
+    "imagem": "capturas/projetos/imagens-ia-1280.png",
+    "imagemMobile": "capturas/projetos/imagens-ia-390.png",
+    "largura": 1280,
+    "altura": 800,
+    "ordem": 1
+   }
   },
   {
    "url": "https://lucasdoreac.github.io/documentacao-4.0-campus-party-2025/",
@@ -679,7 +723,13 @@
    "assunto": "Os acordes musicais desenhados como formas geométricas.",
    "categoria": "ferramentas",
    "situacao": "viva",
-   "menu": "Tonnetz"
+   "menu": "Tonnetz",
+   "portfolio": {
+    "grupo": "laboratorio",
+    "resumo": "Exploração interativa de relações entre acordes em uma malha geométrica.",
+    "estado": "Estudo interativo",
+    "ordem": 5
+   }
   },
   {
    "url": "https://lucasdoreac.github.io/",
@@ -711,14 +761,26 @@
    "assunto": "Preparação de livro para publicar sem editora.",
    "categoria": "portfolio",
    "situacao": "viva",
-   "menu": "Editorial"
+   "menu": "Editorial",
+   "portfolio": {
+    "grupo": "trabalho",
+    "resumo": "Serviço de preparação técnica e publicação independente de livros, com estimativa de prazo e materiais para leitura digital e impressão.",
+    "estado": "Serviço disponível",
+    "ordem": 4
+   }
   },
   {
    "url": "https://lucasdoreac.github.io/mutley-motos-site/",
    "titulo": "Mutley Motos",
-   "assunto": "Site de uma loja de peças para motos em Brasília.",
+   "assunto": "Site público da loja de peças e acessórios Mutley Motos, em Brasília.",
    "categoria": "portfolio",
-   "situacao": "viva"
+   "situacao": "viva",
+   "portfolio": {
+    "grupo": "trabalho",
+    "resumo": "Site público da Mutley Motos, com apresentação da loja, peças e acessórios para motos.",
+    "estado": "Página pública",
+    "ordem": 3
+   }
   },
   {
    "titulo": "Portão",
@@ -737,6 +799,65 @@
    "assunto": "O CAO gravando vídeo: rosto, voz e legenda.",
    "categoria": "cao",
    "situacao": "planejada"
+  },
+  {
+   "url": "https://lucasdoreac.github.io/2uni-doces-magicos/",
+   "titulo": "2UNI Doces Mágicos",
+   "assunto": "Site de apresentação de uma confeitaria artesanal.",
+   "categoria": "portfolio",
+   "situacao": "viva",
+   "menu": "2UNI Doces Mágicos",
+   "portfolio": {
+    "grupo": "trabalho",
+    "resumo": "Site público de apresentação da confeitaria artesanal 2UNI Doces Mágicos, com a história da marca e catálogo de produtos.",
+    "estado": "Página pública",
+    "imagem": "capturas/projetos/2uni-1280.png",
+    "largura": 1280,
+    "altura": 800,
+    "imagemMobile": "capturas/projetos/2uni-390.png",
+    "ordem": 1
+   }
+  },
+  {
+   "url": "https://lucasdoreac.github.io/taverna-da-impressao-site/",
+   "titulo": "Taverna da Impressão",
+   "assunto": "Site de miniaturas e acessórios impressos para RPG e jogos de tabuleiro.",
+   "categoria": "portfolio",
+   "situacao": "viva",
+   "menu": "Taverna da Impressão",
+   "portfolio": {
+    "grupo": "trabalho",
+    "resumo": "Site público da Taverna, dedicado a miniaturas e acessórios para RPG e jogos de tabuleiro.",
+    "estado": "Página pública",
+    "ordem": 2
+   }
+  },
+  {
+   "url": "https://lucasdoreac.github.io/learning-platform/",
+   "titulo": "Plataforma de Autoaprendizado",
+   "assunto": "Plataforma multidisciplinar de autoaprendizado, em construção.",
+   "categoria": "estudos",
+   "situacao": "viva",
+   "menu": "Plataforma de autoaprendizado",
+   "portfolio": {
+    "grupo": "laboratorio",
+    "resumo": "Protótipo público de plataforma multidisciplinar de autoaprendizado.",
+    "estado": "Protótipo público",
+    "ordem": 3
+   }
+  },
+  {
+   "url": "https://lucasdoreac.github.io/squad6-labtech-documentacao/",
+   "titulo": "Reservas de salas da UDF · Squad 6",
+   "assunto": "Documentação e evidências de um projeto acadêmico coletivo de reservas de salas.",
+   "categoria": "estudos",
+   "situacao": "viva",
+   "portfolio": {
+    "grupo": "laboratorio",
+    "resumo": "Documentação de um projeto acadêmico coletivo. As contribuições da equipe devem ser lidas no contexto do trabalho em grupo.",
+    "estado": "Projeto acadêmico coletivo",
+    "ordem": 4
+   }
   }
  ]
 }
