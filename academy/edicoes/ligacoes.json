@@ -47,10 +47,46 @@
     "titulo": "Anthropic publica pistas biológicas geradas com equipes de agentes",
     "porque": "A notícia destaca crítica, reprodução de análises e necessidade de testes para avaliar pistas."
    }
+  ],
+  "computacao-desde-o-bit/05-letras-viram-bytes": [
+   {
+    "edicao": "2026-12-21",
+    "noticia": "php-corrige-quinze-falhas",
+    "titulo": "Projeto PHP publica correções para 15 falhas em todas as versões com suporte",
+    "porque": "Algumas falhas dependem da forma como letras viram bytes em certos conjuntos de caracteres."
+   }
+  ],
+  "computacao-desde-o-bit/11-mao-bancada-e-estante": [
+   {
+    "edicao": "2026-12-21",
+    "noticia": "microsoft-explica-queda-do-azure",
+    "titulo": "Microsoft diz que verificação de segurança própria acionou defeito e derrubou armazenamento do Azure",
+    "porque": "Ajuda a entender o que é armazenamento e por que perder o acesso não é o mesmo que apagar dados."
+   }
+  ],
+  "computacao-desde-o-bit/12-receita-e-panelas-no-fogo": [
+   {
+    "edicao": "2026-12-21",
+    "noticia": "microsoft-explica-queda-do-azure",
+    "titulo": "Microsoft diz que verificação de segurança própria acionou defeito e derrubou armazenamento do Azure",
+    "porque": "O serviço que parou é um programa em execução no servidor, ou seja, um processo."
+   }
   ]
  },
- "noticias": {},
+ "noticias": {
+  "2026-12-07#cve-2026-139934-microsoft-azure-api-management-apim-classic": [
+   {
+    "edicao": "2026-12-21",
+    "noticia": "cisa-lista-falhas-exploradas-do-mitel"
+   }
+  ]
+ },
  "faltam": [
+  {
+   "edicao": "2026-12-21",
+   "tema": "O caminho de uma falha de segurança: descoberta, número CVE, ataque e correção",
+   "porque": "Pedida pelas notícias do Mitel e do PHP."
+  },
   {
    "edicao": "2026-12-20",
    "tema": "Como validar detectores de conteúdo falso em evidências forenses",

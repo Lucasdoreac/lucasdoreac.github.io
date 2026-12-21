@@ -1,0 +1,150 @@
+{
+  "data": "2026-12-21",
+  "editorial": {
+    "titulo": "Programas que já estavam em uso precisaram de conserto ou de contenção",
+    "texto": [
+      "As três notícias tratam de defeitos em programas que muita gente usa sem ver: o serviço que cuida dos servidores de uma nuvem, um sistema de comunicação de empresas e a linguagem PHP, comum em sites.",
+      "Os casos são diferentes. Na Microsoft, uma verificação de segurança da própria empresa acionou um defeito e parou parte do armazenamento. No sistema da Mitel, há ataques em andamento. No PHP, saíram correções, e as falhas mais graves dependem de configurações específicas.",
+      "Ainda não se sabe o relatório final da Microsoft nem quantos sistemas da Mitel foram atacados. As três histórias vêm sobretudo de organizações dos Estados Unidos ou de fornecedores de programas, e nenhuma fonte mede o efeito no Brasil."
+    ],
+    "cita": ["microsoft-explica-queda-do-azure", "cisa-lista-falhas-exploradas-do-mitel", "php-corrige-quinze-falhas"]
+  },
+  "noticias": [
+    {
+      "id": "microsoft-explica-queda-do-azure",
+      "titulo": "Microsoft diz que verificação de segurança própria acionou defeito e derrubou armazenamento do Azure",
+      "assunto": "operacoes",
+      "data": "2026-12-18",
+      "aconteceu": "A Microsoft publicou uma análise preliminar da falha de 13 e 14 de dezembro no Azure, seu serviço de computadores alugados pela internet. Entre 17h20 de 13 de dezembro e 4h30 do dia 14, no horário universal, parte do armazenamento em várias regiões ficou indisponível. Uma verificação de segurança interna e autorizada acionou um defeito no serviço que cuida de cada servidor. Todo o armazenamento afetado voltou às 11h55 do dia 14.",
+      "importa": "Serviços que dependiam desse armazenamento, como bancos de dados e máquinas virtuais, também foram afetados. A empresa diz que os dados não correram risco e que não achou sinal de ataque. A correção definitiva do defeito está prevista para abril de 2027. A análise é preliminar, e não encontramos medição independente da causa.",
+      "trecho": "Our analysis determined that the defect was triggered by one of our internal, authorized security scans.",
+      "trecho_lingua": "en",
+      "trecho_pt": "Nossa análise determinou que o defeito foi acionado por uma de nossas verificações de segurança internas e autorizadas.",
+      "fatos": [
+        {
+          "afirmacao": "Mais de 99,9% do acesso aos dados afetados voltou até 4h30 de 14 de dezembro, no horário universal.",
+          "situacao": "so-a-fonte",
+          "url": "https://azure.status.microsoft/en-us/status/history/",
+          "trecho": "By 04:30 UTC on 14 December, more than 99.9% of affected data access was restored"
+        },
+        {
+          "afirmacao": "A falha começou no serviço que cuida de cada servidor, por um defeito até então escondido.",
+          "situacao": "so-a-fonte",
+          "url": "https://azure.status.microsoft/en-us/status/history/",
+          "trecho": "We identified a latent software defect in the service that caused it to stop unexpectedly on a subset of servers."
+        },
+        {
+          "afirmacao": "A correção definitiva está prevista para abril de 2027.",
+          "situacao": "so-a-fonte",
+          "url": "https://azure.status.microsoft/en-us/status/history/",
+          "trecho": "we are deploying a permanent fix to the host management service following safe deployment practices. (Estimated completion: April 2027)"
+        }
+      ],
+      "vieses": {
+        "linguistico": "A empresa escreve que “um subconjunto” da infraestrutura falhou, sem dizer quantos servidores ou clientes. Trocamos por “parte” e registramos que o tamanho não foi informado no trecho consultado.",
+        "politico": "A Microsoft analisa a própria falha e tem interesse em mostrar que os dados estavam seguros e que já reagiu. Clientes prejudicados não são ouvidos no documento.",
+        "cultural": "Os horários vêm em um padrão técnico universal, e o efeito é descrito por serviços, não por pessoas. O documento não diz o que mudou para quem usa esses serviços no Brasil."
+      },
+      "entender": [
+        { "licao": "computacao-desde-o-bit/12-receita-e-panelas-no-fogo", "porque": "O serviço que parou é um programa em execução no servidor, ou seja, um processo." },
+        { "licao": "computacao-desde-o-bit/11-mao-bancada-e-estante", "porque": "Ajuda a entender o que é armazenamento e por que perder o acesso não é o mesmo que apagar dados." }
+      ],
+      "palavras": [
+        { "termo": "nuvem", "explica": "Computadores de outra empresa usados pela internet." },
+        { "termo": "horário universal", "explica": "Referência de hora usada no mundo todo; Brasília fica três horas atrás." }
+      ],
+      "continua": [],
+      "fontes": [
+        { "titulo": "Preliminary Post Incident Review YG6T-SK8 — Microsoft Azure", "url": "https://azure.status.microsoft/en-us/status/history/", "data": "2026-12-18" }
+      ]
+    },
+    {
+      "id": "cisa-lista-falhas-exploradas-do-mitel",
+      "titulo": "CISA inclui falhas do Mitel MiCollab e do Acronis Backup na lista de ataques em andamento",
+      "assunto": "seguranca",
+      "data": "2026-12-18",
+      "aconteceu": "Em 18 de dezembro, a CISA, agência de segurança digital dos Estados Unidos, acrescentou 10 falhas à sua lista de falhas já usadas em ataques. Oito são do Mitel MiCollab e de um produto ligado a ele, usados para ligações e reuniões em empresas, e duas são do Acronis Backup, de cópias de segurança. Um dia antes, a Mitel tinha atualizado seu aviso, confirmando ataques contra oito falhas e publicando correções.",
+      "importa": "Quem administra esses sistemas deve instalar as versões corrigidas, principalmente onde eles são acessíveis pela internet. A Mitel avisa que as medidas extras de proteção podem interromper funções do produto. As fontes não dizem quantas organizações foram atacadas nem por quem.",
+      "trecho": "CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog",
+      "trecho_lingua": "en",
+      "trecho_pt": "A CISA acrescentou 10 novas vulnerabilidades ao seu catálogo de vulnerabilidades sabidamente exploradas.",
+      "fatos": [
+        {
+          "afirmacao": "A CISA incluiu 10 falhas na lista com base em sinais de exploração ativa.",
+          "situacao": "registro-oficial",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+          "trecho": "based on evidence of active exploitation."
+        },
+        {
+          "afirmacao": "A Mitel confirmou ataques contra oito falhas de seus produtos.",
+          "situacao": "so-a-fonte",
+          "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "trecho": "Mitel has confirmed active exploitation of CVE-2026-146888, CVE-2026-146879, CVE-2026-146868, CVE-2026-146859, CVE-2026-146857, CVE-2026-155117, CVE-2026-155111 and CVE-2026-155112."
+        }
+      ],
+      "vieses": {
+        "linguistico": "A Mitel diz que “tomou conhecimento” de ataques, forma que não conta desde quando eles ocorrem. Dizemos apenas que ela os confirmou.",
+        "politico": "A Mitel tem interesse em destacar que já oferece correções; a CISA escreve para órgãos federais dos Estados Unidos. Nenhuma das duas páginas ouve as organizações atacadas.",
+        "cultural": "O prazo e as regras citados pela CISA valem para o governo dos Estados Unidos. Órgãos e empresas do Brasil podem usar a lista como alerta, mas as fontes não tratam do país."
+      },
+      "entender": [],
+      "falta_licao": "Como uma falha é descoberta, recebe um número CVE, é explorada e é corrigida.",
+      "palavras": [
+        { "termo": "vulnerabilidade", "explica": "Falha que permite a alguém fazer o que não deveria em um sistema." },
+        { "termo": "exploração ativa", "explica": "A falha já está sendo usada em ataques reais." }
+      ],
+      "continua": [
+        { "edicao": "2026-12-07", "noticia": "cve-2026-139934-microsoft-azure-api-management-apim-classic", "como": "É a mesma lista oficial da CISA, agora com falhas de outros produtos." }
+      ],
+      "fontes": [
+        { "titulo": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog — CISA", "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog", "data": "2026-12-18" },
+        { "titulo": "Mitel Product Security Advisory MISA-2026-0015 — Mitel", "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015", "data": "2026-12-17" }
+      ]
+    },
+    {
+      "id": "php-corrige-quinze-falhas",
+      "titulo": "Projeto PHP publica correções para 15 falhas em todas as versões com suporte",
+      "assunto": "engenharia-software",
+      "data": "2026-12-17",
+      "aconteceu": "Em 17 de dezembro, o projeto da linguagem PHP, muito usada em sites, lançou as versões 8.2.37, 8.3.38, 8.4.29, 8.5.14 e 8.6.1. Segundo a Red Hat, que distribui sistemas com PHP, elas corrigem 15 falhas. O projeto PHP classificou cinco como críticas; a Red Hat analisou essas cinco e as classificou um nível abaixo, como importantes, nos seus produtos.",
+      "importa": "Quem mantém sites em PHP deve atualizar e reiniciar os serviços. As falhas mais graves dependem de montagens ou configurações que não são o padrão, segundo a Red Hat em seu sistema. Uma delas permite inserir comandos no banco de dados MySQL quando se usa o conjunto de caracteres chinês gb18030. A diferença entre as notas não quer dizer que um dos lados errou: cada um mede um ambiente.",
+      "trecho": "The PHP development team announces the immediate availability of PHP 8.2.37, PHP 8.3.38, PHP 8.4.29, PHP 8.5.14, and PHP 8.6.1. These are security releases.",
+      "trecho_lingua": "en",
+      "trecho_pt": "A equipe de desenvolvimento do PHP anuncia a disponibilidade imediata das versões 8.2.37, 8.3.38, 8.4.29, 8.5.14 e 8.6.1. São versões de segurança.",
+      "fatos": [
+        {
+          "afirmacao": "As cinco falhas que o projeto PHP chamou de críticas foram avaliadas pela Red Hat como importantes, porque em seu sistema exigem configurações que não são o padrão.",
+          "situacao": "confirmado",
+          "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-023",
+          "trecho": "Red Hat has independently assessed those five as Important under CVSS version 3.1, because exploiting them on Red Hat Enterprise Linux requires non-default build or runtime configurations"
+        },
+        {
+          "afirmacao": "As novas versões são lançamentos de segurança, e o projeto recomenda atualizar.",
+          "situacao": "so-a-fonte",
+          "url": "https://www.php.net/",
+          "trecho": "All PHP 8.2, PHP 8.3, PHP 8.4, PHP 8.5, and PHP 8.6 users are encouraged to upgrade to these versions."
+        }
+      ],
+      "vieses": {
+        "linguistico": "“Crítica” e “importante” são degraus de tabelas diferentes, e a primeira palavra assusta mais. Mostramos as duas notas e a condição para o ataque funcionar.",
+        "politico": "A Red Hat vende suporte e tem interesse em mostrar que seus produtos estão menos expostos; sua nota vale para o sistema dela. Quem mantém sites em versões sem suporte não aparece no anúncio do PHP.",
+        "cultural": "Parte das falhas depende de formas de codificar texto usadas em chinês e em outras línguas asiáticas, que costumam ser vistas como exceção. As fontes não dizem quantos sites no Brasil são afetados."
+      },
+      "entender": [
+        { "licao": "computacao-desde-o-bit/05-letras-viram-bytes", "porque": "Algumas falhas dependem da forma como letras viram bytes em certos conjuntos de caracteres." }
+      ],
+      "palavras": [
+        { "termo": "versão com suporte", "explica": "Versão que ainda recebe correções de quem a faz." },
+        { "termo": "conjunto de caracteres", "explica": "Regra que diz quais bytes representam cada letra." }
+      ],
+      "continua": [],
+      "fontes": [
+        { "titulo": "PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 Released — PHP", "url": "https://www.php.net/", "data": "2026-12-17" },
+        { "titulo": "RHSB-2026-023 Multiple vulnerabilities, December 2026 release - PHP — Red Hat", "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-023", "data": "2026-12-17" }
+      ]
+    }
+  ],
+  "licoes_que_faltam": [
+    { "tema": "O caminho de uma falha de segurança: descoberta, número CVE, ataque e correção", "porque": "Pedida pelas notícias do Mitel e do PHP." }
+  ]
+}

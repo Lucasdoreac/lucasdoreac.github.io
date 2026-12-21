@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Programas que já estavam em uso precisaram de conserto ou de contenção | LUDOC Academy</title>
+  <meta name="description" content="As três notícias tratam de defeitos em programas que muita gente usa sem ver: o serviço que cuida dos servidores de uma nuvem, um sistema de comunicação de empresas e a linguagem P">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/edicoes/2026-12-21.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Programas que já estavam em uso precisaram de conserto ou de contenção">
+  <meta property="og:description" content="As três notícias tratam de defeitos em programas que muita gente usa sem ver: o serviço que cuida dos servidores de uma nuvem, um sistema de comunicação de empresas e a linguagem P">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Edições da LUDOC Academy" href="https://lucasdoreac.github.io/academy/edicoes/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../academy.css">
+  <link rel="stylesheet" href="../edicoes/edicoes.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../">LUDOC Academy</a>
+    <nav aria-label="Navegação principal da Academia">
+      <a href="../edicoes/" aria-current="page">Edições</a>
+      <a href="../edicoes/assuntos.html">Assuntos</a>
+      <a href="../trilhas/computacao-desde-o-bit/">Aulas</a>
+      <a href="../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <header class="capa editorial">
+      <div><p class="dia"><time datetime="2026-12-21">segunda-feira, 21 de dezembro de 2026</time></p><h1>Programas que já estavam em uso precisaram de conserto ou de contenção</h1><p>As três notícias tratam de defeitos em programas que muita gente usa sem ver: o serviço que cuida dos servidores de uma nuvem, um sistema de comunicação de empresas e a linguagem PHP, comum em sites.</p><p>Os casos são diferentes. Na Microsoft, uma verificação de segurança da própria empresa acionou um defeito e parou parte do armazenamento. No sistema da Mitel, há ataques em andamento. No PHP, saíram correções, e as falhas mais graves dependem de configurações específicas.</p><p>Ainda não se sabe o relatório final da Microsoft nem quantos sistemas da Mitel foram atacados. As três histórias vêm sobretudo de organizações dos Estados Unidos ou de fornecedores de programas, e nenhuma fonte mede o efeito no Brasil.</p>
+      <p class="assina">Editorial e notícias escritos por IA a partir das fontes citadas. Um programa conferiu se cada trecho citado está na página de origem. A análise de vieses é uma leitura, não uma medição: discorde quando tiver motivo.</p></div>
+      <nav aria-label="Nesta edição"><h2>Nesta edição</h2><ol><li><a href="#microsoft-explica-queda-do-azure">Microsoft diz que verificação de segurança própria acionou defeito e derrubou armazenamento do Azure</a></li><li><a href="#cisa-lista-falhas-exploradas-do-mitel">CISA inclui falhas do Mitel MiCollab e do Acronis Backup na lista de ataques em andamento</a></li><li><a href="#php-corrige-quinze-falhas">Projeto PHP publica correções para 15 falhas em todas as versões com suporte</a></li></ol></nav>
+    </header>
+      <article class="noticia" id="microsoft-explica-queda-do-azure" aria-labelledby="t-microsoft-explica-queda-do-azure">
+        <div class="noticia-texto">
+          <p class="noticia-assunto"><a href="assuntos.html#operacoes">Operação e confiabilidade</a> <time datetime="2026-12-18">18/12/2026</time></p>
+          <h2 id="t-microsoft-explica-queda-do-azure">Microsoft diz que verificação de segurança própria acionou defeito e derrubou armazenamento do Azure</h2>
+          <p>A Microsoft publicou uma análise preliminar da falha de 13 e 14 de dezembro no Azure, seu serviço de computadores alugados pela internet. Entre 17h20 de 13 de dezembro e 4h30 do dia 14, no horário universal, parte do armazenamento em várias regiões ficou indisponível. Uma verificação de segurança interna e autorizada acionou um defeito no serviço que cuida de cada servidor. Todo o armazenamento afetado voltou às 11h55 do dia 14.</p>
+          <h3>Por que importa</h3>
+          <p>Serviços que dependiam desse armazenamento, como bancos de dados e máquinas virtuais, também foram afetados. A empresa diz que os dados não correram risco e que não achou sinal de ataque. A correção definitiva do defeito está prevista para abril de 2027. A análise é preliminar, e não encontramos medição independente da causa.</p>
+          <figure class="trecho"><blockquote cite="https://azure.status.microsoft/en-us/status/history/" lang="en"><p>Our analysis determined that the defect was triggered by one of our internal, authorized security scans.</p></blockquote><figcaption><p>Nossa análise determinou que o defeito foi acionado por uma de nossas verificações de segurança internas e autorizadas.</p></figcaption></figure>
+          <h3>Fatos conferidos</h3>
+          <ul class="fatos"><li data-situacao="so-a-fonte">Mais de 99,9% do acesso aos dados afetados voltou até 4h30 de 14 de dezembro, no horário universal. <a href="https://azure.status.microsoft/en-us/status/history/" rel="noopener">Só a parte interessada afirma</a></li><li data-situacao="so-a-fonte">A falha começou no serviço que cuida de cada servidor, por um defeito até então escondido. <a href="https://azure.status.microsoft/en-us/status/history/" rel="noopener">Só a parte interessada afirma</a></li><li data-situacao="so-a-fonte">A correção definitiva está prevista para abril de 2027. <a href="https://azure.status.microsoft/en-us/status/history/" rel="noopener">Só a parte interessada afirma</a></li></ul>
+          <h3>Vieses para notar</h3>
+          <dl class="vieses"><div><dt>Linguístico</dt><dd>A empresa escreve que “um subconjunto” da infraestrutura falhou, sem dizer quantos servidores ou clientes. Trocamos por “parte” e registramos que o tamanho não foi informado no trecho consultado.</dd></div><div><dt>Político ou ideológico</dt><dd>A Microsoft analisa a própria falha e tem interesse em mostrar que os dados estavam seguros e que já reagiu. Clientes prejudicados não são ouvidos no documento.</dd></div><div><dt>Cultural ou moral</dt><dd>Os horários vêm em um padrão técnico universal, e o efeito é descrito por serviços, não por pessoas. O documento não diz o que mudou para quem usa esses serviços no Brasil.</dd></div></dl>
+          <h3>Fontes</h3>
+          <ul class="fontes"><li><a href="https://azure.status.microsoft/en-us/status/history/" rel="noopener">Preliminary Post Incident Review YG6T-SK8 — Microsoft Azure</a>, 18/12/2026</li></ul>
+        </div>
+        <aside class="margem" aria-label="Para entender esta notícia">
+          <h3>Para entender</h3>
+          <ol class="aulas"><li><a href="../trilhas/computacao-desde-o-bit/12-receita-e-panelas-no-fogo.html">Receita e panelas no fogo</a><span>O serviço que parou é um programa em execução no servidor, ou seja, um processo.</span></li><li><a href="../trilhas/computacao-desde-o-bit/11-mao-bancada-e-estante.html">Mão, bancada e estante</a><span>Ajuda a entender o que é armazenamento e por que perder o acesso não é o mesmo que apagar dados.</span></li></ol>
+          <dl class="palavras"><div><dt>nuvem</dt><dd>Computadores de outra empresa usados pela internet.</dd></div><div><dt>horário universal</dt><dd>Referência de hora usada no mundo todo; Brasília fica três horas atrás.</dd></div></dl>
+          
+          
+        </aside>
+      </article>
+      <article class="noticia" id="cisa-lista-falhas-exploradas-do-mitel" aria-labelledby="t-cisa-lista-falhas-exploradas-do-mitel">
+        <div class="noticia-texto">
+          <p class="noticia-assunto"><a href="assuntos.html#seguranca">Segurança</a> <time datetime="2026-12-18">18/12/2026</time></p>
+          <h2 id="t-cisa-lista-falhas-exploradas-do-mitel">CISA inclui falhas do Mitel MiCollab e do Acronis Backup na lista de ataques em andamento</h2>
+          <p>Em 18 de dezembro, a CISA, agência de segurança digital dos Estados Unidos, acrescentou 10 falhas à sua lista de falhas já usadas em ataques. Oito são do Mitel MiCollab e de um produto ligado a ele, usados para ligações e reuniões em empresas, e duas são do Acronis Backup, de cópias de segurança. Um dia antes, a Mitel tinha atualizado seu aviso, confirmando ataques contra oito falhas e publicando correções.</p>
+          <h3>Por que importa</h3>
+          <p>Quem administra esses sistemas deve instalar as versões corrigidas, principalmente onde eles são acessíveis pela internet. A Mitel avisa que as medidas extras de proteção podem interromper funções do produto. As fontes não dizem quantas organizações foram atacadas nem por quem.</p>
+          <figure class="trecho"><blockquote cite="https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog" lang="en"><p>CISA has added 10 new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog</p></blockquote><figcaption><p>A CISA acrescentou 10 novas vulnerabilidades ao seu catálogo de vulnerabilidades sabidamente exploradas.</p></figcaption></figure>
+          <h3>Fatos conferidos</h3>
+          <ul class="fatos"><li data-situacao="registro-oficial">A CISA incluiu 10 falhas na lista com base em sinais de exploração ativa. <a href="https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog" rel="noopener">Registro oficial de quem decidiu</a></li><li data-situacao="so-a-fonte">A Mitel confirmou ataques contra oito falhas de seus produtos. <a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015" rel="noopener">Só a parte interessada afirma</a></li></ul>
+          <h3>Vieses para notar</h3>
+          <dl class="vieses"><div><dt>Linguístico</dt><dd>A Mitel diz que “tomou conhecimento” de ataques, forma que não conta desde quando eles ocorrem. Dizemos apenas que ela os confirmou.</dd></div><div><dt>Político ou ideológico</dt><dd>A Mitel tem interesse em destacar que já oferece correções; a CISA escreve para órgãos federais dos Estados Unidos. Nenhuma das duas páginas ouve as organizações atacadas.</dd></div><div><dt>Cultural ou moral</dt><dd>O prazo e as regras citados pela CISA valem para o governo dos Estados Unidos. Órgãos e empresas do Brasil podem usar a lista como alerta, mas as fontes não tratam do país.</dd></div></dl>
+          <h3>Fontes</h3>
+          <ul class="fontes"><li><a href="https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog" rel="noopener">CISA Adds 10 Known Exploited Vulnerabilities to Catalog — CISA</a>, 18/12/2026</li><li><a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015" rel="noopener">Mitel Product Security Advisory MISA-2026-0015 — Mitel</a>, 17/12/2026</li></ul>
+        </div>
+        <aside class="margem" aria-label="Para entender esta notícia">
+          <h3>Para entender</h3>
+          <p>Ainda não há aula sobre isto. Falta: Como uma falha é descoberta, recebe um número CVE, é explorada e é corrigida.</p>
+          <dl class="palavras"><div><dt>vulnerabilidade</dt><dd>Falha que permite a alguém fazer o que não deveria em um sistema.</dd></div><div><dt>exploração ativa</dt><dd>A falha já está sendo usada em ataques reais.</dd></div></dl>
+          <h3>Continua de</h3><ul class="elos"><li><a href="2026-12-07.html#cve-2026-139934-microsoft-azure-api-management-apim-classic">CVE-2026-139934, Microsoft Azure API Management (APIM Classic), no catálogo KEV</a> <time datetime="2026-12-07">07/12/2026</time><span>É a mesma lista oficial da CISA, agora com falhas de outros produtos.</span></li></ul>
+          
+        </aside>
+      </article>
+      <article class="noticia" id="php-corrige-quinze-falhas" aria-labelledby="t-php-corrige-quinze-falhas">
+        <div class="noticia-texto">
+          <p class="noticia-assunto"><a href="assuntos.html#engenharia-software">Engenharia de software</a> <time datetime="2026-12-17">17/12/2026</time></p>
+          <h2 id="t-php-corrige-quinze-falhas">Projeto PHP publica correções para 15 falhas em todas as versões com suporte</h2>
+          <p>Em 17 de dezembro, o projeto da linguagem PHP, muito usada em sites, lançou as versões 8.2.37, 8.3.38, 8.4.29, 8.5.14 e 8.6.1. Segundo a Red Hat, que distribui sistemas com PHP, elas corrigem 15 falhas. O projeto PHP classificou cinco como críticas; a Red Hat analisou essas cinco e as classificou um nível abaixo, como importantes, nos seus produtos.</p>
+          <h3>Por que importa</h3>
+          <p>Quem mantém sites em PHP deve atualizar e reiniciar os serviços. As falhas mais graves dependem de montagens ou configurações que não são o padrão, segundo a Red Hat em seu sistema. Uma delas permite inserir comandos no banco de dados MySQL quando se usa o conjunto de caracteres chinês gb18030. A diferença entre as notas não quer dizer que um dos lados errou: cada um mede um ambiente.</p>
+          <figure class="trecho"><blockquote cite="https://www.php.net/" lang="en"><p>The PHP development team announces the immediate availability of PHP 8.2.37, PHP 8.3.38, PHP 8.4.29, PHP 8.5.14, and PHP 8.6.1. These are security releases.</p></blockquote><figcaption><p>A equipe de desenvolvimento do PHP anuncia a disponibilidade imediata das versões 8.2.37, 8.3.38, 8.4.29, 8.5.14 e 8.6.1. São versões de segurança.</p></figcaption></figure>
+          <h3>Fatos conferidos</h3>
+          <ul class="fatos"><li data-situacao="confirmado">As cinco falhas que o projeto PHP chamou de críticas foram avaliadas pela Red Hat como importantes, porque em seu sistema exigem configurações que não são o padrão. <a href="https://access.redhat.com/security/vulnerabilities/RHSB-2026-023" rel="noopener">Confirmado em fonte independente</a></li><li data-situacao="so-a-fonte">As novas versões são lançamentos de segurança, e o projeto recomenda atualizar. <a href="https://www.php.net/" rel="noopener">Só a parte interessada afirma</a></li></ul>
+          <h3>Vieses para notar</h3>
+          <dl class="vieses"><div><dt>Linguístico</dt><dd>“Crítica” e “importante” são degraus de tabelas diferentes, e a primeira palavra assusta mais. Mostramos as duas notas e a condição para o ataque funcionar.</dd></div><div><dt>Político ou ideológico</dt><dd>A Red Hat vende suporte e tem interesse em mostrar que seus produtos estão menos expostos; sua nota vale para o sistema dela. Quem mantém sites em versões sem suporte não aparece no anúncio do PHP.</dd></div><div><dt>Cultural ou moral</dt><dd>Parte das falhas depende de formas de codificar texto usadas em chinês e em outras línguas asiáticas, que costumam ser vistas como exceção. As fontes não dizem quantos sites no Brasil são afetados.</dd></div></dl>
+          <h3>Fontes</h3>
+          <ul class="fontes"><li><a href="https://www.php.net/" rel="noopener">PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 Released — PHP</a>, 17/12/2026</li><li><a href="https://access.redhat.com/security/vulnerabilities/RHSB-2026-023" rel="noopener">RHSB-2026-023 Multiple vulnerabilities, December 2026 release - PHP — Red Hat</a>, 17/12/2026</li></ul>
+        </div>
+        <aside class="margem" aria-label="Para entender esta notícia">
+          <h3>Para entender</h3>
+          <ol class="aulas"><li><a href="../trilhas/computacao-desde-o-bit/05-letras-viram-bytes.html">Letras viram bytes</a><span>Algumas falhas dependem da forma como letras viram bytes em certos conjuntos de caracteres.</span></li></ol>
+          <dl class="palavras"><div><dt>versão com suporte</dt><dd>Versão que ainda recebe correções de quem a faz.</dd></div><div><dt>conjunto de caracteres</dt><dd>Regra que diz quais bytes representam cada letra.</dd></div></dl>
+          
+          
+        </aside>
+      </article>
+    <section class="faltam"><h2>Aulas que ainda faltam</h2><ul><li><strong>O caminho de uma falha de segurança: descoberta, número CVE, ataque e correção</strong> Pedida pelas notícias do Mitel e do PHP.</li></ul></section>
+    <nav class="vizinhas" aria-label="Outras edições"><a rel="prev" href="2026-12-20.html">← Edição de 20/12/2026</a><span></span></nav>
+  </main>
+  <footer class="rodape-academy"><p>LUDOC Academy · <a href="../edicoes/">Edições</a> · <a href="../edicoes/assuntos.html">Assuntos</a> · <a href="../trilhas/computacao-desde-o-bit/">Aulas</a></p></footer>
+</body>
+</html>
