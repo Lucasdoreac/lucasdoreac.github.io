@@ -10,6 +10,12 @@
   ],
   "agentes-e-verificacao/02-verificacao-e-o-gargalo": [
    {
+    "edicao": "2026-12-22",
+    "noticia": "openai-lanca-modelo-para-pesquisa-de-falhas",
+    "titulo": "OpenAI lança modelo para achar e consertar falhas de segurança e abre acesso a clientes selecionados",
+    "porque": "Achar e consertar falhas só vale se alguém verifica de forma independente que o conserto funciona."
+   },
+   {
     "edicao": "2026-12-20",
     "noticia": "openai-mede-supervisao-de-agentes-em-pesquisa",
     "titulo": "OpenAI mede o quanto pesquisadores acompanham decisões de agentes",
@@ -71,6 +77,14 @@
     "titulo": "Microsoft diz que verificação de segurança própria acionou defeito e derrubou armazenamento do Azure",
     "porque": "O serviço que parou é um programa em execução no servidor, ou seja, um processo."
    }
+  ],
+  "computacao-desde-o-bit/14-dois-jeitos-de-pedir": [
+   {
+    "edicao": "2026-12-22",
+    "noticia": "kubernetes-torna-estavel-preferencias-do-kubectl",
+    "titulo": "Kubernetes 1.38 torna estável o arquivo de preferências do kubectl, que pode pedir confirmação antes de apagar",
+    "porque": "O kuberc customiza o jeito de pedir ao sistema por comandos escritos."
+   }
   ]
  },
  "noticias": {
@@ -79,9 +93,26 @@
     "edicao": "2026-12-21",
     "noticia": "cisa-lista-falhas-exploradas-do-mitel"
    }
+  ],
+  "2026-12-20#anthropic-anuncia-bloqueios-para-pesquisa-de-llm": [
+   {
+    "edicao": "2026-12-22",
+    "noticia": "openai-lanca-modelo-para-pesquisa-de-falhas"
+   }
+  ],
+  "2026-12-21#cisa-lista-falhas-exploradas-do-mitel": [
+   {
+    "edicao": "2026-12-22",
+    "noticia": "drupal-corrige-falha-ja-explorada"
+   }
   ]
  },
  "faltam": [
+  {
+   "edicao": "2026-12-22",
+   "tema": "Controle de acesso: o que significa o sistema não verificar quem pode ver um dado",
+   "porque": "A falha do Drupal é de acesso a dados restritos."
+  },
   {
    "edicao": "2026-12-21",
    "tema": "O caminho de uma falha de segurança: descoberta, número CVE, ataque e correção",

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>A mesma ferramenta ajuda a achar falhas e a consertar o dia a dia, mas só uma falha já estava sendo explorada | LUDOC Academy</title>
+  <meta name="description" content="Duas notícias de hoje falam de segurança e uma de uso diário de programas. Em comum, todas tratam de reduzir o dano de erros: uma falha no Drupal, um modelo de IA para achar e cons">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/edicoes/2026-12-22.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A mesma ferramenta ajuda a achar falhas e a consertar o dia a dia, mas só uma falha já estava sendo explorada">
+  <meta property="og:description" content="Duas notícias de hoje falam de segurança e uma de uso diário de programas. Em comum, todas tratam de reduzir o dano de erros: uma falha no Drupal, um modelo de IA para achar e cons">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Edições da LUDOC Academy" href="https://lucasdoreac.github.io/academy/edicoes/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../academy.css">
+  <link rel="stylesheet" href="../edicoes/edicoes.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="barra-academy">
+    <a class="marca-academy" href="../">LUDOC Academy</a>
+    <nav aria-label="Navegação principal da Academia">
+      <a href="../edicoes/" aria-current="page">Edições</a>
+      <a href="../edicoes/assuntos.html">Assuntos</a>
+      <a href="../trilhas/computacao-desde-o-bit/">Aulas</a>
+      <a href="../../">Site</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <header class="capa editorial">
+      <div><p class="dia"><time datetime="2026-12-22">terça-feira, 22 de dezembro de 2026</time></p><h1>A mesma ferramenta ajuda a achar falhas e a consertar o dia a dia, mas só uma falha já estava sendo explorada</h1><p>Duas notícias de hoje falam de segurança e uma de uso diário de programas. Em comum, todas tratam de reduzir o dano de erros: uma falha no Drupal, um modelo de IA para achar e consertar falhas e uma opção do Kubernetes que pede confirmação antes de apagar.</p><p>No Drupal, o ataque já acontece. No caso da OpenAI, os números vêm da própria empresa e de testes que ela escolheu. No Kubernetes, a mudança é pequena e pode ser ligada por cada pessoa.</p><p>Todas as fontes são dos Estados Unidos ou de projetos de código aberto com forte presença de empresas americanas. Nenhuma mede o efeito no Brasil, e a OpenAI vende o produto que descreve.</p>
+      <p class="assina">Editorial e notícias escritos por IA a partir das fontes citadas. Um programa conferiu se cada trecho citado está na página de origem. A análise de vieses é uma leitura, não uma medição: discorde quando tiver motivo.</p></div>
+      <nav aria-label="Nesta edição"><h2>Nesta edição</h2><ol><li><a href="#drupal-corrige-falha-ja-explorada">Drupal corrige falha crítica que já está sendo explorada e a CISA a coloca na lista de ataques em andamento</a></li><li><a href="#openai-lanca-modelo-para-pesquisa-de-falhas">OpenAI lança modelo para achar e consertar falhas de segurança e abre acesso a clientes selecionados</a></li><li><a href="#kubernetes-torna-estavel-preferencias-do-kubectl">Kubernetes 1.38 torna estável o arquivo de preferências do kubectl, que pode pedir confirmação antes de apagar</a></li></ol></nav>
+    </header>
+      <article class="noticia" id="drupal-corrige-falha-ja-explorada" aria-labelledby="t-drupal-corrige-falha-ja-explorada">
+        <div class="noticia-texto">
+          <p class="noticia-assunto"><a href="assuntos.html#seguranca">Segurança</a> <time datetime="2026-12-16">16/12/2026</time></p>
+          <h2 id="t-drupal-corrige-falha-ja-explorada">Drupal corrige falha crítica que já está sendo explorada e a CISA a coloca na lista de ataques em andamento</h2>
+          <p>Em 16 de dezembro, o projeto Drupal publicou o aviso SA-CORE-2026-020 sobre uma falha crítica no módulo JSON:API, que expõe dados do site por serviço web. O módulo não verifica direito o acesso a dados restritos, e o aviso diz que a falha já está sendo explorada. Saíram as versões 12.0.1, 11.5.1 e 11.4.15 e, por exceção, uma correção para o Drupal 10, que já não tem suporte. Em 17 de dezembro, a CISA, agência de segurança dos Estados Unidos, incluiu a falha (CVE-2026-154269) na lista de falhas exploradas.</p>
+          <h3>Por que importa</h3>
+          <p>Quem tem site em Drupal com o módulo JSON:API pode ter dados privados lidos sem login. Quem não consegue atualizar já pode desinstalar o módulo. O aviso não diz quantos sites foram atacados nem que dados saíram.</p>
+          <figure class="trecho"><blockquote cite="https://www.drupal.org/sa-core-2026-020" lang="en"><p>Sites without the JSON:API module installed are not vulnerable.</p></blockquote><figcaption><p>Sites sem o módulo JSON:API instalado não são vulneráveis.</p></figcaption></figure>
+          <h3>Fatos conferidos</h3>
+          <ul class="fatos"><li data-situacao="so-a-fonte">A falha já está sendo explorada em ataques reais. <a href="https://www.drupal.org/sa-core-2026-020" rel="noopener">Só a parte interessada afirma</a></li><li data-situacao="registro-oficial">A CISA incluiu a falha na lista de vulnerabilidades exploradas. <a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json" rel="noopener">Registro oficial de quem decidiu</a></li><li data-situacao="so-a-fonte">Quem não puder atualizar na hora pode desinstalar o módulo. <a href="https://www.drupal.org/sa-core-2026-020" rel="noopener">Só a parte interessada afirma</a></li></ul>
+          <h3>Vieses para notar</h3>
+          <dl class="vieses"><div><dt>Linguístico</dt><dd>A expressão in the wild (na natureza) soa vaga; em português, quer dizer que há ataques reais. A palavra Critical é a classificação do próprio projeto, não uma medição independente.</dd></div><div><dt>Político ou ideológico</dt><dd>O projeto Drupal não ganha com o alarme, mas o aviso cita o Drupal Steward, serviço do mesmo ecossistema, como proteção parcial. Quem foi atacado e quanto dano houve não aparece.</dd></div><div><dt>Cultural ou moral</dt><dd>A CISA fala a órgãos dos Estados Unidos; o prazo dela não vale no Brasil. O aviso trata como normal atualizar na hora, o que é mais difícil para equipes pequenas. Sites no Drupal 9 ou mais antigo ficam sem correção.</dd></div></dl>
+          <h3>Fontes</h3>
+          <ul class="fontes"><li><a href="https://www.drupal.org/sa-core-2026-020" rel="noopener">SA-CORE-2026-020, aviso de segurança do Drupal</a>, 16/12/2026</li><li><a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json" rel="noopener">Catálogo de vulnerabilidades exploradas, CISA</a>, 17/12/2026</li></ul>
+        </div>
+        <aside class="margem" aria-label="Para entender esta notícia">
+          <h3>Para entender</h3>
+          <p>Ainda não há aula sobre isto. Falta: Uma aula sobre o que é uma falha de controle de acesso e por que uma lista de ataques ativos importa.</p>
+          <dl class="palavras"><div><dt>JSON:API</dt><dd>Um módulo que entrega os dados do site a outros programas em um formato padrão.</dd></div><div><dt>CVE</dt><dd>Número de catálogo público que identifica uma falha de segurança.</dd></div></dl>
+          <h3>Continua de</h3><ul class="elos"><li><a href="2026-12-21.html#cisa-lista-falhas-exploradas-do-mitel">CISA inclui falhas do Mitel MiCollab e do Acronis Backup na lista de ataques em andamento</a> <time datetime="2026-12-21">21/12/2026</time><span>A lista de falhas exploradas da CISA continua crescendo: a falha do Drupal entrou um dia antes das do Mitel e do Acronis.</span></li></ul>
+          
+        </aside>
+      </article>
+      <article class="noticia" id="openai-lanca-modelo-para-pesquisa-de-falhas" aria-labelledby="t-openai-lanca-modelo-para-pesquisa-de-falhas">
+        <div class="noticia-texto">
+          <p class="noticia-assunto"><a href="assuntos.html#seguranca">Segurança</a> <time datetime="2026-12-21">21/12/2026</time></p>
+          <h2 id="t-openai-lanca-modelo-para-pesquisa-de-falhas">OpenAI lança modelo para achar e consertar falhas de segurança e abre acesso a clientes selecionados</h2>
+          <p>Em 21 de dezembro, a OpenAI apresentou o GPT-6.2 Cyber, modelo feito para achar falhas, escrever ataques de teste e consertar os erros, inclusive em programas sem código-fonte. O acesso vai para clientes selecionados do programa Daybreak Red. A empresa diz que ele e o GPT-6.3 Astra criaram ataques que funcionaram em mais de 75% das tentativas no teste ExploitGym e em mais de 90% no Binary ExploitBench.</p>
+          <h3>Por que importa</h3>
+          <p>Quem defende sistemas pode achar mais falhas e consertá-las mais rápido. A mesma capacidade serve para atacar, por isso o acesso é restrito. Os números vêm de testes escolhidos pela própria empresa, e não vimos medição independente. As falhas citadas ainda estão em correção com os responsáveis.</p>
+          <figure class="trecho"><blockquote cite="https://openai.com/index/introducing-gpt-6-2-cyber" lang="en"><p>our strongest model for finding exploits, patching associated bugs, and redteaming the robustness of its own patches</p></blockquote><figcaption><p>nosso modelo mais forte para achar ataques, corrigir os erros associados e testar a robustez das próprias correções</p></figcaption></figure>
+          <h3>Fatos conferidos</h3>
+          <ul class="fatos"><li data-situacao="so-a-fonte">Segundo a OpenAI, os dois modelos criaram ataques que funcionaram em mais de 75% das tentativas no ExploitGym e em mais de 90% no Binary ExploitBench. <a href="https://openai.com/index/introducing-gpt-6-2-cyber" rel="noopener">Só a parte interessada afirma</a></li><li data-situacao="so-a-fonte">A empresa diz ter apertado a segurança das contas e a vigilância contra uso indevido. <a href="https://openai.com/index/introducing-gpt-6-2-cyber" rel="noopener">Só a parte interessada afirma</a></li></ul>
+          <h3>Vieses para notar</h3>
+          <dl class="vieses"><div><dt>Linguístico</dt><dd>O texto usa A leap forward e elogios de clientes, como truly elite model. Em vez disso, dizemos o que foi medido. O modelo é tratado como quem descobre e conserta, como se agisse sozinho.</dd></div><div><dt>Político ou ideológico</dt><dd>A OpenAI vende o acesso e escolhe os testes, as comparações e os clientes citados. Não aparece quantas falhas eram falsas nem o que os responsáveis pelos programas acham.</dd></div><div><dt>Cultural ou moral</dt><dd>O texto parte de empresas e do governo dos Estados Unidos como quem merece acesso. Quem não está no programa, inclusive no Brasil, fica de fora. O ganho de dinheiro em recompensas aparece como medida de valor.</dd></div></dl>
+          <h3>Fontes</h3>
+          <ul class="fontes"><li><a href="https://openai.com/index/introducing-gpt-6-2-cyber" rel="noopener">Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak, OpenAI</a>, 21/12/2026</li></ul>
+        </div>
+        <aside class="margem" aria-label="Para entender esta notícia">
+          <h3>Para entender</h3>
+          <ol class="aulas"><li><a href="../trilhas/agentes-e-verificacao/02-verificacao-e-o-gargalo.html">Verificação é o gargalo: barreira de verificação e revisor independente</a><span>Achar e consertar falhas só vale se alguém verifica de forma independente que o conserto funciona.</span></li></ol>
+          <dl class="palavras"><div><dt>exploit</dt><dd>Programa ou passo a passo que usa uma falha para fazer o sistema agir de forma indevida.</dd></div><div><dt>zero-day</dt><dd>Falha que o fabricante ainda não conhecia e para a qual não há correção.</dd></div></dl>
+          <h3>Continua de</h3><ul class="elos"><li><a href="2026-12-20.html#anthropic-anuncia-bloqueios-para-pesquisa-de-llm">Anthropic diz que próximo Opus bloqueará parte da pesquisa de modelos de linguagem</a> <time datetime="2026-12-20">20/12/2026</time><span>Outra empresa de IA também restringe capacidades sensíveis, agora na área de segurança.</span></li></ul>
+          
+        </aside>
+      </article>
+      <article class="noticia" id="kubernetes-torna-estavel-preferencias-do-kubectl" aria-labelledby="t-kubernetes-torna-estavel-preferencias-do-kubectl">
+        <div class="noticia-texto">
+          <p class="noticia-assunto"><a href="assuntos.html#infraestrutura">Infraestrutura e centros de dados</a> <time datetime="2026-12-21">21/12/2026</time></p>
+          <h2 id="t-kubernetes-torna-estavel-preferencias-do-kubectl">Kubernetes 1.38 torna estável o arquivo de preferências do kubectl, que pode pedir confirmação antes de apagar</h2>
+          <p>Em 21 de dezembro, o projeto Kubernetes anunciou que o kuberc, arquivo de preferências do kubectl (o comando que controla clusters), passou a estável na versão 1.38. Ele guarda apelidos de comandos, valores padrão e uma regra sobre quais plugins de credencial podem rodar. O padrão recomendado faz o apply usar --server-side e o delete usar --interactive.</p>
+          <h3>Por que importa</h3>
+          <p>Cada pessoa pode ligar um comportamento mais seguro, como confirmar antes de apagar, sem mudar o programa para os outros. O arquivo é opcional e vale só para quem o criar. O texto não mede quantos erros isso evita.</p>
+          <figure class="trecho"><blockquote cite="https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/" lang="en"><p>kuberc solves this by letting each user opt into safer behavior</p></blockquote><figcaption><p>o kuberc resolve isso deixando cada pessoa escolher um comportamento mais seguro</p></figcaption></figure>
+          <h3>Fatos conferidos</h3>
+          <ul class="fatos"><li data-situacao="so-a-fonte">O kuberc passou a estável na versão 1.38 do Kubernetes. <a href="https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/" rel="noopener">Só a parte interessada afirma</a></li></ul>
+          <h3>Vieses para notar</h3>
+          <dl class="vieses"><div><dt>Linguístico</dt><dd>As palavras safer e recommended defaults apresentam a escolha do projeto como a certa. Em português, dizemos o que muda: pede confirmação ao apagar.</dd></div><div><dt>Político ou ideológico</dt><dd>O texto é do próprio projeto e fala em nome de um grupo de mantenedores. Não aparece quem perde: quem tem scripts que dependem do comportamento antigo precisa conferir.</dd></div><div><dt>Cultural ou moral</dt><dd>A notícia supõe equipes que já usam a linha de comando e aceitam arquivos de configuração. Quem opera clusters no Brasil com painéis gráficos não é citado.</dd></div></dl>
+          <h3>Fontes</h3>
+          <ul class="fontes"><li><a href="https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/" rel="noopener">Kubernetes v1.38: kubectl user preferences (kuberc) are now stable, Kubernetes</a>, 21/12/2026</li></ul>
+        </div>
+        <aside class="margem" aria-label="Para entender esta notícia">
+          <h3>Para entender</h3>
+          <ol class="aulas"><li><a href="../trilhas/computacao-desde-o-bit/14-dois-jeitos-de-pedir.html">Dois jeitos de pedir</a><span>O kuberc customiza o jeito de pedir ao sistema por comandos escritos.</span></li></ol>
+          <dl class="palavras"><div><dt>kubectl</dt><dd>Programa de linha de comando para controlar um cluster Kubernetes.</dd></div><div><dt>cluster</dt><dd>Conjunto de computadores que trabalham juntos para rodar programas.</dd></div></dl>
+          
+          
+        </aside>
+      </article>
+    <section class="faltam"><h2>Aulas que ainda faltam</h2><ul><li><strong>Controle de acesso: o que significa o sistema não verificar quem pode ver um dado</strong> A falha do Drupal é de acesso a dados restritos.</li></ul></section>
+    <nav class="vizinhas" aria-label="Outras edições"><a rel="prev" href="2026-12-21.html">← Edição de 21/12/2026</a><span></span></nav>
+  </main>
+  <footer class="rodape-academy"><p>LUDOC Academy · <a href="../edicoes/">Edições</a> · <a href="../edicoes/assuntos.html">Assuntos</a> · <a href="../trilhas/computacao-desde-o-bit/">Aulas</a></p></footer>
+</body>
+</html>
