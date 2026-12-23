@@ -29,3 +29,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.sober/
+
+# Nunca no repositório público (2026-12-02): inventário de infra com IDs, IPs e caminhos locais vive em
+# ~/dev/notas/infra/; relatórios e pedidos dos Kiros ficam só na worktree.
+infra/
+RELATORIO-*.md
+PEDIDO-DONO.md

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@800&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap");
+      .titulo { font: 800 66px Unbounded, Georgia, serif; fill: #f3f5ff; }
+      .marca { font: 800 32px Unbounded, Helvetica, Arial, sans-serif; fill: #ffcf4a; letter-spacing: 2px; }
+      .texto { font: 400 32px "Atkinson Hyperlegible", Helvetica, Arial, sans-serif; fill: #c9cff5; }
+      .botao { font: 700 28px "Atkinson Hyperlegible", Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+  <rect width="1200" height="630" fill="#1a2bc2"/>
+  <text class="marca" x="80" y="110">SOBER</text>
+  <text class="titulo" x="80" y="260">Um assistente que</text>
+  <text class="titulo" x="80" y="365">pede antes de agir.</text>
+  <text class="texto" x="80" y="450">Pede antes de enviar, pagar ou apagar.</text>
+  <rect x="80" y="500" width="300" height="72" rx="14" fill="#1f9d6b"/>
+  <text class="botao" x="230" y="547" text-anchor="middle" fill="#ffffff">Pode enviar</text>
+  <rect x="400" y="500" width="260" height="72" rx="14" fill="#e6e8f6"/>
+  <text class="botao" x="530" y="547" text-anchor="middle" fill="#0f1440">Não enviar</text>
+  <g transform="translate(60 0)">
+  <rect x="860" y="70" width="260" height="490" rx="44" fill="#ffffff" stroke="#0f1440" stroke-width="12"/>
+  <rect x="900" y="150" width="180" height="44" rx="12" fill="#2236e8"/>
+  <rect x="900" y="214" width="180" height="96" rx="12" fill="#fff8df" stroke="#ffcf4a" stroke-width="4"/>
+  <rect x="900" y="330" width="180" height="44" rx="12" fill="#e6e8f6"/>
+  <rect x="900" y="394" width="120" height="44" rx="12" fill="#e6e8f6"/>
+  <rect x="940" y="480" width="100" height="10" rx="5" fill="#ffcf4a"/>
+  </g>
+</svg>
