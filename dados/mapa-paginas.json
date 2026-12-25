@@ -49,7 +49,9 @@
     "grupo": "produtos",
     "resumo": "Personagem-guia em 3D que apresenta a identidade e os projetos do ecossistema Hako.",
     "estado": "Projeto autoral",
-    "ordem": 3
+    "ordem": 3,
+    "detalheUrl": "https://lucasdoreac.github.io/open-rig-library/",
+    "detalheTexto": "Rigador · ferramenta 3D"
    }
   },
   {
@@ -730,6 +732,14 @@
     "estado": "Estudo interativo",
     "ordem": 5
    }
+  },
+  {
+   "url": "https://lucasdoreac.github.io/open-rig-library/",
+   "titulo": "Rigador · Open Rig Library",
+   "assunto": "Rigue um humanoide no navegador e baixe um GLB; os arquivos ficam no seu computador.",
+   "categoria": "ferramentas",
+   "situacao": "viva",
+   "menu": "Rigador"
   },
   {
    "url": "https://lucasdoreac.github.io/",
