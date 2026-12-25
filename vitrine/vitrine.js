@@ -218,7 +218,8 @@ async function crivoAoVivo(raiz) {
 }
 
 abertura();
-buscaDeProjetos();
+// Endereço já filtrado: filtra antes de mostrar. Sem filtro, a busca espera a primeira pintura.
+location.search ? buscaDeProjetos() : setTimeout(buscaDeProjetos);
 const aoVivo = $("#crivo-ao-vivo");
 new IntersectionObserver(([e], o) => {
   if (!e.isIntersecting) return;
