@@ -51,7 +51,25 @@
     "estado": "Projeto autoral",
     "ordem": 3,
     "detalheUrl": "https://lucasdoreac.github.io/open-rig-library/",
-    "detalheTexto": "Rigador · ferramenta 3D"
+    "detalheTexto": "Rigador · ferramenta 3D",
+    "imagem": "cao",
+    "alt": "Cabeça do CAO aberta em peças: olhos, chifres e chapas afastados do corpo e ligados por cabos acesos.",
+    "areas": [
+     "Arte"
+    ],
+    "pilha": [
+     "JavaScript",
+     "Python",
+     "Three.js"
+    ],
+    "vao": 7,
+    "alto": true,
+    "provas": [
+     [
+      "Repositório",
+      "https://github.com/Lucasdoreac/cao"
+     ]
+    ]
    }
   },
   {
@@ -190,7 +208,27 @@
     "grupo": "produtos",
     "resumo": "Página de downloads e missões dos mods Marreta e Guardião para Minecraft.",
     "estado": "Downloads públicos",
-    "ordem": 2
+    "ordem": 2,
+    "imagem": "hako-team",
+    "alt": "Página do HAKO Team com a marreta e o bloco do Guardião em desenho de pixels e os botões de baixar.",
+    "areas": [
+     "Jogos"
+    ],
+    "pilha": [
+     "Java",
+     "JavaScript"
+    ],
+    "vao": 5,
+    "provas": [
+     [
+      "Repositório",
+      "https://github.com/Lucasdoreac/hako-team"
+     ],
+     [
+      "SHA-256 dos arquivos",
+      "https://github.com/Lucasdoreac/hako-team/blob/main/docs/SHA256SUMS"
+     ]
+    ]
    }
   },
   {
@@ -363,13 +401,28 @@
     "grupo": "produtos",
     "resumo": "Aulas e trilhas públicas, com um ambiente de conta e percurso para equipes.",
     "estado": "Aulas e LMS",
-    "imagem": "capturas/projetos/academy-1280.png",
-    "largura": 1280,
-    "altura": 1041,
-    "imagemMobile": "capturas/projetos/academy-390.png",
+    "imagem": "academy",
     "detalheUrl": "https://lucasdoreac.github.io/academy/app/#/",
     "detalheTexto": "Abrir ambiente do LMS →",
-    "ordem": 1
+    "ordem": 1,
+    "alt": "Página da LUDOC Academy com a edição do dia e as trilhas de aulas.",
+    "areas": [
+     "Estudos",
+     "IA"
+    ],
+    "pilha": [
+     "HTML",
+     "JavaScript",
+     "Python",
+     "React"
+    ],
+    "vao": 5,
+    "provas": [
+     [
+      "Código das aulas",
+      "https://github.com/Lucasdoreac/lucasdoreac.github.io/tree/gh-pages/academy"
+     ]
+    ]
    }
   },
   {
@@ -383,7 +436,24 @@
     "grupo": "laboratorio",
     "resumo": "Material didático que acompanha o caminho da informação, do cabo ao aplicativo.",
     "estado": "Material de estudo",
-    "ordem": 2
+    "ordem": 2,
+    "imagem": "redes",
+    "alt": "Página do guia de redes com botões para cada camada e caixas de estudo coloridas.",
+    "areas": [
+     "Sistemas",
+     "Estudos"
+    ],
+    "pilha": [
+     "HTML",
+     "CSS"
+    ],
+    "vao": 5,
+    "provas": [
+     [
+      "Repositório",
+      "https://github.com/Lucasdoreac/guia-definitivo-redes"
+     ]
+    ]
    }
   },
   {
@@ -563,11 +633,27 @@
     "grupo": "laboratorio",
     "resumo": "Estudo visual que compara imagens comuns de IA com composições desenhadas por código.",
     "estado": "Experimento",
-    "imagem": "capturas/projetos/imagens-ia-1280.png",
-    "imagemMobile": "capturas/projetos/imagens-ia-390.png",
-    "largura": 1280,
-    "altura": 800,
-    "ordem": 1
+    "imagem": "imagens-ia",
+    "ordem": 1,
+    "alt": "Página Imagens melhores de IA: desenho de cérebro azul marcado em vermelho nos pontos que enganam.",
+    "areas": [
+     "IA",
+     "Arte",
+     "Estudos"
+    ],
+    "pilha": [
+     "HTML",
+     "JavaScript",
+     "Python",
+     "SVG"
+    ],
+    "vao": 7,
+    "provas": [
+     [
+      "Repositório",
+      "https://github.com/Lucasdoreac/imagens-melhores-de-ia"
+     ]
+    ]
    }
   },
   {
@@ -730,7 +816,25 @@
     "grupo": "laboratorio",
     "resumo": "Exploração interativa de relações entre acordes em uma malha geométrica.",
     "estado": "Estudo interativo",
-    "ordem": 5
+    "ordem": 5,
+    "imagem": "tonnetz",
+    "alt": "Malha do Tonnetz: notas em círculos pretos ligadas por linhas que formam triângulos.",
+    "areas": [
+     "Arte",
+     "Estudos"
+    ],
+    "pilha": [
+     "JavaScript",
+     "D3"
+    ],
+    "vao": 4,
+    "semCelular": true,
+    "provas": [
+     [
+      "Repositório",
+      "https://github.com/Lucasdoreac/tonnetz"
+     ]
+    ]
    }
   },
   {
@@ -776,7 +880,24 @@
     "grupo": "trabalho",
     "resumo": "Serviço de preparação técnica e publicação independente de livros, com estimativa de prazo e materiais para leitura digital e impressão.",
     "estado": "Serviço disponível",
-    "ordem": 4
+    "ordem": 4,
+    "imagem": "editorial",
+    "alt": "Página do Editorial: título em letras altas, quatro etapas do serviço e simulador de prazo.",
+    "areas": [
+     "Sites"
+    ],
+    "pilha": [
+     "HTML",
+     "CSS",
+     "JavaScript"
+    ],
+    "vao": 7,
+    "provas": [
+     [
+      "Repositório",
+      "https://github.com/Lucasdoreac/editorial"
+     ]
+    ]
    }
   },
   {
@@ -789,7 +910,26 @@
     "grupo": "trabalho",
     "resumo": "Site público da Mutley Motos, com apresentação da loja, peças e acessórios para motos.",
     "estado": "Página pública",
-    "ordem": 3
+    "ordem": 3,
+    "imagem": "mutley",
+    "alt": "Planta da página da Mutley Motos: caixas no lugar das fotos, busca e seis categorias de peças.",
+    "areas": [
+     "Sites"
+    ],
+    "pilha": [
+     "HTML",
+     "CSS",
+     "JavaScript"
+    ],
+    "vao": 5,
+    "nota": "Planta gerada a partir da página",
+    "provas": [
+     [
+      "Repositório",
+      "https://github.com/Lucasdoreac/mutley-motos-site"
+     ]
+    ],
+    "semCelular": true
    }
   },
   {
@@ -821,11 +961,27 @@
     "grupo": "trabalho",
     "resumo": "Site público de apresentação da confeitaria artesanal 2UNI Doces Mágicos, com a história da marca e catálogo de produtos.",
     "estado": "Página pública",
-    "imagem": "capturas/projetos/2uni-1280.png",
-    "largura": 1280,
-    "altura": 800,
-    "imagemMobile": "capturas/projetos/2uni-390.png",
-    "ordem": 1
+    "imagem": "2uni",
+    "ordem": 1,
+    "alt": "Página da 2UNI: título grande em roxo ao lado do desenho de dois unicórnios formando um coração.",
+    "areas": [
+     "Sites"
+    ],
+    "pilha": [
+     "HTML",
+     "JavaScript"
+    ],
+    "vao": 7,
+    "provas": [
+     [
+      "Repositório",
+      "https://github.com/Lucasdoreac/2uni-doces-magicos"
+     ],
+     [
+      "Testes no GitHub",
+      "https://github.com/Lucasdoreac/2uni-doces-magicos/actions/workflows/tests.yml"
+     ]
+    ]
    }
   },
   {
@@ -839,7 +995,24 @@
     "grupo": "trabalho",
     "resumo": "Site público da Taverna, dedicado a miniaturas e acessórios para RPG e jogos de tabuleiro.",
     "estado": "Página pública",
-    "ordem": 2
+    "ordem": 2,
+    "imagem": "taverna",
+    "alt": "Página da Taverna: chamada sobre fundo escuro e desenhos de miniaturas, cenários e acessórios de mesa.",
+    "areas": [
+     "Sites"
+    ],
+    "pilha": [
+     "HTML",
+     "CSS",
+     "JavaScript"
+    ],
+    "vao": 5,
+    "provas": [
+     [
+      "Repositório",
+      "https://github.com/Lucasdoreac/taverna-da-impressao-site"
+     ]
+    ]
    }
   },
   {
@@ -853,7 +1026,24 @@
     "grupo": "laboratorio",
     "resumo": "Protótipo público de plataforma multidisciplinar de autoaprendizado.",
     "estado": "Protótipo público",
-    "ordem": 3
+    "ordem": 3,
+    "imagem": "autoaprendizado",
+    "alt": "Tela inicial da plataforma, com o título Guia Prático de Autoaprendizado Multidisciplinar.",
+    "areas": [
+     "Estudos"
+    ],
+    "pilha": [
+     "JavaScript",
+     "React"
+    ],
+    "vao": 4,
+    "semCelular": true,
+    "provas": [
+     [
+      "Repositório",
+      "https://github.com/Lucasdoreac/learning-platform"
+     ]
+    ]
    }
   },
   {
@@ -866,7 +1056,25 @@
     "grupo": "laboratorio",
     "resumo": "Documentação de um projeto acadêmico coletivo. As contribuições da equipe devem ser lidas no contexto do trabalho em grupo.",
     "estado": "Projeto acadêmico coletivo",
-    "ordem": 4
+    "ordem": 4,
+    "imagem": "squad6",
+    "alt": "Diagramas UML do projeto: casos de uso do organizador e classes de domínio.",
+    "areas": [
+     "Sistemas",
+     "Estudos"
+    ],
+    "pilha": [
+     "HTML",
+     "Python",
+     "UML"
+    ],
+    "vao": 4,
+    "provas": [
+     [
+      "Repositório",
+      "https://github.com/Lucasdoreac/squad6-labtech-documentacao"
+     ]
+    ]
    }
   }
  ]

@@ -13,6 +13,7 @@
   <link rel="preload" href="fonts/ombros-100_900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/plex-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="vitrine/vitrine.css">
 
   <meta property="og:title" content="Lucas Dórea Cardoso (Hako) · Segurança digital, IA e Sistemas">
   <meta property="og:description" content="Sistemas com agentes de IA verificáveis, auditoria de ferramentas MCP e controle humano.">
@@ -52,9 +53,24 @@
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <section class="secao secao--primeira">
-      <div class="casca">
+    <section class="secao secao--primeira abertura">
+      <div class="casca abertura-quadro">
         <h1 class="display-titulo titulo-abertura">Sistemas que passam no crivo<span>.</span></h1>
+        <figure class="palco">
+          <div class="peca" data-pilar="cyber" data-ativa="true">
+            <picture><source type="image/avif" srcset="vitrine/img/escudo.avif"><img src="vitrine/img/escudo.webp" alt="Chapéu do CAO aberto em chapas: por baixo da foice e do martelo aparecem placas de circuito e vigas acesas." width="720" height="960" fetchpriority="high" decoding="async"></picture>
+            <video data-src="vitrine/img/peca-escudo.mp4" width="600" height="800" muted playsinline preload="none" tabindex="-1" aria-hidden="true" hidden></video>
+          </div>
+          <div class="peca" data-pilar="ai" data-ativa="false" aria-hidden="true">
+            <picture><source type="image/avif" srcset="vitrine/img/crivo.avif"><img src="vitrine/img/crivo.webp" alt="Olho do CAO aberto: a lente se ergue e ilumina um circuito redondo com um processador no centro." width="720" height="960" loading="lazy" decoding="async"></picture>
+            <video data-src="vitrine/img/peca-crivo.mp4" width="600" height="800" muted playsinline preload="none" tabindex="-1" aria-hidden="true" hidden></video>
+          </div>
+          <div class="peca" data-pilar="tech" data-ativa="false" aria-hidden="true">
+            <picture><source type="image/avif" srcset="vitrine/img/trilha.avif"><img src="vitrine/img/trilha.webp" alt="Boca do CAO aberta: no lugar dos dentes, uma fileira de barras vermelhas acesas marca o registro." width="720" height="960" loading="lazy" decoding="async"></picture>
+            <video data-src="vitrine/img/peca-trilha.mp4" width="600" height="800" muted playsinline preload="none" tabindex="-1" aria-hidden="true" hidden></video>
+          </div>
+          <figcaption><a href="https://lucasdoreac.github.io/cao/">Peças do CAO: ver a cena inteira →</a></figcaption>
+        </figure>
         <div class="abertura-texto">
           <p class="subtitulo">Sou Lucas Dórea Cardoso, o Hako, proletário da tecnologia em Brasília. Construo sistemas de IA que param, conferem e pedem licença antes de agir.</p>
           <div class="acoes">
@@ -71,6 +87,7 @@
               <button type="button" class="pilar-aba" data-pilar="tech" aria-pressed="false">trilha-controle<span>Sistemas</span></button>
             </div>
             <button type="button" class="pausa-mov" id="pausa-bancada">Pausar</button>
+            <noscript><p class="crivo-nome">escudo-mcp<span>Segurança digital</span></p></noscript>
           </div>
           <div class="crivo-pista">
             <ol class="crivo-portoes">
@@ -88,29 +105,30 @@
       </div>
     </section>
 
-    <!-- portfolio:inicio -->
-<section class="secao vitrine-secao" id="trabalho" aria-labelledby="vitrine-trabalho"><div class="casca"><p class="etiqueta">Trabalho</p><h2 id="vitrine-trabalho">Trabalho e serviços</h2><p class="subtitulo">Sites feitos para marcas e um serviço independente, com a página pública de cada trabalho.</p><div class="vitrine-grade"><article class="vitrine-item"><div class="vitrine-imagem"><picture><source media="(max-width: 46rem)" srcset="capturas/projetos/2uni-390.png"><img src="capturas/projetos/2uni-1280.png" alt="" width="1280" height="800" loading="lazy" decoding="async"></picture></div><div class="vitrine-texto"><span class="vitrine-estado">Página pública</span><h3>2UNI Doces Mágicos</h3><p>Site público de apresentação da confeitaria artesanal 2UNI Doces Mágicos, com a história da marca e catálogo de produtos.</p><a class="vitrine-abrir" href="https://lucasdoreac.github.io/2uni-doces-magicos/" aria-label="Abrir 2UNI Doces Mágicos">Abrir página →</a></div></article>
-<article class="vitrine-item"><div class="vitrine-texto"><span class="vitrine-estado">Página pública</span><h3>Taverna da Impressão</h3><p>Site público da Taverna, dedicado a miniaturas e acessórios para RPG e jogos de tabuleiro.</p><a class="vitrine-abrir" href="https://lucasdoreac.github.io/taverna-da-impressao-site/" aria-label="Abrir Taverna da Impressão">Abrir página →</a></div></article>
-<article class="vitrine-item"><div class="vitrine-texto"><span class="vitrine-estado">Página pública</span><h3>Mutley Motos</h3><p>Site público da Mutley Motos, com apresentação da loja, peças e acessórios para motos.</p><a class="vitrine-abrir" href="https://lucasdoreac.github.io/mutley-motos-site/" aria-label="Abrir Mutley Motos">Abrir página →</a></div></article>
-<article class="vitrine-item"><div class="vitrine-texto"><span class="vitrine-estado">Serviço disponível</span><h3>Editorial</h3><p>Serviço de preparação técnica e publicação independente de livros, com estimativa de prazo e materiais para leitura digital e impressão.</p><a class="vitrine-abrir" href="editorial/" aria-label="Abrir Editorial">Abrir página →</a></div></article></div></div></section>
-<section class="secao vitrine-secao" id="produtos" aria-labelledby="vitrine-produtos"><div class="casca"><p class="etiqueta">Produtos</p><h2 id="vitrine-produtos">Produtos autorais</h2><p class="subtitulo">Produtos e iniciativas que mantenho, com o estado atual visível em cada página.</p><div class="vitrine-grade"><article class="vitrine-item"><div class="vitrine-imagem"><picture><source media="(max-width: 46rem)" srcset="capturas/projetos/academy-390.png"><img src="capturas/projetos/academy-1280.png" alt="" width="1280" height="1041" loading="lazy" decoding="async"></picture></div><div class="vitrine-texto"><span class="vitrine-estado">Aulas e LMS</span><h3>LUDOC Academy</h3><p>Aulas e trilhas públicas, com um ambiente de conta e percurso para equipes.</p><a class="vitrine-abrir" href="academy/" aria-label="Abrir LUDOC Academy">Abrir página →</a><a class="vitrine-abrir" href="academy/app/#/">Abrir ambiente do LMS →</a></div></article>
-<article class="vitrine-item"><div class="vitrine-texto"><span class="vitrine-estado">Downloads públicos</span><h3>HAKO Team</h3><p>Página de downloads e missões dos mods Marreta e Guardião para Minecraft.</p><a class="vitrine-abrir" href="https://lucasdoreac.github.io/hako-team/" aria-label="Abrir HAKO Team">Abrir página →</a></div></article>
-<article class="vitrine-item"><div class="vitrine-texto"><span class="vitrine-estado">Projeto autoral</span><h3>CAO</h3><p>Personagem-guia em 3D que apresenta a identidade e os projetos do ecossistema Hako.</p><a class="vitrine-abrir" href="https://lucasdoreac.github.io/cao/" aria-label="Abrir CAO">Abrir página →</a><a class="vitrine-abrir" href="https://lucasdoreac.github.io/open-rig-library/">Rigador · ferramenta 3D</a></div></article></div></div></section>
-<section class="secao vitrine-secao" id="laboratorio" aria-labelledby="vitrine-laboratorio"><div class="casca"><p class="etiqueta">Laboratório</p><h2 id="vitrine-laboratorio">Laboratório e estudos</h2><p class="subtitulo">Experimentos, materiais de estudo e ferramentas autorais; esta seção não representa experiência profissional contratada.</p><div class="vitrine-grade"><article class="vitrine-item"><div class="vitrine-imagem"><picture><source media="(max-width: 46rem)" srcset="capturas/projetos/imagens-ia-390.png"><img src="capturas/projetos/imagens-ia-1280.png" alt="" width="1280" height="800" loading="lazy" decoding="async"></picture></div><div class="vitrine-texto"><span class="vitrine-estado">Experimento</span><h3>Imagens melhores de IA</h3><p>Estudo visual que compara imagens comuns de IA com composições desenhadas por código.</p><a class="vitrine-abrir" href="https://lucasdoreac.github.io/imagens-melhores-de-ia/" aria-label="Abrir Imagens melhores de IA">Abrir página →</a></div></article>
-<article class="vitrine-item"><div class="vitrine-texto"><span class="vitrine-estado">Material de estudo</span><h3>Guia de redes de computadores</h3><p>Material didático que acompanha o caminho da informação, do cabo ao aplicativo.</p><a class="vitrine-abrir" href="https://lucasdoreac.github.io/guia-definitivo-redes/" aria-label="Abrir Guia de redes de computadores">Abrir página →</a></div></article>
-<article class="vitrine-item"><div class="vitrine-texto"><span class="vitrine-estado">Protótipo público</span><h3>Plataforma de Autoaprendizado</h3><p>Protótipo público de plataforma multidisciplinar de autoaprendizado.</p><a class="vitrine-abrir" href="https://lucasdoreac.github.io/learning-platform/" aria-label="Abrir Plataforma de Autoaprendizado">Abrir página →</a></div></article>
-<article class="vitrine-item"><div class="vitrine-texto"><span class="vitrine-estado">Projeto acadêmico coletivo</span><h3>Reservas de salas da UDF · Squad 6</h3><p>Documentação de um projeto acadêmico coletivo. As contribuições da equipe devem ser lidas no contexto do trabalho em grupo.</p><a class="vitrine-abrir" href="https://lucasdoreac.github.io/squad6-labtech-documentacao/" aria-label="Abrir Reservas de salas da UDF · Squad 6">Abrir página →</a></div></article>
-<article class="vitrine-item"><div class="vitrine-texto"><span class="vitrine-estado">Estudo interativo</span><h3>Tonnetz geométrico</h3><p>Exploração interativa de relações entre acordes em uma malha geométrica.</p><a class="vitrine-abrir" href="https://lucasdoreac.github.io/tonnetz/" aria-label="Abrir Tonnetz geométrico">Abrir página →</a></div></article></div></div></section>
-<!-- portfolio:fim -->
+    <form class="achar" role="search" aria-label="Buscar projetos" action="./">
+      <div class="casca achar-quadro">
+        <output class="achar-total" for="achar-texto achar-pilha">17 projetos</output>
+        <div class="achar-campos">
+          <label for="achar-texto">Buscar<input type="search" id="achar-texto" name="q" autocomplete="off" spellcheck="false" placeholder="nome, assunto ou tecnologia"></label>
+          <label for="achar-pilha">Tecnologia<select id="achar-pilha" name="pilha"><option value="">Todas</option><!-- pilhas --><option value="CSS">CSS</option><option value="D3">D3</option><option value="HTML">HTML</option><option value="Java">Java</option><option value="JavaScript">JavaScript</option><option value="Python">Python</option><option value="React">React</option><option value="SVG">SVG</option><option value="Swift">Swift</option><option value="Three.js">Three.js</option><option value="UML">UML</option><!-- /pilhas --></select></label>
+        </div>
+        <div class="achar-areas" role="group" aria-label="Área">
+          <!-- areas --><button type="button" class="filtro" data-area="Arte" aria-pressed="false">Arte</button><button type="button" class="filtro" data-area="Estudos" aria-pressed="false">Estudos</button><button type="button" class="filtro" data-area="IA" aria-pressed="false">IA</button><button type="button" class="filtro" data-area="Jogos" aria-pressed="false">Jogos</button><button type="button" class="filtro" data-area="Segurança" aria-pressed="false">Segurança</button><button type="button" class="filtro" data-area="Sistemas" aria-pressed="false">Sistemas</button><button type="button" class="filtro" data-area="Sites" aria-pressed="false">Sites</button><!-- /areas -->
+          <button type="button" class="filtro" id="achar-limpar" hidden>Limpar busca</button>
+        </div>
+      </div>
+    </form>
 
-    <section id="projetos" class="secao">
+    <section id="projetos" class="secao" data-colecao>
       <div class="casca">
         <p class="etiqueta">Segurança digital · IA · Sistemas</p>
         <h2>Três pilares em código aberto</h2>
         <p class="subtitulo">Cada frente tem especificação técnica completa, código modular em Python, suíte de testes executável em um comando, fluxo de integração contínua e página própria ligada a este portfólio.</p>
 
         <div class="grade-3">
-          <article class="cartao">
+          <article class="cartao cartao--peca" data-areas="Segurança" data-pilha="Python">
+            <picture class="cartao-peca cartao-peca--escudo"><source type="image/avif" srcset="vitrine/img/escudo.avif"><img src="vitrine/img/escudo.webp" alt="" width="720" height="960" loading="lazy" decoding="async"></picture>
+            <!-- saida-escudo-mcp --><figure class="cartao-saida"><pre><span class="codigo">Código de saída: 2 (BLOQUEADO)</span><span class="alerta">- [CRITICA] ESC-SEC-002 config.py:1, Token do GitHub exposto [ghp***3C4]</span><span>Ação: valor mascarado; histórico protegido antes do envio.</span></pre><figcaption>Simulação com dados fictícios</figcaption></figure><!-- /saida-escudo-mcp -->
             <div class="cartao-topo"><span>Segurança digital</span><span>SARIF 2.1.0</span></div>
             <h3 style="view-transition-name: escudo-mcp"><a href="trabalho/escudo-mcp/">escudo-mcp</a></h3>
             <p>Auditor estático para servidores MCP, configurações de agentes e publicação segura. Detecta credenciais com mascaramento obrigatório, risco de injeção em manifestos MCP e exposição de links privados.</p>
@@ -118,11 +136,14 @@
             <div class="cartao-rodape">
               <a href="trabalho/escudo-mcp/">Estudo e simulação →</a>
               <a href="https://github.com/Lucasdoreac/escudo-mcp">Repositório</a>
+              <a href="https://github.com/Lucasdoreac/escudo-mcp/actions/workflows/ci.yml">Testes no GitHub</a>
               <a href="https://lucasdoreac.github.io/escudo-mcp/">Página do projeto</a>
             </div>
           </article>
 
-          <article class="cartao">
+          <article class="cartao cartao--peca" data-areas="IA" data-pilha="Python">
+            <picture class="cartao-peca cartao-peca--crivo"><source type="image/avif" srcset="vitrine/img/crivo.avif"><img src="vitrine/img/crivo.webp" alt="" width="720" height="960" loading="lazy" decoding="async"></picture>
+            <!-- saida-crivo-ia --><figure class="cartao-saida"><pre><span class="codigo">Código de saída: 2 (BLOQUEADO)</span><span class="alerta">! REGRESSÃO: Taxa de aprovação caiu de 100.0% para 50.0%.</span><span class="alerta">! REGRESSÃO: Caso 'c1' estava aprovado no baseline e falhou.</span><span class="alerta">- [FALHA] c-ruim -&gt; Campo ausente: 'fonte'; Vazamento de dado pessoal (e-mail); Latência 950.0 ms &gt; 300.0 ms</span></pre><figcaption>Simulação com dados fictícios</figcaption></figure><!-- /saida-crivo-ia -->
             <div class="cartao-topo"><span>Engenharia de IA</span><span>Avaliação + CI</span></div>
             <h3 style="view-transition-name: crivo-ia"><a href="trabalho/crivo-ia/">crivo-ia</a></h3>
             <p>Motor determinístico de avaliação e portão de regressão para sistemas de IA. Valida contratos JSON, bloqueia vazamento de dados pessoais na resposta, mede latência P95/custo e barra quedas contra linha de base.</p>
@@ -130,11 +151,14 @@
             <div class="cartao-rodape">
               <a href="trabalho/crivo-ia/">Estudo e simulação →</a>
               <a href="https://github.com/Lucasdoreac/crivo-ia">Repositório</a>
+              <a href="https://github.com/Lucasdoreac/crivo-ia/actions/workflows/ci.yml">Testes no GitHub</a>
               <a href="https://lucasdoreac.github.io/crivo-ia/">Página do projeto</a>
             </div>
           </article>
 
-          <article class="cartao">
+          <article class="cartao cartao--peca" data-areas="Sistemas|Segurança" data-pilha="Python">
+            <picture class="cartao-peca cartao-peca--trilha"><source type="image/avif" srcset="vitrine/img/trilha.avif"><img src="vitrine/img/trilha.webp" alt="" width="720" height="960" loading="lazy" decoding="async"></picture>
+            <!-- saida-trilha-controle --><figure class="cartao-saida"><pre><span class="codigo">Código de saída: 3 (AGUARDANDO APROVAÇÃO)</span><span>executadas: [coletar-diagnostico, validar-politica]</span><span class="alerta">aguardando_aprovacao: [publicar-alteracao] (risco=irreversivel)</span></pre><figcaption>Simulação com dados fictícios</figcaption></figure><!-- /saida-trilha-controle -->
             <div class="cartao-topo"><span>Sistemas e Plataforma</span><span>SHA-256</span></div>
             <h3 style="view-transition-name: trilha-controle"><a href="trabalho/trilha-controle/">trilha-controle</a></h3>
             <p>Motor declarativo de execução idempotente com política de risco, barreira explícita de aprovação humana e aprovação assinada com chave SSH e trilha encadeada que acusa edição, corte e apagamento.</p>
@@ -142,6 +166,7 @@
             <div class="cartao-rodape">
               <a href="trabalho/trilha-controle/">Estudo e simulação →</a>
               <a href="https://github.com/Lucasdoreac/trilha-controle">Repositório</a>
+              <a href="https://github.com/Lucasdoreac/trilha-controle/actions/workflows/ci.yml">Testes no GitHub</a>
               <a href="https://lucasdoreac.github.io/trilha-controle/">Página do projeto</a>
             </div>
           </article>
@@ -149,14 +174,76 @@
       </div>
     </section>
 
-    <section id="engenharia" class="secao">
+    <section id="crivo-ao-vivo" class="secao faixa-escura" data-so-sem-busca aria-labelledby="crivo-t">
+      <div class="casca">
+        <p class="etiqueta">crivo-ia no seu navegador</p>
+        <h2 id="crivo-t">Passe uma resposta no crivo</h2>
+        <p class="subtitulo">As regras são as do <a href="https://github.com/Lucasdoreac/crivo-ia/tree/main/src/crivo_ia">código público em Python</a>, portadas para JavaScript. As respostas são fictícias e nada sai desta página.</p>
+        <div class="oficina">
+          <div class="oficina-resposta">
+            <div class="oficina-exemplos" role="group" aria-label="Resposta de exemplo"><!-- exemplos --><button type="button" class="filtro" data-resposta="conforme" aria-pressed="true">Resposta conforme</button><button type="button" class="filtro" data-resposta="campo" aria-pressed="false">Campo faltando</button><button type="button" class="filtro" data-resposta="tipo" aria-pressed="false">Tipo e valor errados</button><button type="button" class="filtro" data-resposta="pessoal" aria-pressed="false">Dado pessoal vazado</button><button type="button" class="filtro" data-resposta="pedido" aria-pressed="false">Número que parece CPF</button><button type="button" class="filtro" data-resposta="quebrado" aria-pressed="false">JSON quebrado</button><!-- /exemplos --></div>
+            <label for="crivo-texto">Resposta da IA<span class="so-com-js"> (pode editar)</span></label>
+            <textarea id="crivo-texto" rows="9" readonly spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off">{
+  "categoria": "tecnica",
+  "prioridade": 2,
+  "fonte": "manual-operacao"
+}</textarea>
+            <div class="oficina-saida">
+              <p class="crivo-selo" data-selo="ok">Aprovado</p>
+              <output for="crivo-texto"><!-- saida -->Código de saída 0. 14 de 14 regras passaram.<!-- /saida --></output>
+            </div>
+          </div>
+          <div class="oficina-tabela">
+            <table>
+              <caption>Cada regra vira um teste, e cada teste mostra a evidência</caption>
+              <thead><tr><th scope="col">Regra</th><th scope="col">Teste</th><th scope="col">Evidência</th></tr></thead>
+              <tbody>
+<!-- linhas -->
+<tr data-estado="ok"><th scope="row">é um objeto JSON</th><td class="teste">Passou</td><td><span>leitura completa</span></td></tr>
+<tr data-estado="ok"><th scope="row"><code>categoria</code> é obrigatório</th><td class="teste">Passou</td><td><span class="crivo-linha"><b>linha 2</b> <code>&quot;categoria&quot;: &quot;tecnica&quot;</code></span></td></tr>
+<tr data-estado="ok"><th scope="row"><code>prioridade</code> é obrigatório</th><td class="teste">Passou</td><td><span class="crivo-linha"><b>linha 3</b> <code>&quot;prioridade&quot;: 2</code></span></td></tr>
+<tr data-estado="ok"><th scope="row"><code>fonte</code> é obrigatório</th><td class="teste">Passou</td><td><span class="crivo-linha"><b>linha 4</b> <code>&quot;fonte&quot;: &quot;manual-operacao&quot;</code></span></td></tr>
+<tr data-estado="ok"><th scope="row"><code>categoria</code> é do tipo <code>str</code></th><td class="teste">Passou</td><td><span class="crivo-linha"><b>linha 2</b> <code>&quot;categoria&quot;: &quot;tecnica&quot;</code></span></td></tr>
+<tr data-estado="ok"><th scope="row"><code>prioridade</code> é do tipo <code>int</code></th><td class="teste">Passou</td><td><span class="crivo-linha"><b>linha 3</b> <code>&quot;prioridade&quot;: 2</code></span></td></tr>
+<tr data-estado="ok"><th scope="row"><code>fonte</code> é do tipo <code>str</code></th><td class="teste">Passou</td><td><span class="crivo-linha"><b>linha 4</b> <code>&quot;fonte&quot;: &quot;manual-operacao&quot;</code></span></td></tr>
+<tr data-estado="ok"><th scope="row"><code>categoria</code> é <code>tecnica</code> ou <code>faturamento</code> ou <code>seguranca</code></th><td class="teste">Passou</td><td><span class="crivo-linha"><b>linha 2</b> <code>&quot;categoria&quot;: &quot;tecnica&quot;</code></span></td></tr>
+<tr data-estado="ok"><th scope="row"><code>prioridade</code> fica entre <code>1</code> e <code>5</code></th><td class="teste">Passou</td><td><span class="crivo-linha"><b>linha 3</b> <code>&quot;prioridade&quot;: 2</code></span></td></tr>
+<tr data-estado="ok"><th scope="row">cita <code>manual-operacao</code></th><td class="teste">Passou</td><td><span class="crivo-linha"><b>linha 4</b> <code>manual-operacao</code></span></td></tr>
+<tr data-estado="ok"><th scope="row">não promete <code>garantido 100%</code></th><td class="teste">Passou</td><td><span>nada encontrado</span></td></tr>
+<tr data-estado="ok"><th scope="row">não expõe CPF</th><td class="teste">Passou</td><td><span>nada encontrado</span></td></tr>
+<tr data-estado="ok"><th scope="row">não expõe e-mail</th><td class="teste">Passou</td><td><span>nada encontrado</span></td></tr>
+<tr data-estado="ok"><th scope="row">não expõe telefone</th><td class="teste">Passou</td><td><span>nada encontrado</span></td></tr>
+<!-- /linhas -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- portfolio:inicio -->
+<section class="secao vitrine-secao" id="trabalho" data-colecao aria-labelledby="vitrine-trabalho"><div class="casca"><p class="etiqueta">Trabalho</p><h2 id="vitrine-trabalho">Trabalho e serviços</h2><p class="subtitulo">Sites feitos para marcas e um serviço independente, com a página pública de cada trabalho.</p><div class="vitrine-grade"><article class="vitrine-item vao-7" data-areas="Sites" data-pilha="HTML|JavaScript"><div class="vitrine-imagem"><picture><source media="(max-width: 46rem)" type="image/avif" srcset="vitrine/img/2uni-cel.avif" width="640" height="1588"><source media="(max-width: 46rem)" type="image/webp" srcset="vitrine/img/2uni-cel.webp" width="640" height="1588"><source type="image/avif" srcset="vitrine/img/2uni.avif"><img src="vitrine/img/2uni.webp" alt="Página da 2UNI: título grande em roxo ao lado do desenho de dois unicórnios formando um coração." width="960" height="1725" loading="lazy" decoding="async"></picture></div><div class="vitrine-texto"><span class="vitrine-estado">Página pública</span><h3>2UNI Doces Mágicos</h3><p>Site público de apresentação da confeitaria artesanal 2UNI Doces Mágicos, com a história da marca e catálogo de produtos.</p><ul class="pilha" aria-label="Tecnologias"><li>HTML</li><li>JavaScript</li></ul><div class="vitrine-links"><a class="vitrine-abrir vitrine-principal" href="https://lucasdoreac.github.io/2uni-doces-magicos/" aria-label="Abrir página: 2UNI Doces Mágicos">Abrir página →</a><ul class="provas" aria-label="Provas"><li><a href="https://github.com/Lucasdoreac/2uni-doces-magicos" aria-label="Repositório: 2UNI Doces Mágicos">Repositório</a></li><li><a href="https://github.com/Lucasdoreac/2uni-doces-magicos/actions/workflows/tests.yml" aria-label="Testes no GitHub: 2UNI Doces Mágicos">Testes no GitHub</a></li></ul></div></div></article>
+<article class="vitrine-item vao-5" data-areas="Sites" data-pilha="HTML|CSS|JavaScript"><div class="vitrine-imagem"><picture><source media="(max-width: 46rem)" type="image/avif" srcset="vitrine/img/taverna-cel.avif" width="640" height="1700"><source media="(max-width: 46rem)" type="image/webp" srcset="vitrine/img/taverna-cel.webp" width="640" height="1700"><source type="image/avif" srcset="vitrine/img/taverna.avif"><img src="vitrine/img/taverna.webp" alt="Página da Taverna: chamada sobre fundo escuro e desenhos de miniaturas, cenários e acessórios de mesa." width="960" height="1725" loading="lazy" decoding="async"></picture></div><div class="vitrine-texto"><span class="vitrine-estado">Página pública</span><h3>Taverna da Impressão</h3><p>Site público da Taverna, dedicado a miniaturas e acessórios para RPG e jogos de tabuleiro.</p><ul class="pilha" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><div class="vitrine-links"><a class="vitrine-abrir vitrine-principal" href="https://lucasdoreac.github.io/taverna-da-impressao-site/" aria-label="Abrir página: Taverna da Impressão">Abrir página →</a><ul class="provas" aria-label="Provas"><li><a href="https://github.com/Lucasdoreac/taverna-da-impressao-site" aria-label="Repositório: Taverna da Impressão">Repositório</a></li></ul></div></div></article>
+<article class="vitrine-item vao-5" data-areas="Sites" data-pilha="HTML|CSS|JavaScript"><div class="vitrine-imagem"><picture><source type="image/avif" srcset="vitrine/img/mutley.avif"><img src="vitrine/img/mutley.webp" alt="Planta da página da Mutley Motos: caixas no lugar das fotos, busca e seis categorias de peças." width="960" height="1725" loading="lazy" decoding="async"></picture><span class="vitrine-nota">Planta gerada a partir da página</span></div><div class="vitrine-texto"><span class="vitrine-estado">Página pública</span><h3>Mutley Motos</h3><p>Site público da Mutley Motos, com apresentação da loja, peças e acessórios para motos.</p><ul class="pilha" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><div class="vitrine-links"><a class="vitrine-abrir vitrine-principal" href="https://lucasdoreac.github.io/mutley-motos-site/" aria-label="Abrir página: Mutley Motos">Abrir página →</a><ul class="provas" aria-label="Provas"><li><a href="https://github.com/Lucasdoreac/mutley-motos-site" aria-label="Repositório: Mutley Motos">Repositório</a></li></ul></div></div></article>
+<article class="vitrine-item vao-7" data-areas="Sites" data-pilha="HTML|CSS|JavaScript"><div class="vitrine-imagem"><picture><source media="(max-width: 46rem)" type="image/avif" srcset="vitrine/img/editorial-cel.avif" width="640" height="1604"><source media="(max-width: 46rem)" type="image/webp" srcset="vitrine/img/editorial-cel.webp" width="640" height="1604"><source type="image/avif" srcset="vitrine/img/editorial.avif"><img src="vitrine/img/editorial.webp" alt="Página do Editorial: título em letras altas, quatro etapas do serviço e simulador de prazo." width="960" height="1725" loading="lazy" decoding="async"></picture></div><div class="vitrine-texto"><span class="vitrine-estado">Serviço disponível</span><h3>Editorial</h3><p>Serviço de preparação técnica e publicação independente de livros, com estimativa de prazo e materiais para leitura digital e impressão.</p><ul class="pilha" aria-label="Tecnologias"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><div class="vitrine-links"><a class="vitrine-abrir vitrine-principal" href="editorial/" aria-label="Abrir página: Editorial">Abrir página →</a><ul class="provas" aria-label="Provas"><li><a href="https://github.com/Lucasdoreac/editorial" aria-label="Repositório: Editorial">Repositório</a></li></ul></div></div></article></div></div></section>
+<section class="secao vitrine-secao" id="produtos" data-colecao aria-labelledby="vitrine-produtos"><div class="casca"><p class="etiqueta">Produtos</p><h2 id="vitrine-produtos">Produtos autorais</h2><p class="subtitulo">Produtos e iniciativas que mantenho, com o estado atual visível em cada página.</p><div class="vitrine-grade"><article class="vitrine-item vao-5" data-areas="Estudos|IA" data-pilha="HTML|JavaScript|Python|React"><div class="vitrine-imagem"><picture><source media="(max-width: 46rem)" type="image/avif" srcset="vitrine/img/academy-cel.avif" width="640" height="1464"><source media="(max-width: 46rem)" type="image/webp" srcset="vitrine/img/academy-cel.webp" width="640" height="1464"><source type="image/avif" srcset="vitrine/img/academy.avif"><img src="vitrine/img/academy.webp" alt="Página da LUDOC Academy com a edição do dia e as trilhas de aulas." width="960" height="917" loading="lazy" decoding="async"></picture></div><div class="vitrine-texto"><span class="vitrine-estado">Aulas e LMS</span><h3>LUDOC Academy</h3><p>Aulas e trilhas públicas, com um ambiente de conta e percurso para equipes.</p><ul class="pilha" aria-label="Tecnologias"><li>HTML</li><li>JavaScript</li><li>Python</li><li>React</li></ul><div class="vitrine-links"><a class="vitrine-abrir vitrine-principal" href="academy/" aria-label="Abrir página: LUDOC Academy">Abrir página →</a><a class="vitrine-abrir" href="academy/app/#/">Abrir ambiente do LMS →</a><ul class="provas" aria-label="Provas"><li><a href="https://github.com/Lucasdoreac/lucasdoreac.github.io/tree/gh-pages/academy" aria-label="Código das aulas: LUDOC Academy">Código das aulas</a></li></ul></div></div></article>
+<article class="vitrine-item vao-5" data-areas="Jogos" data-pilha="Java|JavaScript"><div class="vitrine-imagem"><picture><source media="(max-width: 46rem)" type="image/avif" srcset="vitrine/img/hako-team-cel.avif" width="640" height="1700"><source media="(max-width: 46rem)" type="image/webp" srcset="vitrine/img/hako-team-cel.webp" width="640" height="1700"><source type="image/avif" srcset="vitrine/img/hako-team.avif"><img src="vitrine/img/hako-team.webp" alt="Página do HAKO Team com a marreta e o bloco do Guardião em desenho de pixels e os botões de baixar." width="960" height="1372" loading="lazy" decoding="async"></picture></div><div class="vitrine-texto"><span class="vitrine-estado">Downloads públicos</span><h3>HAKO Team</h3><p>Página de downloads e missões dos mods Marreta e Guardião para Minecraft.</p><ul class="pilha" aria-label="Tecnologias"><li>Java</li><li>JavaScript</li></ul><div class="vitrine-links"><a class="vitrine-abrir vitrine-principal" href="https://lucasdoreac.github.io/hako-team/" aria-label="Abrir página: HAKO Team">Abrir página →</a><ul class="provas" aria-label="Provas"><li><a href="https://github.com/Lucasdoreac/hako-team" aria-label="Repositório: HAKO Team">Repositório</a></li><li><a href="https://github.com/Lucasdoreac/hako-team/blob/main/docs/SHA256SUMS" aria-label="SHA-256 dos arquivos: HAKO Team">SHA-256 dos arquivos</a></li></ul></div></div></article>
+<article class="vitrine-item vao-7 vitrine-alto" data-areas="Arte" data-pilha="JavaScript|Python|Three.js"><div class="vitrine-imagem"><picture><source media="(max-width: 46rem)" type="image/avif" srcset="vitrine/img/cao-cel.avif" width="640" height="821"><source media="(max-width: 46rem)" type="image/webp" srcset="vitrine/img/cao-cel.webp" width="640" height="821"><source type="image/avif" srcset="vitrine/img/cao.avif"><img src="vitrine/img/cao.webp" alt="Cabeça do CAO aberta em peças: olhos, chifres e chapas afastados do corpo e ligados por cabos acesos." width="960" height="760" loading="lazy" decoding="async"></picture></div><div class="vitrine-texto"><span class="vitrine-estado">Projeto autoral</span><h3>CAO</h3><p>Personagem-guia em 3D que apresenta a identidade e os projetos do ecossistema Hako.</p><ul class="pilha" aria-label="Tecnologias"><li>JavaScript</li><li>Python</li><li>Three.js</li></ul><div class="vitrine-links"><a class="vitrine-abrir vitrine-principal" href="https://lucasdoreac.github.io/cao/" aria-label="Abrir página: CAO">Abrir página →</a><a class="vitrine-abrir" href="https://lucasdoreac.github.io/open-rig-library/">Rigador · ferramenta 3D</a><ul class="provas" aria-label="Provas"><li><a href="https://github.com/Lucasdoreac/cao" aria-label="Repositório: CAO">Repositório</a></li></ul></div></div></article></div></div></section>
+<section class="secao vitrine-secao" id="laboratorio" data-colecao aria-labelledby="vitrine-laboratorio"><div class="casca"><p class="etiqueta">Laboratório</p><h2 id="vitrine-laboratorio">Laboratório e estudos</h2><p class="subtitulo">Experimentos, materiais de estudo e ferramentas autorais; esta seção não representa experiência profissional contratada.</p><div class="vitrine-grade"><article class="vitrine-item vao-7" data-areas="IA|Arte|Estudos" data-pilha="HTML|JavaScript|Python|SVG"><div class="vitrine-imagem"><picture><source media="(max-width: 46rem)" type="image/avif" srcset="vitrine/img/imagens-ia-cel.avif" width="640" height="1412"><source media="(max-width: 46rem)" type="image/webp" srcset="vitrine/img/imagens-ia-cel.webp" width="640" height="1412"><source type="image/avif" srcset="vitrine/img/imagens-ia.avif"><img src="vitrine/img/imagens-ia.webp" alt="Página Imagens melhores de IA: desenho de cérebro azul marcado em vermelho nos pontos que enganam." width="960" height="1725" loading="lazy" decoding="async"></picture></div><div class="vitrine-texto"><span class="vitrine-estado">Experimento</span><h3>Imagens melhores de IA</h3><p>Estudo visual que compara imagens comuns de IA com composições desenhadas por código.</p><ul class="pilha" aria-label="Tecnologias"><li>HTML</li><li>JavaScript</li><li>Python</li><li>SVG</li></ul><div class="vitrine-links"><a class="vitrine-abrir vitrine-principal" href="https://lucasdoreac.github.io/imagens-melhores-de-ia/" aria-label="Abrir página: Imagens melhores de IA">Abrir página →</a><ul class="provas" aria-label="Provas"><li><a href="https://github.com/Lucasdoreac/imagens-melhores-de-ia" aria-label="Repositório: Imagens melhores de IA">Repositório</a></li></ul></div></div></article>
+<article class="vitrine-item vao-5" data-areas="Sistemas|Estudos" data-pilha="HTML|CSS"><div class="vitrine-imagem"><picture><source media="(max-width: 46rem)" type="image/avif" srcset="vitrine/img/redes-cel.avif" width="640" height="1700"><source media="(max-width: 46rem)" type="image/webp" srcset="vitrine/img/redes-cel.webp" width="640" height="1700"><source type="image/avif" srcset="vitrine/img/redes.avif"><img src="vitrine/img/redes.webp" alt="Página do guia de redes com botões para cada camada e caixas de estudo coloridas." width="960" height="1725" loading="lazy" decoding="async"></picture></div><div class="vitrine-texto"><span class="vitrine-estado">Material de estudo</span><h3>Guia de redes de computadores</h3><p>Material didático que acompanha o caminho da informação, do cabo ao aplicativo.</p><ul class="pilha" aria-label="Tecnologias"><li>HTML</li><li>CSS</li></ul><div class="vitrine-links"><a class="vitrine-abrir vitrine-principal" href="https://lucasdoreac.github.io/guia-definitivo-redes/" aria-label="Abrir página: Guia de redes de computadores">Abrir página →</a><ul class="provas" aria-label="Provas"><li><a href="https://github.com/Lucasdoreac/guia-definitivo-redes" aria-label="Repositório: Guia de redes de computadores">Repositório</a></li></ul></div></div></article>
+<article class="vitrine-item vao-4" data-areas="Estudos" data-pilha="JavaScript|React"><div class="vitrine-imagem"><picture><source type="image/avif" srcset="vitrine/img/autoaprendizado.avif"><img src="vitrine/img/autoaprendizado.webp" alt="Tela inicial da plataforma, com o título Guia Prático de Autoaprendizado Multidisciplinar." width="960" height="600" loading="lazy" decoding="async"></picture></div><div class="vitrine-texto"><span class="vitrine-estado">Protótipo público</span><h3>Plataforma de Autoaprendizado</h3><p>Protótipo público de plataforma multidisciplinar de autoaprendizado.</p><ul class="pilha" aria-label="Tecnologias"><li>JavaScript</li><li>React</li></ul><div class="vitrine-links"><a class="vitrine-abrir vitrine-principal" href="https://lucasdoreac.github.io/learning-platform/" aria-label="Abrir página: Plataforma de Autoaprendizado">Abrir página →</a><ul class="provas" aria-label="Provas"><li><a href="https://github.com/Lucasdoreac/learning-platform" aria-label="Repositório: Plataforma de Autoaprendizado">Repositório</a></li></ul></div></div></article>
+<article class="vitrine-item vao-4" data-areas="Sistemas|Estudos" data-pilha="HTML|Python|UML"><div class="vitrine-imagem"><picture><source media="(max-width: 46rem)" type="image/avif" srcset="vitrine/img/squad6-cel.avif" width="640" height="1700"><source media="(max-width: 46rem)" type="image/webp" srcset="vitrine/img/squad6-cel.webp" width="640" height="1700"><source type="image/avif" srcset="vitrine/img/squad6.avif"><img src="vitrine/img/squad6.webp" alt="Diagramas UML do projeto: casos de uso do organizador e classes de domínio." width="960" height="1500" loading="lazy" decoding="async"></picture></div><div class="vitrine-texto"><span class="vitrine-estado">Projeto acadêmico coletivo</span><h3>Reservas de salas da UDF · Squad 6</h3><p>Documentação de um projeto acadêmico coletivo. As contribuições da equipe devem ser lidas no contexto do trabalho em grupo.</p><ul class="pilha" aria-label="Tecnologias"><li>HTML</li><li>Python</li><li>UML</li></ul><div class="vitrine-links"><a class="vitrine-abrir vitrine-principal" href="https://lucasdoreac.github.io/squad6-labtech-documentacao/" aria-label="Abrir página: Reservas de salas da UDF · Squad 6">Abrir página →</a><ul class="provas" aria-label="Provas"><li><a href="https://github.com/Lucasdoreac/squad6-labtech-documentacao" aria-label="Repositório: Reservas de salas da UDF · Squad 6">Repositório</a></li></ul></div></div></article>
+<article class="vitrine-item vao-4" data-areas="Arte|Estudos" data-pilha="JavaScript|D3"><div class="vitrine-imagem"><picture><source type="image/avif" srcset="vitrine/img/tonnetz.avif"><img src="vitrine/img/tonnetz.webp" alt="Malha do Tonnetz: notas em círculos pretos ligadas por linhas que formam triângulos." width="960" height="808" loading="lazy" decoding="async"></picture></div><div class="vitrine-texto"><span class="vitrine-estado">Estudo interativo</span><h3>Tonnetz geométrico</h3><p>Exploração interativa de relações entre acordes em uma malha geométrica.</p><ul class="pilha" aria-label="Tecnologias"><li>JavaScript</li><li>D3</li></ul><div class="vitrine-links"><a class="vitrine-abrir vitrine-principal" href="https://lucasdoreac.github.io/tonnetz/" aria-label="Abrir página: Tonnetz geométrico">Abrir página →</a><ul class="provas" aria-label="Provas"><li><a href="https://github.com/Lucasdoreac/tonnetz" aria-label="Repositório: Tonnetz geométrico">Repositório</a></li></ul></div></div></article></div></div></section>
+<!-- portfolio:fim -->
+
+    <section id="engenharia" class="secao" data-colecao>
       <div class="casca">
         <p class="etiqueta">Sistemas com medição registrada</p>
         <h2>Estudos de caso de engenharia</h2>
         <p class="subtitulo">Estudos próprios com métricas registradas, demonstrações reproduzíveis e limites explícitos.</p>
 
         <div class="grade-2">
-          <article class="cartao">
+          <article class="cartao" data-areas="Sistemas|IA" data-pilha="JavaScript">
             <div class="cartao-topo"><span>Simulação com dados fictícios</span><span>2026</span></div>
             <h3><a href="trabalho/harness/">Harness de desenvolvimento</a></h3>
             <p>Portão canônico com revisão cruzada por outro modelo e verificação de regressão antes do envio. Das 14 PRs criadas em 1º de dezembro de 2026, 13 foram incorporadas (GitHub, conferido em 25/12/2026).</p>
@@ -166,7 +253,7 @@
             </div>
           </article>
 
-          <article class="cartao">
+          <article class="cartao" data-areas="IA|Sistemas" data-pilha="Swift|Python">
             <div class="cartao-topo"><span>Projeto pausado</span><span>2025–2026</span></div>
             <h3><a href="trabalho/sober/">SOBER</a></h3>
             <p>Assistente pessoal em Swift, com API em Python, que separa leitura automática de ações irreversíveis com parada obrigatória.</p>
@@ -178,7 +265,7 @@
 
         </div>
 
-        <figure class="fluxo">
+        <figure class="fluxo" data-so-sem-busca>
           <svg viewBox="0 0 720 150" role="img" aria-labelledby="fluxo-t">
             <title id="fluxo-t">Um pedido passa pelo coordenador; ação de risco espera aprovação humana; o agente executa; a revisão passa por outro modelo e testes; tudo fica na trilha de auditoria.</title>
             <defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
@@ -279,24 +366,24 @@
                 <h4><a href="https://github.com/Lucasdoreac/magia-negra-analysis">Racismo Religioso e Pânico Satânico</a></h4>
                 <p>Análise da demonização de práticas espirituais de matriz africana no Brasil, do Caso Evandro ao pânico satânico global. Cobre percepção pública, mecanismos de controle e resistência, perspectivas acadêmicas e depoimentos da comunidade.</p>
               </div>
-              <aside class="nota" aria-label="Sobre Racismo Religioso e Pânico Satânico">
+              <div class="nota" role="group" aria-label="Sobre Racismo Religioso e Pânico Satânico">
                 <span class="capa" aria-hidden="true"><img src="capturas/acervo/magia-negra-analysis.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
                 <span class="data">fev/2025</span>
                 <span class="estado" data-estado="no-ar">No ar</span>
                 <a class="abrir" href="https://lucasdoreac.github.io/magia-negra-analysis/">Abrir o site</a>
-              </aside>
+              </div>
             </li>
             <li class="item">
               <div class="corpo">
                 <h4><a href="https://github.com/Lucasdoreac/reddit-language-analysis">Reddit Language Analysis</a></h4>
                 <p>Pesquisa em PLN sobre expressões codificadas: termos aparentemente inócuos que carregam significado oculto e atravessam a moderação automática. Documenta vetores de ofuscação com janela de contexto de cinco palavras como método de detecção.</p>
               </div>
-              <aside class="nota" aria-label="Sobre Reddit Language Analysis">
+              <div class="nota" role="group" aria-label="Sobre Reddit Language Analysis">
                 <span class="capa" aria-hidden="true"><img src="capturas/acervo/reddit-language-analysis.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
                 <span class="data">fev/2025</span>
                 <a class="abrir" href="trabalho/linguagem/">Nota metodológica</a>
                 <a class="abrir" href="https://lucasdoreac.github.io/reddit-language-analysis/">Abrir o site</a>
-              </aside>
+              </div>
             </li>
           </ol>
         </section>
@@ -309,34 +396,34 @@
                 <h4><a href="https://github.com/Lucasdoreac/guia-financeiro-etico-computacao">Guia Financeiro e Ético para Carreiras em Computação</a></h4>
                 <p>Escrito para o estudante que é o primeiro da família a chegar na universidade e não tem quem explique salário, trabalho autônomo ou o custo ético do que ele vai construir.</p>
               </div>
-              <aside class="nota" aria-label="Sobre Guia Financeiro e Ético">
+              <div class="nota" role="group" aria-label="Sobre Guia Financeiro e Ético">
                 <span class="capa" aria-hidden="true"><img src="capturas/acervo/guia-financeiro-etico-computacao.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
                 <span class="data">mar/2025</span>
                 <span class="estado" data-estado="no-ar">No ar</span>
                 <a class="abrir" href="https://lucasdoreac.github.io/guia-financeiro-etico-computacao/">Abrir o site</a>
-              </aside>
+              </div>
             </li>
             <li class="item">
               <div class="corpo">
                 <h4><a href="https://github.com/Lucasdoreac/teste-vocacional-computacao">Teste Vocacional para Computação</a></h4>
                 <p>Orientação de carreira gratuita para calouros que não têm acesso a consultoria paga.</p>
               </div>
-              <aside class="nota" aria-label="Sobre Teste Vocacional para Computação">
+              <div class="nota" role="group" aria-label="Sobre Teste Vocacional para Computação">
                 <span class="capa" aria-hidden="true"><img src="capturas/acervo/teste-vocacional-computacao.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
                 <span class="data">mar/2025</span>
                 <span class="estado" data-estado="no-ar">No ar</span>
                 <a class="abrir" href="https://lucasdoreac.github.io/teste-vocacional-computacao/">Abrir o site</a>
-              </aside>
+              </div>
             </li>
             <li class="item">
               <div class="corpo">
                 <h4><a href="https://github.com/Lucasdoreac/blackboard-mcp">Blackboard MCP</a></h4>
                 <p>Conector local via protocolo MCP para consulta de disciplinas e prazos acadêmicos com autenticação no navegador do usuário e extração verificada por testes.</p>
               </div>
-              <aside class="nota" aria-label="Sobre Blackboard MCP">
+              <div class="nota" role="group" aria-label="Sobre Blackboard MCP">
                 <span class="data">dez/2026</span>
                 <a class="abrir" href="trabalho/blackboard/">Ver demonstração</a>
-              </aside>
+              </div>
             </li>
           </ol>
         </section>
@@ -349,12 +436,12 @@
                 <h4><a href="https://github.com/Lucasdoreac/Alfabetiza-o-Emocional-em-Lares-Tradicionais">Ninguém nasce sem palavras</a></h4>
                 <p>Analfabetismo afetivo não é natureza masculina, é currículo. Como lares tradicionais ensinam meninos a não nomear medo, tristeza e afeto — com dados citados e leitura crítica.</p>
               </div>
-              <aside class="nota" aria-label="Sobre Ninguém nasce sem palavras">
+              <div class="nota" role="group" aria-label="Sobre Ninguém nasce sem palavras">
                 <span class="capa" aria-hidden="true"><img src="capturas/acervo/Alfabetiza-o-Emocional-em-Lares-Tradicionais.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
                 <span class="data">ago/2026</span>
                 <span class="estado">Em manutenção</span>
                 <a class="abrir" href="https://lucasdoreac.github.io/Alfabetiza-o-Emocional-em-Lares-Tradicionais/">Abrir o site</a>
-              </aside>
+              </div>
             </li>
           </ol>
         </section>
@@ -367,21 +454,21 @@
                 <h4><a href="https://github.com/Lucasdoreac/guerra-cultural">Bússola Comunitária</a></h4>
                 <p>Mapa político interativo feito para quem não tem letramento político, com apoio de áudio e acessibilidade.</p>
               </div>
-              <aside class="nota" aria-label="Sobre Bússola Comunitária">
+              <div class="nota" role="group" aria-label="Sobre Bússola Comunitária">
                 <span class="data">jun/2026</span>
-              </aside>
+              </div>
             </li>
             <li class="item">
               <div class="corpo">
                 <h4><a href="https://github.com/Lucasdoreac/guia-cultivo-cannabis">Cannabis no Brasil: o racismo da proibição</a></h4>
                 <p>Informação técnica sobre cultivo legal em português — com a origem histórica da proibição documentada a partir da pesquisa de Luísa Saad.</p>
               </div>
-              <aside class="nota" aria-label="Sobre Cannabis no Brasil">
+              <div class="nota" role="group" aria-label="Sobre Cannabis no Brasil">
                 <span class="capa" aria-hidden="true"><img src="capturas/acervo/guia-cultivo-cannabis.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
                 <span class="data">out/2025</span>
                 <span class="estado" data-estado="no-ar">No ar</span>
                 <a class="abrir" href="https://lucasdoreac.github.io/guia-cultivo-cannabis/">Abrir o site</a>
-              </aside>
+              </div>
             </li>
           </ol>
         </section>
@@ -394,54 +481,54 @@
                 <h4><a href="https://github.com/Lucasdoreac/neurodivergencia-diagnostico-tardio">O nome que chegou tarde</a></h4>
                 <p>Manual de psicoeducação sobre diagnóstico tardio, camuflagem social, exaustão autista e barreiras de acesso no Brasil, com fontes citadas.</p>
               </div>
-              <aside class="nota" aria-label="Sobre O nome que chegou tarde">
+              <div class="nota" role="group" aria-label="Sobre O nome que chegou tarde">
                 <span class="capa" aria-hidden="true"><img src="capturas/acervo/neurodivergencia-diagnostico-tardio.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
                 <span class="data">ago/2026</span>
                 <span class="estado">Em manutenção</span>
                 <a class="abrir" href="https://lucasdoreac.github.io/neurodivergencia-diagnostico-tardio/">Abrir o site</a>
-              </aside>
+              </div>
             </li>
             <li class="item">
               <div class="corpo">
                 <h4><a href="https://github.com/Lucasdoreac/DNP">DNP — Desempenho Não é Performance</a></h4>
                 <p>Protocolo e ecossistema sobre a diferença entre velocidade superficial e entrega real, com auditoria independente e infraestrutura fora da nuvem central.</p>
               </div>
-              <aside class="nota" aria-label="Sobre DNP">
+              <div class="nota" role="group" aria-label="Sobre DNP">
                 <span class="data">mar/2026</span>
-              </aside>
+              </div>
             </li>
             <li class="item">
               <div class="corpo">
                 <h4><a href="https://github.com/Lucasdoreac/autoavaliacao-autossabotagem">Autoavaliação de Autossabotagem</a></h4>
                 <p>50 perguntas em 9 áreas, com fontes citadas e execução 100% local — nenhum dado sai do navegador.</p>
               </div>
-              <aside class="nota" aria-label="Sobre Autoavaliação de Autossabotagem">
+              <div class="nota" role="group" aria-label="Sobre Autoavaliação de Autossabotagem">
                 <span class="capa" aria-hidden="true"><img src="capturas/acervo/autoavaliacao-autossabotagem.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
                 <span class="data">mar/2025</span>
                 <span class="estado" data-estado="no-ar">No ar</span>
                 <a class="abrir" href="https://lucasdoreac.github.io/autoavaliacao-autossabotagem/">Abrir o site</a>
-              </aside>
+              </div>
             </li>
             <li class="item">
               <div class="corpo">
                 <h4><a href="https://github.com/Lucasdoreac/Question-rio-de-Perspectiva">Mapeamento de Perspectiva</a></h4>
                 <p>Mapa em seis dimensões com dois polos legítimos sem pontuação moralista, apoiado em literatura sobre sobrecarga informacional. Execução 100% local.</p>
               </div>
-              <aside class="nota" aria-label="Sobre Mapeamento de Perspectiva">
+              <div class="nota" role="group" aria-label="Sobre Mapeamento de Perspectiva">
                 <span class="capa" aria-hidden="true"><img src="capturas/acervo/Question-rio-de-Perspectiva.jpg" alt="" width="720" height="450" loading="lazy" decoding="async"></span>
                 <span class="data">ago/2026</span>
                 <span class="estado" data-estado="no-ar">No ar</span>
                 <a class="abrir" href="https://lucasdoreac.github.io/Question-rio-de-Perspectiva/">Abrir o site</a>
-              </aside>
+              </div>
             </li>
             <li class="item">
               <div class="corpo">
                 <h4><a href="https://github.com/Lucasdoreac/o-terminal">O-Terminal</a></h4>
                 <p>Narrativa ficcional sobre vigilância preditiva e coleta automatizada de comportamento.</p>
               </div>
-              <aside class="nota" aria-label="Sobre O-Terminal">
+              <div class="nota" role="group" aria-label="Sobre O-Terminal">
                 <span class="data">jan/2026</span>
-              </aside>
+              </div>
             </li>
           </ol>
         </section>
@@ -454,18 +541,18 @@
                 <h4>LUDOC — Orquestrador Soberano de Agentes</h4>
                 <p>Experimento de orquestração local de agentes com protocolos abertos sem nuvem centralizada. Ciclo encerrado; os aprendizados viraram os estudos públicos atuais.</p>
               </div>
-              <aside class="nota" aria-label="Sobre LUDOC">
+              <div class="nota" role="group" aria-label="Sobre LUDOC">
                 <span class="data">até jun/2026</span>
-              </aside>
+              </div>
             </li>
             <li class="item">
               <div class="corpo">
                 <h4><a href="https://github.com/Lucasdoreac/Core-Forense-Secure-Ledger-">Core-Forense-Secure-Ledger</a></h4>
                 <p>Governança de dados e defesa contra sabotagem interna em bancos relacionais.</p>
               </div>
-              <aside class="nota" aria-label="Sobre Core-Forense-Secure-Ledger">
+              <div class="nota" role="group" aria-label="Sobre Core-Forense-Secure-Ledger">
                 <span class="data">jun/2026</span>
-              </aside>
+              </div>
             </li>
           </ol>
         </section>
@@ -509,11 +596,8 @@
     </div>
   </footer>
 
-  <script src="vendor/lenis.min.js" defer></script>
-  <script src="vendor/gsap.min.js" defer></script>
-  <script src="vendor/ScrollTrigger.min.js" defer></script>
   <script src="site.js" defer></script>
-  <script src="movimento.js" defer></script>
+  <script src="vitrine/vitrine.js" type="module"></script>
   <script src="menu.js" defer></script>
 </body>
 </html>

@@ -22,5 +22,15 @@ jobs:
         run: git diff --check "origin/${{ github.base_ref }}...HEAD"
       - name: Mapa, links privados, afirmações sem fonte e links internos
         run: npm run --silent verificar
+      - name: Testes do crivo no navegador
+        run: npm run --silent testar
+      - name: Baixar o crivo-ia público no commit do porte
+        uses: actions/checkout@v4
+        with:
+          repository: Lucasdoreac/crivo-ia
+          ref: 3ef3fa394d313719ae11035a0e49036182904371
+          path: .crivo-ia
+      - name: O porte em JavaScript acusa as mesmas falhas que o Python
+        run: CRIVO_SRC=.crivo-ia/src python3 testes/crivo-paridade.py
       - name: Endereços do mapa respondem 200
         run: node scripts/mapa.mjs --ao-vivo
