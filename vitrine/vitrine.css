@@ -2,6 +2,15 @@
 
 [hidden] { display: none !important; }
 
+/* Enquanto a Ombros não chega, uma letra do sistema na mesma largura: o título já nasce com as quebras certas. */
+@font-face {
+  font-family: "Ombros reserva";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold");
+  font-weight: 100 900;
+  size-adjust: 65%;
+}
+:root { --display: "Ombros", "Ombros reserva", "Arial Narrow", Impact, sans-serif; }
+
 main p { text-wrap: pretty; }
 main h3 { text-wrap: balance; }
 
@@ -18,7 +27,7 @@ main h3 { text-wrap: balance; }
 
 .abertura .titulo-abertura {
   grid-column: 1;
-  max-width: 11ch;
+  max-width: 5.21em; /* 11 algarismos da Ombros; em ch mudaria quando a letra troca */
   margin-block: clamp(2rem, 4vw, 3.5rem) 1.5rem;
   font-size: clamp(3.4rem, 0.6rem + 9.2vw, 9.2rem);
   line-height: 0.94;
@@ -452,4 +461,4 @@ button.crivo-linha:hover b { color: var(--acento); }
   .achar, .pilares-abas, .pausa-mov, .filtros, .contagem, .oficina-exemplos, .so-com-js { display: none; }
 }
 
-.achar, .faixa-escura { scroll-margin-block-start: 4.5rem; }
+.achar, .faixa-escura, #acervo { scroll-margin-block-start: 4.5rem; }
