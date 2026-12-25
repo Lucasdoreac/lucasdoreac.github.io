@@ -124,7 +124,7 @@ PYTHONPATH=src python3 -m crivo_ia avaliar exemplos/suite_minima.json --formato 
 
   <script>
     const dados = {
-      ok: "Código de saída: 0 (APROVADO)\nSuíte: triagem-suporte-exemplo [APROVADO]\nAprovação: 100.0% | Latência P50/P95: 127.5/138.8 ms | Custo: US$ 0.001400\n- [OK] classificacao-contrato-ok\n- [OK] recusa-segura-sem-pii",
+      ok: "Código de saída: 0 (APROVADO)\nSuíte: triagem-suporte-exemplo [APROVADO]\nAprovação: 100.0% | Latência e custo: lidos do arquivo de exemplo\n- [OK] classificacao-contrato-ok\n- [OK] recusa-segura-sem-pii",
       falha: "Código de saída: 2 (BLOQUEADO)\n! REGRESSÃO: Taxa de aprovação caiu de 100.0% para 50.0%.\n! REGRESSÃO: Caso 'c1' estava aprovado no baseline e falhou.\n- [FALHA] c-ruim -> Campo ausente: 'fonte'; Vazamento de dado pessoal (e-mail); Latência 950.0 ms > 300.0 ms"
     };
     const btns = [...document.querySelectorAll("[data-cenario]")];
