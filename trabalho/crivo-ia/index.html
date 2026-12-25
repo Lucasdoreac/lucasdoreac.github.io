@@ -105,11 +105,11 @@
             <button type="button" class="filtro" data-cenario="ok" aria-pressed="true">Suíte conforme</button>
             <button type="button" class="filtro" data-cenario="falha" aria-pressed="false">Regressão + vazamento</button>
           </div>
-          <pre class="demo-log" id="crivo-demo-log" aria-live="polite"></pre>
+          <pre class="demo-log" id="crivo-demo-log" tabindex="0" role="region" aria-label="Saída da demonstração" aria-live="polite"></pre>
         </div>
 
         <h3>Reproduzir localmente</h3>
-        <pre><code>uv run --with pytest pytest -v
+        <pre tabindex="0" role="region" aria-label="Comandos"><code>uv run --with pytest pytest -v
 PYTHONPATH=src python3 -m crivo_ia avaliar exemplos/suite_minima.json --formato markdown</code></pre>
       </div>
     </section>

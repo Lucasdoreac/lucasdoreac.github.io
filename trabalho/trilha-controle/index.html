@@ -106,11 +106,11 @@
             <button type="button" class="filtro" data-cenario="aprova" aria-pressed="false">2. Aprovação + retomada</button>
             <button type="button" class="filtro" data-cenario="fraude" aria-pressed="false">3. Edição detectada</button>
           </div>
-          <pre class="demo-log" id="trilha-demo-log" aria-live="polite"></pre>
+          <pre class="demo-log" id="trilha-demo-log" tabindex="0" role="region" aria-label="Saída da demonstração" aria-live="polite"></pre>
         </div>
 
         <h3>Reproduzir localmente</h3>
-        <pre><code>uv run --with pytest pytest -v
+        <pre tabindex="0" role="region" aria-label="Comandos"><code>uv run --with pytest pytest -v
 PYTHONPATH=src python3 -m trilha_controle executar exemplos/plano_exemplo.json --trilha /tmp/trilha.jsonl --simular</code></pre>
       </div>
     </section>

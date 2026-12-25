@@ -108,9 +108,9 @@
       outline-offset: 2px;
       border-radius: 2px;
     }
-    thead th button.th-sort[aria-sort="ascending"]::after  { content: " ▲"; font-size: .75em; }
-    thead th button.th-sort[aria-sort="descending"]::after { content: " ▼"; font-size: .75em; }
-    thead th button.th-sort[aria-sort="none"]::after       { content: " ⇅"; font-size: .75em; opacity: .5; }
+    thead th[aria-sort="ascending"] button.th-sort::after  { content: " ▲"; font-size: .75em; }
+    thead th[aria-sort="descending"] button.th-sort::after { content: " ▼"; font-size: .75em; }
+    thead th[aria-sort="none"] button.th-sort::after       { content: " ⇅"; font-size: .75em; opacity: .5; }
 
     tbody tr { border-top: 1px solid var(--linha); }
     tbody tr:nth-child(even) { background: color-mix(in srgb, var(--linha) 15%, transparent); }
@@ -235,13 +235,13 @@
         <table id="tabela-setups" aria-label="Servidores de infraestrutura">
           <thead>
             <tr>
-              <th scope="col"><button class="th-sort" aria-sort="none" data-col="provedor">Provedor</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="th-sort" data-col="provedor">Provedor</button></th>
               <th scope="col">Tipo</th>
-              <th scope="col"><button class="th-sort" aria-sort="none" data-col="sku">SKU</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="th-sort" data-col="sku">SKU</button></th>
               <th scope="col">vCPU</th>
               <th scope="col">RAM</th>
               <th scope="col">Disco</th>
-              <th scope="col"><button class="th-sort" aria-sort="none" data-col="mensal">Custo mensal (USD)</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="th-sort" data-col="mensal">Custo mensal (USD)</button></th>
               <th scope="col">Fonte</th>
               <th scope="col">Data</th>
             </tr>
@@ -435,7 +435,7 @@
         btn.addEventListener('click', () => {
           const col = btn.dataset.col;
           document.querySelectorAll('.th-sort').forEach(b => {
-            if (b !== btn) b.setAttribute('aria-sort', 'none');
+            if (b !== btn) b.closest('th').setAttribute('aria-sort', 'none');
           });
           if (ordenacao.col === col) {
             ordenacao.dir = ordenacao.dir === 'asc' ? 'desc' : 'asc';
@@ -443,7 +443,7 @@
             ordenacao.col = col;
             ordenacao.dir = 'asc';
           }
-          btn.setAttribute('aria-sort', ordenacao.dir === 'asc' ? 'ascending' : 'descending');
+          btn.closest('th').setAttribute('aria-sort', ordenacao.dir === 'asc' ? 'ascending' : 'descending');
           aplicarFiltros();
         });
       });

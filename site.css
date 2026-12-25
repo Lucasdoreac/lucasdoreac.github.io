@@ -1896,6 +1896,8 @@ nav:has(.menu-painel:popover-open) .menu-abrir {
 .vitrine-abrir {
   margin-top: auto;
   padding-top: .25rem;
+  min-height: 24px;
+  box-sizing: border-box;
   font: 600 .875rem/1.4 var(--mono);
 }
 

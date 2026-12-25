@@ -106,11 +106,11 @@
             <button type="button" class="filtro" data-cenario="segredo" aria-pressed="false">Token exposto</button>
             <button type="button" class="filtro" data-cenario="limpo" aria-pressed="false">Árvore limpa</button>
           </div>
-          <pre class="demo-log" id="escudo-demo-log" aria-live="polite"></pre>
+          <pre class="demo-log" id="escudo-demo-log" tabindex="0" role="region" aria-label="Saída da demonstração" aria-live="polite"></pre>
         </div>
 
         <h3>Reproduzir localmente</h3>
-        <pre><code>uv run --with pytest pytest -v
+        <pre tabindex="0" role="region" aria-label="Comandos"><code>uv run --with pytest pytest -v
 PYTHONPATH=src python3 -m escudo_mcp auditar . --formato sarif --falhar-em alta</code></pre>
       </div>
     </section>
