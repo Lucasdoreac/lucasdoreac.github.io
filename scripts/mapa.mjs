@@ -44,6 +44,15 @@ const DIRETOS = [
   ["Contato", "#contato"],
 ];
 
+// Largura e altura lidas do próprio arquivo, para o HTML nunca discordar da imagem.
+function dimensoesWebp(arquivo) {
+  const b = readFileSync(arquivo);
+  const tipo = b.toString("latin1", 12, 16);
+  if (tipo === "VP8 ") return { largura: b.readUInt16LE(26) & 0x3fff, altura: b.readUInt16LE(28) & 0x3fff };
+  if (tipo === "VP8X") return { largura: b.readUIntLE(24, 3) + 1, altura: b.readUIntLE(27, 3) + 1 };
+  throw new Error(`${arquivo}: formato WebP não reconhecido (${tipo})`);
+}
+
 function portfolio(molde) {
   const grupos = ["trabalho", "produtos", "laboratorio"];
   const titulo = { trabalho: "Trabalho e serviços", produtos: "Produtos autorais", laboratorio: "Laboratório e estudos" };
@@ -55,14 +64,22 @@ function portfolio(molde) {
   };
   const escAttr = (t) => esc(t).replace(/'/g, "&#39;");
   const render = (grupo) => dados.paginas.filter((p) => p.portfolio?.grupo === grupo).sort((a, b) => (a.portfolio.ordem ?? 999) - (b.portfolio.ordem ?? 999)).map((p) => {
+    const f = p.portfolio;
     const href = ligar(p.url, "");
-    const imgAttrs = `alt="" width="${p.portfolio.largura ?? 1280}" height="${p.portfolio.altura ?? 800}" loading="lazy" decoding="async"`;
-    const imagem = p.portfolio.imagem ? `<div class="vitrine-imagem"><picture>${p.portfolio.imagemMobile ? `<source media="(max-width: 46rem)" srcset="${escAttr(p.portfolio.imagemMobile)}">` : ""}<img src="${escAttr(p.portfolio.imagem)}" ${imgAttrs}></picture></div>` : "";
-    const legenda = p.portfolio.estado ? `<span class="vitrine-estado">${esc(p.portfolio.estado)}</span>` : "";
-    const detalhe = p.portfolio.detalheUrl ? `<a class="vitrine-abrir" href="${ligar(p.portfolio.detalheUrl, "")}">${esc(p.portfolio.detalheTexto)}</a>` : "";
-    return `<article class="vitrine-item">${imagem}<div class="vitrine-texto">${legenda}<h3>${esc(p.titulo)}</h3><p>${esc(p.portfolio.resumo)}</p><a class="vitrine-abrir" href="${href}" aria-label="Abrir ${escAttr(p.titulo)}">Abrir página →</a>${detalhe}</div></article>`;
+    const foto = (nome) => {
+      const { largura, altura } = dimensoesWebp(`vitrine/img/${nome}.webp`);
+      return { avif: `vitrine/img/${nome}.avif`, webp: `vitrine/img/${nome}.webp`, medidas: `width="${largura}" height="${altura}"` };
+    };
+    const grande = foto(f.imagem);
+    const cel = f.semCelular ? null : foto(f.imagem + "-cel");
+    const imagem = `<div class="vitrine-imagem"><picture>${cel ? `<source media="(max-width: 46rem)" type="image/avif" srcset="${cel.avif}" ${cel.medidas}><source media="(max-width: 46rem)" type="image/webp" srcset="${cel.webp}" ${cel.medidas}>` : ""}<source type="image/avif" srcset="${grande.avif}"><img src="${grande.webp}" alt="${escAttr(f.alt)}" ${grande.medidas} loading="lazy" decoding="async"></picture>${f.nota ? `<span class="vitrine-nota">${esc(f.nota)}</span>` : ""}</div>`;
+    const legenda = f.estado ? `<span class="vitrine-estado">${esc(f.estado)}</span>` : "";
+    const detalhe = f.detalheUrl ? `<a class="vitrine-abrir" href="${ligar(f.detalheUrl, "")}">${esc(f.detalheTexto)}</a>` : "";
+    const provas = (f.provas ?? []).map(([texto, url]) => `<li><a href="${escAttr(url)}" aria-label="${escAttr(`${texto}: ${p.titulo}`)}">${esc(texto)}</a></li>`).join("");
+    const pilha = f.pilha.map((t) => `<li>${esc(t)}</li>`).join("");
+    return `<article class="vitrine-item vao-${f.vao}${f.alto ? " vitrine-alto" : ""}" data-areas="${escAttr(f.areas.join("|"))}" data-pilha="${escAttr(f.pilha.join("|"))}">${imagem}<div class="vitrine-texto">${legenda}<h3>${esc(p.titulo)}</h3><p>${esc(f.resumo)}</p><ul class="pilha" aria-label="Tecnologias">${pilha}</ul><div class="vitrine-links"><a class="vitrine-abrir vitrine-principal" href="${href}" aria-label="Abrir página: ${escAttr(p.titulo)}">Abrir página →</a>${detalhe}<ul class="provas" aria-label="Provas">${provas}</ul></div></div></article>`;
   }).join("\n");
-  const html = grupos.map((grupo) => `<section class="secao vitrine-secao" id="${grupo}" aria-labelledby="vitrine-${grupo}"><div class="casca"><p class="etiqueta">${etiqueta[grupo]}</p><h2 id="vitrine-${grupo}">${titulo[grupo]}</h2><p class="subtitulo">${descricao[grupo]}</p><div class="vitrine-grade">${render(grupo)}</div></div></section>`).join("\n");
+  const html = grupos.map((grupo) => `<section class="secao vitrine-secao" id="${grupo}" data-colecao aria-labelledby="vitrine-${grupo}"><div class="casca"><p class="etiqueta">${etiqueta[grupo]}</p><h2 id="vitrine-${grupo}">${titulo[grupo]}</h2><p class="subtitulo">${descricao[grupo]}</p><div class="vitrine-grade">${render(grupo)}</div></div></section>`).join("\n");
   return molde.replace(/<!-- portfolio:inicio -->[\s\S]*?<!-- portfolio:fim -->/, `<!-- portfolio:inicio -->\n${html}\n<!-- portfolio:fim -->`);
 }
 

@@ -1,0 +1,312 @@
+{
+  "capturado": "2026-12-25",
+  "como": "Capturas das páginas públicas no Chrome; as de celular de 2UNI, Academy, Editorial e Imagens de IA começam abaixo do menu. A da Mutley é um desenho da estrutura da página, sem as fotos dela; vídeos gravados quadro a quadro da cena pública do CAO.",
+  "arquivos": {
+    "2uni-cel.avif": {
+      "fonte": "https://lucasdoreac.github.io/2uni-doces-magicos/",
+      "autorizacao": "Site público feito para a 2UNI; a página mostra a própria marca da confeitaria. A vitrine já trazia uma captura dela.",
+      "dimensao": "640x1588",
+      "bytes": 33983
+    },
+    "2uni-cel.webp": {
+      "fonte": "https://lucasdoreac.github.io/2uni-doces-magicos/",
+      "autorizacao": "Site público feito para a 2UNI; a página mostra a própria marca da confeitaria. A vitrine já trazia uma captura dela.",
+      "dimensao": "640x1588",
+      "bytes": 48484
+    },
+    "2uni.avif": {
+      "fonte": "https://lucasdoreac.github.io/2uni-doces-magicos/",
+      "autorizacao": "Site público feito para a 2UNI; a página mostra a própria marca da confeitaria. A vitrine já trazia uma captura dela.",
+      "dimensao": "960x1725",
+      "bytes": 42573
+    },
+    "2uni.webp": {
+      "fonte": "https://lucasdoreac.github.io/2uni-doces-magicos/",
+      "autorizacao": "Site público feito para a 2UNI; a página mostra a própria marca da confeitaria. A vitrine já trazia uma captura dela.",
+      "dimensao": "960x1725",
+      "bytes": 61152
+    },
+    "academy-cel.avif": {
+      "fonte": "https://lucasdoreac.github.io/academy/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac.",
+      "dimensao": "640x1464",
+      "bytes": 40533
+    },
+    "academy-cel.webp": {
+      "fonte": "https://lucasdoreac.github.io/academy/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac.",
+      "dimensao": "640x1464",
+      "bytes": 56502
+    },
+    "academy.avif": {
+      "fonte": "https://lucasdoreac.github.io/academy/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac.",
+      "dimensao": "960x917",
+      "bytes": 36335
+    },
+    "academy.webp": {
+      "fonte": "https://lucasdoreac.github.io/academy/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac.",
+      "dimensao": "960x917",
+      "bytes": 51644
+    },
+    "autoaprendizado.avif": {
+      "fonte": "https://lucasdoreac.github.io/learning-platform/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac.",
+      "dimensao": "960x600",
+      "bytes": 16607
+    },
+    "autoaprendizado.webp": {
+      "fonte": "https://lucasdoreac.github.io/learning-platform/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac.",
+      "dimensao": "960x600",
+      "bytes": 24538
+    },
+    "cao-cel.avif": {
+      "fonte": "https://lucasdoreac.github.io/cao/",
+      "autorizacao": "Arte do CAO, de Lucas Dórea Cardoso, já pública em /cao/ (LICENSE do repositório Lucasdoreac/cao).",
+      "dimensao": "640x821",
+      "bytes": 21556
+    },
+    "cao-cel.webp": {
+      "fonte": "https://lucasdoreac.github.io/cao/",
+      "autorizacao": "Arte do CAO, de Lucas Dórea Cardoso, já pública em /cao/ (LICENSE do repositório Lucasdoreac/cao).",
+      "dimensao": "640x821",
+      "bytes": 28966
+    },
+    "cao.avif": {
+      "fonte": "https://lucasdoreac.github.io/cao/",
+      "autorizacao": "Arte do CAO, de Lucas Dórea Cardoso, já pública em /cao/ (LICENSE do repositório Lucasdoreac/cao).",
+      "dimensao": "960x760",
+      "bytes": 30404
+    },
+    "cao.webp": {
+      "fonte": "https://lucasdoreac.github.io/cao/",
+      "autorizacao": "Arte do CAO, de Lucas Dórea Cardoso, já pública em /cao/ (LICENSE do repositório Lucasdoreac/cao).",
+      "dimensao": "960x760",
+      "bytes": 46482
+    },
+    "crivo.avif": {
+      "fonte": "https://lucasdoreac.github.io/cao/",
+      "autorizacao": "Arte do CAO, de Lucas Dórea Cardoso, já pública em /cao/ (LICENSE do repositório Lucasdoreac/cao).",
+      "dimensao": "720x960",
+      "bytes": 26182
+    },
+    "crivo.webp": {
+      "fonte": "https://lucasdoreac.github.io/cao/",
+      "autorizacao": "Arte do CAO, de Lucas Dórea Cardoso, já pública em /cao/ (LICENSE do repositório Lucasdoreac/cao).",
+      "dimensao": "720x960",
+      "bytes": 33528
+    },
+    "editorial-cel.avif": {
+      "fonte": "https://lucasdoreac.github.io/editorial/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac.",
+      "dimensao": "640x1604",
+      "bytes": 49804
+    },
+    "editorial-cel.webp": {
+      "fonte": "https://lucasdoreac.github.io/editorial/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac.",
+      "dimensao": "640x1604",
+      "bytes": 70646
+    },
+    "editorial.avif": {
+      "fonte": "https://lucasdoreac.github.io/editorial/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac.",
+      "dimensao": "960x1725",
+      "bytes": 41629
+    },
+    "editorial.webp": {
+      "fonte": "https://lucasdoreac.github.io/editorial/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac.",
+      "dimensao": "960x1725",
+      "bytes": 59488
+    },
+    "escudo.avif": {
+      "fonte": "https://lucasdoreac.github.io/cao/",
+      "autorizacao": "Arte do CAO, de Lucas Dórea Cardoso, já pública em /cao/ (LICENSE do repositório Lucasdoreac/cao).",
+      "dimensao": "720x960",
+      "bytes": 35424
+    },
+    "escudo.webp": {
+      "fonte": "https://lucasdoreac.github.io/cao/",
+      "autorizacao": "Arte do CAO, de Lucas Dórea Cardoso, já pública em /cao/ (LICENSE do repositório Lucasdoreac/cao).",
+      "dimensao": "720x960",
+      "bytes": 46854
+    },
+    "hako-team-cel.avif": {
+      "fonte": "https://lucasdoreac.github.io/hako-team/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac. Desenhos de pixels do próprio mod.",
+      "dimensao": "640x1700",
+      "bytes": 29585
+    },
+    "hako-team-cel.webp": {
+      "fonte": "https://lucasdoreac.github.io/hako-team/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac. Desenhos de pixels do próprio mod.",
+      "dimensao": "640x1700",
+      "bytes": 43352
+    },
+    "hako-team.avif": {
+      "fonte": "https://lucasdoreac.github.io/hako-team/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac. Desenhos de pixels do próprio mod.",
+      "dimensao": "960x1372",
+      "bytes": 36139
+    },
+    "hako-team.webp": {
+      "fonte": "https://lucasdoreac.github.io/hako-team/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac. Desenhos de pixels do próprio mod.",
+      "dimensao": "960x1372",
+      "bytes": 48822
+    },
+    "imagens-ia-cel.avif": {
+      "fonte": "https://lucasdoreac.github.io/imagens-melhores-de-ia/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac. Ilustrações próprias, CC BY 4.0.",
+      "dimensao": "640x1412",
+      "bytes": 43540
+    },
+    "imagens-ia-cel.webp": {
+      "fonte": "https://lucasdoreac.github.io/imagens-melhores-de-ia/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac. Ilustrações próprias, CC BY 4.0.",
+      "dimensao": "640x1412",
+      "bytes": 60336
+    },
+    "imagens-ia.avif": {
+      "fonte": "https://lucasdoreac.github.io/imagens-melhores-de-ia/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac. Ilustrações próprias, CC BY 4.0.",
+      "dimensao": "960x1725",
+      "bytes": 63959
+    },
+    "imagens-ia.webp": {
+      "fonte": "https://lucasdoreac.github.io/imagens-melhores-de-ia/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac. Ilustrações próprias, CC BY 4.0.",
+      "dimensao": "960x1725",
+      "bytes": 88026
+    },
+    "mutley.avif": {
+      "fonte": "https://lucasdoreac.github.io/mutley-motos-site/",
+      "autorizacao": "Desenho gerado das medidas dos elementos da página. Não usa as fotos nem o logotipo, porque o repositório não registra a licença deles.",
+      "dimensao": "960x1725",
+      "bytes": 24592
+    },
+    "mutley.webp": {
+      "fonte": "https://lucasdoreac.github.io/mutley-motos-site/",
+      "autorizacao": "Desenho gerado das medidas dos elementos da página. Não usa as fotos nem o logotipo, porque o repositório não registra a licença deles.",
+      "dimensao": "960x1725",
+      "bytes": 27450
+    },
+    "peca-crivo.mp4": {
+      "fonte": "https://lucasdoreac.github.io/cao/",
+      "autorizacao": "Arte do CAO, de Lucas Dórea Cardoso, já pública em /cao/ (LICENSE do repositório Lucasdoreac/cao).",
+      "dimensao": "600x800",
+      "bytes": 146677
+    },
+    "peca-escudo.mp4": {
+      "fonte": "https://lucasdoreac.github.io/cao/",
+      "autorizacao": "Arte do CAO, de Lucas Dórea Cardoso, já pública em /cao/ (LICENSE do repositório Lucasdoreac/cao).",
+      "dimensao": "600x800",
+      "bytes": 180468
+    },
+    "peca-trilha.mp4": {
+      "fonte": "https://lucasdoreac.github.io/cao/",
+      "autorizacao": "Arte do CAO, de Lucas Dórea Cardoso, já pública em /cao/ (LICENSE do repositório Lucasdoreac/cao).",
+      "dimensao": "600x800",
+      "bytes": 146333
+    },
+    "redes-cel.avif": {
+      "fonte": "https://lucasdoreac.github.io/guia-definitivo-redes/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac.",
+      "dimensao": "640x1700",
+      "bytes": 25045
+    },
+    "redes-cel.webp": {
+      "fonte": "https://lucasdoreac.github.io/guia-definitivo-redes/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac.",
+      "dimensao": "640x1700",
+      "bytes": 34034
+    },
+    "redes.avif": {
+      "fonte": "https://lucasdoreac.github.io/guia-definitivo-redes/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac.",
+      "dimensao": "960x1725",
+      "bytes": 56608
+    },
+    "redes.webp": {
+      "fonte": "https://lucasdoreac.github.io/guia-definitivo-redes/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac.",
+      "dimensao": "960x1725",
+      "bytes": 76300
+    },
+    "squad6-cel.avif": {
+      "fonte": "https://lucasdoreac.github.io/squad6-labtech-documentacao/",
+      "autorizacao": "Projeto acadêmico coletivo já público. Só o trecho de diagramas, sem nomes de pessoas.",
+      "dimensao": "640x1700",
+      "bytes": 38702
+    },
+    "squad6-cel.webp": {
+      "fonte": "https://lucasdoreac.github.io/squad6-labtech-documentacao/",
+      "autorizacao": "Projeto acadêmico coletivo já público. Só o trecho de diagramas, sem nomes de pessoas.",
+      "dimensao": "640x1700",
+      "bytes": 56478
+    },
+    "squad6.avif": {
+      "fonte": "https://lucasdoreac.github.io/squad6-labtech-documentacao/",
+      "autorizacao": "Projeto acadêmico coletivo já público. Só o trecho de diagramas, sem nomes de pessoas.",
+      "dimensao": "960x1500",
+      "bytes": 42579
+    },
+    "squad6.webp": {
+      "fonte": "https://lucasdoreac.github.io/squad6-labtech-documentacao/",
+      "autorizacao": "Projeto acadêmico coletivo já público. Só o trecho de diagramas, sem nomes de pessoas.",
+      "dimensao": "960x1500",
+      "bytes": 61798
+    },
+    "taverna-cel.avif": {
+      "fonte": "https://lucasdoreac.github.io/taverna-da-impressao-site/",
+      "autorizacao": "Site público feito para a Taverna; desenhos em SVG do próprio repositório. Captura termina antes do telefone.",
+      "dimensao": "640x1700",
+      "bytes": 32474
+    },
+    "taverna-cel.webp": {
+      "fonte": "https://lucasdoreac.github.io/taverna-da-impressao-site/",
+      "autorizacao": "Site público feito para a Taverna; desenhos em SVG do próprio repositório. Captura termina antes do telefone.",
+      "dimensao": "640x1700",
+      "bytes": 44948
+    },
+    "taverna.avif": {
+      "fonte": "https://lucasdoreac.github.io/taverna-da-impressao-site/",
+      "autorizacao": "Site público feito para a Taverna; desenhos em SVG do próprio repositório. Captura termina antes do telefone.",
+      "dimensao": "960x1725",
+      "bytes": 55489
+    },
+    "taverna.webp": {
+      "fonte": "https://lucasdoreac.github.io/taverna-da-impressao-site/",
+      "autorizacao": "Site público feito para a Taverna; desenhos em SVG do próprio repositório. Captura termina antes do telefone.",
+      "dimensao": "960x1725",
+      "bytes": 75226
+    },
+    "tonnetz.avif": {
+      "fonte": "https://lucasdoreac.github.io/tonnetz/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac.",
+      "dimensao": "960x808",
+      "bytes": 30342
+    },
+    "tonnetz.webp": {
+      "fonte": "https://lucasdoreac.github.io/tonnetz/",
+      "autorizacao": "Página pública própria, em repositório público de Lucasdoreac.",
+      "dimensao": "960x808",
+      "bytes": 44206
+    },
+    "trilha.avif": {
+      "fonte": "https://lucasdoreac.github.io/cao/",
+      "autorizacao": "Arte do CAO, de Lucas Dórea Cardoso, já pública em /cao/ (LICENSE do repositório Lucasdoreac/cao).",
+      "dimensao": "720x960",
+      "bytes": 22814
+    },
+    "trilha.webp": {
+      "fonte": "https://lucasdoreac.github.io/cao/",
+      "autorizacao": "Arte do CAO, de Lucas Dórea Cardoso, já pública em /cao/ (LICENSE do repositório Lucasdoreac/cao).",
+      "dimensao": "720x960",
+      "bytes": 28450
+    }
+  }
+}

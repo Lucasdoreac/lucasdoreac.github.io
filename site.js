@@ -1,5 +1,5 @@
 // Filtro do acervo por tema: um botão pressionado por vez, contagem anunciada a leitores de tela.
-const botoes = [...document.querySelectorAll(".filtro")];
+const botoes = [...document.querySelectorAll(".filtro[data-filtro]")];
 const temas = [...document.querySelectorAll(".tema")];
 const contagem = document.querySelector(".contagem");
 
