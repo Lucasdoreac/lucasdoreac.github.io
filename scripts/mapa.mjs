@@ -10,6 +10,7 @@ const BASE = "https://lucasdoreac.github.io/";
 const dados = JSON.parse(readFileSync("dados/mapa-paginas.json", "utf8"));
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const vivas = dados.paginas.filter((p) => p.situacao === "viva");
+const totalEnderecos = new Set([BASE + "mapa/", ...vivas.flatMap((p) => [p.url, ...(p.partes ?? []).map((s) => s.url)])].filter((u) => u.startsWith(BASE) && !u.includes("#"))).size;
 const daCategoria = (id) => vivas.filter((p) => p.categoria === id);
 const planejadas = dados.paginas.filter((p) => p.situacao === "planejada");
 const caminho = (url) => url.replace(BASE, "/");
@@ -83,7 +84,7 @@ function menu(pagina, raiz, listaPropria) {
         <div class="menu-grupos">
         ${grupos}
         </div>
-        <p class="menu-mapa"><a href="${raiz}mapa/"${atual(BASE + "mapa/", pagina)}>Mapa do site: ${vivas.length} páginas, com endereço e assunto →</a></p>
+        <p class="menu-mapa"><a href="${raiz}mapa/"${atual(BASE + "mapa/", pagina)}>Mapa do site: ${vivas.length} entradas, com endereço e assunto →</a></p>
       </div>
     </nav>`;
 }
@@ -108,7 +109,7 @@ function paginaMapa(molde) {
   const prep = planejadas.map((p) => `<li class="folha"><h3>${esc(p.titulo)}</h3><p>${esc(p.assunto)}</p><span class="endereco">sem endereço</span></li>`).join("\n          ");
   return molde
     .replace(/<!-- indice -->[\s\S]*?<!-- \/indice -->/, `<!-- indice --><ul class="indice">${dados.categorias.map((c) => `<li><a href="#${c.id}">${esc(c.nome)} <span>${daCategoria(c.id).length}</span></a></li>`).join("")}</ul><!-- /indice -->`)
-    .replace(/<!-- conferido -->[\s\S]*?<!-- \/conferido -->/, `<!-- conferido -->${vivas.length} páginas no ar, abertas uma a uma em <time datetime="${dados.conferido}">${dados.conferido.split("-").reverse().join("/")}</time>.<!-- /conferido -->`)
+    .replace(/<!-- conferido -->[\s\S]*?<!-- \/conferido -->/, `<!-- conferido -->${vivas.length} entradas no mapa (${totalEnderecos} endereços no sitemap), todos respondendo 200 quando conferidos em <time datetime="${dados.conferido}">${dados.conferido.split("-").reverse().join("/")}</time>.<!-- /conferido -->`)
     .replace(/<!-- ramos -->[\s\S]*?<!-- \/ramos -->/, `<!-- ramos -->\n      ${grupos}\n      <section class="ramo" id="em-preparo" aria-labelledby="r-em-preparo">
         <div class="ramo-topo"><h2 id="r-em-preparo">Em preparo</h2><p>Ainda não foram publicadas.</p></div>
         <ul class="folhas">
@@ -153,5 +154,5 @@ if (process.argv.includes("--conferir")) {
   console.log("mapa: menu, página e sitemap iguais aos dados");
 } else {
   for (const [p, t] of mudou) writeFileSync(p, t);
-  console.log(`mapa: ${vivas.length} páginas, ${mudou.length} arquivo(s) gravado(s)`);
+  console.log(`mapa: ${vivas.length} entradas, ${mudou.length} arquivo(s) gravado(s)`);
 }
