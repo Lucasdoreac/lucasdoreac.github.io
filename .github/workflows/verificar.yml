@@ -1,0 +1,26 @@
+name: Verificar site
+
+on:
+  pull_request:
+    branches: [gh-pages]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Espaço e marca de conflito no diff
+        run: git diff --check "origin/${{ github.base_ref }}...HEAD"
+      - name: Mapa, links privados, afirmações sem fonte e links internos
+        run: npm run --silent verificar
+      - name: Endereços do mapa respondem 200
+        run: node scripts/mapa.mjs --ao-vivo
