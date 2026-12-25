@@ -17,6 +17,17 @@ const por = (marca, texto) => {
 };
 const unicos = (atributo) => [...new Set([...html.matchAll(new RegExp(`${atributo}="([^"]+)"`, "g"))].flatMap((m) => m[1].split("|")))].sort((a, b) => a.localeCompare(b, "pt-BR"));
 
+// Cartões escritos à mão: área e tecnologia saem do mapa, o mesmo índice da busca do site.
+for (const p of JSON.parse(readFileSync("dados/mapa-paginas.json", "utf8")).paginas.filter((p) => p.areas)) {
+  const estudo = p.partes[0].url.replace("https://lucasdoreac.github.io/", "");
+  let achou = false;
+  html = html.replace(/<article class="(cartao[^"]*)" data-areas="[^"]*" data-pilha="[^"]*">([\s\S]*?)<\/article>/g, (tudo, classe, dentro) => {
+    if (!dentro.includes(`href="${estudo}"`)) return tudo;
+    achou = true;
+    return `<article class="${classe}" data-areas="${p.areas.join("|")}" data-pilha="${p.pilha.join("|")}">${dentro}</article>`;
+  });
+  if (!achou) throw new Error(`index.html sem o cartão de ${p.titulo}`);
+}
 por("areas", unicos("data-areas").map((a) => `<button type="button" class="filtro" data-area="${a}" aria-pressed="false">${a}</button>`).join(""));
 por("pilhas", unicos("data-pilha").map((t) => `<option value="${t}">${t}</option>`).join(""));
 html = html.replace(/(<output class="achar-total"[^>]*>)[^<]*/, (_, a) => `${a}${html.match(/data-areas="/g).length} projetos`);

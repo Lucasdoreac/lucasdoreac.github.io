@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "mapa": "node scripts/mapa.mjs",
-    "testar": "node --test testes/crivo.test.mjs",
+    "testar": "node --test testes/crivo.test.mjs testes/busca.test.mjs",
     "verificar": "node scripts/mapa.mjs --conferir && node scripts/vitrine.mjs --conferir && node scripts/links-privados.mjs && node scripts/a-confirmar.mjs && node scripts/links-quebrados.mjs"
   },
   "dependencies": {

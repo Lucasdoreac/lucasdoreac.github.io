@@ -94,7 +94,8 @@ function menu(pagina, raiz, listaPropria) {
     const itens = todas.filter((p) => p.menu).map((p) => `<li><a href="${ligar(p.url, raiz)}"${atual(p.url, pagina)}>${esc(p.menu)}</a></li>`).join("");
     return `<section><h2><a href="${raiz}mapa/#${c.id}">${esc(c.nome)} <span>${todas.length}</span></a></h2><ul>${itens}</ul></section>`;
   }).join("\n        ");
-  return `<nav aria-label="Navegação principal"><ul class="menu">${listaPropria ?? direto}</ul>
+  return `<form class="busca-site" role="search" aria-label="Site" action="${raiz}mapa/"><label class="so-leitor" for="busca-site">Buscar no site</label><span class="busca-campo"><input id="busca-site" name="q" type="search" placeholder="Buscar no site" autocomplete="off" spellcheck="false" enterkeyhint="search"></span></form>
+    <nav aria-label="Navegação principal"><ul class="menu">${listaPropria ?? direto}</ul>
       <button class="menu-abrir" type="button" popovertarget="menu-site" aria-controls="menu-site"><span class="longo">Todas as páginas</span><span class="curto">Menu</span></button>
       <div class="menu-painel" id="menu-site" popover>
         <ul class="menu-diretos">${direto}</ul>
@@ -144,7 +145,7 @@ const pular = new Set([".git", "node_modules", "app", "components", "capturas", 
     if (statSync(p).isDirectory()) andar(p);
     else if (nome.endsWith(".html")) {
       let html = readFileSync(p, "utf8");
-      const marca = /<nav aria-label="Navegação principal">[\s\S]*?<\/nav>/;
+      const marca = /(?:<form class="busca-site"[\s\S]*?<\/form>\s*)?<nav aria-label="Navegação principal">[\s\S]*?<\/nav>/;
       if (p === "mapa/index.html") html = paginaMapa(html);
       if (p === "index.html") html = portfolio(html);
       if (marca.test(html)) {
