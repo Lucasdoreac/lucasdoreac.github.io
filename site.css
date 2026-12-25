@@ -1896,6 +1896,8 @@ nav:has(.menu-painel:popover-open) .menu-abrir {
 .vitrine-abrir {
   margin-top: auto;
   padding-top: .25rem;
+  min-height: 24px;
+  box-sizing: border-box;
   font: 600 .875rem/1.4 var(--mono);
 }
 
@@ -1909,3 +1911,10 @@ nav:has(.menu-painel:popover-open) .menu-abrir {
 }
 
 .vitrine-secao { scroll-margin-top: 6rem; }
+
+/* Alvos de toque: mínimo de 24 px (WCAG 2.5.8) sem mudar o desenho — só área clicável. */
+.marca { display: inline-flex; align-items: center; min-height: 24px; }
+.rodape a { display: inline-block; padding-block: .25rem; min-height: 24px; }
+.corpo h4 a { display: inline-block; padding-block: .2rem; }
+td a, .nota a, .fonte a, #ul-nao-lidos a { display: inline-block; padding-block: .2rem; min-height: 24px; }
+thead th button.th-sort { min-height: 24px; }
