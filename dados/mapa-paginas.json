@@ -85,6 +85,12 @@
    "titulo": "escudo-mcp",
    "assunto": "Confere uma pasta antes de publicar: senhas esquecidas, configuração MCP perigosa e contato pessoal exposto.",
    "categoria": "portao",
+   "areas": [
+    "Segurança"
+   ],
+   "pilha": [
+    "Python"
+   ],
    "situacao": "viva",
    "menu": "escudo-mcp",
    "partes": [
@@ -99,6 +105,12 @@
    "titulo": "crivo-ia",
    "assunto": "Confere respostas de IA com regras fixas e acusa o que piorou desde a rodada anterior.",
    "categoria": "portao",
+   "areas": [
+    "IA"
+   ],
+   "pilha": [
+    "Python"
+   ],
    "situacao": "viva",
    "menu": "crivo-ia",
    "partes": [
@@ -113,6 +125,13 @@
    "titulo": "trilha-controle",
    "assunto": "Executa um plano por etapas, espera o sim de uma pessoa no risco e registra tudo.",
    "categoria": "portao",
+   "areas": [
+    "Sistemas",
+    "Segurança"
+   ],
+   "pilha": [
+    "Python"
+   ],
    "situacao": "viva",
    "menu": "trilha-controle",
    "partes": [
@@ -127,6 +146,13 @@
    "titulo": "Harness de desenvolvimento",
    "assunto": "Demonstração de um portão que barra código com defeito escrito por agente.",
    "categoria": "portao",
+   "areas": [
+    "Sistemas",
+    "IA"
+   ],
+   "pilha": [
+    "JavaScript"
+   ],
    "situacao": "viva",
    "menu": "Harness",
    "partes": [
@@ -141,6 +167,14 @@
    "titulo": "SOBER",
    "assunto": "Um assistente que faz tarefas por mensagem e pergunta antes de enviar, pagar ou apagar.",
    "categoria": "portao",
+   "areas": [
+    "IA",
+    "Sistemas"
+   ],
+   "pilha": [
+    "Swift",
+    "Python"
+   ],
    "situacao": "viva",
    "menu": "SOBER",
    "partes": [

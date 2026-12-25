@@ -909,7 +909,7 @@ th {
     color: #000000;
     background-image: none;
   }
-  .topo, .acoes, .rodape, .pular {
+  .topo, .acoes, .rodape, .pular, .busca-lista {
     display: none !important;
   }
   .cartao, .cv-item, .metrica {
@@ -1460,6 +1460,128 @@ mark {
   .cv-cabecalho .acoes {
     margin-top: 0;
   }
+}
+
+/* ---- Busca do site, no cabeçalho (gerada por scripts/mapa.mjs, viva em menu.js) ---- */
+.so-leitor {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.busca-site {
+  position: relative;
+  flex: 0 1 15rem;
+  margin-inline-start: auto;
+}
+
+.busca-campo {
+  position: relative;
+  display: block;
+}
+
+.busca-site input {
+  box-sizing: border-box;
+  display: block;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0.4rem 0.6rem 0.4rem 2.3rem;
+  border: 1.5px solid var(--tinta);
+  border-radius: 0;
+  background: var(--chao);
+  color: var(--tinta);
+  font: 1rem/1.3 var(--texto);
+}
+
+.busca-site input::placeholder {
+  color: var(--apagado);
+  opacity: 1;
+}
+
+/* Lupa em duas formas: aro e cabo. */
+.busca-campo::before,
+.busca-campo::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.8rem;
+  inset-block-start: 14px;
+  z-index: 1;
+  box-sizing: border-box;
+  inline-size: 12px;
+  block-size: 12px;
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.busca-campo::after {
+  inset-inline-start: calc(0.8rem + 9px);
+  inset-block-start: 26px;
+  inline-size: 8px;
+  block-size: 2px;
+  border: 0;
+  border-radius: 0;
+  background: var(--tinta);
+  rotate: 45deg;
+}
+
+.busca-lista {
+  position: absolute;
+  inset-block-start: calc(100% + 0.5rem);
+  inset-inline-end: 0;
+  z-index: 40;
+  inline-size: min(27rem, 100vw - 2rem);
+  max-block-size: min(32rem, 70dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 2px solid var(--tinta);
+  background: var(--chao);
+}
+
+.busca-lista a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding: 0.65rem 0.85rem;
+  border-block-end: 1px solid var(--linha);
+  color: var(--tinta);
+  text-decoration: none;
+}
+.busca-lista a:last-child { border-block-end: 0; }
+.busca-lista strong { font: 600 1rem/1.35 var(--texto); }
+.busca-lista span { font: 400 0.8125rem/1.35 var(--mono); color: var(--apagado); }
+.busca-lista .busca-fim { background: var(--cartao); }
+.busca-lista a:is(:hover, [aria-selected="true"]) { background: var(--tinta); color: var(--chao); }
+.busca-lista a:is(:hover, [aria-selected="true"]) span { color: inherit; }
+
+@media (min-width: 46.01rem) {
+  .topo-inner:has(.busca-site) { flex-wrap: nowrap; }
+  .topo-inner:has(.busca-site) :is(.menu, .marca, .menu-abrir) { flex-wrap: nowrap; white-space: nowrap; }
+  .busca-site { min-inline-size: 9.5rem; }
+}
+
+@media (max-width: 80rem) {
+  .topo:has(.busca-site) .marca-funcao { display: none; }
+}
+
+/* Em tela média os links diretos entram no painel do menu, para o cabeçalho caber numa linha. */
+@media (min-width: 46.01rem) and (max-width: 64rem) {
+  .busca-site { flex-grow: 1; }
+  .topo:has(.busca-site) .menu { display: none; }
+  .topo:has(.busca-site) .menu-diretos { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-block-end: 0.75rem; }
+  .topo:has(.busca-site) .menu-diretos a { display: flex; align-items: center; min-block-size: 44px; font: 600 1rem/1.2 var(--mono); text-decoration: none; }
+}
+
+@media (max-width: 46rem) {
+  .topo:has(.busca-site) { position: relative; z-index: 30; }
+  .topo-inner:has(.busca-site) { position: relative; gap: 0.75rem; }
+  .busca-site { position: static; flex: 1 1 0; min-inline-size: 0; }
+  .busca-lista { inset-inline: 0; inline-size: auto; }
 }
 
 /* ---- Menu de todas as páginas (gerado por scripts/mapa.mjs) ---- */
