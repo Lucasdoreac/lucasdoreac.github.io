@@ -1,0 +1,4 @@
+{
+  "t": "Webhook",
+  "h": "<h1>Webhook</h1>\n<p>Aviso enviado por HTTP quando algo acontece. Quem recebe reage ao evento, em vez de ficar consultando.</p><section class=\"citada-por\"><h2>Citada por</h2><ul><li><a href=\"#/glossario/index\">Glossário</a></li><li><a href=\"#/trilhas/frameworks\">Estruturas de aplicação, bibliotecas e inversão de controle</a></li></ul></section>"
+}

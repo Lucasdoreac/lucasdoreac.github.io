@@ -1,0 +1,4 @@
+{
+  "t": "Inversão de controle",
+  "h": "<h1>Inversão de controle</h1>\n<p>Quando um framework chama o seu código, em vez de você chamar a biblioteca. O framework decide quando cada parte é executada.</p><section class=\"citada-por\"><h2>Citada por</h2><ul><li><a href=\"#/glossario/index\">Glossário</a></li><li><a href=\"#/trilhas/frameworks\">Estruturas de aplicação, bibliotecas e inversão de controle</a></li><li><a href=\"#/trilhas/index\">Trilhas</a></li></ul></section>"
+}
