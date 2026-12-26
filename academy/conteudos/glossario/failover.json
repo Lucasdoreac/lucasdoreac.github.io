@@ -1,0 +1,4 @@
+{
+  "t": "Failover",
+  "h": "<h1>Failover</h1>\n<p>Troca automática para o próximo provedor disponível quando o atual falha. Só funciona bem se a falha for registrada, para não repetir a conta que já esgotou.</p><section class=\"citada-por\"><h2>Citada por</h2><ul><li><a href=\"#/glossario/index\">Glossário</a></li></ul></section>"
+}

@@ -1,0 +1,4 @@
+{
+  "t": "Máquina de estados",
+  "h": "<h1>Máquina de estados</h1>\n<p>Modelo com um conjunto de estados e regras de transição. A partir de um estado e de um evento, o sistema passa para o próximo estado.</p><section class=\"citada-por\"><h2>Citada por</h2><ul><li><a href=\"#/glossario/index\">Glossário</a></li><li><a href=\"#/trilhas/estado-e-eventos\">Orientação a estado e eventos</a></li></ul></section>"
+}

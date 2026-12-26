@@ -1,0 +1,4 @@
+{
+  "t": "Lease",
+  "h": "<h1>Lease</h1>\n<p>Reserva com prazo. Enquanto a lease está válida, só quem a detém mexe no recurso. No <a href=\"#/glossario/harness\">harness</a>, a missão tem uma lease que o agente adquire antes de editar; se o prazo vence, outra sessão pode assumir.</p><section class=\"citada-por\"><h2>Citada por</h2><ul><li><a href=\"#/edicoes/2026-12-01\">LUDOC Academy · 01/12/2026</a></li><li><a href=\"#/glossario/index\">Glossário</a></li><li><a href=\"#/licoes/2026-12-01\">2026-12-01</a></li></ul></section>"
+}

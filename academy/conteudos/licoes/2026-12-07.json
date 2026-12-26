@@ -1,0 +1,4 @@
+{
+  "t": "2026-12-07",
+  "h": "<ul>\n<li><strong>Um provedor esgotado não pode virar edição vazia.</strong> Hoje o job chamou uma única conta. A <a href=\"#/glossario/cota\">cota</a> acabou, e o script seguiu sem pesquisa. Sem o relatório, a edição parou sem aviso. A correção é uma cadeia de provedores com falha terminal visível.\n</li>\n<li><strong>Agendamento não garante execução.</strong> O GitHub documenta atraso e descarte em horários de carga alta. Quem publica precisa guardar o próprio <a href=\"#/glossario/recibo\">recibo</a>, com o <a href=\"#/glossario/sha\">SHA</a> e o resultado do build.\n</li>\n<li><strong>Trecho lido por resumo não é citação.</strong> Ao escrever com fonte, copie a frase literal ou marque que a leitura foi por resumo.\n</li></ul>"
+}

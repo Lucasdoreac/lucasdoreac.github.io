@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LUDOC Academy</title>
+  <link rel="stylesheet" href="academy.css">
+</head>
+<body>
+  <header class="barra-academy">
+    <a class="marca-academy" href="#/">LUDOC Academy</a>
+    <nav aria-label="Navegação da academy"><a href="#/" data-rota="index">Início</a><a href="#/trilhas/index" data-rota="trilhas/index">Trilhas</a><a href="./edicoes/" data-rota="edicoes">Edições</a><a href="#/engenharia" data-rota="engenharia">Engenharia</a><a href="#/glossario/index" data-rota="glossario/index">Glossário</a><a href="#/portfolio" data-rota="portfolio">Portfólio</a><a href="../">Site</a><a href="../mapa/">Mapa do site</a></nav>
+  </header>
+  <main id="conteudo">{{inicio}}</main>
+  <script defer src="paginas.js"></script>
+  <script defer src="navegacao.js"></script>
+</body>
+</html>

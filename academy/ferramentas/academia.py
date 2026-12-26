@@ -76,14 +76,14 @@ def licoes():
     return saida
 
 
-def conteudo_antigo():
-    h = (AC / "index.html").read_text(encoding="utf-8")
-    m = re.search(r'(<script[^>]*id="academy-conteudo"[^>]*>)(.*?)(</script>)', h, re.S)
-    return h, m, json.loads(m[2])
+def paginas():
+    pasta = AC / "conteudos"
+    return {p.relative_to(pasta).as_posix()[:-5]: json.loads(p.read_text(encoding="utf-8"))
+            for p in sorted(pasta.rglob("*.json"))}
 
 
 def palavras():
-    p = conteudo_antigo()[2]["paginas"]
+    p = paginas()
     return {k.split("/", 1)[1]: v["t"] for k, v in p.items() if k.startswith("glossario/") and k != "glossario/index"}
 
 
@@ -491,8 +491,7 @@ def montar():
 
 
 def inicio(novas, ultima, nome):
-    h, m, dados = conteudo_antigo()
-    p = dados["paginas"]
+    p = paginas()
     itens = "".join(f'<li><a href="./edicoes/{elo(ultima, n["id"])}">{e(n["titulo"])}</a></li>' for n in novas.get(ultima, {}).get("noticias", []))
     hoje = f'<!-- hoje --><section class="trilhas-secao"><p><time datetime="{ultima}">{por_extenso(ultima)}</time></p><h2><a href="./edicoes/{ultima}.html">{e(nome)}</a></h2><ul>{itens}</ul><p><a href="./edicoes/">Todas as edições</a> · <a href="./edicoes/assuntos.html">Seguir um assunto</a></p></section><!-- /hoje -->'
     x = re.sub(r"<!-- hoje -->.*?<!-- /hoje -->", "", p["index"]["h"], flags=re.S)
@@ -502,8 +501,11 @@ def inicio(novas, ultima, nome):
     for k in ("index", "trilhas/index"):
         p[k]["h"] = re.sub(r'(>)seis lições(</span><h3 class="trilha-titulo"><a href="./trilhas/computacao-desde-o-bit/")', r"\1quinze lições\2", p[k]["h"])
     p["edicoes"]["h"] = '<h1>Edições</h1><p>As edições agora têm página própria. <a href="./edicoes/">Abrir as edições</a></p>'
-    txt = json.dumps(dados, ensure_ascii=False).replace("</", "<\\/")
-    gravar(AC / "index.html", (h[:m.start(2)] + txt + h[m.end(2):]).replace('href="#/edicoes"', 'href="./edicoes/"'))
+    # Home legível antes do JavaScript. O pacote mantém todas as rotas disponíveis
+    # para navegação sem rede depois de carregado.
+    modelo = (AC / "ferramentas/shell.html.in").read_text(encoding="utf-8")
+    gravar(AC / "index.html", modelo.replace("{{inicio}}", p["index"]["h"]))
+    gravar(AC / "paginas.js", "const academyPaginas = " + json.dumps(p, ensure_ascii=False) + ";\n")
 
 
 def mapa(todas, slugs, lic):

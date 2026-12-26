@@ -1,0 +1,4 @@
+{
+  "t": "Gate",
+  "h": "<h1>Gate</h1>\n<p>Verificação obrigatória que uma mudança precisa passar antes de ser mesclada. No assistente pessoal, o gate canônico confere o <a href=\"#/glossario/sha\">SHA</a> exato antes do merge.</p><section class=\"citada-por\"><h2>Citada por</h2><ul><li><a href=\"#/edicoes/2026-12-01\">LUDOC Academy · 01/12/2026</a></li><li><a href=\"#/engenharia\">Engenharia: assistente pessoal e ambiente de desenvolvimento</a></li><li><a href=\"#/glossario/index\">Glossário</a></li><li><a href=\"#/licoes/2026-12-01\">2026-12-01</a></li><li><a href=\"#/trilhas/estado-e-eventos\">Orientação a estado e eventos</a></li><li><a href=\"#/trilhas/frameworks\">Estruturas de aplicação, bibliotecas e inversão de controle</a></li></ul></section>"
+}
