@@ -184,3 +184,7 @@ O contrato ambíguo é um defeito da ferramenta, não do agente — mas o agente
 
 - Anthropic, "Model Context Protocol — Introduction". <https://modelcontextprotocol.io/introduction>. Acesso: 2026-12-01. Lida: sim.
 - Anthropic Engineering, "Building effective agents". <https://www.anthropic.com/engineering/building-effective-agents>. Acesso: 2026-12-01. Lida: sim.
+
+## Verificação na prática
+
+Especifique uma consulta fictícia de estoque: entrada é um código de item; saída é a quantidade ou uma indicação de item ausente. Teste um item com quantidade zero e outro inexistente. As duas respostas devem ser distinguíveis sem consultar dados pessoais.

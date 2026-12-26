@@ -67,3 +67,7 @@ O processador busca, entende, faz e avança. Um programa é uma sequência de in
 
 - [Nand2Tetris, visão do curso](https://www.nand2tetris.org/copy-of-cool-stuff). Acesso em 07/12/2026.
 - [Intel, manuais de arquitetura](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+Registre o valor inicial 2 e as instruções somar 3 e dobrar. Anote cada resultado intermediário. Confira o resultado 10 e repita em ordem inversa: a diferença deve aparecer já na primeira instrução.

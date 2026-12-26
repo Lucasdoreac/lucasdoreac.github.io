@@ -53,3 +53,7 @@ Programa é a receita guardada. Processo é a receita em andamento. O sistema op
 
 - [Microsoft, gerenciador de memória do Windows](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/windows-kernel-mode-memory-manager). Acesso em 07/12/2026.
 - [Microsoft, espaços virtuais de endereço](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/virtual-address-spaces). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+Abra dois documentos fictícios no mesmo editor. Consulte o monitor de processos do sistema antes e depois de abrir o segundo. Registre se surgiu outro processo. Explique por que contar janelas não basta para concluir quantos processos existem.

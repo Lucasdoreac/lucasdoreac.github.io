@@ -183,3 +183,7 @@ O que acontece com o registro de eventos? E se a posse temporária usasse um ID 
 ## Fontes
 
 - Harness — seção log do barreira de verificação. <https://lucasdoreac.github.io/harness/>. Acesso: 2026-12-01. Lida: sim.
+
+## Verificação na prática
+
+Em uma tarefa fictícia com duas pessoas, registre quem edita qual arquivo e a versão inicial. Simule uma troca de responsável. Quem recebe deve identificar a última alteração e a próxima ação apenas pelo registro.

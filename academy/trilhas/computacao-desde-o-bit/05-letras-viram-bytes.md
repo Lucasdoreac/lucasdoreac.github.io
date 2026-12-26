@@ -60,3 +60,7 @@ O Unicode dá um número a cada letra. O UTF-8 transforma esse número em bytes.
 - [RFC 3629, definição do UTF-8](https://www.rfc-editor.org/rfc/rfc3629). Acesso em 20/12/2026.
 - [Petrov e outros, estudo sobre *tokens* e desigualdade entre línguas](https://arxiv.org/abs/2305.15425). Acesso em 20/12/2026.
 - [Unicode, perguntas sobre UTF-8, UTF-16 e UTF-32](https://unicode.org/faq/utf_bom.html). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+Em um editor de texto simples, salve um arquivo com a letra A e outro com á, ambos em UTF-8, sem quebra final. Compare o tamanho em bytes. Se não encontrar 1 e 2, procure uma quebra de linha ou uma marca de codificação acrescentada pelo editor.

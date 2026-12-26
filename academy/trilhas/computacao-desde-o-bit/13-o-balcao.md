@@ -54,3 +54,7 @@ O programa pede, o sistema confere a permissão e só depois entrega os bytes.
 
 - [Microsoft, gerenciador de memória do Windows](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/windows-kernel-mode-memory-manager). Acesso em 07/12/2026.
 - [Microsoft, espaços virtuais de endereço](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/virtual-address-spaces). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+Crie uma pasta de teste e tente abrir nela um arquivo fictício que ainda não existe. Registre a mensagem, crie o arquivo e repita. O segundo acesso deve funcionar. Explique por que o primeiro resultado, por si só, não demonstra falta de permissão.

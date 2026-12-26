@@ -54,3 +54,7 @@ Um byte são oito bits. O mesmo byte pode ser número, letra ou parte de uma ima
 ## Fontes
 
 - [Unicode, perguntas sobre UTF-8, UTF-16 e UTF-32](https://unicode.org/faq/utf_bom.html). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+Em um arquivo de teste, o byte 01000001 representa o número 65; numa tabela de texto ASCII, representa A. Documente a interpretação ao lado da coluna e explique que informação faltaria a quem recebesse apenas os bits.

@@ -180,3 +180,7 @@ def test_permissao_config():
 ## Fontes
 
 - Harness — seção Revert-check. <https://lucasdoreac.github.io/harness/>. Acesso: 2026-12-01. Lida: sim (HTML lido diretamente).
+
+## Verificação na prática
+
+Uma regra aceita pedidos com quantidade positiva. Use os casos 1 e 0 antes e depois da correção. Retire a correção em uma cópia: o caso 0 deve voltar a falhar pelo motivo previsto. Uma falha de leitura do arquivo não confirma esse teste.

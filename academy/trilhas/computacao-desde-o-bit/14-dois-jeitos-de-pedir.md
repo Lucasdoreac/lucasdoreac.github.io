@@ -50,3 +50,7 @@ Botões e comandos são dois jeitos de fazer pedidos ao mesmo sistema. O cuidado
 ## Fontes
 
 - [Microsoft, gerenciador de memória do Windows](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/windows-kernel-mode-memory-manager). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+Crie uma pasta vazia pelo gerenciador de arquivos e liste o mesmo diretório no terminal com ls ou dir. Confira o nome nas duas interfaces. Se a pasta não aparecer, compare o caminho aberto em cada uma.

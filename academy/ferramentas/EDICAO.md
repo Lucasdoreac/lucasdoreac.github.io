@@ -2,6 +2,16 @@
 
 Público: uma pessoa curiosa, sem curso técnico, que quer entender a notícia e não só saber que ela existe. Português do Brasil, frases curtas, sentido literal. Explique cada termo técnico na primeira vez. Sem tom de propaganda, sem previsão e sem opinião disfarçada de fato.
 
+## Contrato editorial da Academy, do aplicativo e do LMS
+
+Escreva para adultos que precisam tomar decisões no trabalho e na vida cotidiana. Apresente o nome usado na ferramenta, explique em português o que ele faz e inclua o termo em inglês quando ajudar a reconhecer a interface. Defina cada termo técnico novo na primeira ocorrência de cada unidade de leitura, inclusive quando a pessoa chega por um link direto.
+
+Comece com uma situação concreta. Mostre o mecanismo, quem controla os dados ou a infraestrutura e qual consequência isso tem para a pessoa. Examine privacidade, custo, propriedade, limites e vieses quando mudarem a decisão. Identifique quem realizou uma medição e em quais condições. Atribua declarações comerciais a quem as fez. Separe resultado observado, interpretação e pergunta ainda aberta. Ligue a fonte primária ao parágrafo que depende dela. Evite diminutivos, comparações infantis, jargão sem definição e promessas de emprego.
+
+Proponha uma tarefa com material fictício, resultado observável e um caminho de diagnóstico se o resultado divergir. Peça uma segunda tentativa em outra situação. Exemplo: criar uma pasta, identificar duas versões de um texto e restaurar a primeira em outro destino. O critério é conferir o conteúdo restaurado. Uma cópia sincronizada pode propagar uma alteração; discuta quais versões continuam recuperáveis e quem controla o acesso.
+
+A Academy mantém as lições na fonte de cada trilha. O LMS (sistema de gestão da aprendizagem) importa a revisão identificada em content-source.json. O responsável pelo LMS testa a importação e a interface antes de atualizar essa referência. Preserve identificadores de aulas e progresso. Para revisão humana, registre a passagem original, a nova, o que o leitor consegue fazer e o que a evidência ainda não permite afirmar.
+
 ## Passos
 
 1. Rode `python3 academy/ferramentas/academia.py contexto`. Ele lista assuntos, lições, glossário, notícias já publicadas e fontes já usadas.

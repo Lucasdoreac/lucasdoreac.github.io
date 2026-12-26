@@ -65,3 +65,7 @@ Uma mensagem é guardada como bits, mas só volta a ser mensagem porque cada eta
 
 - [Unicode, perguntas sobre UTF-8, UTF-16 e UTF-32](https://unicode.org/faq/utf_bom.html). Acesso em 07/12/2026.
 - [CS Unplugged, atividade "Binary Numbers"](https://classic.csunplugged.org/activities/binary-numbers/). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+Escreva uma mensagem fictícia curta, salve, feche e reabra o arquivo. Registre a codificação usada e compare o texto lido com o original. Troque uma letra por outra acentuada e repita: distinga mudança de conteúdo de mudança no número de bytes.
