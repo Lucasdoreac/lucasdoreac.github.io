@@ -56,4 +56,4 @@ Programa é a receita guardada. Processo é a receita em andamento. O sistema op
 
 ## Verificação na prática
 
-Abra dois documentos fictícios no mesmo editor. Consulte o monitor de processos do sistema antes e depois de abrir o segundo. Registre se surgiu outro processo. Explique por que contar janelas não basta para concluir quantos processos existem.
+Abra dois documentos fictícios no mesmo editor. Consulte o monitor de processos, ferramenta do sistema que lista os programas em execução antes e depois de abrir o segundo. Registre se surgiu outro processo. Explique por que contar janelas não basta para concluir quantos processos existem.

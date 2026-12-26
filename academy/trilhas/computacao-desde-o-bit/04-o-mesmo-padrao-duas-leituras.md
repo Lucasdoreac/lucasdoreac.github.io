@@ -57,4 +57,4 @@ Um byte são oito bits. O mesmo byte pode ser número, letra ou parte de uma ima
 
 ## Verificação na prática
 
-Em um arquivo de teste, o byte 01000001 representa o número 65; numa tabela de texto ASCII, representa A. Documente a interpretação ao lado da coluna e explique que informação faltaria a quem recebesse apenas os bits.
+Leia 01000001 como um número binário: o resultado é 65. ASCII é um padrão de codificação de texto, ou seja, uma regra que associa números a caracteres. Nesse padrão, 65 corresponde à letra A. Rotule duas colunas, “número” e “texto ASCII”, e registre a leitura do mesmo byte em cada uma. Explique por que os bits sozinhos não informam qual coluna usar.

@@ -53,4 +53,4 @@ Botões e comandos são dois jeitos de fazer pedidos ao mesmo sistema. O cuidado
 
 ## Verificação na prática
 
-Crie uma pasta vazia pelo gerenciador de arquivos e liste o mesmo diretório no terminal com ls ou dir. Confira o nome nas duas interfaces. Se a pasta não aparecer, compare o caminho aberto em cada uma.
+No gerenciador de arquivos, abra uma pasta de treino e crie dentro dela a pasta recibos. Copie o caminho da pasta de treino, ou seja, o endereço que indica onde ela está. No terminal, use o comando que lista o conteúdo de uma pasta: ls no macOS ou Linux, ou dir no Windows. Digite o comando seguido de um espaço e do caminho copiado entre aspas. Confira se recibos aparece tanto na lista quanto no gerenciador. Se a lista estiver vazia, verifique se usou o caminho da pasta de treino ou o da própria pasta recibos.

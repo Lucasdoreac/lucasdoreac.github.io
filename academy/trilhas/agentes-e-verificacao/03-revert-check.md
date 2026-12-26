@@ -183,4 +183,4 @@ def test_permissao_config():
 
 ## Verificação na prática
 
-Uma regra aceita pedidos com quantidade positiva. Use os casos 1 e 0 antes e depois da correção. Retire a correção em uma cópia: o caso 0 deve voltar a falhar pelo motivo previsto. Uma falha de leitura do arquivo não confirma esse teste.
+A regra exige quantidade maior que zero. Em uma cópia de teste, comece com uma versão que aceita zero por engano. Prepare duas verificações: o pedido de quantidade 1 deve ser aceito e o de quantidade 0 deve ser recusado. Corrija a regra e confira que ambas passam. Agora retire somente a correção. O teste de regressão, que detecta a volta de um erro já corrigido, deve falhar para 0: esperava recusa, mas observou aceitação. A verificação para 1 deve continuar passando. Se o programa nem abriu o arquivo, você ainda não testou a regra.

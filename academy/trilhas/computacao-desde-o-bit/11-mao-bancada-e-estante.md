@@ -54,4 +54,4 @@ Registrador é a mão, RAM é a bancada e armazenamento é a estante. Só a esta
 
 ## Verificação na prática
 
-Crie a pasta treino e salve notas-v1.txt com a palavra inicial. Faça uma cópia chamada notas-v2.txt e acrescente revisado. Guarde a primeira versão em outra pasta e restaure-a como restaurado.txt. Abra os três arquivos: somente v2 deve conter revisado. Isso testa restauração local. Uma pasta sincronizada pode propagar alterações; para avaliar um backup, uma cópia destinada à recuperação, verifique também se ela continua acessível quando a origem está indisponível.
+Crie a pasta treino e salve notas-v1.txt com a palavra inicial. Faça uma cópia chamada notas-v2.txt e acrescente revisado. Guarde a primeira versão em outra pasta e restaure-a como restaurado.txt. Abra os três arquivos: somente v2 deve conter revisado. Isso testa restauração local. Numa pasta sincronizada, o serviço replica alterações entre locais, inclusive exclusões; para avaliar um backup, uma cópia destinada à recuperação, verifique também se ela continua acessível quando a origem está indisponível.

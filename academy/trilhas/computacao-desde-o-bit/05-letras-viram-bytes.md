@@ -63,4 +63,4 @@ O Unicode dá um número a cada letra. O UTF-8 transforma esse número em bytes.
 
 ## Verificação na prática
 
-Em um editor de texto simples, salve um arquivo com a letra A e outro com á, ambos em UTF-8, sem quebra final. Compare o tamanho em bytes. Se não encontrar 1 e 2, procure uma quebra de linha ou uma marca de codificação acrescentada pelo editor.
+Em um editor de texto simples, salve um arquivo com a letra A e outro com á, ambos em UTF-8, sem quebra final. Compare o tamanho em bytes. Se não encontrar 1 e 2, procure uma quebra de linha ou bytes extras que alguns editores inserem no início do arquivo para indicar a codificação.
