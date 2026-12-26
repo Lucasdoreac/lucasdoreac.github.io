@@ -51,3 +51,7 @@ Registrador é a mão, RAM é a bancada e armazenamento é a estante. Só a esta
 
 - [Nand2Tetris, visão do curso](https://www.nand2tetris.org/copy-of-cool-stuff). Acesso em 07/12/2026.
 - [Intel, manuais de arquitetura](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+Crie a pasta treino e salve notas-v1.txt com a palavra inicial. Faça uma cópia chamada notas-v2.txt e acrescente revisado. Guarde a primeira versão em outra pasta e restaure-a como restaurado.txt. Abra os três arquivos: somente v2 deve conter revisado. Isso testa restauração local. Numa pasta sincronizada, o serviço replica alterações entre locais, inclusive exclusões; para avaliar um backup, uma cópia destinada à recuperação, verifique também se ela continua acessível quando a origem está indisponível.

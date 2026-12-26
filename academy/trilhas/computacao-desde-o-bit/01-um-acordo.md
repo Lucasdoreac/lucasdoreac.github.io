@@ -46,3 +46,7 @@ Um bit distingue duas possibilidades. O que cada uma significa é combinado ante
 ## Fontes
 
 - [CS Unplugged, atividade "Binary Numbers"](https://classic.csunplugged.org/activities/binary-numbers/). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+Registre quatro respostas sim/não de uma vistoria fictícia usando 0 e 1. Entregue a legenda junto da sequência. Confira se outra pessoa consegue reconstruir as quatro respostas; depois inverta a legenda e explique por que os mesmos sinais mudam de sentido.

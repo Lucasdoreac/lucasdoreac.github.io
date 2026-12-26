@@ -54,3 +54,7 @@ Um byte são oito bits. O mesmo byte pode ser número, letra ou parte de uma ima
 ## Fontes
 
 - [Unicode, perguntas sobre UTF-8, UTF-16 e UTF-32](https://unicode.org/faq/utf_bom.html). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+Leia 01000001 como um número binário: o resultado é 65. ASCII é um padrão de codificação de texto, ou seja, uma regra que associa números a caracteres. Nesse padrão, 65 corresponde à letra A. Rotule duas colunas, “número” e “texto ASCII”, e registre a leitura do mesmo byte em cada uma. Explique por que os bits sozinhos não informam qual coluna usar.

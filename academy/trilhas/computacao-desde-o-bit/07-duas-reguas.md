@@ -59,3 +59,7 @@ kB, MB e GB contam de mil em mil. KiB, MiB e GiB contam de 1.024 em 1.024. Confi
 
 - [Apple, como a capacidade de armazenamento é medida](https://support.apple.com/en-us/102119). Acesso em 20/12/2026.
 - [NIST, prefixos para múltiplos binários](https://physics.nist.gov/cuu/Units/binary.html). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+Um relatório informa 1024 bytes. Escreva a mesma quantidade em kB e KiB, indicando a unidade. Confira: 1,024 kB e 1 KiB. Repita com 2048 bytes antes de comparar dois relatórios de espaço.

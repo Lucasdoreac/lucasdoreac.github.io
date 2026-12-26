@@ -62,3 +62,7 @@ Uma porta lógica transforma entradas em saída por uma regra fixa. A tabela-ver
 ## Fontes
 
 - [Nand2Tetris, Projeto 1: portas lógicas](https://www.nand2tetris.org/project01). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+Uma inscrição só pode ser confirmada quando há vaga e o cadastro foi conferido. Monte as quatro combinações possíveis e marque a decisão. Apenas uma deve permitir a confirmação. Refaça a tabela se bastar uma das condições.

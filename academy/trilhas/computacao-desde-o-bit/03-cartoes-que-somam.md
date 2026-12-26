@@ -58,3 +58,7 @@ Em binário, cada posição vale o dobro da que está à sua direita. Some os pe
 ## Fontes
 
 - [CS Unplugged, atividade "Binary Numbers"](https://classic.csunplugged.org/activities/binary-numbers/). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+Um equipamento indica o valor de uma leitura em quatro posições de pesos 8, 4, 2 e 1. Represente 13 e depois 6. Confira pela soma: as posições ativas devem somar exatamente a leitura.

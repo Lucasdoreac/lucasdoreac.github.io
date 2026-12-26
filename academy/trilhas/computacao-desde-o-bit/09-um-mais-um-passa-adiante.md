@@ -55,3 +55,7 @@ Somar bits usa duas regras: OU exclusivo para o que fica e E para o que vai adia
 ## Fontes
 
 - [Nand2Tetris, Projeto 1: portas lógicas](https://www.nand2tetris.org/project01). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+Some duas colunas de um bit para os quatro pares possíveis. Registre o resultado e o transporte, isto é, o valor que passa para a próxima coluna separadamente. Confira que 1 mais 1 produz 10 em binário e explique qual coluna recebe o 1.

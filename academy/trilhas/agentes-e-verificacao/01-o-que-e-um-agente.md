@@ -184,3 +184,7 @@ A observação é o retorno da ferramenta. Se a ferramenta falha, a observação
 
 - Yao et al., "ReAct: Synergizing Reasoning and Acting in Language Models" (2022). <https://arxiv.org/abs/2210.03629>. Acesso: 2026-12-01. Lida: sim.
 - Anthropic Engineering, "Building effective agents". <https://www.anthropic.com/engineering/building-effective-agents>. Acesso: 2026-12-01. Lida: sim.
+
+## Verificação na prática
+
+Simule um pedido de consulta de horário com uma agenda fictícia vazia. Registre o pedido, a consulta e a resposta observada. A conclusão deve indicar ausência de compromisso na agenda consultada. Repita com um compromisso inserido.

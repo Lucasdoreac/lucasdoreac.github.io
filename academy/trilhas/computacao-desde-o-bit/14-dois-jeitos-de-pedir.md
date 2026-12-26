@@ -50,3 +50,7 @@ Botões e comandos são dois jeitos de fazer pedidos ao mesmo sistema. O cuidado
 ## Fontes
 
 - [Microsoft, gerenciador de memória do Windows](https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/windows-kernel-mode-memory-manager). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+No gerenciador de arquivos, abra uma pasta de treino e crie dentro dela a pasta recibos. Copie o caminho da pasta de treino, ou seja, o endereço que indica onde ela está. No terminal, use o comando que lista o conteúdo de uma pasta: ls no macOS ou Linux, ou dir no Windows. Digite o comando seguido de um espaço e do caminho copiado entre aspas. Confira se recibos aparece tanto na lista quanto no gerenciador. Se a lista estiver vazia, verifique se usou o caminho da pasta de treino ou o da própria pasta recibos.

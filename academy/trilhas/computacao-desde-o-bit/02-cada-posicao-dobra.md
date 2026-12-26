@@ -60,3 +60,7 @@ Cada bit a mais dobra o número de padrões possíveis.
 ## Fontes
 
 - [CS Unplugged, atividade "Binary Numbers"](https://classic.csunplugged.org/activities/binary-numbers/). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+Uma planilha deve distinguir cinco estados de um pedido. Liste todas as combinações de dois bits e depois de três. Confira se existem códigos distintos para os cinco estados e reserve os códigos sem uso.

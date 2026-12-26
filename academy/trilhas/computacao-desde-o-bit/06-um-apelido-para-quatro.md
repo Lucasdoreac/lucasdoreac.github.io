@@ -62,3 +62,7 @@ Cada símbolo hexadecimal representa quatro bits. Dois símbolos representam um 
 ## Fontes
 
 - [CS Unplugged, atividade "Binary Numbers"](https://classic.csunplugged.org/activities/binary-numbers/). Acesso em 07/12/2026.
+
+## Verificação na prática
+
+Uma interface usa valores hexadecimais, escritos com os símbolos 0 a 9 e A a F. Separe D2 em dois grupos de quatro bits. Confira se 1101 e 0010 recompõem a leitura; repita com 2D e observe o efeito da ordem.

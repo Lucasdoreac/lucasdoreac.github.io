@@ -158,3 +158,7 @@ Teste: colete uma amostra dos e-mails que falharam em produção, crie um caso d
 
 - Anthropic Engineering, "Building effective agents" — seção Avaliações. <https://www.anthropic.com/engineering/building-effective-agents>. Acesso: 2026-12-01. Lida: sim.
 - Hamel Husain, "Your AI Product Needs Avaliações" (2023). <https://hamel.dev/blog/posts/evals/>. Acesso: 2026-12-01. Lida: não lida.
+
+## Verificação na prática
+
+Prepare três exemplos de classificação com respostas esperadas antes da execução. Compare resposta por resposta, anote cada divergência e repita com uma frase equivalente. Informe quantos casos foram testados ao todo: dois acertos em três casos não demonstram desempenho em outras tarefas.

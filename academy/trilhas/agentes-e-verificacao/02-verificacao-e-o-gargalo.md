@@ -153,3 +153,7 @@ Correção adicional: o teste revert-check (lição 03) garante que o teste não
 ## Fontes
 
 - Anthropic Engineering, "Building effective agents". <https://www.anthropic.com/engineering/building-effective-agents>. Acesso: 2026-12-01. Lida: sim.
+
+## Verificação na prática
+
+Uma ferramenta afirma que entregou dois relatórios. Prepare dois nomes fictícios, mas só um arquivo. Confira a entrega abrindo cada destino. O registro deve apontar exatamente qual está ausente, mesmo que a mensagem da ferramenta declare sucesso.

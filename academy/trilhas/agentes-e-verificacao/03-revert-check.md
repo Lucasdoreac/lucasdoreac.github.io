@@ -180,3 +180,7 @@ def test_permissao_config():
 ## Fontes
 
 - Harness — seção Revert-check. <https://lucasdoreac.github.io/harness/>. Acesso: 2026-12-01. Lida: sim (HTML lido diretamente).
+
+## Verificação na prática
+
+A regra exige quantidade maior que zero. Em uma cópia de teste, comece com uma versão que aceita zero por engano. Prepare duas verificações: o pedido de quantidade 1 deve ser aceito e o de quantidade 0 deve ser recusado. Corrija a regra e confira que ambas passam. Agora retire somente a correção. O teste de regressão, que detecta a volta de um erro já corrigido, deve falhar para 0: esperava recusa, mas observou aceitação. A verificação para 1 deve continuar passando. Se o programa nem abriu o arquivo, você ainda não testou a regra.
