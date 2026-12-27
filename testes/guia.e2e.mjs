@@ -6,6 +6,7 @@ import { mkdtempSync, mkdirSync, rmSync, readFileSync, statSync, writeFileSync }
 import { tmpdir } from "node:os";
 import { join, extname, normalize } from "node:path";
 import assert from "node:assert/strict";
+import {wavPCM,MAX_AMOSTRAS,transcrever,TRANSCRICAO} from "../agente/microfone.js";
 const PROVA_FACE = process.env.PROVA_FACE;
 
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -67,6 +68,31 @@ const botao = (t) => `[...document.querySelectorAll('#cao-agente button')].find(
 const visivel = (sel) => `[...document.querySelectorAll(${JSON.stringify(sel)})].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').length`;
 const pronto = `document.getElementById('cao-rosto')?.dataset.pronto === '1'`;
 
+// Prova real de integração, ativada separadamente uma única vez na CI deste candidato.
+if(process.env.PROVA_ASR_PUBLICA==="1"){
+  try{
+    await navegador(async ({cdp,s,js,ate})=>{
+      // Origem real do aplicativo, sem falsificar Origin, user agent, headers ou CORS.
+      await cdp("Page.navigate",{url:"https://lucasdoreac.github.io/"},s);
+      await ate(`location.origin==="https://lucasdoreac.github.io" && document.readyState==="complete"`,30);
+      const resultado=await js(`(async()=>{
+        const {criarMotorPingo}=await import("/agente/voz.js");
+        const motor=criarMotorPingo();
+        let resultado;
+        try{resultado=await motor.gerar("Abra o currículo.","M_sm4");}finally{motor.liberar();}
+        const MAX_AMOSTRAS=${MAX_AMOSTRAS},TRANSCRICAO=${JSON.stringify(TRANSCRICAO)};
+        const wav=(${wavPCM.toString()})(resultado.audio);
+        const inicio=performance.now();
+        const texto=await (${transcrever.toString()})(wav,{consentiu:true});
+        return {texto,bytes:wav.size,ms:Math.round(performance.now()-inicio)};
+      })()`);
+      assert.match(resultado.texto.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase(),/curriculo/);
+      writeFileSync(join(PASTA,"asr-real.json"),JSON.stringify(resultado));
+      console.log("ASR público: transcrição sintética verificada",JSON.stringify(resultado));
+    });
+  }finally{servidor.close();}
+  process.exit(0);
+}
 try {
   for (const [largura, altura, movel] of [[1280, 800, false], [390, 844, true]]) {
     await navegador(async ({ cdp, s, js, ate, ir, clicar, pedir, foto, tecla, eventos }) => {
