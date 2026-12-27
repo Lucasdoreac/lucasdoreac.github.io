@@ -1,7 +1,7 @@
 // Adaptador de áudio da voz do CAO (base: adaptador v3 do Muse, 27/12/2026). CANDIDATO: não está ligado à tela.
 // O motor é injetado em `carregarModelo` (ver piper.js) e devolve { generate(texto, { voice }), interromper?, dispose? }.
 // generate devolve { audio: Float32Array, sampling_rate }. (kokoro-js 1.2.1 não serve: só inglês.)
-const VOZES = new Set(["pt_BR-faber-medium", "pt_BR-edresson-low"]);
+const VOZES = new Set(["pt_BR-faber-medium"]) // edresson-low falha: recebe fonema que o modelo não tem (CI, 27/12);
 const CANCELADO = Symbol("cancelado");
 const MAX_SEGUNDOS = 60;
 

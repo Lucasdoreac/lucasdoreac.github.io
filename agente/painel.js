@@ -2,8 +2,11 @@
 import { criarAgente, ORIGEM } from "./ferramentas.js";
 import { planejarRoteiro, planejarPeloSuporte } from "./planejador.js";
 import { quadroSintetico } from "./fixture-sintetica.js";
+import { criarVoz } from "../components/voz/voz.js";
+import { carregarPiper } from "../components/voz/piper.js";
 
 const CHAVE_ABERTO = "cao-aberto";
+const CHAVE_VOZ = "cao-voz";
 const ENDPOINT = "https://cao-suporte-demo.ludoc-dev.workers.dev/api/support/chat";
 const no = (tag, props = {}, ...filhos) => { const n = Object.assign(document.createElement(tag), props); n.append(...filhos); return n; };
 
@@ -17,15 +20,16 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const opcoes = no("ul", { className: "cao-opcoes" });
   const entrada = no("input", { type: "text", maxLength: 100, placeholder: "Peça: abre o escudo-mcp", autocomplete: "off" });
   entrada.setAttribute("aria-label", "Pedido ao CAO");
-  const modelo = no("input", { type: "checkbox" }), lembrar = no("input", { type: "checkbox" });
+  const modelo = no("input", { type: "checkbox" }), lembrar = no("input", { type: "checkbox" }), falarAlto = no("input", { type: "checkbox" });
   const parar = no("button", { type: "button", textContent: "Parar" }), camera = no("button", { type: "button", textContent: "Usar minha câmera" }), fechar = no("button", { type: "button", textContent: "Fechar" });
   const form = no("form", {}, entrada, no("button", { type: "submit", textContent: "Pedir" }));
   const painel = no("aside", { id: "cao-agente" }, canvas, fala, opcoes, form,
     no("div", { className: "cao-botoes" }, parar, camera, fechar),
     no("details", {}, no("summary", { textContent: "Opções e privacidade" }),
+      no("label", {}, falarAlto, " Voz em português, provisória (baixa cerca de 63 MB)"),
       no("label", {}, lembrar, " Lembrar a conversa nesta aba"),
       no("label", {}, modelo, " Perguntar ao modelo (envia o texto à Cloudflare)"),
-      no("p", { className: "cao-nota", textContent: "Protótipo sem voz: a boca usa um sinal sintético. O vídeo da câmera não sai deste aparelho." })));
+      no("p", { className: "cao-nota", textContent: "Protótipo. Sem a voz ligada, a boca usa um sinal sintético. A fala é gerada neste aparelho; o modelo vem do Hugging Face. O vídeo da câmera não sai daqui." })));
   painel.setAttribute("aria-label", "CAO, guia do site");
   document.body.append(painel);
   document.documentElement.classList.add("com-cao");
@@ -43,16 +47,36 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     conferir();
   })).catch(() => { canvas.replaceWith(no("p", { className: "cao-nota", textContent: "O rosto 3D não abriu neste navegador; a navegação continua funcionando." })); });
 
-  let turno = null, quadro = 0, espelho = null, pedidoCamera = 0;
+  let turno = null, quadro = 0, espelho = null, pedidoCamera = 0, comVoz = false, bocaVoz = null;
+  const voz = criarVoz({
+    carregarModelo: carregarPiper(),
+    aoEstado: (e) => { painel.dataset.voz = e; if (e !== "falando") bocaVoz = null; },
+    aoAmplitude: (a) => { bocaVoz = painel.dataset.voz === "falando" ? a : null; if (!espelho) motor?.aoVivo.enviar({ fonte: "voz", boca: a }); },
+  });
+  const ligarVoz = async () => {
+    voz.preparar(); // no próprio toque, para o navegador liberar o áudio
+    try { await voz.autorizar(true); comVoz = falarAlto.checked; if (comVoz) sessao.setItem(CHAVE_VOZ, "1"); }
+    catch { comVoz = falarAlto.checked = false; fala.textContent = "Não consegui carregar a voz. Sigo por texto."; }
+  };
+  falarAlto.onchange = () => {
+    if (falarAlto.checked) return ligarVoz();
+    comVoz = false; voz.cancelar(); sessao.removeItem(CHAVE_VOZ);
+  };
   const historico = [];
   const interromper = () => {
     turno?.abort(); turno = null;
     cancelAnimationFrame(quadro);
+    voz.cancelar(); // falar por cima interrompe a fala anterior
     motor?.aoVivo.parar();
   };
-  // Boca enquanto a frase está na tela. FIXTURE: sinal sintético, não é voz.
+  // Com a voz ligada, fala e a boca segue o áudio. Sem ela (ou se falhar), FIXTURE: sinal sintético, não é voz.
   const dizer = (texto, sinal) => {
     fala.textContent = texto;
+    cancelAnimationFrame(quadro);
+    if (comVoz) return void voz.sintetizar(texto).then((r) => { if (r.erro && !sinal?.aborted) mimica(texto, sinal); });
+    mimica(texto, sinal);
+  };
+  const mimica = (texto, sinal) => {
     if (!motor || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const inicio = performance.now(), dura = Math.min(6000, texto.length * 55);
     const passo = (agora) => {
@@ -84,6 +108,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
 
   form.onsubmit = async (e) => {
     e.preventDefault();
+    if (comVoz) voz.preparar();
     const texto = entrada.value.trim();
     if (!texto) return;
     interromper(); // pedido novo cancela o anterior
@@ -117,7 +142,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     try {
       const { ligarCamera } = await import("./camera.js");
       await prontoMotor;
-      const novo = await ligarCamera({ enviar: (v) => motor?.aoVivo.enviar(v) });
+      const novo = await ligarCamera({ enviar: (v) => motor?.aoVivo.enviar(bocaVoz === null ? v : { ...v, boca: bocaVoz }) });
       if (meu !== pedidoCamera) return novo.desligar(); // parou ou fechou enquanto carregava
       espelho = novo;
       camera.textContent = "Desligar câmera"; fala.textContent = "Câmera ligada. O CAO copia boca, piscada e cabeça.";
@@ -125,7 +150,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     camera.disabled = false;
   };
   const encerrar = () => {
-    interromper(); soltarCamera();
+    interromper(); soltarCamera(); voz.liberar(); sessao.removeItem(CHAVE_VOZ);
     painel.remove(); document.documentElement.classList.remove("com-cao");
     sessao.removeItem(CHAVE_ABERTO); agente.lembrarNestaAba(false);
   };
@@ -139,6 +164,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     lembrar.checked = true;
     for (const t of volta.turnos) historico.push({ role: t.de === "cao" ? "assistant" : "user", content: t.texto });
   }
+  if (sessao.getItem(CHAVE_VOZ) === "1") { falarAlto.checked = true; await ligarVoz(); } // escolha desta aba
   await prontoMotor;
   dizer(volta?.navegacao?.confirmed ? `Chegamos: ${document.title.split(/ [·|] /)[0]}.` : "Oi. Sou o CAO. O que você procura neste site?");
 }
