@@ -166,6 +166,8 @@ try {
         assert.ok(primeiro>3, "amplitude real da saudação");
         await pedir("destaque a seção trabalho");
         await ate(`window.vozProva.slice(${primeiro}).some(v=>v>.05)`,40);
+        const rostoVisivel=await js(`(() => {const c=document.getElementById('cao-rosto').getBoundingClientRect(), p=document.getElementById('cao-agente').getBoundingClientRect(); return c.top>=p.top && c.bottom<=p.bottom && c.height>=100;})()`);
+        assert.ok(rostoVisivel,"rosto permanece visível ao falar mesmo quando os controles rolam");
         await foto(`voz-${largura}`);
         await clicar(botao("Desativar voz"));
         await ate(`window.__cao.aoVivo.ler()===null && !![...document.querySelectorAll('#cao-agente button')].find(b=>b.textContent==="Ativar voz sintética")`);

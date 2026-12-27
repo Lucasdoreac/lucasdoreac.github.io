@@ -35,10 +35,11 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const fechar = no("button", { type: "button", textContent: "Fechar" });
   const botoes = no("div", { className: "cao-botoes" }, parar, camera, botaoVoz, fechar);
   const form = no("form", {}, entrada, no("button", { type: "submit", textContent: "Pedir" }));
-  const painel = no("aside", { id: "cao-agente" }, canvas, fala, opcoes, form, botoes, estadoCamera, estadoVoz,
+  const controles = no("div", { className: "cao-controles" }, fala, opcoes, form, botoes, estadoCamera, estadoVoz,
     no("label", {}, modelo, " Perguntar à IA: envia somente a pergunta à Cloudflare (não envie dados pessoais)"),
     no("label", {}, lembrar, " Lembrar pedidos do guia local nesta aba"),
     no("p", { className: "cao-nota", textContent: "Guia por texto: abre páginas, busca e destaca seções localmente. A IA consulta uma base pública quando autorizada, sem histórico remoto. A voz local é opcional; o texto continua disponível." }));
+  const painel = no("aside", { id: "cao-agente" }, canvas, controles);
   painel.setAttribute("aria-label", "Guia 3D do CAO");
 
   // O chat de suporte que já existe na página continua a um toque.
