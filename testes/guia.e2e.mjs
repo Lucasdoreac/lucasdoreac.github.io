@@ -198,7 +198,7 @@ try {
       await ate(`document.querySelector(".cao-live-texto").textContent==="abre o curr"`);
       assert.equal(await js(`location.pathname`),"/");
       await foto(`conversa-live-${largura}`);
-      await js(`window.vozAoVivo=[];const m=window.__cao.aoVivo,o=m.enviar.bind(m);m.enviar=v=>{if(v.fonte==="voz")window.vozAoVivo.push(v.boca);return o(v)};window.__escutas[0].emitir("o que você faz",true)`);
+      await js(`(()=>{window.vozAoVivo=[];const m=window.__cao.aoVivo,o=m.enviar.bind(m);m.enviar=v=>{if(v.fonte==="voz")window.vozAoVivo.push(v.boca);return o(v)};window.__escutas[0].emitir("o que você faz",true)})()`);
       await ate(`window.vozAoVivo.some(x=>x>.05)`,100);
       await ate(`window.__escutas.length===2 && document.querySelector("[aria-label='Encerrar conversa ao vivo']")?.getAttribute("aria-pressed")==="true"`,50);
       await js(`window.__escutas[1].emitir("abre o currículo",true)`);
