@@ -180,7 +180,14 @@ try {
       assert.equal(await js(`window.pediuMidia`), 0, "sem câmera antes do clique");
       await js(`(() => { const motor=window.__cao.aoVivo, original=motor.enviar.bind(motor); motor.enviar=v=>{if(v.fonte==="webcam")window.posesProva.push({boca:v.boca,piscada:v.piscada,rx:v.rx,ry:v.ry,rz:v.rz});return original(v);}; })()`);
       await clicar(botao("Usar minha câmera"));
-      await ate(`document.querySelector('#cao-agente')?.textContent.includes("Espelho ativo: boca, piscada e cabeça.") && window.posesProva.length>=6`,60);
+      try {
+        await ate(`document.querySelector('#cao-agente')?.textContent.includes("Espelho ativo: boca, piscada e cabeça.") && window.posesProva.length>=6`,60);
+      } catch (e) {
+        await foto(`camera-falha-${largura}`).catch(() => {});
+        const estado = await js(`[...document.querySelectorAll("#cao-agente .cao-nota")].map(n=>n.textContent)`);
+        const falhas = eventos.filter(e=>e.method==="Network.loadingFailed").map(e=>({error:e.params.errorText,blocked:e.params.blockedReason}));
+        throw new Error(String(e) + " | camera: " + JSON.stringify(estado) + " | rede: " + JSON.stringify(falhas));
+      }
       const poses = await js(`window.posesProva`); assert.ok(poses.length>=6 && poses.every(v=>Object.values(v).every(Number.isFinite)));
       assert.ok(poses.some(v=>Math.abs(v.rx)+Math.abs(v.ry)+Math.abs(v.rz)>0.01), "cabeça segue detector");
       await foto(`camera-${largura}`);
