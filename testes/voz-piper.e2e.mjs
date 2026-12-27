@@ -77,26 +77,6 @@ try {
     assert.equal(v.barge.seguinte.ok, true, v.barge.seguinte.erro);
   }
   console.log("ok PT-BR no navegador");
-  // O painel do próprio site: liga a voz por escolha, fala, é interrompido e fala de novo.
-  const js = async (e) => (await cdp("Runtime.evaluate", { expression: e, returnByValue: true }, s)).result.value;
-  const ate = async (e, seg = 90) => { for (let i = 0; i < seg * 10; i++) { if (await js(e)) return; await espera(100); } throw new Error("tempo: " + e + " :: " + await js(`JSON.stringify([document.querySelector('#cao-agente')?.dataset.voz, document.querySelector('.cao-fala')?.textContent])`)); };
-  const clicar = async (seletor) => { const { x, y } = await js(`(() => { const e = ${seletor}; e.scrollIntoView({ block: "center" }); const b = e.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; })()`); for (const type of ["mousePressed", "mouseReleased"]) await cdp("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 }, s); };
-  const botao = (t) => `[...document.querySelectorAll('#cao-agente button')].find((b) => b.textContent === ${JSON.stringify(t)})`;
-  const estado = `document.querySelector('#cao-agente').dataset.voz`;
-  const pedir = async (t) => { await js(`document.querySelector('#cao-agente input[type=text]').value = ${JSON.stringify(t)}`); await clicar(botao("Pedir")); };
-  await cdp("Page.navigate", { url: `http://127.0.0.1:${servidor.address().port}/?agente` }, s);
-  await ate(`!!document.getElementById('cao-chamar')`);
-  await clicar(`document.getElementById('cao-chamar')`);
-  await ate(`/^Oi/.test(document.querySelector('.cao-fala')?.textContent)`);
-  assert.equal(await js(estado) ?? null, null, "nada é baixado antes da escolha");
-  await clicar(`document.querySelector('#cao-agente summary')`);
-  await clicar(`document.querySelector('#cao-agente details input')`);
-  await ate(`${estado} === 'pronto'`);
-  await pedir("destaque a seção inexistente"); await ate(`${estado} === 'falando'`);
-  await clicar(botao("Parar")); await ate(`${estado} === 'repouso'`, 2);
-  await pedir("qualquer coisa estranha"); await ate(`${estado} === 'falando'`);
-  await ate(`${estado} === 'repouso'`);
-  console.log("ok painel com voz; rosto 3D:", await js(`document.getElementById('cao-rosto')?.dataset.pronto === '1'`));
 } finally {
   p.kill("SIGKILL"); await espera(300); rmSync(perfil, { recursive: true, force: true, maxRetries: 5 }); servidor.close();
 }

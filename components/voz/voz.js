@@ -8,8 +8,8 @@ const MAX_SEGUNDOS = 60;
 const audioValido = (a) => a?.audio instanceof Float32Array && Number.isInteger(a.sampling_rate)
   && a.sampling_rate >= 8000 && a.sampling_rate <= 48000 && a.audio.length > 0 && a.audio.length <= a.sampling_rate * MAX_SEGUNDOS;
 
-export function criarVoz({ aoAmplitude = () => {}, aoEstado = () => {}, carregarModelo, criarContexto = () => new AudioContext() } = {}) {
-  let modelo = null, carregando = null, turno = 0, vida = 0, ctx = null, fonte = null, envelope = 0, abortar = null, gerando = false;
+export function criarVoz({ aoAmplitude = () => {}, aoEstado = () => {}, carregarModelo, criarContexto = () => new AudioContext(), prazoCargaMs = 120000, prazoAudioMs = 1500 } = {}) {
+  let modelo = null, carregando = null, turno = 0, vida = 0, ctx = null, fonte = null, envelope = 0, abortar = null, gerando = false, carga = null;
 
   // Chamar direto no gesto do visitante: criar e retomar o áudio antes de qualquer await.
   function preparar() {
@@ -28,11 +28,15 @@ export function criarVoz({ aoAmplitude = () => {}, aoEstado = () => {}, carregar
     if (!carregando) {
       aoEstado("baixando-modelo");
       const minhaVida = vida;
-      carregando = carregarModelo().then((m) => {
+      // Retirar o consentimento (liberar) ou estourar o prazo encerra o download em curso.
+      const controle = (carga = new AbortController());
+      const prazo = setTimeout(() => controle.abort(new Error("a voz demorou demais para carregar")), prazoCargaMs);
+      const interrompida = new Promise((_, erro) => controle.signal.addEventListener("abort", () => erro(controle.signal.reason)));
+      carregando = Promise.race([carregarModelo({ signal: controle.signal }), interrompida]).then((m) => {
         if (minhaVida !== vida) { m?.dispose?.(); return null; } // liberado durante o carregamento
         modelo = m; aoEstado("pronto"); return m;
-      }, (e) => { if (minhaVida === vida) aoEstado("erro"); throw e; })
-        .finally(() => { if (minhaVida === vida) carregando = null; });
+      }, (e) => { if (minhaVida !== vida) return null; aoEstado("erro"); throw e; })
+        .finally(() => { clearTimeout(prazo); if (minhaVida === vida) carregando = null; });
     }
     return carregando;
   }
@@ -61,7 +65,7 @@ export function criarVoz({ aoAmplitude = () => {}, aoEstado = () => {}, carregar
     const cancelamento = new Promise((ok) => { abortar = () => ok(CANCELADO); });
     if (!preparar()) return { ok: false, erro: "Áudio indisponível." };
     aoEstado("sintetizando");
-    let prazo;
+    let prazo, prazoAudio;
     try {
       const limite = new Promise((_, erro) => { prazo = setTimeout(() => erro(new Error("timeout")), timeoutMs); });
       // O prazo cobre geração e retomada do áudio. Cancelar não interrompe a inferência; o resultado é descartado.
@@ -70,7 +74,9 @@ export function criarVoz({ aoAmplitude = () => {}, aoEstado = () => {}, carregar
       if (meu === turno) gerando = false;
       if (audio === CANCELADO || meu !== turno) return { cancelado: true };
       if (!audioValido(audio)) throw new Error("áudio inválido");
-      if (await Promise.race([ctx.resume?.(), limite, cancelamento]) === CANCELADO || meu !== turno) return { cancelado: true };
+      // Sem toque, resume() pode ficar pendente para sempre: espera pouco.
+      const semToque = new Promise((ok) => { prazoAudio = setTimeout(ok, prazoAudioMs); });
+      if (await Promise.race([ctx.resume?.(), semToque, cancelamento]) === CANCELADO || meu !== turno) return { cancelado: true };
       if (ctx.state && ctx.state !== "running") throw new Error("áudio bloqueado: precisa de um toque");
       tocar(audio, meu);
       return { ok: true, voz, rotulo: "voz provisória (não é a voz final do CAO)" };
@@ -80,7 +86,7 @@ export function criarVoz({ aoAmplitude = () => {}, aoEstado = () => {}, carregar
       pararFonte(); aoEstado("erro");
       return { ok: false, erro: e.message };
     } finally {
-      clearTimeout(prazo);
+      clearTimeout(prazo); clearTimeout(prazoAudio);
     }
   }
 
@@ -102,9 +108,10 @@ export function criarVoz({ aoAmplitude = () => {}, aoEstado = () => {}, carregar
     f.start();
   }
 
-  function cancelar() { encerrarTurno(); aoEstado("repouso"); }
+  function cancelar() { encerrarTurno(); if (modelo) aoEstado("repouso"); }
   function liberar() {
-    vida++; cancelar();
+    vida++; encerrarTurno();
+    carga?.abort(new Error("liberado")); carga = null;
     modelo?.dispose?.(); modelo = null; carregando = null;
     ctx?.close?.()?.catch?.(() => {}); ctx = null;
     aoEstado("liberado");

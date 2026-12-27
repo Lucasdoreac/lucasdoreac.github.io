@@ -108,3 +108,28 @@ test('barge-in interrompe o motor só quando há geração em curso', async () =
   v.cancelar();
   assert.equal(interrompidos, 1);
 });
+test('retirar o consentimento durante o download aborta a carga; reentrar funciona', async () => {
+  const sinais = [], estados = [];
+  let n = 0, descartados = 0;
+  const v = criarVoz({ criarContexto: ctxFalso, aoEstado: (e) => estados.push(e),
+    carregarModelo: ({ signal }) => { sinais.push(signal); return n++ === 0 ? new Promise(() => {}) : Promise.resolve({ generate: async () => som(), dispose: () => descartados++ }); } });
+  const primeira = v.autorizar(true);
+  v.cancelar(); // parar a fala não muda o estado enquanto não há modelo
+  assert.deepEqual(estados, ['baixando-modelo']);
+  v.liberar();
+  assert.equal(await primeira, null);
+  assert.equal(sinais[0].aborted, true);
+  assert.ok(await v.autorizar(true));
+  assert.equal((await v.sintetizar('oi')).ok, true);
+  v.liberar();
+  assert.equal(descartados, 1);
+  assert.ok(!estados.includes('erro'));
+});
+test('carga tem prazo e áudio sem toque não trava a fala', async () => {
+  const v = criarVoz({ criarContexto: ctxFalso, prazoCargaMs: 20, carregarModelo: () => new Promise(() => {}) });
+  await assert.rejects(v.autorizar(true), /demorou/);
+  const w = criarVoz({ prazoAudioMs: 20, carregarModelo: async () => ({ generate: async () => som() }),
+    criarContexto: () => ({ ...ctxFalso(), state: 'suspended', resume: () => new Promise(() => {}) }) });
+  await w.autorizar(true);
+  assert.match((await w.sintetizar('oi')).erro, /bloqueado/);
+});

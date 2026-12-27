@@ -19,6 +19,9 @@ export function paraRig(blendshapes, angulos = {}) {
   };
 }
 
+// Com a voz falando, a mandíbula segue o áudio; a câmera continua mandando piscada e cabeça.
+export const misturar = (camera, bocaVoz) => (bocaVoz === null ? camera : { ...camera, boca: bocaVoz });
+
 // Suaviza sem depender da taxa de quadros; sem rosto, volta ao repouso.
 export function suavizar(atual, alvo, dt, tempo = 0.08) {
   const k = 1 - Math.exp(-Math.max(0, dt) / tempo);

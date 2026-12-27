@@ -24,8 +24,12 @@ export function carregarPiper({ voz = "pt_BR-faber-medium", aoProgresso = () => 
     pendentes.set(id, { ok, erro });
     trabalhador.postMessage({ id, texto, voz: v });
   });
-  return async () => {
-    await pedir("oi", voz); // baixa e confere o modelo com uma síntese curta
+  return async ({ signal } = {}) => {
+    signal?.throwIfAborted();
+    const desistir = () => fechar("liberado"); // encerrar o worker interrompe o download
+    signal?.addEventListener("abort", desistir);
+    try { await pedir("oi", voz); } // baixa e confere o modelo com uma síntese curta
+    finally { signal?.removeEventListener("abort", desistir); }
     return {
       generate: async (texto, { voice }) => { const { audio, sampling_rate } = await pedir(texto, voice); return { audio, sampling_rate }; },
       // A inferência não aceita cancelamento: encerrar o worker é o que de fato a interrompe.

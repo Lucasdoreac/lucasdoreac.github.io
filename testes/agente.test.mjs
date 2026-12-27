@@ -2,12 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { criarAgente, enderecos, ORIGEM } from "../agente/ferramentas.js";
-import { paraRig, suavizar, REPOUSO } from "../agente/rosto.js";
+import { paraRig, suavizar, misturar, REPOUSO } from "../agente/rosto.js";
 import { criarGuia } from "../agente/guia.js";
 import { planejarRoteiro, planejarPeloSuporte } from "../agente/planejador.js";
 import { ligarCamera, angulos } from "../agente/camera.js";
 import { interpretar, retornoParaModelo, ferramentasParaModelo } from "../agente/contrato.js";
-import { quadroSintetico } from "../agente/fixture-sintetica.js";
+import { quadroSintetico } from "./fixture-sintetica.js";
 
 const dados = JSON.parse(readFileSync("dados/mapa-paginas.json", "utf8"));
 const titulo = (t) => ({ textContent: t, attrs: new Set(), rolou: false, setAttribute(n) { this.attrs.add(n); }, removeAttribute(n) { this.attrs.delete(n); }, scrollIntoView() { this.rolou = true; } });
@@ -161,4 +161,11 @@ test("chamada do modelo (fixture no formato do Workers AI): valida, executa, dev
   parar.abort();
   await assert.rejects(pendente, /abortado/);
   assert.equal(idas.length, 1);
+});
+
+test("com a voz falando a mandíbula segue o áudio, não a câmera", () => {
+  const camera = { fonte: "webcam", boca: 0.9, piscada: 1, ry: 0.2 };
+  assert.deepEqual(misturar(camera, 0.1), { ...camera, boca: 0.1 });
+  assert.deepEqual(misturar(camera, 0), { ...camera, boca: 0 });
+  assert.equal(misturar(camera, null), camera);
 });
