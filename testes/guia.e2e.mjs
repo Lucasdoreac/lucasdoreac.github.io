@@ -1,0 +1,138 @@
+// Guia 3D como um visitante novo o vê: URLs sem parâmetro, desktop e 390. Chrome headless com perfil temporário.
+// Uso: CHROME=google-chrome node testes/guia.e2e.mjs <pasta das capturas>. WebGL por software só neste teste local.
+import { spawn } from "node:child_process";
+import { createServer } from "node:http";
+import { mkdtempSync, mkdirSync, rmSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, extname, normalize } from "node:path";
+import assert from "node:assert/strict";
+
+const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const PASTA = process.argv[2] ?? "prova-guia";
+mkdirSync(PASTA, { recursive: true });
+const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2" };
+const servidor = createServer((q, r) => {
+  let c = join(process.cwd(), normalize(decodeURIComponent(new URL(q.url, "http://x").pathname)));
+  try { if (statSync(c).isDirectory()) c = join(c, "index.html"); r.writeHead(200, { "content-type": TIPOS[extname(c)] ?? "application/octet-stream" }).end(readFileSync(c)); }
+  catch { r.writeHead(404).end(); }
+});
+await new Promise((ok) => servidor.listen(0, "127.0.0.1", ok));
+const base = `http://127.0.0.1:${servidor.address().port}`;
+const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const grupoVivo = (pid) => { try { process.kill(-pid, 0); return true; } catch { return false; } };
+
+async function navegador(usar) {
+  const perfil = mkdtempSync(join(tmpdir(), "guia-e2e-"));
+  // detached: o Chrome e os filhos dele ficam num grupo próprio, para esperar todos saírem antes de apagar o perfil.
+  const p = spawn(CHROME, ["--headless=new", "--remote-debugging-pipe", `--user-data-dir=${perfil}`, "--no-first-run", "--enable-unsafe-swiftshader"], { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"], detached: true });
+  const saiu = new Promise((ok) => p.once("exit", ok));
+  p.stdio[3].on("error", () => {});
+  const esperas = new Map(), eventos = []; let id = 0, resto = "";
+  p.stdio[4].on("data", (d) => { const x = (resto + d).split("\0"); resto = x.pop(); for (const t of x) { const m = JSON.parse(t); if (m.id) esperas.get(m.id)?.(m); else eventos.push(m); } });
+  const cdp = (method, params = {}, sessionId) => new Promise((ok, erro) => { const n = ++id, t = setTimeout(() => erro(new Error("sem resposta: " + method)), 60000); esperas.set(n, (m) => { clearTimeout(t); m.error ? erro(new Error(m.error.message)) : ok(m.result); }); p.stdio[3].write(JSON.stringify({ id: n, method, params, sessionId }) + "\0"); });
+  try {
+    const { targetId } = await cdp("Target.createTarget", { url: "about:blank" });
+    const { sessionId: s } = await cdp("Target.attachToTarget", { targetId, flatten: true });
+    for (const d of ["Runtime", "Page", "Network"]) await cdp(d + ".enable", {}, s);
+    await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `window.pediuMidia = 0; const m = navigator.mediaDevices; if (m) m.getUserMedia = async () => { window.pediuMidia++; throw new Error("não"); };` }, s);
+    const js = async (e) => { const r = await cdp("Runtime.evaluate", { expression: e, returnByValue: true, awaitPromise: true }, s); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description); return r.result.value; };
+    const ate = async (e, seg = 45) => { const fim = Date.now() + seg * 1000; while (Date.now() < fim) { try { if (await js(e)) return; } catch {} await espera(150); } throw new Error("tempo: " + e + " :: " + await js(`location.pathname + " | " + document.querySelector(".cao-fala")?.textContent`)); };
+    const ir = async (caminho) => { await cdp("Page.navigate", { url: base + caminho }, s); await ate(`location.pathname === ${JSON.stringify(caminho)} && document.readyState === 'complete'`); };
+    // Clique de mouse de verdade, só quando o alvo é o que está por cima.
+    const clicar = async (seletor) => {
+      await ate(`!!(${seletor})`);
+      await js(`(${seletor}).scrollIntoView({ block: "center", behavior: "instant" })`); await espera(200);
+      const { x, y, livre } = await js(`(() => { const e = ${seletor}, b = e.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2; return { x, y, livre: e.contains(document.elementFromPoint(x, y)) }; })()`);
+      assert.ok(livre, "alvo coberto: " + seletor);
+      for (const type of ["mousePressed", "mouseReleased"]) await cdp("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 }, s);
+    };
+    const tecla = async (key, code, texto) => { await cdp("Input.dispatchKeyEvent", { type: "keyDown", key, windowsVirtualKeyCode: code, text: texto }, s); await cdp("Input.dispatchKeyEvent", { type: "keyUp", key, windowsVirtualKeyCode: code }, s); };
+    // Só teclado: foca o campo, digita e envia com Enter.
+    const pedir = async (t) => { await ate(`!!document.querySelector('#cao-agente input[type=text]')`); await js(`document.querySelector('#cao-agente input[type=text]').focus()`); await cdp("Input.insertText", { text: t }, s); await tecla("Enter", 13, "\r"); };
+    const foto = async (nome) => { const { data } = await cdp("Page.captureScreenshot", { format: "png" }, s); writeFileSync(join(PASTA, nome + ".png"), Buffer.from(data, "base64")); };
+    await usar({ cdp, s, js, ate, ir, clicar, pedir, foto, tecla, eventos });
+  } finally {
+    await cdp("Browser.close").catch(() => {});
+    await Promise.race([saiu, espera(10000)]);
+    for (let i = 0; i < 100 && grupoVivo(p.pid); i++) await espera(100);
+    if (grupoVivo(p.pid)) { process.kill(-p.pid, "SIGKILL"); await saiu; for (let i = 0; i < 100 && grupoVivo(p.pid); i++) await espera(100); }
+    rmSync(perfil, { recursive: true, force: true });
+  }
+}
+
+const fala = `document.querySelector('.cao-fala')?.textContent`;
+const botao = (t) => `[...document.querySelectorAll('#cao-agente button')].find((b) => b.textContent === ${JSON.stringify(t)})`;
+const visivel = (sel) => `[...document.querySelectorAll(${JSON.stringify(sel)})].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').length`;
+const pronto = `document.getElementById('cao-rosto')?.dataset.pronto === '1'`;
+
+try {
+  for (const [largura, altura, movel] of [[1280, 800, false], [390, 844, true]]) {
+    await navegador(async ({ cdp, s, js, ate, ir, clicar, pedir, foto, tecla, eventos }) => {
+      await cdp("Emulation.setDeviceMetricsOverride", { width: largura, height: altura, deviceScaleFactor: 1, mobile: movel }, s);
+      // Visitante novo, endereço canônico: um único lançador, nada ligado, nada de outro servidor baixado pelo guia.
+      await ir("/");
+      await ate(`!!document.getElementById('cao-chamar')`);
+      assert.equal(await js(visivel("#cao-chamar, .cao-suporte-lancador")), 1, "um só botão flutuante");
+      assert.equal(await js(`!!document.getElementById('cao-agente')`), false);
+      assert.equal(eventos.filter((e) => e.method === "Network.requestWillBeSent" && /cao-motor|painel\.js/.test(e.params.request.url)).length, 0, "o motor só baixa depois do clique");
+      await foto(`entrada-${largura}`);
+      await clicar(`document.getElementById('cao-chamar')`);
+      await ate(`${pronto} && /^Oi/.test(${fala})`);
+      const m = await js(`(() => { const p = document.getElementById('cao-agente').getBoundingClientRect(), main = document.querySelector('main').getBoundingClientRect(); return { rolagem: document.documentElement.scrollWidth, painelX: p.x, mainDireita: main.right }; })()`);
+      assert.ok(m.rolagem <= largura, "rolagem lateral");
+      if (!movel) assert.ok(m.mainDireita <= m.painelX + 1, "o painel cobre o conteúdo");
+      await foto(`guia-${largura}`);
+      // Três rotas reais, por teclado.
+      for (const [texto, caminho, titulo] of [["abre o currículo", "/cv/", "Currículo"], ["abre o editorial", "/editorial/", "Editorial"], ["abre o agora", "/agora/", "Agora"]]) {
+        await pedir(texto);
+        await ate(`location.pathname === '${caminho}' && ${pronto} && /^Chegamos/.test(${fala})`);
+        assert.ok((await js(`document.title`)).includes(titulo), "página errada em " + caminho);
+        console.log(`ok ${largura}: "${texto}" -> ${caminho}`);
+      }
+      await pedir("destaque a seção " + await js(`document.querySelector("main h2").textContent.trim().split(" ")[0]`));
+      await ate(`!!document.querySelector('[data-cao-destaque]') && /^Destaquei/.test(${fala})`);
+      await pedir("abre xyzqwk");
+      await ate(`/^Não achei/.test(${fala})`);
+      assert.equal(await js(`location.pathname`), "/agora/", "pedido desconhecido não pode navegar");
+      // Chat antigo como reserva, na home.
+      await ir("/"); await ate(`${pronto}`);
+      await clicar(botao("Chat de suporte"));
+      await ate(`document.querySelector('.cao-suporte-lancador').getAttribute('aria-expanded') === 'true' && ${visivel("#cao-suporte-painel")} === 1`);
+      await foto(`chat-${largura}`);
+      await tecla("Escape", 27);
+      await ate(`document.querySelector('.cao-suporte-lancador').getAttribute('aria-expanded') === 'false'`);
+      await ate(`document.activeElement?.textContent === 'Chat de suporte'`, 3);
+      await clicar(botao("Fechar"));
+      await ate(`!!document.getElementById('cao-chamar') && !document.getElementById('cao-agente')`);
+      assert.equal(await js(`sessionStorage.length`), 0);
+      // As outras páginas suportadas também têm a entrada sem parâmetro.
+      for (const caminho of ["/mapa/", "/cv/", "/agora/", "/editorial/", "/trabalho/escudo-mcp/"]) { await ir(caminho); await ate(`!!document.getElementById('cao-chamar')`, 10); }
+      assert.equal(await js(`window.pediuMidia`), 0, "nenhuma câmera ou microfone");
+      const fora = [...new Set(eventos.filter((e) => e.method === "Network.requestWillBeSent").map((e) => new URL(e.params.request.url)).filter((u) => u.protocol.startsWith("http") && u.origin !== base).map((u) => u.host))];
+      assert.ok(!fora.some((h) => /jsdelivr|huggingface|googleapis\.com$|cdnjs|workers\.dev/.test(h) && h !== "fonts.googleapis.com"), "servidor inesperado: " + fora);
+      console.log(`ok ${largura}: entrada padrão, chat de reserva, sem mídia; externos: ${fora.join(" ") || "nenhum"}`);
+    });
+  }
+  // Se o guia não carregar, o chat antigo volta a ter botão e nada finge sucesso.
+  await navegador(async ({ cdp, s, js, ate, ir, clicar, foto }) => {
+    await cdp("Network.setBlockedURLs", { urls: ["*agente/painel.js*"] }, s);
+    await ir("/");
+    await clicar(`document.getElementById('cao-chamar')`);
+    await ate(`document.getElementById('cao-chamar')?.getAttribute('role') === 'alert'`);
+    assert.equal(await js(visivel(".cao-suporte-lancador")), 1);
+    await foto("falha-guia");
+    console.log("ok falha do guia: chat antigo de volta");
+  });
+  // Sem o motor 3D, a navegação continua e a página diz que o rosto não abriu.
+  await navegador(async ({ cdp, s, js, ate, ir, clicar, pedir }) => {
+    await cdp("Network.setBlockedURLs", { urls: ["*agente/motor/cao-motor.js*"] }, s);
+    await ir("/");
+    await clicar(`document.getElementById('cao-chamar')`);
+    await ate(`/rosto 3D não abriu/.test(document.getElementById('cao-agente')?.textContent)`);
+    await pedir("abre o currículo");
+    await ate(`location.pathname === '/cv/' && /^Chegamos/.test(${fala})`);
+    console.log("ok sem motor: navegação continua");
+  });
+} finally {
+  servidor.close();
+}
