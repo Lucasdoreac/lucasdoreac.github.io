@@ -4,6 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LUDOC Academy</title>
+  <meta name="description" content="Lições de computação e verificação de agentes de IA, com exemplos, exercícios e glossário, em português.">
+  <link rel="canonical" href="https://lucasdoreac.github.io/academy/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lucasdoreac.github.io/academy/">
+  <meta property="og:title" content="LUDOC Academy">
+  <meta property="og:description" content="Lições de computação e verificação de agentes de IA, com exemplos, exercícios e glossário, em português.">
   <link rel="stylesheet" href="academy.css">
 </head>
 <body>
@@ -14,5 +20,6 @@
   <main id="conteudo">{{inicio}}</main>
   <script defer src="paginas.js"></script>
   <script defer src="navegacao.js"></script>
+  <script type="module" src="webmcp.js"></script>
 </body>
 </html>
