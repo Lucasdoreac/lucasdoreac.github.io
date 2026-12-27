@@ -428,6 +428,7 @@ try {
     await ir("/");
     await clicar(`document.getElementById('cao-chamar')`);
     await ate(`/rosto 3D não abriu/.test(document.getElementById('cao-agente')?.textContent)`);
+    assert.equal(await js(`${botao("Inspecionar peças")}.getClientRects().length`), 0, "sem motor não há o que inspecionar");
     await pedir("abre o currículo");
     await ate(`location.pathname === '/cv/' && /^Chegamos/.test(${fala})`);
     console.log("ok sem motor: navegação continua");
