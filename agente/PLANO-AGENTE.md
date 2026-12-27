@@ -65,3 +65,9 @@ Medido (Chrome headless, Metal, câmera falsa sem rosto; `testes/sonda-ciclos.e2
 - `agente/contrato.js`: ferramentas no formato do Workers AI, validação, máximo de 3 chamadas, retorno `role:"tool"`; fixture com duas interações e parada (testes em Node).
 
 Falta: o backend devolver `message.tool_calls` (dono: Side Dot; hoje só devolve texto), voz real, rosto real na câmera e prova por Hako.
+
+## Voz (27/12, 11h55): adaptador integrado como candidato, desligado na tela
+- Origem: patch v3 do Muse (SHA-256 bbcce3ef…d67af). Corrigido em `components/voz/voz.js`: cancelar volta na hora, prazos limpos, áudio retomado no gesto, boca pelo `currentTime`, erros de áudio tratados, fonte desconectada no fim, áudio validado (até 60 s).
+- Prova: 10 testes em Node e `testes/voz.e2e.mjs` (Chrome real, gesto real, tom de teste). Nenhuma fala sintetizada.
+- **Bloqueio:** o `kokoro-js` 1.2.1 só tem vozes `af/am/bf/bm` (inglês) e fonemiza `en-us`/`en`; `pm_alex` é recusada (conferido no `dist/kokoro.web.js` publicado). O carregador e o importmap do patch foram removidos.
+- Caminho proposto: pré-renderizar as frases fixas em PT-BR (amostras do Qwen no Kaggle ou Kokoro em Python) e tocar por este adaptador. A voz Kokoro continua provisória.

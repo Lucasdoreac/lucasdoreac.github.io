@@ -1,0 +1,110 @@
+// Adaptador de áudio da voz do CAO (base: adaptador v3 do Muse, 27/12/2026). CANDIDATO: não está ligado à tela.
+// Não há motor padrão: o kokoro-js 1.2.1 só tem vozes e fonemização em inglês (conferido no dist publicado),
+// então o motor PT-BR é injetado em `carregarModelo` e devolve { generate(texto, { voice }), dispose? }.
+// generate devolve { audio: Float32Array, sampling_rate }.
+const VOZES = new Set(["pm_alex", "pm_santa"]);
+const CANCELADO = Symbol("cancelado");
+const MAX_SEGUNDOS = 60;
+
+const audioValido = (a) => a?.audio instanceof Float32Array && Number.isInteger(a.sampling_rate)
+  && a.sampling_rate >= 8000 && a.sampling_rate <= 48000 && a.audio.length > 0 && a.audio.length <= a.sampling_rate * MAX_SEGUNDOS;
+
+export function criarVoz({ aoAmplitude = () => {}, aoEstado = () => {}, carregarModelo, criarContexto = () => new AudioContext() } = {}) {
+  let modelo = null, carregando = null, turno = 0, vida = 0, ctx = null, fonte = null, envelope = 0, abortar = null;
+
+  // Chamar direto no gesto do visitante: criar e retomar o áudio antes de qualquer await.
+  function preparar() {
+    try {
+      ctx ||= criarContexto();
+      ctx.resume?.()?.catch?.(() => {});
+    } catch { ctx = null; }
+    return ctx !== null;
+  }
+
+  async function autorizar(consentiu) {
+    if (!consentiu) throw new Error("Download do modelo exige consentimento.");
+    preparar();
+    if (modelo) return modelo;
+    if (!carregarModelo) throw new Error("Não há motor de voz PT-BR para o navegador.");
+    if (!carregando) {
+      aoEstado("baixando-modelo");
+      const minhaVida = vida;
+      carregando = carregarModelo().then((m) => {
+        if (minhaVida !== vida) { m?.dispose?.(); return null; } // liberado durante o carregamento
+        modelo = m; aoEstado("pronto"); return m;
+      }, (e) => { if (minhaVida === vida) aoEstado("erro"); throw e; })
+        .finally(() => { if (minhaVida === vida) carregando = null; });
+    }
+    return carregando;
+  }
+
+  function pararFonte() {
+    clearInterval(envelope);
+    const f = fonte; fonte = null;
+    if (f) { f.onended = null; try { f.stop(); } catch {} f.disconnect?.(); }
+    aoAmplitude(0);
+  }
+
+  // Encerra o turno atual: quem está esperando em sintetizar() volta na hora.
+  function encerrarTurno() {
+    turno++;
+    abortar?.(); abortar = null;
+    pararFonte();
+  }
+
+  async function sintetizar(texto, { voz = "pm_alex", timeoutMs = 30000 } = {}) {
+    if (!modelo) return { ok: false, erro: "Modelo não autorizado/carregado." };
+    if (!VOZES.has(voz)) return { ok: false, erro: "Voz fora da whitelist." };
+    if (typeof texto !== "string" || !texto.trim() || texto.length > 500) return { ok: false, erro: "Texto vazio ou acima de 500 caracteres." };
+    encerrarTurno();
+    const meu = turno;
+    const cancelamento = new Promise((ok) => { abortar = () => ok(CANCELADO); });
+    if (!preparar()) return { ok: false, erro: "Áudio indisponível." };
+    aoEstado("sintetizando");
+    let prazo;
+    try {
+      const limite = new Promise((_, erro) => { prazo = setTimeout(() => erro(new Error("timeout")), timeoutMs); });
+      // O prazo cobre geração e retomada do áudio. Cancelar não interrompe a inferência; o resultado é descartado.
+      const audio = await Promise.race([modelo.generate(texto, { voice: voz }), limite, cancelamento]);
+      if (audio === CANCELADO || meu !== turno) return { cancelado: true };
+      if (!audioValido(audio)) throw new Error("áudio inválido");
+      if (await Promise.race([ctx.resume?.(), limite, cancelamento]) === CANCELADO || meu !== turno) return { cancelado: true };
+      if (ctx.state && ctx.state !== "running") throw new Error("áudio bloqueado: precisa de um toque");
+      tocar(audio, meu);
+      return { ok: true, voz, rotulo: "voz provisória (não é a voz final do CAO)" };
+    } catch (e) {
+      if (meu !== turno) return { cancelado: true };
+      pararFonte(); aoEstado("erro");
+      return { ok: false, erro: e.message };
+    } finally {
+      clearTimeout(prazo);
+    }
+  }
+
+  function tocar({ audio, sampling_rate }, meu) {
+    const buf = ctx.createBuffer(1, audio.length, sampling_rate);
+    buf.copyToChannel(audio, 0);
+    const f = ctx.createBufferSource();
+    fonte = f; f.buffer = buf; f.connect(ctx.destination);
+    f.onended = () => { if (meu !== turno) return; pararFonte(); aoEstado("repouso"); };
+    const inicio = ctx.currentTime, janela = Math.round(sampling_rate * 0.04);
+    aoEstado("falando");
+    // A boca segue o relógio do áudio, não um contador próprio.
+    envelope = setInterval(() => {
+      const i = Math.floor((ctx.currentTime - inicio) * sampling_rate);
+      let soma = 0;
+      for (let j = i; j < i + janela && j < audio.length; j++) soma += Math.abs(audio[j]);
+      aoAmplitude(Math.min(1, soma / janela * 4));
+    }, 40);
+    f.start();
+  }
+
+  function cancelar() { encerrarTurno(); aoEstado("repouso"); }
+  function liberar() {
+    vida++; cancelar();
+    modelo?.dispose?.(); modelo = null; carregando = null;
+    ctx?.close?.()?.catch?.(() => {}); ctx = null;
+    aoEstado("liberado");
+  }
+  return { preparar, autorizar, sintetizar, cancelar, liberar };
+}
