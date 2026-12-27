@@ -288,7 +288,7 @@ try {
       await ate(`!document.querySelector('#cao-agente')?.textContent.includes("Espelho ativo:")`);
       assert.equal(await js(`window.posesProva.length`),n);
       await clicar(botao("Usar minha câmera")); await ate(`window.tracksProva.some(t=>t.readyState==="live")`);
-      await clicar(`[...document.querySelectorAll("#cao-agente button")].find(b=>/^(Cancelar|Desligar) câmera$/.test(b.textContent))`); await ate(`window.tracksProva.every(t=>t.readyState==="ended")`);
+      await clicar(`[...document.querySelectorAll("#cao-agente button")].find(b=>/^(Cancelar|Desligar) câmera$/.test(b.getAttribute("aria-label")))`); await ate(`window.tracksProva.every(t=>t.readyState==="ended")`);
       await clicar(botao("Fechar")); await ate(`!!document.getElementById('cao-chamar')`);
       const destinos = eventos.filter(e=>e.method==="Network.requestWillBeSent" && e.params.request.method==="POST");
       assert.equal(destinos.length,0,"nenhum vídeo ou dado facial enviado: " + destinos.map(e=>new URL(e.params.request.url).origin+new URL(e.params.request.url).pathname).join(", "));
