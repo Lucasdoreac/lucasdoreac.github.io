@@ -64,7 +64,7 @@ async function navegador(usar) {
 }
 
 const fala = `document.querySelector('.cao-fala')?.textContent`;
-const botao = (t) => `[...document.querySelectorAll('#cao-agente button')].find((b) => b.textContent === ${JSON.stringify(t)})`;
+const botao = (t) => `[...document.querySelectorAll('#cao-agente button')].find((b) => (b.getAttribute("aria-label") || b.textContent) === ${JSON.stringify(t)})`;
 const visivel = (sel) => `[...document.querySelectorAll(${JSON.stringify(sel)})].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').length`;
 const pronto = `document.getElementById('cao-rosto')?.dataset.pronto === '1'`;
 
@@ -182,6 +182,31 @@ try {
       console.log(`ok IA fixture ${largura}: consentimento, fontes sem navegação automática, cancelar, retorno ao guia`);
     }
   });
+  // API de reconhecimento nativa simulada no navegador para validar contratos ao vivo;
+  // não afirmar inferência acústica real: o serviço do navegador depende de dispositivo e rede.
+  for (const [largura, altura, movel] of [[1280,800,false],[390,844,true]]) {
+    await navegador(async ({cdp,s,js,ate,ir,clicar,foto,eventos})=>{
+      await cdp("Emulation.setDeviceMetricsOverride",{width:largura,height:altura,deviceScaleFactor:1,mobile:movel},s);
+      await ir("/");
+      await js(`window.__escutas=[]; window.SpeechRecognition=class {constructor(){window.__escutas.push(this)} start(){this.onstart?.()} abort(){this.aborted=true} emitir(t,final){const r=[{transcript:t}];r.isFinal=final;this.onresult?.({resultIndex:0,results:[r]})}};`);
+      await clicar(`document.getElementById('cao-chamar')`);await ate(pronto);
+      assert.equal(await js(`window.__escutas.length`),0);
+      assert.ok(await js(`(()=>{let b=document.querySelector('[aria-label="Conversar ao vivo com CAO"]');let r=b.getBoundingClientRect();return r.width>=44&&r.width<=50&&r.height>=44&&r.bottom<=innerHeight&&b.querySelector("svg")})()`));
+      await clicar(botao("Conversar ao vivo com CAO"));
+      await ate(`window.__escutas.length===1&&window.__escutas[0].lang==="pt-BR"&&window.__escutas[0].interimResults`);
+      await js(`window.__escutas[0].emitir("abre o curr",false)`);
+      await ate(`document.querySelector(".cao-live-texto").textContent==="abre o curr"`);
+      assert.equal(await js(`location.pathname`),"/");
+      await foto(`conversa-live-${largura}`);
+      await js(`window.vozAoVivo=[];const m=window.__cao.aoVivo,o=m.enviar.bind(m);m.enviar=v=>{if(v.fonte==="voz")window.vozAoVivo.push(v.boca);return o(v)};window.__escutas[0].emitir("o que você faz",true)`);
+      await ate(`window.vozAoVivo.some(x=>x>.05)`,100);
+      await ate(`window.__escutas.length===2 && document.querySelector("[aria-label='Encerrar conversa ao vivo']")?.getAttribute("aria-pressed")==="true"`,50);
+      await js(`window.__escutas[1].emitir("abre o currículo",true)`);
+      await ate(`location.pathname==="/cv/"`,30);
+      assert.equal(eventos.filter(e=>e.method==="Network.requestWillBeSent"&&e.params.request.url.includes("/avatar/transcribe")).length,0);
+      console.log(`ok voz ao vivo fixture ${largura}: ícone, parcial, navegação sem confirmação ou upload WAV`);
+    });
+  }
   // Modelo Pingo-PTBR real: WASM/CPU, Web Audio, dois turnos e mandíbula animada.
   for (const [largura, altura, movel] of [[1280,800,false],[390,844,true]]) {
     await navegador(async ({ cdp, s, js, ate, ir, clicar, pedir, foto, eventos }) => {
@@ -189,7 +214,7 @@ try {
       await ir("/"); await clicar(`document.getElementById('cao-chamar')`); await ate(pronto);
       assert.equal(eventos.filter(e=>e.method==="Network.requestWillBeSent" && /pingo\/|onnxruntime-web/.test(e.params.request.url)).length,0,"modelo não deve carregar antes do gesto");
       await js(`(() => {window.vozProva=[]; const motor=window.__cao.aoVivo, original=motor.enviar.bind(motor); motor.enviar=v=>{if(v.fonte==="voz")window.vozProva.push(v.boca);return original(v);};})()`);
-      assert.ok(await js(`(() => { const b=[...document.querySelectorAll('#cao-agente button')].find(b=>b.textContent==="Ativar voz sintética"); const r=b.getBoundingClientRect(); return r.top>=0 && r.bottom<=innerHeight && !!b.closest(".cao-principal") && document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===b; })()`), "voz visível sem rolar no celular");
+      assert.ok(await js(`(() => { const b=[...document.querySelectorAll('#cao-agente button')].find(b=>b.getAttribute("aria-label")==="Ativar voz sintética"); const r=b.getBoundingClientRect(); return r.top>=0 && r.bottom<=innerHeight && !!b.closest(".cao-principal") && document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===b; })()`), "voz visível sem rolar no celular");
       await clicar(botao("Ativar voz sintética"));
       try {
         await ate(`window.vozProva.some(v=>v>.05)`,100);
@@ -202,7 +227,7 @@ try {
         assert.ok(rostoVisivel,"rosto permanece visível ao falar mesmo quando os controles rolam");
         await foto(`voz-${largura}`);
         await clicar(botao("Desativar voz"));
-        await ate(`window.__cao.aoVivo.ler()===null && !![...document.querySelectorAll('#cao-agente button')].find(b=>b.textContent==="Ativar voz sintética")`);
+        await ate(`window.__cao.aoVivo.ler()===null && !![...document.querySelectorAll('#cao-agente button')].find(b=>b.getAttribute("aria-label")==="Ativar voz sintética")`);
         const n=await js(`window.vozProva.length`); await espera(500);assert.equal(await js(`window.vozProva.length`),n,"sem fala/amplitude tardia");
         const posts=eventos.filter(e=>e.method==="Network.requestWillBeSent" && e.params.request.method==="POST");
         assert.equal(posts.length,0,"voz local não transmite texto ou áudio");
@@ -241,7 +266,7 @@ try {
       await cdp("Emulation.setDeviceMetricsOverride", { width: largura, height: altura, deviceScaleFactor: 1, mobile: movel }, s);
       await ir("/"); await ate(`!!document.getElementById('cao-chamar')`);
       await clicar(`document.getElementById('cao-chamar')`);
-      await ate(`${pronto} && ![...document.querySelectorAll('#cao-agente button')].find(b=>b.textContent==="Usar minha câmera")?.disabled`);
+      await ate(`${pronto} && ![...document.querySelectorAll('#cao-agente button')].find(b=>b.getAttribute("aria-label")==="Usar minha câmera")?.disabled`);
       assert.equal(await js(`window.pediuMidia`), 0, "sem câmera antes do clique");
       await js(`(() => { const motor=window.__cao.aoVivo, original=motor.enviar.bind(motor); motor.enviar=v=>{if(v.fonte==="webcam")window.posesProva.push({boca:v.boca,piscada:v.piscada,rx:v.rx,ry:v.ry,rz:v.rz});return original(v);}; })()`);
       await js(`(() => {window.expressoesProva=[];const trocar=window.__cao.trocar.bind(window.__cao);window.__cao.trocar=p=>{window.expressoesProva.push(p.expr);return trocar(p);};})()`);
@@ -294,7 +319,7 @@ try {
     `},s);
     await ir("/");await clicar(`document.getElementById('cao-chamar')`);await ate(pronto);
     assert.equal(await js(`window.micProva.pedidos`),0);
-    await clicar(botao("Falar com CAO"));await ate(`window.micProva.tracks.some(t=>t.readyState==="live")`);
+    await js(`document.querySelector("#cao-agente details").open=true`);await clicar(botao("Gravar áudio (alternativa)"));await ate(`window.micProva.tracks.some(t=>t.readyState==="live")`);
     await espera(650);await clicar(botao("Parar gravação"));
     await ate(`!document.querySelector(".cao-mic audio").hidden && window.micProva.tracks.every(t=>t.readyState==="ended")`);
     assert.equal(await js(`window.micProva.posts`),0);
@@ -306,7 +331,7 @@ try {
     await foto(`microfone-revisar-${largura}`);
     await clicar(botao("Confirmar pergunta e ouvir resposta"));
     await ate(`location.pathname==="/cv/" && ${pronto} && /^Chegamos/.test(${fala})`,60);
-    await clicar(botao("Falar com CAO"));await ate(`window.micProva.tracks.some(t=>t.readyState==="live")`);
+    await js(`document.querySelector("#cao-agente details").open=true`);await clicar(botao("Gravar áudio (alternativa)"));await ate(`window.micProva.tracks.some(t=>t.readyState==="live")`);
     await clicar(botao("Descartar"));await ate(`window.micProva.tracks.every(t=>t.readyState==="ended")`);
     assert.equal(await js(`window.micProva.posts`),0);
     console.log(`ok microfone ${largura}: captura real, WAV, consentimento, fixture ASR revisável, navegação, cancelamento`);

@@ -40,3 +40,14 @@ html.com-cao .topo-inner { flex-wrap: wrap; }
 
 #cao-agente .cao-mic textarea { width:100%; box-sizing:border-box; resize:vertical; font:inherit; font-size:16px; padding:8px; color:inherit; background:#1c201e; border:1px solid #6a716c; }
 @media (max-width:899px) { html.cao-mic-aberto #cao-agente { height:max(68dvh,450px); } html.cao-mic-aberto.com-cao body { padding-bottom:max(68dvh,450px); } html.cao-mic-aberto #cao-rosto { height:clamp(105px,15dvh,145px); flex-basis:clamp(105px,15dvh,145px); } }
+
+/* Barra compacta, quatro controles de 44px, sem botões gigantes. */
+#cao-agente .cao-principal { justify-content: center; gap: 10px; }
+#cao-agente .cao-principal button.cao-icone { flex: 0 0 44px; width:44px; min-height:44px; padding:0; display:grid; place-items:center; }
+#cao-agente button.cao-icone { min-width:44px; display:grid; place-items:center; padding:8px; }
+#cao-agente button.cao-icone[aria-pressed="true"] { background:#b3261e; border-color:#ffc56d; color:#fff; }
+#cao-agente .cao-principal button:first-child[aria-pressed="false"] { background:#1c201e; border-color:#6a716c; }
+#cao-agente .cao-live-nota { color:#c8c1b7;font-size:.79rem; }
+#cao-agente .cao-live-texto { color:#ffc56d; border-left:2px solid #b3261e;padding-left:8px; }
+#cao-agente details { color:#b9b2a8;font-size:.8rem; }
+#cao-agente details summary { cursor:pointer;padding:5px 0; }
