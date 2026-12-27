@@ -37,11 +37,25 @@ test("destaque devolve o que foi marcado de verdade", () => {
   assert.ok(agente.chamar("highlight_section", { section: "inexistente" }).error);
 });
 
-test("sessão só existe se a pessoa pedir, e a navegação é confirmada na chegada", () => {
+test("histórico somente opt-in, destino transitório confirmado uma vez na chegada", () => {
   const { agente, loja } = montar();
   const url = ORIGEM + "/hako-team/";
   agente.anotar({ de: "pessoa", texto: "oi" });
+  assert.equal(loja.size, 0);
   agente.chamar("open_page", { url });
+  assert.equal(loja.size, 1);
+  assert.deepEqual(Object.keys(JSON.parse(loja.get("cao-destino-pendente"))).sort(), ["ate", "url"]);
+  const semHistorico = agente.retomar(url);
+  assert.equal(semHistorico.lembrando, false);
+  assert.deepEqual(semHistorico.turnos, []);
+  assert.equal(semHistorico.navegacao.confirmed, true);
+  assert.equal(loja.size, 0);
+  assert.equal(agente.retomar(url), null);
+  agente.chamar("open_page", { url });
+  assert.equal(agente.retomar(ORIGEM + "/").navegacao.confirmed, false);
+  assert.equal(loja.size, 0);
+  loja.set("cao-destino-pendente", JSON.stringify({ url, ate: Date.now() - 1 }));
+  assert.equal(agente.retomar(url), null);
   assert.equal(loja.size, 0);
   agente.lembrarNestaAba(true);
   agente.anotar({ de: "pessoa", texto: "oi" });

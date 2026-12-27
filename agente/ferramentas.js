@@ -4,6 +4,8 @@ import { criarFerramentas as leitura } from "../webmcp.js";
 
 export const ORIGEM = "https://lucasdoreac.github.io";
 const CHAVE = "cao-agente";
+const DESTINO = "cao-destino-pendente";
+const TEMPO_DESTINO = 30_000;
 const MAX = 100;
 
 // Só páginas e partes do índice público, na mesma origem.
@@ -36,8 +38,8 @@ export function criarAgente({ dados, documento, navegar, sessao }) {
 
   ferramentas.open_page = ({ url } = {}) => {
     if (typeof url !== "string" || !permitidos.has(url)) return { error: "This address is not in the public index of this site." };
-    // A conversa só atravessa a navegação se a pessoa pediu para lembrar nesta aba.
-    if (lembrar()) sessao.setItem(CHAVE, JSON.stringify({ ...JSON.parse(sessao.getItem(CHAVE)), pendente: url }));
+    // Só o destino público atravessa esta navegação, por até 30 segundos; não grava o pedido.
+    sessao?.setItem(DESTINO, JSON.stringify({ url, ate: Date.now() + TEMPO_DESTINO }));
     navegar(url);
     return { navigating: url, confirmed: false };
   };
@@ -50,7 +52,7 @@ export function criarAgente({ dados, documento, navegar, sessao }) {
       return ferramentas[nome](args);
     },
     lembrarNestaAba(sim) {
-      if (!sim) return sessao.removeItem(CHAVE);
+      if (!sim) { sessao.removeItem(CHAVE); sessao.removeItem(DESTINO); return; }
       if (!lembrar()) sessao.setItem(CHAVE, JSON.stringify({ turnos: [] }));
     },
     anotar(turno) {
@@ -60,10 +62,14 @@ export function criarAgente({ dados, documento, navegar, sessao }) {
     },
     // Na página nova: o que de fato abriu, para o agente não afirmar o que não viu.
     retomar(endereco) {
-      if (!lembrar()) return null;
-      const { turnos, pendente } = JSON.parse(sessao.getItem(CHAVE));
-      sessao.setItem(CHAVE, JSON.stringify({ turnos }));
-      return { turnos, ...(pendente && { navegacao: { pedido: pendente, aberto: endereco, confirmed: endereco.split("#")[0] === pendente.split("#")[0] } }) };
+      const lembrando = lembrar();
+      const turnos = lembrando ? JSON.parse(sessao.getItem(CHAVE)).turnos : [];
+      let destino;
+      try { destino = JSON.parse(sessao?.getItem(DESTINO) ?? "null"); } catch {}
+      sessao?.removeItem(DESTINO);
+      const pendente = destino && permitidos.has(destino.url) && destino.ate >= Date.now() && destino.ate <= Date.now() + TEMPO_DESTINO ? destino.url : null;
+      if (!lembrando && !pendente) return null;
+      return { turnos, lembrando, ...(pendente && { navegacao: { pedido: pendente, aberto: endereco, confirmed: endereco.split("#")[0] === pendente.split("#")[0] } }) };
     },
   };
 }

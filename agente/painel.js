@@ -25,7 +25,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const form = no("form", {}, entrada, no("button", { type: "submit", textContent: "Pedir" }));
   const painel = no("aside", { id: "cao-agente" }, canvas, fala, opcoes, form, botoes,
     no("label", {}, lembrar, " Lembrar os pedidos nesta aba"),
-    no("p", { className: "cao-nota", textContent: "Guia por texto: abre páginas, busca e destaca seções. Não conversa nem fala; o que você digita não sai deste aparelho." }));
+    no("p", { className: "cao-nota", textContent: "Guia por texto: abre páginas, busca e destaca seções. Não conversa nem fala; o que você digita não sai deste aparelho. Só o destino público é lembrado até a chegada à página." }));
   painel.setAttribute("aria-label", "Guia 3D do CAO");
 
   // O chat de suporte que já existe na página continua a um toque.
@@ -89,6 +89,6 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   fechar.onclick = () => { sessao.removeItem(CHAVE_ABERTO); agente.lembrarNestaAba(false); location.reload(); };
 
   const volta = agente.retomar(aqui());
-  if (volta) lembrar.checked = true;
+  if (volta?.lembrando) lembrar.checked = true;
   dizer(volta?.navegacao?.confirmed ? `Chegamos: ${document.title.split(/ [·|] /)[0]}.` : "Oi. Sou o guia do CAO. O que você procura neste site?");
 }
