@@ -6,6 +6,7 @@ const caminhos={
   fechar:'<path d="m6 6 12 12M18 6 6 18"/>',
   parar:'<rect x="6" y="6" width="12" height="12" rx="1"/>',
   enviar:'<path d="m3 11 18-8-8 18-2-8zM11 13l10-10"/>',
+  pecas:'<path d="M4 4h7v7H4zM13 13h7v7h-7zM15 4h5v5M9 20H4v-5"/>',
   chat:'<path d="M20 11a8 8 0 0 1-8 8H4l2-5a8 8 0 1 1 14-3Z"/>',
 };
 export function rotular(botao,rotulo,icone){

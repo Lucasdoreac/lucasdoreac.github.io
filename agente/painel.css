@@ -45,6 +45,7 @@ html.com-cao .topo-inner { flex-wrap: wrap; }
 #cao-agente .cao-principal { justify-content: center; gap: 10px; }
 #cao-agente .cao-principal button.cao-icone { flex: 0 0 44px; width:44px; min-height:44px; padding:0; display:grid; place-items:center; }
 #cao-agente button.cao-icone { min-width:44px; display:grid; place-items:center; padding:8px; }
+#cao-agente .cao-principal button.cao-icone[hidden] { display:none; }
 #cao-agente button.cao-icone[aria-pressed="true"] { background:#b3261e; border-color:#ffc56d; color:#fff; }
 #cao-agente .cao-principal button:first-child[aria-pressed="false"] { background:#1c201e; border-color:#6a716c; }
 #cao-agente .cao-live-nota { color:#c8c1b7;font-size:.79rem; }
