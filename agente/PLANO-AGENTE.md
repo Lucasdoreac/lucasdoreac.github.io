@@ -34,11 +34,19 @@ Pedido do Hako, 27/12 10h02: o chat de canto não é o produto. O produto é o a
 - Site (`testes/agente.e2e.mjs`, cópia local, módulos injetados pela prova): três tarefas com navegação real (estudo do escudo-mcp, currículo, mapa), destaque de seção e "parar" sem nada guardado.
 - Não provado: avatar e agente juntos na mesma página, voz, webcam, celular.
 
+## Motor montado no site (27/12 11h, provado em navegador)
+- Pacote em `agente/motor/` (origem em `ORIGEM.txt`), montado em `<canvas>` na própria página, sem iframe. Coluna ao lado em 1280 px, faixa inferior em 390 px.
+- Protótipo escondido: só aparece com `?agente`. Incluído em início, mapa, currículo, agora, editorial e estudo do escudo-mcp.
+- `testes/painel.e2e.mjs`: três tarefas por largura, destaque, parar, fechar e apagar sessão; câmera FALSA ligou e desligou (sem rosto detectável; detecção real não provada). Rede com câmera: só a própria origem, cdn.jsdelivr.net e storage.googleapis.com (biblioteca e modelo), 0 beacons; corpo de pedidos não foi inspecionado.
+- Em 390 px passou 3 de 3 num Chrome novo. Com as duas larguras no mesmo navegador a página travou em duas rodadas, depois do uso da câmera: **causa não explicada**.
+
+## Modelo escolhendo ações: bloqueio comprovado
+O endpoint atual devolve `{status, answer, sources}` (ver `components/suporte/suporte.js`), sem chamadas de ferramenta. Hoje: roteiro de teste sem modelo, e as fontes do modelo viram sugestões clicáveis. Para o modelo escolher, o Worker (frente Dot) precisa devolver `acoes: [{nome, args}]`; o site já valida esse formato. Sem novo provedor.
+
 ## Falta (portões antes de publicar)
-1. Entrada estável do motor no `cao` para o site importar, com camada de tela cheia sobre a página (sem iframe) e modo limpo para OBS.
-2. Voz própria PT-BR: amostras audíveis para o Hako escolher; latência medida.
-3. Escuta com interrupção; 2 ou mais turnos; chamada de ferramenta pelo modelo (depende do backend).
-4. Webcam opcional com consentimento, botão de parar, nada enviado nem guardado; teste com câmera sintética.
-5. Três tarefas navegando páginas reais, continuidade entre repositórios Pages, autoplay só após gesto (não prometer áudio depois de recarregar).
-6. Desktop e celular, com e sem câmera, em UI real.
+1. Voz própria PT-BR e sincronia com o áudio final; escuta por voz.
+2. Webcam com rosto real do Hako, com consentimento dele.
+3. Páginas de outros repositórios precisam incluir `/agente/entrada.js`, senão o CAO some ao navegar para elas.
+4. Explicar a travada, ajustar o celular (rosto pequeno, nota cortada), teclado e leitor de tela, detector e júri de design.
+5. Licença e hospedagem do MediaPipe (hoje vem de CDN) e peso do motor (820 kB, 190 kB comprimido).
 Sem transmissão no YouTube e sem ampliar OAuth.

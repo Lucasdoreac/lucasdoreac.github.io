@@ -1,0 +1,25 @@
+/* Presença do CAO: coluna ao lado do conteúdo em tela larga, faixa inferior no celular. O site continua sendo a demonstração. */
+#cao-agente { position: fixed; z-index: 40; inset: auto 0 0 0; height: 46dvh; display: flex; flex-direction: column; gap: 6px; overflow: auto; padding: 8px 14px 12px; background: #0b0d0c; color: #f1ece4; border-top: 2px solid #b3261e; font-size: 0.95rem; }
+html.com-cao body { padding-bottom: 46dvh; }
+#cao-rosto { width: 100%; flex: 1 0 17dvh; min-height: 17dvh; display: block; }
+#cao-agente p { margin: 0; }
+#cao-agente .cao-fala { min-height: 2.8em; }
+#cao-agente form { display: flex; gap: 6px; }
+#cao-agente input[type="text"] { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 10px; background: #1c201e; color: inherit; border: 1px solid #6a716c; }
+#cao-agente button { font: inherit; min-height: 44px; padding: 8px 12px; background: #1c201e; color: inherit; border: 1px solid #6a716c; cursor: pointer; }
+#cao-agente form button { background: #b3261e; border-color: #b3261e; color: #fff; }
+#cao-agente button:disabled { opacity: 0.6; }
+#cao-agente :focus-visible { outline: 3px solid #ffa51f; outline-offset: 2px; }
+#cao-agente .cao-botoes { display: flex; flex-wrap: wrap; gap: 6px; }
+#cao-agente .cao-opcoes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+#cao-agente .cao-nota { font-size: 0.8rem; color: #b9b2a8; }
+[data-cao-destaque] { outline: 4px solid #ffa51f; outline-offset: 6px; scroll-margin-top: 90px; }
+@media (min-width: 900px) {
+  #cao-agente { inset: 0 0 0 auto; width: clamp(320px, 30vw, 440px); height: auto; border-top: 0; border-left: 2px solid #b3261e; padding-top: 16px; }
+  html.com-cao body { padding-bottom: 0; padding-right: clamp(320px, 30vw, 440px); }
+  #cao-rosto { flex-basis: 44dvh; min-height: 300px; }
+}
+/* Com o CAO aberto o site fica mais estreito: o menu curto basta, e o chat antigo (reserva) sai da frente. */
+html.com-cao .topo .menu { display: none; }
+html.com-cao .topo-inner { flex-wrap: wrap; }
+html.com-cao #cao-suporte { display: none; }

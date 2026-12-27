@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 import { criarAgente, enderecos, ORIGEM } from "../agente/ferramentas.js";
 import { paraRig, suavizar, REPOUSO } from "../agente/rosto.js";
 import { criarGuia } from "../agente/guia.js";
+import { planejarRoteiro, planejarPeloSuporte } from "../agente/planejador.js";
+import { ligarCamera, angulos } from "../agente/camera.js";
 import { quadroSintetico } from "../agente/fixture-sintetica.js";
 
 const dados = JSON.parse(readFileSync("dados/mapa-paginas.json", "utf8"));
@@ -88,4 +90,42 @@ test("fixture sintética fica dentro dos limites e se identifica", () => {
     assert.equal(q.fonte, "sintetica");
     assert.ok(q.boca >= 0 && q.boca <= 1 && Math.abs(q.ry) <= 0.45 && Math.abs(q.rx) <= 0.3);
   }
+});
+
+test("roteiro de teste só propõe ações da allowlist, com argumentos que passam", () => {
+  const { agente, idas } = montar();
+  const p = planejarRoteiro("abre o escudo-mcp", agente);
+  assert.equal(p.acoes[0].nome, "open_page");
+  assert.equal(agente.chamar(p.acoes[0].nome, p.acoes[0].args).error, undefined);
+  assert.equal(idas.length, 1);
+  assert.deepEqual(planejarRoteiro("destaque a seção laboratório", agente).acoes[0].args, { section: "laboratorio" });
+  assert.ok(planejarRoteiro("hako team", agente).opcoes.length);
+  assert.deepEqual(planejarRoteiro("xyzqw", agente).acoes, []);
+});
+
+test("sem consentimento nada é enviado; fonte do modelo vira sugestão, não ação", async () => {
+  const nada = () => assert.fail("não devia chamar a rede");
+  assert.deepEqual((await planejarPeloSuporte([], { consentiu: false, buscar: nada })).acoes, []);
+  const buscar = async () => ({ status: 200, ok: true, json: async () => ({ status: "generated", answer: "FIXTURE", sources: [{ title: "x", url: "https://exemplo.invalid/" }] }) });
+  const p = await planejarPeloSuporte([{ role: "user", content: "oi" }], { consentiu: true, buscar, endpoint: "https://exemplo.invalid/" });
+  assert.deepEqual(p.acoes, []);
+  assert.ok(montar().agente.chamar("open_page", { url: p.opcoes[0].url }).error);
+});
+
+test("câmera falsa: envia só controles do rig e desligar solta a câmera", async () => {
+  let parou = 0, fila = [];
+  const midia = { getUserMedia: async (o) => { assert.equal(o.audio, false); return { getTracks: () => [{ stop: () => parou++ }] }; } };
+  const detector = async () => ({ detectForVideo: () => ({ faceBlendshapes: [{ categories: [{ categoryName: "jawOpen", score: 1 }] }] }), close() {} });
+  const enviados = [];
+  const video = { currentTime: 1, play: async () => {} };
+  const c = await ligarCamera({ enviar: (v) => enviados.push(v), midia, detector, video, quadro: (f) => fila.push(f) });
+  fila.shift()();
+  assert.deepEqual(Object.keys(enviados[0]).sort(), ["boca", "fonte", "piscada", "rx", "ry", "rz"]);
+  c.desligar(); c.desligar();
+  assert.equal(parou, 1);
+  fila.shift()();
+  assert.equal(enviados.length, 1);
+  await assert.rejects(ligarCamera({ enviar() {}, midia, detector: async () => { throw new Error("sem modelo"); }, video, quadro() {} }), /sem modelo/);
+  assert.equal(parou, 2);
+  assert.deepEqual(angulos([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), { x: 0, y: -0, z: 0 });
 });

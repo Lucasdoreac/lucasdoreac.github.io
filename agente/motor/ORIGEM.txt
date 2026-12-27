@@ -1,0 +1,1 @@
+Gerado de Lucasdoreac/cao @3a5fd0a88cb7be966c8c05c0e59032a19c82ffb3 (ramo cao-controles-ao-vivo-20261227) com: MOTOR_DIR=... npx vite build -c estudio/vite.motor.config.js. Não editar aqui.
