@@ -18,7 +18,7 @@ Pedido do Hako, 27/12 10h02: o chat de canto não é o produto. O produto é o a
 | Kokoro Python (`lang_code='p'`) / Qwen3-TTS / Piper pt-BR | Não medidos: amostra, licença de cada voz, latência; sem host permanente gratuito |
 | MediaPipe FaceLandmarker (478 pontos, 52 blendshapes) | Escolhido para o espelho facial; roda no navegador |
 
-## Feito e testado só no Node
+## Feito e testado
 - `agente/ferramentas.js`: `search_site`, `get_project_details`, `list_sections`, `highlight_section`, `open_page`; argumentos validados; navegação só para o índice; sessão só a pedido, em `sessionStorage`; chegada confirmada na página nova.
 - `agente/rosto.js`: lê só `jawOpen` e `eyeBlink*`, mais a pose da cabeça; os 52 blendshapes não são aplicados.
 
@@ -28,6 +28,11 @@ Pedido do Hako, 27/12 10h02: o chat de canto não é o produto. O produto é o a
 - Fala: a boca segue o volume do áudio; não há formas de fonema (visemas).
 - Não há: olhar, piscada de um olho só, pálpebra contínua no olho C.
 - Falta um gancho no `apresentador.js` para receber valores ao vivo (hoje só URL e roteiro).
+
+## Provado em navegador (Chrome 159 headless, 27/12 10h26, fixture sintética)
+- Estúdio (`cao` a403fe0, `estudio/ao-vivo.e2e.mjs`): boca, piscada e cabeça mudam com envio ao vivo; sem envio por 0,5 s a imagem volta idêntica ao repouso. Capturas em `~/.cache/cao-evidencias/agente-aovivo-20261227/`.
+- Site (`testes/agente.e2e.mjs`, cópia local, módulos injetados pela prova): três tarefas com navegação real (estudo do escudo-mcp, currículo, mapa), destaque de seção e "parar" sem nada guardado.
+- Não provado: avatar e agente juntos na mesma página, voz, webcam, celular.
 
 ## Falta (portões antes de publicar)
 1. Entrada estável do motor no `cao` para o site importar, com camada de tela cheia sobre a página (sem iframe) e modo limpo para OBS.

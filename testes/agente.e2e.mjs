@@ -79,10 +79,11 @@ try {
       assert.equal(volta.parou, "fim", JSON.stringify(volta));
       const secoes = volta.feitos[0].resultado.sections;
       assert.ok(secoes.length, nome + ": página sem seções");
-      const destaque = await js(`window.__agente.chamar('highlight_section', { section: ${JSON.stringify("")} || ${JSON.stringify("X")} })`);
+      const destaque = await js(`window.__agente.chamar('highlight_section', { section: "secao que nao existe" })`);
       assert.ok(destaque.error);
       const marcado = await js(`window.__agente.chamar('highlight_section', { section: window.__agente.chamar('list_sections').sections[0] })`);
-      assert.ok(marcado.highlighted && await js(`!!document.querySelector('[data-cao-destaque]')`));
+      assert.ok(marcado.highlighted, JSON.stringify({ marcado, secoes: secoes.slice(0, 3) }));
+      assert.ok(await js(`!!document.querySelector('[data-cao-destaque]')`));
       console.log(`ok tarefa ${nome}: ${caminho} -> ${marcado.highlighted}`);
     }
     await js(`window.__guia.parar()`);

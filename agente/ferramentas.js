@@ -9,7 +9,8 @@ const MAX = 100;
 // Só páginas e partes do índice público, na mesma origem.
 export function enderecos(dados) {
   const lista = dados.paginas.filter((p) => p.situacao === "viva").flatMap((p) => [p.url, ...(p.partes ?? []).map((s) => s.url)]);
-  return new Set(lista.filter((u) => new URL(u).origin === ORIGEM));
+  // O /mapa/ é gerado do índice e não se lista nele.
+  return new Set([ORIGEM + "/mapa/", ...lista.filter((u) => new URL(u).origin === ORIGEM)]);
 }
 
 const texto = (v) => typeof v === "string" && v.trim().length > 0 && v.length <= MAX;
