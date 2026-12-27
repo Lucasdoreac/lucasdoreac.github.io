@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "mapa": "node scripts/mapa.mjs",
-    "testar": "node --test testes/crivo.test.mjs testes/busca.test.mjs testes/webmcp.test.mjs testes/academy-webmcp.test.mjs testes/agente.test.mjs testes/voz-pingo.test.mjs testes/microfone.test.mjs testes/escuta.test.mjs",
+    "testar": "node --test testes/crivo.test.mjs testes/busca.test.mjs testes/webmcp.test.mjs testes/academy-webmcp.test.mjs testes/agente.test.mjs testes/voz-pingo.test.mjs testes/microfone.test.mjs testes/escuta.test.mjs testes/agente-remoto.test.mjs",
     "verificar": "node scripts/mapa.mjs --conferir && node scripts/vitrine.mjs --conferir && node scripts/links-privados.mjs && node scripts/a-confirmar.mjs && node scripts/links-quebrados.mjs"
   },
   "dependencies": {

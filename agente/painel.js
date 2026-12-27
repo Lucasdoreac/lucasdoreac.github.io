@@ -1,7 +1,7 @@
 // Guia 3D do CAO no próprio site: rosto original montado na página e navegação por texto. Voz sintética local, espelho facial e IA somente com consentimento.
 import { criarAgente, enderecos, ORIGEM } from "./ferramentas.js";
 import { planejarRoteiro, pedidoDeAcao } from "./planejador.js";
-import { consultarIA } from "./consulta.js";
+import { consultarAgente } from "./agente-remoto.js";
 import { misturar, REPOUSO } from "./rosto.js";
 import { criarVoz } from "./voz.js";
 import { criarGravador, transcrever } from "./microfone.js";
@@ -24,6 +24,9 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   canvas.setAttribute("aria-label", "Rosto 3D do CAO");
   const fala = no("p", { className: "cao-fala" }); fala.setAttribute("role", "status");
   const opcoes = no("ul", { className: "cao-opcoes" });
+  const trilha=no("details",{className:"cao-trilha",hidden:true},no("summary",{textContent:"Ferramentas do agente"}));
+  const passosEl=no("ol",{});trilha.append(passosEl);
+  const acoesEl=no("div",{className:"cao-acoes",hidden:true});
   const entrada = no("input", { type: "text", maxLength: 100, placeholder: "Peça: abre o currículo", autocomplete: "off" });
   entrada.setAttribute("aria-label", "Pedido ao guia");
   const lembrar = no("input", { type: "checkbox" });
@@ -43,7 +46,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   live.disabled=!reconhecimentoNativo();
   const mic = no("button", { type: "button", textContent: "Gravar áudio (alternativa)" });
   mic.disabled = !(navigator.mediaDevices?.getUserMedia && window.MediaRecorder && window.AudioContext && window.OfflineAudioContext);
-  const liveNota=no("p",{className:"cao-live-nota",textContent: live.disabled?"Seu navegador não oferece reconhecimento ao vivo. Use texto ou gravação alternativa.":"Microfone ao vivo: pode usar o serviço de fala do navegador; não grava nem envia WAV à Cloudflare."});
+  const liveNota=no("p",{className:"cao-live-nota",textContent: live.disabled?"Seu navegador não oferece reconhecimento ao vivo. Use texto ou gravação alternativa.":"Ao conversar, o navegador reconhece a voz; a IA recebe só a pergunta em texto. Desative a IA para usar o guia local."});
   liveNota.setAttribute("role","status");
   const liveTexto=no("p",{className:"cao-live-texto",hidden:true});liveTexto.setAttribute("aria-live","polite");
   const principal = no("div", { className: "cao-principal" }, live, botaoVoz, camera, fechar);
@@ -60,9 +63,9 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const botoes = no("div", { className: "cao-botoes" }, parar);
   const enviar=no("button",{type:"submit"});rotular(enviar,"Pedir","enviar");
   const form = no("form", {}, entrada, enviar);
-  const alternativa=no("details",{},no("summary",{textContent:"Alternativa de gravação"}),mic);
-  const controles = no("div", { className: "cao-controles" }, liveNota, liveTexto, fala, comentario, opcoes, micBox, form, botoes, alternativa, estadoCamera, estadoVoz,
-    no("label", {}, modelo, " Perguntar à IA: envia somente a pergunta à Cloudflare (não envie dados pessoais)"),
+  const alternativa=no("details",{className:"cao-alternativa"},no("summary",{textContent:"Alternativa de gravação"}),mic);
+  const controles = no("div", { className: "cao-controles" }, liveNota, liveTexto, fala, comentario, trilha, acoesEl, opcoes, micBox, form, botoes, alternativa, estadoCamera, estadoVoz,
+    no("label", {}, modelo, " IA com ferramentas: envia somente a pergunta e contexto público à Cloudflare (sem dados pessoais)"),
     no("label", {}, lembrar, " Lembrar pedidos do guia local nesta aba"),
     no("p", { className: "cao-nota", textContent: "Converse ao vivo ou digite; o guia abre páginas, busca e destaca seções localmente. A IA consulta uma base pública quando autorizada, sem histórico remoto. A voz local é opcional; o texto continua disponível." }));
   const painel = no("aside", { id: "cao-agente" }, canvas, principal, controles);
@@ -88,6 +91,12 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const permitidos = enderecos(dados);
   const agente = criarAgente({ dados, documento: document, sessao, navegar: (u) => location.assign(u.replace(ORIGEM, raiz.origin)) });
   const aqui = () => location.href.replace(raiz.origin, ORIGEM);
+  const CONTEXTO="cao-contexto-publico-v1";
+  let contextoIA=null;
+  function focarContexto(url){if(!permitidos.has(url))return;contextoIA=url;if(lembrar.checked)sessao.setItem(CONTEXTO,url);}
+  const contextoSalvo=sessao.getItem(CONTEXTO);
+  if(permitidos.has(contextoSalvo))contextoIA=contextoSalvo;
+  const limparTrilha=()=>{passosEl.replaceChildren();trilha.hidden=true;acoesEl.replaceChildren();acoesEl.hidden=true;};
   let voz = null, pedidoVoz = null, vozAtiva = false, bocaVoz = null, ultimoRosto = null, vozOcupada = false;
   let escuta=null, processandoLive=false, respostaLive=null, iniciouVozLive=false;
   const tentarRetomar=()=>{if(escuta?.ativo()&&!processandoLive&&!vozOcupada&&!pedidoVoz&&!respostaLive)escuta.retomar();};
@@ -164,9 +173,9 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   };
   parar.onclick = () => { cancelar(); dizer("Consulta cancelada.", false); voz?.cancelar(); };
   modelo.onchange = () => {
-    cancelar(); opcoes.replaceChildren();
+    cancelar(); opcoes.replaceChildren(); limparTrilha();
     entrada.maxLength = modelo.checked ? 300 : 100;
-    dizer(modelo.checked ? "Modo IA: envie sua pergunta. Nenhum histórico será enviado." : "Guia local ativado.");
+    dizer(modelo.checked ? "Modo agente: posso buscar, comparar, conferir páginas de download e navegar. Nenhum histórico será enviado." : "Guia local ativado.");
   };
   addEventListener("pagehide", cancelar);
   // Microfone: captura local, prévia, consentimento por gravação e texto revisável.
@@ -222,7 +231,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     const ativo=escuta?.ativo()??false;
     live.setAttribute("aria-pressed",String(ativo));
     rotular(live,ativo?"Encerrar conversa ao vivo":"Conversar ao vivo com CAO","mic");
-    const notas={conectando:"Conectando microfone ao serviço de fala do navegador…",ouvindo:"Ouvindo ao vivo. Fale naturalmente.",respondendo:"CAO está respondendo. O microfone volta após a fala.",repouso:"Microfone desligado. Toque para conversar; o navegador pode processar a fala remotamente.",negado:"Microfone negado ou indisponível. Confira a permissão do navegador.",erro:"Reconhecimento ao vivo indisponível. Tente novamente ou use texto.",indisponivel:"Reconhecimento ao vivo não suportado neste navegador."};
+    const notas={conectando:"Conectando microfone ao serviço de fala do navegador…",ouvindo:"Ouvindo ao vivo. Fale naturalmente.",respondendo:"CAO está respondendo. O microfone volta após a fala.",repouso:"Microfone desligado. Ao iniciar, o navegador reconhece a voz e a IA recebe só texto; sem WAV.",negado:"Microfone negado ou indisponível. Confira a permissão do navegador.",erro:"Reconhecimento ao vivo indisponível. Tente novamente ou use texto.",indisponivel:"Reconhecimento ao vivo não suportado neste navegador."};
     liveNota.textContent=notas[s]||notas.repouso;
     faseMic=s==="ouvindo"?"gravando":s==="respondendo"?"transcrevendo":s==="conectando"?"permissao":"repouso";
     aplicarFarol();
@@ -236,6 +245,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   live.onclick=()=>{
     if(escuta.ativo())return pararLive();
     limparMic();cancelar();voz?.cancelar();
+    if(!modelo.checked){modelo.checked=true;entrada.maxLength=300;limparTrilha();}
     iniciouVozLive=!vozAtiva&&!pedidoVoz;
     if(escuta.iniciar()&&iniciouVozLive)void ativarVoz(false);
   };
@@ -312,26 +322,51 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const mostrarOpcoes = (lista = []) => {
     opcoes.replaceChildren(...lista.map(({ titulo, url }) => {
       const b = no("button", { type: "button", textContent: titulo });
-      b.onclick = () => { if (agente.chamar("open_page", { url }).error) dizer("Esse endereço não está no índice do site."); };
+      b.onclick = () => { focarContexto(url); if (agente.chamar("open_page", { url }).error) dizer("Esse endereço não está no índice do site."); };
       return no("li", {}, b);
     }));
+  };
+  const rotulos={search_site:"Busca no site",get_project_details:"Detalhes",compare_projects:"Comparação",find_download:"Verificação de download/demo",open_page:"Navegação proposta",highlight_section:"Destaque proposto"};
+  const mostrarTrilha=(passos)=>{
+    passosEl.replaceChildren(...passos.map(p=>no("li",{},no("strong",{textContent:rotulos[p.nome]}), " · "+({found:p.resultados.length+" resultado(s)",empty:"sem resultado",unconfirmed:"não confirmado",proposed:"proposta"}[p.estado]))));
+    trilha.hidden=!passos.length;trilha.querySelector("summary").textContent=passos.length+" ferramenta(s) consultada(s)";
+  };
+  const aplicarProposta=(p)=>{
+    if(!permitidos.has(p.url))return dizer("Esse endereço não está no índice.");
+    if(p.nome==="highlight_section"&&aqui().split("#")[0]!==p.url)return dizer("Abra a página antes de destacar.");
+    if(p.nome==="highlight_section"&&!agente.chamar("list_sections").sections.includes(p.args.section))return dizer("Seção não encontrada nesta página.");
+    focarContexto(p.url);const r=agente.chamar(p.nome,p.args);
+    if(r.error)return dizer("Não consegui executar a ação.");
+    if(r.highlighted)dizer("Destaquei: "+r.highlighted+".");
+    else if(r.navigating)dizer("Abrindo a página.",false);
+  };
+  const mostrarPropostas=(propostas,texto)=>{
+    for(const p of propostas){
+      // Somente uma ordem positiva e direta pode autorizar execução automática.
+      if(!p.requerClique&&pedidoDeAcao(texto)){aplicarProposta(p);continue;}
+      const b=no("button",{type:"button",textContent:p.nome==="open_page"?"Abrir página sugerida":"Destacar: "+p.args.section});
+      b.onclick=()=>aplicarProposta(p);acoesEl.append(b);
+    }
+    acoesEl.hidden=!acoesEl.children.length;
   };
   async function processarPedido(texto,aoVivo=false) {
     if(!texto)return;
     if(!aoVivo)limparMic(true);
-    cancelar(); if(!pedidoVoz)voz?.cancelar(); opcoes.replaceChildren();
+    cancelar(); if(!pedidoVoz)voz?.cancelar(); opcoes.replaceChildren();limparTrilha();
     // O visitante já deu a ordem explícita: o índice local decide, mesmo com IA ativada.
-    if (pedidoDeAcao(texto)) {
+    if (!modelo.checked && pedidoDeAcao(texto)) {
       const plano=planejarRoteiro(texto,agente);
       dizer(plano.fala); mostrarOpcoes(plano.opcoes); executar(plano.acoes); return;
     }
     if (modelo.checked) {
       const atual = new AbortController(); consulta = atual; parar.disabled = false;
-      dizer("Consultando a documentação pública…", false);
-      const r = await consultarIA(texto, { consentiu: true, permitidos, signal: atual.signal });
+      dizer("Consultando as ferramentas do site…", false);
+      const r = await consultarAgente(texto, { consentiu: true, permitidos, contexto:contextoIA, signal: atual.signal });
       if (consulta !== atual || atual.signal.aborted || !painel.isConnected) return;
       consulta = null; parar.disabled = true; dizer(r.fala);
-      mostrarOpcoes(r.opcoes.map(f => ({ ...f, titulo: "Abrir fonte: " + f.titulo })));
+      mostrarTrilha(r.passos); mostrarOpcoes(r.opcoes.map(f => ({ ...f, titulo: "Abrir fonte: " + f.titulo })));
+      if(r.opcoes.length===1)focarContexto(r.opcoes[0].url);
+      mostrarPropostas(r.propostas,texto);
       return;
     }
     agente.anotar({ de: "pessoa", texto });
@@ -342,11 +377,12 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     executar(plano.acoes);
   };
   form.onsubmit=(e)=>{e.preventDefault();const texto=entrada.value.trim();entrada.value="";if(!texto)return;if(escuta.ativo()){escuta.suspender();processandoLive=true;void processarPedido(texto,true).finally(()=>{processandoLive=false;tentarRetomar();});}else void processarPedido(texto);};
-  lembrar.onchange = () => agente.lembrarNestaAba(lembrar.checked);
+  lembrar.onchange = () => {agente.lembrarNestaAba(lembrar.checked);if(lembrar.checked&&contextoIA)focarContexto(contextoIA);else if(!lembrar.checked){sessao.removeItem(CONTEXTO);}};
   // O motor não tem desmontagem: fechar recarrega sem ele.
-  fechar.onclick = () => { pararLive(); limparMic(); cancelar(); soltarVoz(); soltarCamera(); sessao.removeItem(CHAVE_ABERTO); agente.lembrarNestaAba(false); location.reload(); };
+  fechar.onclick = () => { contextoIA=null;sessao.removeItem(CONTEXTO);pararLive(); limparMic(); cancelar(); soltarVoz(); soltarCamera(); sessao.removeItem(CHAVE_ABERTO); agente.lembrarNestaAba(false); location.reload(); };
 
   const volta = agente.retomar(aqui());
   if (volta?.lembrando) lembrar.checked = true;
+  if(volta?.navegacao?.confirmed)focarContexto(volta.navegacao.aberto);
   dizer(volta?.navegacao?.confirmed ? `Chegamos: ${document.title.split(/ [·|] /)[0]}.` : "Oi. Sou o guia do CAO. O que você procura neste site?");
 }

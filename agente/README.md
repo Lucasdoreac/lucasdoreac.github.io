@@ -30,3 +30,6 @@ Pesquisa: https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition ; h
 
 ## Lente circular
 Fonte ba780f368: letras sem compressão geométrica e obturador do guia embutido com abertura física circular constante; a piscada reduz a intensidade sem converter a lente em fenda oval. O estudo independente conserva a abertura mecânica. Teste verifica os uniforms reais em todas as expressões, com piscada e pose de webcam, e renderiza a lente durante piscada.
+
+## Agente v1 — ferramentas reais e conversa
+`/api/support/v1/agent` usa a sessão de ferramentas limitada do Worker. O frontend valida cada passo, fonte e proposta contra o índice público vivo e mostra a trilha de ferramentas efetivamente executadas. A voz ao vivo ativa a IA mediante a informação visível antes do gesto; pode ser desativada no painel. O navegador envia somente o texto reconhecido e, quando pertinente, uma URL pública observada, sem mídia, histórico bruto ou DOM. Propostas ambíguas exigem clique, e uma ação direta permitida pelo contrato pode navegar após validação da ordem positiva. A execução local só pode abrir páginas da allowlist ou destacar cabeçalhos existentes na mesma página. O contexto de URL pública continua na aba somente com lembrança voluntária. Sem executar comandos de texto livre do modelo, sem repetir automaticamente em caso de erro/limite.
