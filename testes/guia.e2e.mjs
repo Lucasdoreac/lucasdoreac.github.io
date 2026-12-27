@@ -151,9 +151,9 @@ try {
         if (String(url) !== "https://cao-suporte-demo.ludoc-dev.workers.dev/api/support/v1/agent") return fetchReal(url, req);
         const corpo = JSON.parse(req.body); window.consultas.push(corpo);
         if (corpo.text === "cancelar") return new Promise((_, erro) => req.signal.addEventListener("abort", () => erro(req.signal.reason), { once: true }));
-        const url=corpo.text==="abre o currículo"?"https://lucasdoreac.github.io/cv/":"https://lucasdoreac.github.io/hako-team/",title=corpo.text==="abre o currículo"?"Currículo":"HAKO Team", result={title,url};
+        const urlAlvo=corpo.text==="abre o currículo"?"https://lucasdoreac.github.io/cv/":"https://lucasdoreac.github.io/hako-team/",title=corpo.text==="abre o currículo"?"Currículo":"HAKO Team", result={title,url:urlAlvo};
         const navegar=corpo.text==="abre o currículo";
-        return Response.json({status:"grounded",answer:navegar?"Abro o currículo.":"CAO (IA) — Java 25.",sources:[result],steps:[{tool:"search_site",status:"found",results:[result]}, {tool:navegar?"open_page":"get_project_details",status:navegar?"proposed":"found",results:[result]}],proposals:navegar?[{nome:"open_page",args:{url},url,requerClique:false}]:[]});
+        return Response.json({status:"grounded",answer:navegar?"Abro o currículo.":"CAO (IA) — Java 25.",sources:[result],steps:[{tool:"search_site",status:"found",results:[result]}, {tool:navegar?"open_page":"get_project_details",status:navegar?"proposed":"found",results:[result]}],proposals:navegar?[{nome:"open_page",args:{url:urlAlvo},url:urlAlvo,requerClique:false}]:[]});
       };
     ` }, s);
     for (const [largura, altura, movel] of [[1280,800,false],[390,844,true]]) {
