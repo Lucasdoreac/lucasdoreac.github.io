@@ -6,6 +6,7 @@ import { mkdtempSync, mkdirSync, rmSync, readFileSync, statSync, writeFileSync }
 import { tmpdir } from "node:os";
 import { join, extname, normalize } from "node:path";
 import assert from "node:assert/strict";
+import {wavPCM,MAX_AMOSTRAS,transcrever,TRANSCRICAO} from "../agente/microfone.js";
 const PROVA_FACE = process.env.PROVA_FACE;
 
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -67,6 +68,31 @@ const botao = (t) => `[...document.querySelectorAll('#cao-agente button')].find(
 const visivel = (sel) => `[...document.querySelectorAll(${JSON.stringify(sel)})].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').length`;
 const pronto = `document.getElementById('cao-rosto')?.dataset.pronto === '1'`;
 
+// Prova real de integração, ativada separadamente uma única vez na CI deste candidato.
+if(process.env.PROVA_ASR_PUBLICA==="1"){
+  try{
+    await navegador(async ({cdp,s,js,ate})=>{
+      // Origem real do aplicativo, sem falsificar Origin, user agent, headers ou CORS.
+      await cdp("Page.navigate",{url:"https://lucasdoreac.github.io/"},s);
+      await ate(`location.origin==="https://lucasdoreac.github.io" && document.readyState==="complete"`,30);
+      const resultado=await js(`(async()=>{
+        const {criarMotorPingo}=await import("/agente/voz.js");
+        const motor=criarMotorPingo();
+        let resultado;
+        try{resultado=await motor.gerar("Abra o currículo.","M_sm4");}finally{motor.liberar();}
+        const MAX_AMOSTRAS=${MAX_AMOSTRAS},TRANSCRICAO=${JSON.stringify(TRANSCRICAO)};
+        const wav=(${wavPCM.toString()})(resultado.audio);
+        const inicio=performance.now();
+        const texto=await (${transcrever.toString()})(wav,{consentiu:true});
+        return {texto,bytes:wav.size,ms:Math.round(performance.now()-inicio)};
+      })()`);
+      assert.match(resultado.texto.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase(),/curriculo/);
+      writeFileSync(join(PASTA,"asr-real.json"),JSON.stringify(resultado));
+      console.log("ASR público: transcrição sintética verificada",JSON.stringify(resultado));
+    });
+  }finally{servidor.close();}
+  process.exit(0);
+}
 try {
   for (const [largura, altura, movel] of [[1280, 800, false], [390, 844, true]]) {
     await navegador(async ({ cdp, s, js, ate, ir, clicar, pedir, foto, tecla, eventos }) => {
@@ -243,6 +269,47 @@ try {
       assert.equal(destinos.length,0,"nenhum vídeo ou dado facial enviado: " + destinos.map(e=>new URL(e.params.request.url).origin+new URL(e.params.request.url).pathname).join(", "));
       console.log(`ok câmera real ${largura}: detector, cabeça, encerramento; poses=${poses.length}`);
     }
+  });
+  // Captura real WebAudio/MediaRecorder; Whisper substituído por fixture explícita de contrato.
+  for (const [largura, altura, movel] of [[1280,800,false],[390,844,true]]) await navegador(async ({cdp,s,js,ate,ir,clicar,foto})=>{
+    await cdp("Emulation.setDeviceMetricsOverride",{width:largura,height:altura,deviceScaleFactor:1,mobile:movel},s);
+    await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`
+      window.micProva={pedidos:0,posts:0,tracks:[]};
+      navigator.mediaDevices.getUserMedia=async o=>{
+        if(o.audio!==true||o.video!==false)throw Error("somente microfone");
+        window.micProva.pedidos++;
+        const a=new AudioContext();await a.resume();const os=a.createOscillator(),dest=a.createMediaStreamDestination();
+        os.frequency.value=440;os.connect(dest);os.start();
+        for(const t of dest.stream.getTracks()){const stop=t.stop.bind(t);t.stop=()=>{stop();os.stop();void a.close();};window.micProva.tracks.push(t);}
+        return dest.stream;
+      };
+      const fetchReal=window.fetch.bind(window);
+      window.fetch=async (url,opt)=>{
+        if(String(url)!=="https://cao-suporte-demo.ludoc-dev.workers.dev/api/support/avatar/transcribe")return fetchReal(url,opt);
+        window.micProva.posts++;
+        const v=new DataView(await opt.body.arrayBuffer());
+        if(opt.headers["X-CAO-Audio-Consent"]!=="transcribe-pt-BR"||v.getUint32(24,true)!==16000||v.getUint16(22,true)!==1)throw Error("contrato inválido");
+        return Response.json({status:"review_required",transcript:"abre o currículo"});
+      };
+    `},s);
+    await ir("/");await clicar(`document.getElementById('cao-chamar')`);await ate(pronto);
+    assert.equal(await js(`window.micProva.pedidos`),0);
+    await clicar(botao("Falar com CAO"));await ate(`window.micProva.tracks.some(t=>t.readyState==="live")`);
+    await espera(650);await clicar(botao("Parar gravação"));
+    await ate(`!document.querySelector(".cao-mic audio").hidden && window.micProva.tracks.every(t=>t.readyState==="ended")`);
+    assert.equal(await js(`window.micProva.posts`),0);
+    await foto(`microfone-previa-${largura}`);
+    await clicar(botao("Enviar áudio à Cloudflare e transcrever"));
+    await ate(`document.querySelector("#cao-agente textarea").value==="abre o currículo"`);
+    assert.equal(await js(`window.micProva.posts`),1);assert.equal(await js(`location.pathname`),"/");
+    assert.ok(await js(`(() => {const r=document.querySelector("#cao-agente textarea").getBoundingClientRect(), b=[...document.querySelectorAll("#cao-agente button")].find(x=>x.textContent==="Confirmar pergunta e ouvir resposta").getBoundingClientRect();return r.top>=0 && r.bottom<=innerHeight&&b.top>=0&&b.bottom<=innerHeight;})()`),"transcrição e confirmação visíveis sem caçar controles");
+    await foto(`microfone-revisar-${largura}`);
+    await clicar(botao("Confirmar pergunta e ouvir resposta"));
+    await ate(`location.pathname==="/cv/" && ${pronto} && /^Chegamos/.test(${fala})`,60);
+    await clicar(botao("Falar com CAO"));await ate(`window.micProva.tracks.some(t=>t.readyState==="live")`);
+    await clicar(botao("Descartar"));await ate(`window.micProva.tracks.every(t=>t.readyState==="ended")`);
+    assert.equal(await js(`window.micProva.posts`),0);
+    console.log(`ok microfone ${largura}: captura real, WAV, consentimento, fixture ASR revisável, navegação, cancelamento`);
   });
   // Se o guia não carregar, o chat antigo volta a ter botão e nada finge sucesso.
   await navegador(async ({ cdp, s, js, ate, ir, clicar, foto }) => {
