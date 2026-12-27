@@ -97,3 +97,14 @@ test('fim da fala desconecta a fonte e zera a boca; sem motor, não baixa nada',
   assert.equal(boca, 0);
   await assert.rejects(criarVoz().autorizar(true), /motor de voz PT-BR/);
 });
+test('barge-in interrompe o motor só quando há geração em curso', async () => {
+  let interrompidos = 0, n = 0;
+  const v = criarVoz({ criarContexto: ctxFalso, carregarModelo: async () => ({ interromper: () => interrompidos++, generate: () => (n++ === 0 ? new Promise(() => {}) : Promise.resolve(som())) }) });
+  await v.autorizar(true);
+  const a = v.sintetizar('primeira');
+  const b = v.sintetizar('segunda');
+  assert.equal((await a).cancelado, true);
+  assert.equal((await b).ok, true);
+  v.cancelar();
+  assert.equal(interrompidos, 1);
+});

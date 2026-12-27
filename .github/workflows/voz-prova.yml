@@ -1,0 +1,25 @@
+name: Prova de voz PT-BR
+on:
+  push:
+    branches: [agente-cao-candidato-20261227]
+    paths: ["components/voz/**", "testes/voz*", ".github/workflows/voz-prova.yml"]
+permissions:
+  contents: read
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test components/voz/voz.test.mjs
+      - run: CHROME=google-chrome node testes/voz-piper.e2e.mjs prova-voz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prova-voz
+          path: prova-voz
+          retention-days: 14
+          if-no-files-found: ignore

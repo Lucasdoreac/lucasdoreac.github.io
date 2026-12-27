@@ -1,8 +1,7 @@
 // Adaptador de áudio da voz do CAO (base: adaptador v3 do Muse, 27/12/2026). CANDIDATO: não está ligado à tela.
-// Não há motor padrão: o kokoro-js 1.2.1 só tem vozes e fonemização em inglês (conferido no dist publicado),
-// então o motor PT-BR é injetado em `carregarModelo` e devolve { generate(texto, { voice }), dispose? }.
-// generate devolve { audio: Float32Array, sampling_rate }.
-const VOZES = new Set(["pm_alex", "pm_santa"]);
+// O motor é injetado em `carregarModelo` (ver piper.js) e devolve { generate(texto, { voice }), interromper?, dispose? }.
+// generate devolve { audio: Float32Array, sampling_rate }. (kokoro-js 1.2.1 não serve: só inglês.)
+const VOZES = new Set(["pt_BR-faber-medium", "pt_BR-edresson-low"]);
 const CANCELADO = Symbol("cancelado");
 const MAX_SEGUNDOS = 60;
 
@@ -10,7 +9,7 @@ const audioValido = (a) => a?.audio instanceof Float32Array && Number.isInteger(
   && a.sampling_rate >= 8000 && a.sampling_rate <= 48000 && a.audio.length > 0 && a.audio.length <= a.sampling_rate * MAX_SEGUNDOS;
 
 export function criarVoz({ aoAmplitude = () => {}, aoEstado = () => {}, carregarModelo, criarContexto = () => new AudioContext() } = {}) {
-  let modelo = null, carregando = null, turno = 0, vida = 0, ctx = null, fonte = null, envelope = 0, abortar = null;
+  let modelo = null, carregando = null, turno = 0, vida = 0, ctx = null, fonte = null, envelope = 0, abortar = null, gerando = false;
 
   // Chamar direto no gesto do visitante: criar e retomar o áudio antes de qualquer await.
   function preparar() {
@@ -49,10 +48,11 @@ export function criarVoz({ aoAmplitude = () => {}, aoEstado = () => {}, carregar
   function encerrarTurno() {
     turno++;
     abortar?.(); abortar = null;
+    if (gerando) { gerando = false; modelo?.interromper?.(); }
     pararFonte();
   }
 
-  async function sintetizar(texto, { voz = "pm_alex", timeoutMs = 30000 } = {}) {
+  async function sintetizar(texto, { voz = "pt_BR-faber-medium", timeoutMs = 30000 } = {}) {
     if (!modelo) return { ok: false, erro: "Modelo não autorizado/carregado." };
     if (!VOZES.has(voz)) return { ok: false, erro: "Voz fora da whitelist." };
     if (typeof texto !== "string" || !texto.trim() || texto.length > 500) return { ok: false, erro: "Texto vazio ou acima de 500 caracteres." };
@@ -65,7 +65,9 @@ export function criarVoz({ aoAmplitude = () => {}, aoEstado = () => {}, carregar
     try {
       const limite = new Promise((_, erro) => { prazo = setTimeout(() => erro(new Error("timeout")), timeoutMs); });
       // O prazo cobre geração e retomada do áudio. Cancelar não interrompe a inferência; o resultado é descartado.
+      gerando = true;
       const audio = await Promise.race([modelo.generate(texto, { voice: voz }), limite, cancelamento]);
+      if (meu === turno) gerando = false;
       if (audio === CANCELADO || meu !== turno) return { cancelado: true };
       if (!audioValido(audio)) throw new Error("áudio inválido");
       if (await Promise.race([ctx.resume?.(), limite, cancelamento]) === CANCELADO || meu !== turno) return { cancelado: true };
@@ -74,6 +76,7 @@ export function criarVoz({ aoAmplitude = () => {}, aoEstado = () => {}, carregar
       return { ok: true, voz, rotulo: "voz provisória (não é a voz final do CAO)" };
     } catch (e) {
       if (meu !== turno) return { cancelado: true };
+      if (gerando) { gerando = false; modelo?.interromper?.(); } // prazo estourado
       pararFonte(); aoEstado("erro");
       return { ok: false, erro: e.message };
     } finally {
