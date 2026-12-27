@@ -1,1 +1,1 @@
-Gerado de Lucasdoreac/cao @ba780f368c1b7177a7f52b20ccdfe08d6ccc2645 (ramo cao-farol-crt-20261227, base 3a5fd0a8) com MOTOR_DIR=... npx vite build -c estudio/vite.motor.config.js; Vite 8.4.2, fonte canônica, arte CRT original e lente circular no guia. Não editar bundle.
+Gerado de Lucasdoreac/cao @30d8b77cc8767df1299bfc810e4abc7b2a2a95c2 (main, PR 5: inspeção de peças) com MOTOR_DIR=... npx vite build -c estudio/vite.motor.config.js; Vite 8.4.2, fonte canônica, arte CRT original e lente circular no guia. Não editar bundle.

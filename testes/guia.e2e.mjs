@@ -63,6 +63,45 @@ async function navegador(usar) {
   }
 }
 
+// Inspeção das peças no rosto montado: liga, puxa com mouse ou toque a peça que está sob o ponteiro
+// no instante do toque (o CAO respira), solta, espera voltar e desliga.
+async function puxarPeca({ cdp, s, js, ate, clicar, foto }, largura, movel) {
+  if (movel) await cdp("Emulation.setTouchEmulationEnabled", { enabled: true }, s);
+  const estado = () => js(`window.__cao.interacao.estado()`);
+  await clicar(botao("Inspecionar peças"));
+  assert.equal(await js(`window.__cao.interacao.ativo()`), true);
+  await js(`document.getElementById('cao-rosto').scrollIntoView({ block: "nearest", behavior: "instant" })`); await espera(300);
+  const alvo = await js(`(() => { const r = document.getElementById('cao-rosto').getBoundingClientRect(), o = window.__cao.interacao;
+    for (const [passo, margem] of [[4, 2], [2, 1]]) for (let y = r.top + 8; y < r.bottom - 8; y += passo) for (let x = r.left + 8; x < r.right - 8; x += passo) {
+      const p = o.pecaEm(x, y);
+      if (p && [[-margem, 0], [margem, 0], [0, -margem], [0, margem]].every(([i, j]) => o.pecaEm(x + i, y + j) === p)) return { x, y };
+    }
+    return null; })()`);
+  assert.ok(alvo, "nenhuma peça ao alcance no painel");
+  await js(`addEventListener("pointerdown", (e) => { window.__sob = window.__cao.interacao.pecaEm(e.clientX, e.clientY); }, { capture: true, once: true })`);
+  const ponteiro = (fase, x, y) => movel
+    ? cdp("Input.dispatchTouchEvent", { type: { desce: "touchStart", move: "touchMove", sobe: "touchEnd" }[fase], touchPoints: fase === "sobe" ? [] : [{ x, y }] }, s)
+    : cdp("Input.dispatchMouseEvent", { type: { desce: "mousePressed", move: "mouseMoved", sobe: "mouseReleased" }[fase], x, y, button: "left", buttons: fase === "sobe" ? 0 : 1, clickCount: 1 }, s);
+  const rolagem = await js(`scrollY`);
+  await ponteiro("desce", alvo.x, alvo.y);
+  const sob = await js(`window.__sob`);
+  assert.ok(sob, "não havia peça sob o ponteiro");
+  assert.equal((await estado()).peca, sob, "não pegou a peça sob o ponteiro");
+  for (let i = 1; i <= 5; i++) await ponteiro("move", alvo.x + i * 4, alvo.y - i * 3);
+  await espera(300);
+  const puxada = await estado();
+  assert.equal(puxada.peca, sob, "largou a peça no meio do arrasto");
+  assert.ok(Math.hypot(...puxada.offset) > 0.02, "a peça não saiu do lugar");
+  assert.equal(await js(`scrollY`), rolagem, "puxar a peça rolou a página");
+  await foto(`peca-puxada-${largura}`);
+  await ponteiro("sobe", alvo.x + 20, alvo.y - 15);
+  await ate(`window.__cao.interacao.estado().peca === null && window.__cao.interacao.estado().voltando.length === 0`, 90);
+  await clicar(botao("Inspecionar peças"));
+  assert.equal(await js(`window.__cao.interacao.ativo()`), false);
+  if (movel) await cdp("Emulation.setTouchEmulationEnabled", { enabled: false }, s);
+  console.log(`ok ${largura}: puxou ${sob} no painel`);
+}
+
 const fala = `document.querySelector('.cao-fala')?.textContent`;
 const botao = (t) => `[...document.querySelectorAll('#cao-agente button')].find((b) => (b.getAttribute("aria-label") || b.textContent) === ${JSON.stringify(t)})`;
 const visivel = (sel) => `[...document.querySelectorAll(${JSON.stringify(sel)})].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden').length`;
@@ -111,6 +150,7 @@ try {
       if (!movel) assert.ok(m.mainDireita <= m.painelX + 1, "o painel cobre o conteúdo");
       await ate(`window.__cao.estado.expr === "feliz"`);
       await foto(`guia-${largura}`);
+      await puxarPeca({ cdp, s, js, ate, clicar, foto }, largura, movel);
       // Três rotas reais, por teclado.
       for (const [texto, caminho, titulo] of [["abre o currículo", "/cv/", "Currículo"], ["abre o editorial", "/editorial/", "Editorial"], ["abre o agora", "/agora/", "Agora"]]) {
         await pedir(texto);

@@ -40,6 +40,8 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const estadoVoz = no("p", { className: "cao-nota", textContent: "Voz experimental Pingo-PTBR (SemFence): baixa o modelo e o runtime, gera a fala neste aparelho, sem enviar o texto. Desativar libera o motor." });
   estadoVoz.setAttribute("role", "status");
   const fechar = no("button", { type: "button", textContent: "Fechar" });
+  const pecas = no("button", { type: "button", hidden: true }); // o motor mostra quando souber inspecionar
+  pecas.setAttribute("aria-pressed", "false"); rotular(pecas, "Inspecionar peças", "pecas");
   const live = no("button", { type: "button" });
   live.setAttribute("aria-pressed","false");
   rotular(live,"Conversar ao vivo com CAO","mic");
@@ -49,7 +51,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const liveNota=no("p",{className:"cao-live-nota",textContent: live.disabled?"Seu navegador não oferece reconhecimento ao vivo. Use texto ou gravação alternativa.":"Ao conversar, o navegador reconhece a voz; a IA recebe só a pergunta em texto. Desative a IA para usar o guia local."});
   liveNota.setAttribute("role","status");
   const liveTexto=no("p",{className:"cao-live-texto",hidden:true});liveTexto.setAttribute("aria-live","polite");
-  const principal = no("div", { className: "cao-principal" }, live, botaoVoz, camera, fechar);
+  const principal = no("div", { className: "cao-principal" }, live, botaoVoz, camera, pecas, fechar);
   rotular(botaoVoz,"Ativar voz sintética","voz");rotular(camera,"Usar minha câmera","camera");rotular(fechar,"Fechar","fechar");rotular(parar,"Parar consulta","parar");
   const estadoMic = no("p", {className:"cao-nota"}); estadoMic.setAttribute("role","status");
   const previa = no("audio", { controls:true, preload:"metadata", hidden:true });
@@ -304,8 +306,8 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
 
 
   // Motor canônico do CAO (repositório cao), empacotado em agente/motor/. Sem ele a navegação continua.
-  const semRosto = () => canvas.replaceWith(no("p", { className: "cao-nota", textContent: "O rosto 3D não abriu neste navegador; a navegação continua funcionando." }));
-  globalThis.CAO_MONTAGEM = { canvas, base: new URL("agente/motor/", raiz).href };
+  const semRosto = () => (pecas.hidden = true, canvas.replaceWith(no("p", { className: "cao-nota", textContent: "O rosto 3D não abriu neste navegador; a navegação continua funcionando." })));
+  globalThis.CAO_MONTAGEM = { canvas, base: new URL("agente/motor/", raiz).href, botaoInspecionar: pecas };
   import(new URL("agente/motor/cao-motor.js", raiz).href).then(() => {
     const conferir = () => { if (canvas.dataset.pronto === "erro") semRosto(); else if (canvas.dataset.pronto === "1") { camera.disabled = false; aplicarExpressao(); aplicarFarol(); } else if (canvas.isConnected) setTimeout(conferir, 200); };
     conferir();
