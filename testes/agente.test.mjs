@@ -58,7 +58,8 @@ test("rosto sintético move só o previsto e respeita os limites", () => {
   const b = (o) => Object.entries(o).map(([categoryName, score]) => ({ categoryName, score }));
   assert.deepEqual(paraRig([]), REPOUSO);
   assert.equal(paraRig(b({ jawOpen: 1 })).boca, 1);
-  assert.equal(paraRig(b({ eyeBlinkLeft: 1, eyeBlinkRight: 1 })).abertura, 0);
+  assert.equal(paraRig(b({ eyeBlinkLeft: 1, eyeBlinkRight: 1 })).piscada, 1);
+  assert.deepEqual(paraRig(b({ eyeLookUpLeft: 1 })), REPOUSO);
   assert.deepEqual(paraRig(b({ mouthSmileLeft: 1, browDownLeft: 1 })), REPOUSO);
   assert.equal(paraRig(b({ jawOpen: 0 }), { y: 9 }).ry, 0.45);
   const meio = suavizar(REPOUSO, paraRig(b({ jawOpen: 1 })), 0.08);

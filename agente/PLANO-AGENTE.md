@@ -20,7 +20,14 @@ Pedido do Hako, 27/12 10h02: o chat de canto não é o produto. O produto é o a
 
 ## Feito e testado só no Node
 - `agente/ferramentas.js`: `search_site`, `get_project_details`, `list_sections`, `highlight_section`, `open_page`; argumentos validados; navegação só para o índice; sessão só a pedido, em `sessionStorage`; chegada confirmada na página nova.
-- `agente/rosto.js`: blendshapes viram mandíbula, pálpebras, cabeça e olhar; sorriso, sobrancelha e identidade não são lidos.
+- `agente/rosto.js`: lê só `jawOpen` e `eyeBlink*`, mais a pose da cabeça; os 52 blendshapes não são aplicados.
+
+## Rig canônico, medido em 27/12
+- GLBs do corpo: 20 juntas, zero morph, zero animação, sem mandíbula. Marx1: mandíbulas em malhas separadas, sem skin.
+- No estúdio (Chrome headless, `~/.cache/cao-evidencias/agente-rosto-20261227/`): boca abre (fenda 38 px), farol fecha, os dois olhos piscam por evento do roteiro, cabeça gira.
+- Fala: a boca segue o volume do áudio; não há formas de fonema (visemas).
+- Não há: olhar, piscada de um olho só, pálpebra contínua no olho C.
+- Falta um gancho no `apresentador.js` para receber valores ao vivo (hoje só URL e roteiro).
 
 ## Falta (portões antes de publicar)
 1. Entrada estável do motor no `cao` para o site importar, com camada de tela cheia sobre a página (sem iframe) e modo limpo para OBS.
