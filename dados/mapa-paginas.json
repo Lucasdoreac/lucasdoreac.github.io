@@ -1019,16 +1019,16 @@
    }
   },
   {
-   "url": "https://lucasdoreac.github.io/taverna-da-impressao-site/",
+   "url": "https://taverna-da-impressao-demo.ludoc-dev.workers.dev/",
    "titulo": "Taverna da Impressão",
    "assunto": "Site de miniaturas e acessórios impressos para RPG e jogos de tabuleiro.",
    "categoria": "portfolio",
    "situacao": "viva",
-   "menu": "Taverna da Impressão",
+   "menu": "Taverna · demo visitante",
    "portfolio": {
     "grupo": "trabalho",
-    "resumo": "Site público da Taverna, dedicado a miniaturas e acessórios para RPG e jogos de tabuleiro.",
-    "estado": "Página pública",
+    "resumo": "Demo visitante funcional da loja, com dados sintéticos; não recebe pedidos nem pagamentos.",
+    "estado": "Demo visitante · sem pedidos",
     "ordem": 2,
     "imagem": "taverna",
     "alt": "Página da Taverna: chamada sobre fundo escuro e desenhos de miniaturas, cenários e acessórios de mesa.",
