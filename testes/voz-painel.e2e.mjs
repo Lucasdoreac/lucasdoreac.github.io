@@ -30,7 +30,7 @@ const js = async (e) => (await cdp("Runtime.evaluate", { expression: e, returnBy
 const estado = `document.querySelector('#cao-agente')?.dataset.voz`;
 const texto = `document.querySelector('.cao-fala')?.textContent`;
 const ate = async (e, seg = 90) => { for (let i = 0; i < seg * 10; i++) { try { if (await js(e)) return; } catch {} await espera(100); } throw new Error("tempo: " + e + " :: " + await js(`JSON.stringify([${estado}, ${texto}])`)); };
-const clicar = async (seletor) => { const { x, y } = await js(`(() => { const e = ${seletor}; e.scrollIntoView({ block: "center" }); const b = e.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; })()`); for (const type of ["mousePressed", "mouseReleased"]) await cdp("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 }, s); };
+const clicar = async (seletor) => { const { x, y } = await js(`(() => { const e = ${seletor}; e.scrollIntoView({ block: "center", behavior: "instant" }); const b = e.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; })()`); for (const type of ["mousePressed", "mouseReleased"]) await cdp("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 }, s); };
 const botao = (t) => `[...document.querySelectorAll('#cao-agente button')].find((b) => b.textContent === ${JSON.stringify(t)})`;
 const caixaVoz = `[...document.querySelectorAll('#cao-agente label')].find((l) => l.textContent.includes('Voz em português'))?.querySelector('input')`;
 const pedir = async (t) => { await js(`document.querySelector('#cao-agente input[type=text]').value = ${JSON.stringify(t)}`); await clicar(botao("Pedir")); };
