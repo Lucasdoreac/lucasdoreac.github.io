@@ -60,7 +60,10 @@ const usarFerramentas = `(async () => {
   };
   const busca = await chamar("search_site", { query: "hako team" });
   const detalhe = await chamar("get_project_details", { url: busca.results[0].url });
-  return { nomes: t.map((x) => x.name).sort(), primeiro: busca.results[0].titulo, provas: detalhe.provas.length };
+  const parte = (await chamar("search_site", { query: "Estudo e simulação" })).results[0];
+  const volta = await chamar("get_project_details", { url: parte.url });
+  const api = { chrome: navigator.userAgent.match(/Chrome\\/([\\d.]+)/)?.[1], metodos: ["registerTool", "getTools", "executeTool", "waitForToolsUntil"].filter((m) => typeof c[m] === "function") };
+  return { api, parteOk: volta.pageUrl === parte.pageUrl && parte.url !== parte.pageUrl, nomes: t.map((x) => x.name).sort(), primeiro: busca.results[0].titulo, provas: detalhe.provas.length };
 })()`;
 
 try {
@@ -72,6 +75,7 @@ try {
       assert.deepEqual(r.nomes, ["get_project_details", "search_site"]);
       assert.equal(r.primeiro, "HAKO Team");
       assert.ok(r.provas > 0);
+      assert.ok(r.parteOk, "URL de parte não volta à página");
       console.log(`ok com WebMCP: /${pagina}`, JSON.stringify(r));
     }
   });
