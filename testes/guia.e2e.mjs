@@ -113,6 +113,42 @@ try {
       console.log(`ok ${largura}: entrada padrão, chat de reserva, sem mídia; externos: ${fora.join(" ") || "nenhum"}`);
     });
   }
+  // Prova determinística da integração, sem consumir inferência na CI. O contrato do Worker real é testado separadamente.
+  await navegador(async ({ cdp, s, js, ate, ir, clicar, pedir, foto }) => {
+    await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `
+      window.consultas = [];
+      const fetchReal = window.fetch.bind(window);
+      window.fetch = async (url, req) => {
+        if (String(url) !== "https://cao-suporte-demo.ludoc-dev.workers.dev/api/support/avatar") return fetchReal(url, req);
+        const corpo = JSON.parse(req.body); window.consultas.push(corpo);
+        if (corpo.messages[0].content === "cancelar") return new Promise((_, erro) => req.signal.addEventListener("abort", () => erro(req.signal.reason), { once: true }));
+        return Response.json({status:"generated",answer:"CAO (IA) — Java 25.",sources:[{url:"https://lucasdoreac.github.io/hako-team/", title:"HAKO Team"}],message:{role:"assistant",content:"CAO (IA) — Java 25.",tool_calls:[{id:"a",type:"function",function:{name:"search_site",arguments:"{}"}}]}});
+      };
+    ` }, s);
+    for (const [largura, altura, movel] of [[1280,800,false],[390,844,true]]) {
+      await cdp("Emulation.setDeviceMetricsOverride", { width: largura, height: altura, deviceScaleFactor: 1, mobile: movel }, s);
+      await ir("/");
+      await ate(`!!document.getElementById('cao-chamar')`);
+      await clicar(`document.getElementById('cao-chamar')`);
+      await ate(`${pronto} && !!document.getElementById('cao-ia')`);
+      assert.equal(await js(`document.getElementById('cao-ia').checked`), false);
+      assert.equal(await js(`window.consultas.length`), 0);
+      await clicar(`document.getElementById('cao-ia')`); await pedir("Guardião");
+      await ate(`/Java 25/.test(${fala})`);
+      assert.equal(await js(`location.pathname`), "/");
+      assert.deepEqual(await js(`window.consultas`), [{ consent:true, locale:"pt-BR", messages:[{role:"user",content:"Guardião"}] }]);
+      await ate(`!![...document.querySelectorAll('#cao-agente button')].find(b=>b.textContent === "Abrir fonte: HAKO Team")`);
+      await foto(`ia-fixture-${largura}`);
+      await pedir("cancelar");
+      await ate(`!document.querySelector('#cao-agente button[disabled]')`);
+      await clicar(botao("Parar consulta")); await ate(`/Consulta cancelada/.test(${fala})`);
+      await clicar(`document.getElementById('cao-ia')`);
+      await pedir("destaque a seção trabalho"); await ate(`/^Destaquei/.test(${fala})`);
+      assert.equal(await js(`window.consultas.length`), 2);
+      await clicar(botao("Fechar")); await ate(`!!document.getElementById('cao-chamar') && !document.getElementById('cao-agente')`);
+      console.log(`ok IA fixture ${largura}: consentimento, fontes sem navegação automática, cancelar, retorno ao guia`);
+    }
+  });
   // Se o guia não carregar, o chat antigo volta a ter botão e nada finge sucesso.
   await navegador(async ({ cdp, s, js, ate, ir, clicar, foto }) => {
     await cdp("Network.setBlockedURLs", { urls: ["*agente/painel.js*"] }, s);
