@@ -148,10 +148,12 @@ try {
       window.consultas = [];
       const fetchReal = window.fetch.bind(window);
       window.fetch = async (url, req) => {
-        if (String(url) !== "https://cao-suporte-demo.ludoc-dev.workers.dev/api/support/avatar") return fetchReal(url, req);
+        if (String(url) !== "https://cao-suporte-demo.ludoc-dev.workers.dev/api/support/v1/agent") return fetchReal(url, req);
         const corpo = JSON.parse(req.body); window.consultas.push(corpo);
-        if (corpo.messages[0].content === "cancelar") return new Promise((_, erro) => req.signal.addEventListener("abort", () => erro(req.signal.reason), { once: true }));
-        return Response.json({status:"generated",answer:"CAO (IA) — Java 25.",sources:[{url:"https://lucasdoreac.github.io/hako-team/", title:"HAKO Team"}],message:{role:"assistant",content:"CAO (IA) — Java 25.",tool_calls:[{id:"a",type:"function",function:{name:"search_site",arguments:"{}"}}]}});
+        if (corpo.text === "cancelar") return new Promise((_, erro) => req.signal.addEventListener("abort", () => erro(req.signal.reason), { once: true }));
+        const url=corpo.text==="abre o currículo"?"https://lucasdoreac.github.io/cv/":"https://lucasdoreac.github.io/hako-team/",title=corpo.text==="abre o currículo"?"Currículo":"HAKO Team", result={title,url};
+        const navegar=corpo.text==="abre o currículo";
+        return Response.json({status:"grounded",answer:navegar?"Abro o currículo.":"CAO (IA) — Java 25.",sources:[result],steps:[{tool:"search_site",status:"found",results:[result]}, {tool:navegar?"open_page":"get_project_details",status:navegar?"proposed":"found",results:[result]}],proposals:navegar?[{nome:"open_page",args:{url},url,requerClique:false}]:[]});
       };
     ` }, s);
     for (const [largura, altura, movel] of [[1280,800,false],[390,844,true]]) {
@@ -165,8 +167,8 @@ try {
       await clicar(`document.getElementById('cao-ia')`); await pedir("Guardião");
       await ate(`/Java 25/.test(${fala})`);
       assert.equal(await js(`location.pathname`), "/");
-      assert.deepEqual(await js(`window.consultas`), [{ consent:true, locale:"pt-BR", messages:[{role:"user",content:"Guardião"}] }]);
-      await ate(`!![...document.querySelectorAll('#cao-agente button')].find(b=>b.textContent === "Abrir fonte: HAKO Team")`);
+      assert.deepEqual(await js(`window.consultas`), [{ consent:true, locale:"pt-BR", text:"Guardião" }]);
+      await ate(`!![...document.querySelectorAll('#cao-agente button')].find(b=>b.textContent === "Abrir fonte: HAKO Team") && document.querySelector(".cao-trilha summary").textContent.includes("2 ferramenta")`);
       await foto(`ia-fixture-${largura}`);
       await pedir("cancelar");
       await ate(`!document.querySelector('#cao-agente button[disabled]')`);
@@ -177,7 +179,7 @@ try {
       await clicar(`document.getElementById('cao-ia')`);
       await pedir("abre o currículo");
       await ate(`location.pathname === "/cv/" && ${pronto} && /^Chegamos/.test(${fala})`);
-      assert.equal(await js(`window.consultas.length`), 0,"ordem local não envia pergunta ao modelo");
+      assert.equal(await js(`window.consultas.length`), 0,"nova página inicializa sem reenviar pedido");
       await clicar(botao("Fechar")); await ate(`!!document.getElementById('cao-chamar') && !document.getElementById('cao-agente')`);
       console.log(`ok IA fixture ${largura}: consentimento, fontes sem navegação automática, cancelar, retorno ao guia`);
     }
@@ -188,7 +190,7 @@ try {
     await navegador(async ({cdp,s,js,ate,ir,clicar,foto,eventos})=>{
       await cdp("Emulation.setDeviceMetricsOverride",{width:largura,height:altura,deviceScaleFactor:1,mobile:movel},s);
       await ir("/");
-      await js(`window.__escutas=[]; window.SpeechRecognition=class {constructor(){window.__escutas.push(this)} start(){this.onstart?.()} abort(){this.aborted=true} emitir(t,final){const r=[{transcript:t}];r.isFinal=final;this.onresult?.({resultIndex:0,results:[r]})}};`);
+      await js(`(()=>{window.__escutas=[];window.SpeechRecognition=class {constructor(){window.__escutas.push(this)} start(){this.onstart?.()} abort(){this.aborted=true} emitir(t,final){const r=[{transcript:t}];r.isFinal=final;this.onresult?.({resultIndex:0,results:[r]})}};const f=window.fetch.bind(window);window.fetch=(url,req)=>{if(String(url)!=="https://cao-suporte-demo.ludoc-dev.workers.dev/api/support/v1/agent")return f(url,req);const d=JSON.parse(req.body),urlAlvo="https://lucasdoreac.github.io/cv/",p={title:"Currículo",url:urlAlvo};if(d.text==="abre o currículo")return Promise.resolve(Response.json({status:"grounded",answer:"Abro o currículo.",steps:[{tool:"search_site",status:"found",results:[p]},{tool:"open_page",status:"proposed",results:[p]}],sources:[p],proposals:[{nome:"open_page",args:{url:urlAlvo},url:urlAlvo,requerClique:false}]}));return Promise.resolve(Response.json({status:"no_match",answer:"Posso orientar pelos projetos do site.",steps:[{tool:"search_site",status:"empty",results:[]}],sources:[],proposals:[]}));}})()`);
       await clicar(`document.getElementById('cao-chamar')`);await ate(pronto);
       assert.equal(await js(`window.__escutas.length`),0);
       assert.ok(await js(`(()=>{let b=document.querySelector('[aria-label="Conversar ao vivo com CAO"]');let r=b.getBoundingClientRect();return r.width>=44&&r.width<=50&&r.height>=44&&r.bottom<=innerHeight&&b.querySelector("svg")})()`));
