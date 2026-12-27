@@ -35,8 +35,14 @@ const botao = (t) => `[...document.querySelectorAll('#cao-agente button')].find(
 const caixaVoz = `[...document.querySelectorAll('#cao-agente label')].find((l) => l.textContent.includes('Voz em português'))?.querySelector('input')`;
 const pedir = async (t) => { await js(`document.querySelector('#cao-agente input[type=text]').value = ${JSON.stringify(t)}`); await clicar(botao("Pedir")); };
 const foto = async (nome) => { const { data } = await cdp("Page.captureScreenshot", { format: "png" }, s); writeFileSync(join(PASTA, nome + ".png"), Buffer.from(data, "base64")); };
-// Maior abertura de boca vista no motor enquanto a voz fala, por fonte.
-const bocaNoMotor = async () => { const vistas = {}; for (let i = 0; i < 100 && await js(estado) === "falando"; i++) { const v = await js(`window.__cao?.aoVivo.ler() ?? null`); if (v) vistas[v.fonte] = Math.max(vistas[v.fonte] ?? 0, v.boca ?? 0); await espera(100); } return vistas; };
+// Grava dentro da página os estados da voz e a maior boca vista no motor por fonte: a fala dura poucos
+// segundos e, com WebGL por software, perguntar de fora pode perder a janela inteira.
+const GRAVADOR = `(() => { const painel = document.querySelector('#cao-agente'); window.estados = []; window.boca = {};
+  new MutationObserver(() => window.estados.push(painel.dataset.voz)).observe(painel, { attributes: true, attributeFilter: ['data-voz'] });
+  setInterval(() => { const v = window.__cao?.aoVivo.ler(); if (v && painel.dataset.voz === 'falando') window.boca[v.fonte] = Math.max(window.boca[v.fonte] ?? 0, v.boca ?? 0); }, 30); })()`;
+let falas = 0;
+const falando = async () => { await ate(`window.estados.filter((e) => e === 'falando').length > ${falas}`); falas = await js(`window.estados.filter((e) => e === 'falando').length`); };
+const bocaNoMotor = async () => { await ate(`${estado} !== 'falando'`); const b = await js(`window.boca`); await js(`window.boca = {}`); return b; };
 const chamar = async (url) => { await cdp("Page.navigate", { url }, s); await ate(`!!document.getElementById('cao-chamar')`); await clicar(`document.getElementById('cao-chamar')`); await ate(`document.getElementById('cao-rosto')?.dataset.pronto === '1' && /^Oi/.test(${texto})`); };
 const abrirOpcoes = () => clicar(`document.querySelector('#cao-agente summary')`);
 const resultado = {};
