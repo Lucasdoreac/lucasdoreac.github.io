@@ -151,6 +151,37 @@ try {
       console.log(`ok IA fixture ${largura}: consentimento, fontes sem navegação automática, cancelar, retorno ao guia`);
     }
   });
+  // Modelo Pingo-PTBR real: WASM/CPU, Web Audio, dois turnos e mandíbula animada.
+  for (const [largura, altura, movel] of [[1280,800,false],[390,844,true]]) {
+    await navegador(async ({ cdp, s, js, ate, ir, clicar, pedir, foto, eventos }) => {
+      await cdp("Emulation.setDeviceMetricsOverride", { width: largura, height: altura, deviceScaleFactor: 1, mobile: movel }, s);
+      await ir("/"); await clicar(`document.getElementById('cao-chamar')`); await ate(pronto);
+      assert.equal(eventos.filter(e=>e.method==="Network.requestWillBeSent" && /pingo\/|onnxruntime-web/.test(e.params.request.url)).length,0,"modelo não deve carregar antes do gesto");
+      await js(`(() => {window.vozProva=[]; const motor=window.__cao.aoVivo, original=motor.enviar.bind(motor); motor.enviar=v=>{if(v.fonte==="voz")window.vozProva.push(v.boca);return original(v);};})()`);
+      await clicar(botao("Ativar voz sintética"));
+      try {
+        await ate(`window.vozProva.some(v=>v>.05)`,100);
+        await ate(`document.querySelector('#cao-agente')?.textContent.includes("Voz local pronta.") && window.__cao.aoVivo.ler()===null`,30);
+        const primeiro=await js(`window.vozProva.length`);
+        assert.ok(primeiro>3, "amplitude real da saudação");
+        await pedir("destaque a seção trabalho");
+        await ate(`window.vozProva.slice(${primeiro}).some(v=>v>.05)`,40);
+        await foto(`voz-${largura}`);
+        await clicar(botao("Desativar voz"));
+        await ate(`window.__cao.aoVivo.ler()===null && !![...document.querySelectorAll('#cao-agente button')].find(b=>b.textContent==="Ativar voz sintética")`);
+        const n=await js(`window.vozProva.length`); await espera(500);assert.equal(await js(`window.vozProva.length`),n,"sem fala/amplitude tardia");
+        const posts=eventos.filter(e=>e.method==="Network.requestWillBeSent" && e.params.request.method==="POST");
+        assert.equal(posts.length,0,"voz local não transmite texto ou áudio");
+        await clicar(botao("Fechar"));await ate(`!!document.getElementById('cao-chamar')`);
+        console.log(`ok Pingo real ${largura}: saudação e outro turno, mandíbula, cancelamento, zero POST, amostras=${n}`);
+      } catch(e) {
+        await foto(`voz-falha-${largura}`).catch(()=>{});
+        const estado=await js(`[...document.querySelectorAll("#cao-agente .cao-nota")].map(x=>x.textContent)`);
+        const falhas=eventos.filter(e=>e.method==="Network.loadingFailed").map(e=>({error:e.params.errorText,blocked:e.params.blockedReason}));
+        throw Error(String(e)+" | voz: "+JSON.stringify(estado)+" | rede: "+JSON.stringify(falhas));
+      }
+    });
+  }
   // Detector real com a foto pública de exemplo da documentação MediaPipe (CI). Nenhuma webcam física.
   if (PROVA_FACE) await navegador(async ({ cdp, s, js, ate, ir, clicar, foto, eventos }) => {
     await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `

@@ -1,0 +1,19 @@
+{
+ "sample_rate": 16000,
+ "voices": [
+  "F_s4",
+  "M_sm4"
+ ],
+ "max_tokens": 412,
+ "width": 64,
+ "heads": 4,
+ "kv_heads": 2,
+ "window": 64,
+ "max_token_frames": 200,
+ "max_utterance_frames": 3000,
+ "parameters": {
+  "acoustic": 270081,
+  "vocoder": 816597,
+  "total": 1086678
+ }
+}
