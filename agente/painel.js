@@ -1,4 +1,4 @@
-// Guia 3D do CAO no próprio site: rosto original montado na página e navegação por texto. Sem voz ou câmera; IA remota somente com consentimento.
+// Guia 3D do CAO no próprio site: rosto original montado na página e navegação por texto. Sem voz; espelho facial e IA somente com consentimento.
 import { criarAgente, enderecos, ORIGEM } from "./ferramentas.js";
 import { planejarRoteiro } from "./planejador.js";
 import { consultarIA } from "./consulta.js";
@@ -23,13 +23,16 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const lembrar = no("input", { type: "checkbox" });
   const modelo = no("input", { type: "checkbox", id: "cao-ia" });
   const parar = no("button", { type: "button", textContent: "Parar consulta", disabled: true });
+  const camera = no("button", { type: "button", textContent: "Usar minha câmera", disabled: true });
+  const estadoCamera = no("p", { className: "cao-nota", textContent: "Espelho opcional: baixa o detector e usa a câmera apenas neste aparelho, sem gravar nem enviar vídeo." });
+  estadoCamera.setAttribute("role", "status");
   const fechar = no("button", { type: "button", textContent: "Fechar" });
-  const botoes = no("div", { className: "cao-botoes" }, parar, fechar);
+  const botoes = no("div", { className: "cao-botoes" }, parar, camera, fechar);
   const form = no("form", {}, entrada, no("button", { type: "submit", textContent: "Pedir" }));
-  const painel = no("aside", { id: "cao-agente" }, canvas, fala, opcoes, form, botoes,
+  const painel = no("aside", { id: "cao-agente" }, canvas, fala, opcoes, form, botoes, estadoCamera,
     no("label", {}, modelo, " Perguntar à IA: envia somente a pergunta à Cloudflare (não envie dados pessoais)"),
     no("label", {}, lembrar, " Lembrar pedidos do guia local nesta aba"),
-    no("p", { className: "cao-nota", textContent: "Guia por texto: abre páginas, busca e destaca seções localmente. A IA consulta uma base pública quando autorizada, sem histórico remoto. Voz e câmera ainda não estão disponíveis." }));
+    no("p", { className: "cao-nota", textContent: "Guia por texto: abre páginas, busca e destaca seções localmente. A IA consulta uma base pública quando autorizada, sem histórico remoto. A voz ainda não está disponível." }));
   painel.setAttribute("aria-label", "Guia 3D do CAO");
 
   // O chat de suporte que já existe na página continua a um toque.
@@ -65,13 +68,45 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     dizer(modelo.checked ? "Modo IA: envie sua pergunta. Nenhum histórico será enviado." : "Guia local ativado.");
   };
   addEventListener("pagehide", cancelar);
+  let espelho = null, pedidoCamera = null;
+  const soltarCamera = () => {
+    pedidoCamera?.abort(); pedidoCamera = null;
+    espelho?.desligar(); espelho = null;
+    globalThis.__cao?.aoVivo?.parar();
+    camera.textContent = "Usar minha câmera"; camera.setAttribute("aria-pressed", "false");
+    estadoCamera.textContent = "Câmera desligada. Nenhum vídeo é gravado ou enviado.";
+  };
+  camera.setAttribute("aria-pressed", "false");
+  camera.onclick = async () => {
+    if (pedidoCamera || espelho) return soltarCamera();
+    const pedido = new AbortController(); pedidoCamera = pedido;
+    camera.textContent = "Cancelar câmera"; estadoCamera.textContent = "Preparando o espelho local…";
+    try {
+      const { ligarCamera } = await import("./camera.js");
+      if (pedido.signal.aborted) return;
+      const novo = await ligarCamera({
+        signal: pedido.signal,
+        enviar: (v) => globalThis.__cao?.aoVivo.enviar(v),
+        aoMudar: (viu) => { if (!pedido.signal.aborted) estadoCamera.textContent = viu ? "Espelho ativo: boca, piscada e cabeça." : "Espelho ativo. Posicione o rosto na câmera."; },
+        aoErro: () => { soltarCamera(); estadoCamera.textContent = "O espelho parou. A câmera foi desligada."; },
+      });
+      if (pedido.signal.aborted || pedidoCamera !== pedido) { novo.desligar(); return; }
+      espelho = novo; camera.textContent = "Desligar câmera"; camera.setAttribute("aria-pressed", "true");
+    } catch {
+      if (pedidoCamera !== pedido || pedido.signal.aborted) return;
+      soltarCamera(); estadoCamera.textContent = "Não consegui ligar a câmera. Nenhum vídeo foi enviado.";
+    }
+  };
+  addEventListener("pagehide", soltarCamera);
+  document.addEventListener("visibilitychange", () => { if (document.hidden && (pedidoCamera || espelho)) soltarCamera(); });
+
 
 
   // Motor canônico do CAO (repositório cao), empacotado em agente/motor/. Sem ele a navegação continua.
   const semRosto = () => canvas.replaceWith(no("p", { className: "cao-nota", textContent: "O rosto 3D não abriu neste navegador; a navegação continua funcionando." }));
   globalThis.CAO_MONTAGEM = { canvas, base: new URL("agente/motor/", raiz).href };
   import(new URL("agente/motor/cao-motor.js", raiz).href).then(() => {
-    const conferir = () => { if (canvas.dataset.pronto === "erro") semRosto(); else if (canvas.dataset.pronto !== "1" && canvas.isConnected) setTimeout(conferir, 200); };
+    const conferir = () => { if (canvas.dataset.pronto === "erro") semRosto(); else if (canvas.dataset.pronto === "1") camera.disabled = false; else if (canvas.isConnected) setTimeout(conferir, 200); };
     conferir();
   }).catch(semRosto);
 
@@ -114,7 +149,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   };
   lembrar.onchange = () => agente.lembrarNestaAba(lembrar.checked);
   // O motor não tem desmontagem: fechar recarrega sem ele.
-  fechar.onclick = () => { cancelar(); sessao.removeItem(CHAVE_ABERTO); agente.lembrarNestaAba(false); location.reload(); };
+  fechar.onclick = () => { cancelar(); soltarCamera(); sessao.removeItem(CHAVE_ABERTO); agente.lembrarNestaAba(false); location.reload(); };
 
   const volta = agente.retomar(aqui());
   if (volta?.lembrando) lembrar.checked = true;

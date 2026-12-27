@@ -6,12 +6,14 @@ import { mkdtempSync, mkdirSync, rmSync, readFileSync, statSync, writeFileSync }
 import { tmpdir } from "node:os";
 import { join, extname, normalize } from "node:path";
 import assert from "node:assert/strict";
+const PROVA_FACE = process.env.PROVA_FACE;
 
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const PASTA = process.argv[2] ?? "prova-guia";
 mkdirSync(PASTA, { recursive: true });
 const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2" };
 const servidor = createServer((q, r) => {
+  if (q.url === "/prova-face.png" && PROVA_FACE) return r.writeHead(200, { "content-type": "image/png" }).end(readFileSync(PROVA_FACE));
   let c = join(process.cwd(), normalize(decodeURIComponent(new URL(q.url, "http://x").pathname)));
   try { if (statSync(c).isDirectory()) c = join(c, "index.html"); r.writeHead(200, { "content-type": TIPOS[extname(c)] ?? "application/octet-stream" }).end(readFileSync(c)); }
   catch { r.writeHead(404).end(); }
@@ -147,6 +149,52 @@ try {
       assert.equal(await js(`window.consultas.length`), 2);
       await clicar(botao("Fechar")); await ate(`!!document.getElementById('cao-chamar') && !document.getElementById('cao-agente')`);
       console.log(`ok IA fixture ${largura}: consentimento, fontes sem navegação automática, cancelar, retorno ao guia`);
+    }
+  });
+  // Detector real com a foto pública de exemplo da documentação MediaPipe (CI). Nenhuma webcam física.
+  if (PROVA_FACE) await navegador(async ({ cdp, s, js, ate, ir, clicar, foto, eventos }) => {
+    await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `
+      window.tracksProva = []; window.posesProva = []; window.framesProva = 0;
+      navigator.mediaDevices.getUserMedia = async options => {
+        if (options.audio !== false) throw Error("microfone indevido");
+        window.pediuMidia++;
+        const img = new Image(); img.src = "/prova-face.png"; await img.decode();
+        const canvas = document.createElement("canvas"); canvas.width = 320; canvas.height = 240;
+        const ctx = canvas.getContext("2d"); let fase = 0;
+        const pintar = () => {
+          ctx.fillStyle = "#eee"; ctx.fillRect(0,0,320,240); ctx.save(); ctx.translate(160,120);
+          ctx.rotate(Math.sin(fase) * 0.10); const e = Math.min(320/img.width,240/img.height);
+          ctx.drawImage(img,-img.width*e/2,-img.height*e/2,img.width*e,img.height*e); ctx.restore();
+          fase += 0.1; window.framesProva++;
+        };
+        pintar(); const id = setInterval(pintar, 80); const stream = canvas.captureStream(12);
+        for(const track of stream.getTracks()){ const stop=track.stop.bind(track); track.stop=()=>{clearInterval(id);stop();};window.tracksProva.push(track); }
+        return stream;
+      };
+    ` }, s);
+    for (const [largura, altura, movel] of [[1280,800,false],[390,844,true]]) {
+      await cdp("Emulation.setDeviceMetricsOverride", { width: largura, height: altura, deviceScaleFactor: 1, mobile: movel }, s);
+      await ir("/"); await ate(`!!document.getElementById('cao-chamar')`);
+      await clicar(`document.getElementById('cao-chamar')`);
+      await ate(`${pronto} && ![...document.querySelectorAll('#cao-agente button')].find(b=>b.textContent==="Usar minha câmera")?.disabled`);
+      assert.equal(await js(`window.pediuMidia`), 0, "sem câmera antes do clique");
+      await js(`(() => { const motor=window.__cao.aoVivo, original=motor.enviar.bind(motor); motor.enviar=v=>{if(v.fonte==="webcam")window.posesProva.push({boca:v.boca,piscada:v.piscada,rx:v.rx,ry:v.ry,rz:v.rz});return original(v);}; })()`);
+      await clicar(botao("Usar minha câmera"));
+      await ate(`document.querySelector('#cao-agente')?.textContent.includes("Espelho ativo: boca, piscada e cabeça.") && window.posesProva.length>=6`,60);
+      const poses = await js(`window.posesProva`); assert.ok(poses.length>=6 && poses.every(v=>Object.values(v).every(Number.isFinite)));
+      assert.ok(poses.some(v=>Math.abs(v.rx)+Math.abs(v.ry)+Math.abs(v.rz)>0.01), "cabeça segue detector");
+      await foto(`camera-${largura}`);
+      await clicar(botao("Desligar câmera"));
+      await ate(`window.tracksProva.every(t=>t.readyState==="ended")`);
+      const n = await js(`window.posesProva.length`);
+      await ate(`!document.querySelector('#cao-agente')?.textContent.includes("Espelho ativo:")`);
+      assert.equal(await js(`window.posesProva.length`),n);
+      await clicar(botao("Usar minha câmera")); await ate(`window.tracksProva.some(t=>t.readyState==="live")`);
+      await clicar(`[...document.querySelectorAll("#cao-agente button")].find(b=>/^(Cancelar|Desligar) câmera$/.test(b.textContent))`); await ate(`window.tracksProva.every(t=>t.readyState==="ended")`);
+      await clicar(botao("Fechar")); await ate(`!!document.getElementById('cao-chamar')`);
+      const destinos = eventos.filter(e=>e.method==="Network.requestWillBeSent" && e.params.request.method==="POST");
+      assert.equal(destinos.length,0,"nenhum vídeo ou dado facial enviado");
+      console.log(`ok câmera real ${largura}: detector, cabeça, encerramento; poses=${poses.length}`);
     }
   });
   // Se o guia não carregar, o chat antigo volta a ter botão e nada finge sucesso.
