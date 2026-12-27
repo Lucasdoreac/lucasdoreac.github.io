@@ -22,7 +22,7 @@ jobs:
         run: sh testes/voz-origens.sh | tee prova-voz/origens.txt
       - name: Transcrição offline dos WAVs sintéticos
         if: always()
-        run: pip install --quiet faster-whisper==1.1.1 && python testes/voz-transcreve.py prova-voz
+        run: pip install --quiet faster-whisper==1.2.1 "av<16" && python testes/voz-transcreve.py prova-voz
       - uses: actions/upload-artifact@v4
         if: always()
         with:

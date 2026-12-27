@@ -59,7 +59,7 @@ try {
     await js(`sessionStorage.clear()`);
     await chamar(base + "?agente&voz-experimental");
     assert.equal(await js(estado) ?? null, null, "nada é baixado antes da escolha");
-    await js(`(() => { window.estados = []; new MutationObserver(() => window.estados.push(document.querySelector('#cao-agente').dataset.voz)).observe(document.querySelector('#cao-agente'), { attributes: true, attributeFilter: ['data-voz'] }); })()`);
+    await js(GRAVADOR); falas = 0;
     await abrirOpcoes();
     if (nome === "desktop") {
       // Retira o consentimento no meio do download (perfil sem o modelo).
@@ -70,7 +70,7 @@ try {
       m.guardadoAposDesistir = await js(`(async () => { try { const d = await (await navigator.storage.getDirectory()).getDirectoryHandle('piper'); const o = []; for await (const k of d.keys()) o.push(k + ':' + (await (await d.getFileHandle(k)).getFile()).size); return o; } catch { return []; } })()`);
     }
     await clicar(caixaVoz);
-    await ate(`${estado} === 'falando'`);
+    await falando();
     assert.match(await js(texto), /^Voz ligada/, "saudação falada depois do toque");
     await foto(`${nome}-falando`);
     m.bocaSaudacao = await bocaNoMotor();
@@ -78,13 +78,13 @@ try {
     await foto(`${nome}-repouso`);
     assert.ok(m.bocaSaudacao.voz > 0.1, "a boca do motor não seguiu a voz: " + JSON.stringify(m.bocaSaudacao));
     assert.equal(await js(`window.__cao.aoVivo.ler()`), null);
-    await pedir("qualquer coisa estranha"); await ate(`${estado} === 'falando'`);
+    await pedir("qualquer coisa estranha"); await falando();
     await clicar(botao("Parar")); await ate(`${estado} === 'repouso'`, 2);
     // Câmera falsa junto: ela manda no resto, a voz manda na boca.
     await clicar(botao("Usar minha câmera")); await ate(`/Câmera ligada|Não consegui usar/.test(${texto})`);
     m.camera = await js(texto);
     if (m.camera.startsWith("Câmera ligada")) {
-      await pedir("outra coisa estranha"); await ate(`${estado} === 'falando'`);
+      await pedir("outra coisa estranha"); await falando();
       m.bocaComCamera = await bocaNoMotor();
       assert.ok(m.bocaComCamera.webcam > 0.1, "com câmera a boca não seguiu o áudio: " + JSON.stringify(m.bocaComCamera));
       await clicar(botao("Desligar câmera"));
