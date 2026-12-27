@@ -63,7 +63,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const botoes = no("div", { className: "cao-botoes" }, parar);
   const enviar=no("button",{type:"submit"});rotular(enviar,"Pedir","enviar");
   const form = no("form", {}, entrada, enviar);
-  const alternativa=no("details",{},no("summary",{textContent:"Alternativa de gravação"}),mic);
+  const alternativa=no("details",{className:"cao-alternativa"},no("summary",{textContent:"Alternativa de gravação"}),mic);
   const controles = no("div", { className: "cao-controles" }, liveNota, liveTexto, fala, comentario, trilha, acoesEl, opcoes, micBox, form, botoes, alternativa, estadoCamera, estadoVoz,
     no("label", {}, modelo, " IA com ferramentas: envia somente a pergunta e contexto público à Cloudflare (sem dados pessoais)"),
     no("label", {}, lembrar, " Lembrar pedidos do guia local nesta aba"),
@@ -245,7 +245,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   live.onclick=()=>{
     if(escuta.ativo())return pararLive();
     limparMic();cancelar();voz?.cancelar();
-    if(!modelo.checked){modelo.checked=true;modelo.onchange();}
+    if(!modelo.checked){modelo.checked=true;entrada.maxLength=300;limparTrilha();}
     iniciouVozLive=!vozAtiva&&!pedidoVoz;
     if(escuta.iniciar()&&iniciouVozLive)void ativarVoz(false);
   };

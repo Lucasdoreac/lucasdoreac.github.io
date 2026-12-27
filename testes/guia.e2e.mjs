@@ -321,7 +321,7 @@ try {
     `},s);
     await ir("/");await clicar(`document.getElementById('cao-chamar')`);await ate(pronto);
     assert.equal(await js(`window.micProva.pedidos`),0);
-    await js(`document.querySelector("#cao-agente details").open=true`);await clicar(botao("Gravar áudio (alternativa)"));await ate(`window.micProva.tracks.some(t=>t.readyState==="live")`);
+    await js(`document.querySelector("#cao-agente .cao-alternativa").open=true`);await clicar(botao("Gravar áudio (alternativa)"));await ate(`window.micProva.tracks.some(t=>t.readyState==="live")`);
     await espera(650);await clicar(botao("Parar gravação"));
     await ate(`!document.querySelector(".cao-mic audio").hidden && window.micProva.tracks.every(t=>t.readyState==="ended")`);
     assert.equal(await js(`window.micProva.posts`),0);
@@ -333,7 +333,7 @@ try {
     await foto(`microfone-revisar-${largura}`);
     await clicar(botao("Confirmar pergunta e ouvir resposta"));
     await ate(`location.pathname==="/cv/" && ${pronto} && /^Chegamos/.test(${fala})`,60);
-    await js(`document.querySelector("#cao-agente details").open=true`);await clicar(botao("Gravar áudio (alternativa)"));await ate(`window.micProva.tracks.some(t=>t.readyState==="live")`);
+    await js(`document.querySelector("#cao-agente .cao-alternativa").open=true`);await clicar(botao("Gravar áudio (alternativa)"));await ate(`window.micProva.tracks.some(t=>t.readyState==="live")`);
     await clicar(botao("Descartar"));await ate(`window.micProva.tracks.every(t=>t.readyState==="ended")`);
     assert.equal(await js(`window.micProva.posts`),0);
     console.log(`ok microfone ${largura}: captura real, WAV, consentimento, fixture ASR revisável, navegação, cancelamento`);
