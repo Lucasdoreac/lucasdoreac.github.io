@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { criarAgente, enderecos, ORIGEM } from "../agente/ferramentas.js";
 import { paraRig, suavizar, REPOUSO } from "../agente/rosto.js";
+import { criarGuia } from "../agente/guia.js";
+import { quadroSintetico } from "../agente/fixture-sintetica.js";
 
 const dados = JSON.parse(readFileSync("dados/mapa-paginas.json", "utf8"));
 const titulo = (t) => ({ textContent: t, attrs: new Set(), rolou: false, setAttribute(n) { this.attrs.add(n); }, removeAttribute(n) { this.attrs.delete(n); }, scrollIntoView() { this.rolou = true; } });
@@ -10,7 +12,7 @@ function montar() {
   const hs = [titulo("Trabalho"), titulo("Laboratório")], loja = new Map(), idas = [];
   const documento = { querySelectorAll: (s) => (s.startsWith("main") ? hs : hs.filter((h) => h.attrs.has("data-cao-destaque"))) };
   const sessao = { getItem: (k) => loja.get(k) ?? null, setItem: (k, v) => loja.set(k, v), removeItem: (k) => loja.delete(k) };
-  return { hs, loja, idas, agente: criarAgente({ dados, documento, sessao, navegar: (u) => idas.push(u) }) };
+  return { hs, loja, idas, sessao, agente: criarAgente({ dados, documento, sessao, navegar: (u) => idas.push(u) }) };
 }
 
 test("só a allowlist é chamável", () => {
@@ -64,4 +66,26 @@ test("rosto sintético move só o previsto e respeita os limites", () => {
   assert.equal(paraRig(b({ jawOpen: 0 }), { y: 9 }).ry, 0.45);
   const meio = suavizar(REPOUSO, paraRig(b({ jawOpen: 1 })), 0.08);
   assert.ok(meio.boca > 0.5 && meio.boca < 0.7);
+});
+
+test("guia atravessa a navegação e só continua na página certa", () => {
+  const passos = [{ nome: "search_site", args: { query: "hako team" } }, { nome: "open_page", args: { url: ORIGEM + "/hako-team/" } }, { nome: "highlight_section", args: { section: "Trabalho" } }];
+  const { agente, sessao, idas, loja } = montar();
+  const guia = criarGuia({ agente, sessao });
+  assert.equal(guia.iniciar(passos).parou, "navegando");
+  assert.deepEqual(idas, [ORIGEM + "/hako-team/"]);
+  assert.equal(guia.retomar(ORIGEM + "/hako-team/").parou, "fim");
+  assert.equal(guia.retomar(ORIGEM + "/hako-team/"), null);
+  guia.iniciar(passos);
+  assert.equal(guia.retomar(ORIGEM + "/cv/").parou, "outra página");
+  guia.parar();
+  assert.equal(loja.size, 0);
+});
+
+test("fixture sintética fica dentro dos limites e se identifica", () => {
+  for (let t = 0; t < 6; t += 0.05) {
+    const q = quadroSintetico(t);
+    assert.equal(q.fonte, "sintetica");
+    assert.ok(q.boca >= 0 && q.boca <= 1 && Math.abs(q.ry) <= 0.45 && Math.abs(q.rx) <= 0.3);
+  }
 });
