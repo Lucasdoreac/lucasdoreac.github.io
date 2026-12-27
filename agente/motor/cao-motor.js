@@ -15803,6 +15803,12 @@ function $d({ centro: e, X: t, Y: n, z: r = .058 }) {
 	return l.name = "foco-do-farol", l.position.set(t(e[0]), n(e[1]), r - .01), {
 		malha: c,
 		foco: l,
+		diagnostico: () => ({
+			abertura: a.uAbertura.value,
+			inclinacao: a.uInclinacao.value,
+			centro: a.uCentro.value,
+			sorriso: a.uSorriso.value
+		}),
 		tingir(e) {
 			o.emissive.copy(e), l.material.uniforms.uCor.value.copy(e).multiplyScalar(.8);
 		},
@@ -15897,8 +15903,33 @@ async function af({ base: e, centro: t, X: n, Y: r, raio: i, zMin: a, zMax: o })
 		})
 	};
 }
+Object.freeze({
+	escalaY: 1,
+	largura: 1
+});
+function of({ presenca: e, realce: t }) {
+	return {
+		C: { z: .05 * t },
+		O: { z: -.03 + .14 * e }
+	};
+}
+function sf({ montado: e, abertura: t, inclinacao: n, centro: r, sorriso: i, luz: a }) {
+	return e ? {
+		abertura: 1,
+		inclinacao: 0,
+		centro: 0,
+		sorriso: 0,
+		luz: a * (.35 + .65 * t)
+	} : {
+		abertura: t,
+		inclinacao: n,
+		centro: r,
+		sorriso: i,
+		luz: a
+	};
+}
 // estudio/src/boca.js
-var of = [
+var cf = [
 	"dente-1",
 	"dente-2",
 	"dente-3",
@@ -15907,7 +15938,7 @@ var of = [
 	"ponte-2",
 	"ponte-3"
 ];
-function sf(e, t, n) {
+function lf(e, t, n) {
 	let r = (e) => n ? e <= t : e >= t, i = [], a = e.length / 2;
 	for (let n = 0; n < a; n++) {
 		let o = e[n * 2], s = e[n * 2 + 1], c = (n + 1) % a, l = e[c * 2], u = e[c * 2 + 1];
@@ -15918,15 +15949,15 @@ function sf(e, t, n) {
 	}
 	return i.length >= 6 ? i : null;
 }
-function cf(e, t) {
+function uf(e, t) {
 	let n = Object.fromEntries(Object.keys(t.pieces).map((e) => [e, []])), r = (e) => Wu({
 		...t,
 		pieces: {
 			...n,
 			placa: [],
-			...Object.fromEntries(of.map((n) => [n, t.pieces[n].map((t) => sf(t, 851, e)).filter(Boolean)]))
+			...Object.fromEntries(cf.map((n) => [n, t.pieces[n].map((t) => lf(t, 851, e)).filter(Boolean)]))
 		}
-	}).filter((e) => of.includes(e.nome)), i = [];
+	}).filter((e) => cf.includes(e.nome)), i = [];
 	for (let [n, a] of [[!0, r(!0)], [!1, r(!1)]]) for (let r of a) {
 		let a = e.pecas.find((e) => e.nome === r.nome);
 		a.mesh.visible = !1;
@@ -15958,26 +15989,26 @@ function cf(e, t) {
 	};
 }
 // estudio/src/ao-vivo.js
-var lf = {
+var df = {
 	boca: [0, 1],
 	piscada: [0, 1],
 	rx: [-.3, .3],
 	ry: [-.45, .45],
 	rz: [-.25, .25]
-}, uf = [
+}, ff = [
 	"sintetica",
 	"webcam",
 	"voz"
 ];
-function df(e = () => performance.now() / 1e3) {
+function pf(e = () => performance.now() / 1e3) {
 	let t = null;
 	return {
 		enviar(n) {
-			if (!n || typeof n != "object" || !uf.includes(n.fonte)) return { error: "informe a fonte: " + uf.join(", ") };
+			if (!n || typeof n != "object" || !ff.includes(n.fonte)) return { error: "informe a fonte: " + ff.join(", ") };
 			let r = {};
 			for (let [e, t] of Object.entries(n)) if (e !== "fonte") {
-				if (!Object.hasOwn(lf, e) || !Number.isFinite(t)) return { error: "controle inválido: " + e };
-				r[e] = Math.min(lf[e][1], Math.max(lf[e][0], t));
+				if (!Object.hasOwn(df, e) || !Number.isFinite(t)) return { error: "controle inválido: " + e };
+				r[e] = Math.min(df[e][1], Math.max(df[e][0], t));
 			}
 			return t = {
 				fonte: n.fonte,
@@ -15997,38 +16028,38 @@ function df(e = () => performance.now() / 1e3) {
 	};
 }
 // estudio/src/apresentador.js
-var ff = globalThis.CAO_MONTAGEM ?? null, pf = ff?.base ?? "./", mf = new URLSearchParams(ff ? ff.params ?? "" : location.search), hf = () => ff ? ff.canvas.clientWidth || 1 : innerWidth, gf = () => ff ? ff.canvas.clientHeight || 1 : innerHeight, _f = (e) => mf.has(e) && mf.get(e) !== "" && Number.isFinite(+mf.get(e)) ? +mf.get(e) : null, $ = {
-	expr: mf.get("expr"),
-	abertura: _f("abertura"),
-	t: _f("t"),
-	roteiro: mf.get("roteiro"),
-	transparente: mf.get("fundo") === "transparente",
-	piscar: mf.get("piscar") !== "0",
-	gravar: mf.get("gravar") === "1",
-	lente: mf.get("lente"),
-	icone: mf.get("enquadrar") === "icone",
-	giro: mf.get("giro")?.split(",").map(Number) ?? null,
-	nariz: _f("nariz") ?? 1,
-	margem: _f("margem")
-}, vf = {
+var mf = globalThis.CAO_MONTAGEM ?? null, hf = mf?.base ?? "./", gf = new URLSearchParams(mf ? mf.params ?? "" : location.search), _f = () => mf ? mf.canvas.clientWidth || 1 : innerWidth, vf = () => mf ? mf.canvas.clientHeight || 1 : innerHeight, yf = (e) => gf.has(e) && gf.get(e) !== "" && Number.isFinite(+gf.get(e)) ? +gf.get(e) : null, $ = {
+	expr: gf.get("expr"),
+	abertura: yf("abertura"),
+	t: yf("t"),
+	roteiro: gf.get("roteiro"),
+	transparente: gf.get("fundo") === "transparente",
+	piscar: gf.get("piscar") !== "0",
+	gravar: gf.get("gravar") === "1",
+	lente: gf.get("lente"),
+	icone: gf.get("enquadrar") === "icone",
+	giro: gf.get("giro")?.split(",").map(Number) ?? null,
+	nariz: yf("nariz") ?? 1,
+	margem: yf("margem")
+}, bf = {
 	cor: "#ff9a1f",
 	forca: .47,
 	vidroDaFoto: !0
 };
 $.lente && $.lente !== "ambar" && console.warn(`lente "${$.lente}" não existe; o farol é sempre âmbar`);
-var [yf, bf, xf] = $.lente ? [
-	vf.cor,
-	vf.forca,
-	vf.vidroDaFoto
+var [xf, Sf, Cf] = $.lente ? [
+	bf.cor,
+	bf.forca,
+	bf.vidroDaFoto
 ] : [
 	null,
 	1,
 	!0
 ];
 $.expr && !Td[$.expr] && console.warn(`expressão desconhecida "${$.expr}"; use ${Ed.join(", ")}`);
-var Sf = ff ? ff.canvas : document.documentElement;
-$.transparente && Sf.classList.add("transparente");
-async function Cf() {
+var wf = mf ? mf.canvas : document.documentElement;
+$.transparente && wf.classList.add("transparente");
+async function Tf() {
 	if ($.roteiro) {
 		let e = new URL($.roteiro, location.href), t = await (await fetch(e)).json();
 		return t.__base = e.href, t;
@@ -16042,7 +16073,7 @@ async function Cf() {
 		}] : []
 	};
 }
-async function wf(e, t) {
+async function Ef(e, t) {
 	if (Array.isArray(e.envelope)) return Float32Array.from(e.envelope);
 	if (typeof e.envelope == "string") return Float32Array.from(await (await fetch(new URL(e.envelope, t.__base || location.href))).json());
 	if (e.audio) {
@@ -16051,8 +16082,8 @@ async function wf(e, t) {
 	}
 	return Bd(e.fala, e.duracao);
 }
-async function Tf() {
-	let e = ff?.canvas ?? document.getElementById("cena"), t = $.t !== null || $.gravar, n = new wl({
+async function Df() {
+	let e = mf?.canvas ?? document.getElementById("cena"), t = $.t !== null || $.gravar, n = new wl({
 		canvas: e,
 		antialias: !1,
 		stencil: !1,
@@ -16062,13 +16093,13 @@ async function Tf() {
 		powerPreference: "high-performance"
 	});
 	n.setPixelRatio(Math.min(devicePixelRatio, 2)), $.transparente && n.setClearColor(0, 0);
-	let r = Math.max(hf(), gf()) * Math.min(devicePixelRatio, 2) > 1100 ? 2048 : 1024, [i, a, o] = await Promise.all([
-		fetch(`${pf}arte/cao.json`).then((e) => e.json()),
-		new Da().loadAsync(`${pf}arte/cao-${r}.webp`),
-		Cf()
+	let r = Math.max(_f(), vf()) * Math.min(devicePixelRatio, 2) > 1100 ? 2048 : 1024, [i, a, o] = await Promise.all([
+		fetch(`${hf}arte/cao.json`).then((e) => e.json()),
+		new Da().loadAsync(`${hf}arte/cao-${r}.webp`),
+		Tf()
 	]);
 	a.colorSpace = A, a.anisotropy = 4;
-	let s = Fd(o), c = await wf(s, o), l = new bt();
+	let s = Fd(o), c = await Ef(s, o), l = new bt();
 	$.transparente || (l.background = new Y("#1c201e"));
 	let d = new Va(20, 1, 4, 120);
 	if (fd(l), !$.transparente) {
@@ -16106,7 +16137,7 @@ async function Tf() {
 		Y: v
 	});
 	m.raiz.add(C.malha, C.foco);
-	let w = cf(m, i), T = dd(m, {
+	let w = uf(m, i), T = dd(m, {
 		deFrente: !0,
 		z: -.3,
 		altura: .42
@@ -16115,7 +16146,7 @@ async function Tf() {
 		m.raiz.updateMatrixWorld(!0);
 		let e = new Ft().setFromObject(D.mesh).applyMatrix4(m.raiz.matrixWorld.clone().invert()).max.z;
 		k = await af({
-			base: pf,
+			base: hf,
 			centro: hd,
 			X: _,
 			Y: v,
@@ -16127,16 +16158,16 @@ async function Tf() {
 		console.error("farol CRT desligado; o motor segue com o farol original:", e), k = rf(String(e?.message ?? e));
 	}
 	let j = new Ua(new Y("#ffa51f"), 6, 9, 1.6);
-	if (l.add(j), yf) {
-		let e = new Y(yf), t = p.lampada, n = t.onBeforeCompile;
+	if (l.add(j), xf) {
+		let e = new Y(xf), t = p.lampada, n = t.onBeforeCompile;
 		t.onBeforeCompile = (t, r) => {
-			n(t, r), t.uniforms.uCorLente = { value: e.clone().multiplyScalar(bf) }, t.fragmentShader = "uniform vec3 uCorLente;\n" + t.fragmentShader.replace("#include <lights_physical_fragment>", `
+			n(t, r), t.uniforms.uCorLente = { value: e.clone().multiplyScalar(Sf) }, t.fragmentShader = "uniform vec3 uCorLente;\n" + t.fragmentShader.replace("#include <lights_physical_fragment>", `
         float lumE = dot(totalEmissiveRadiance, vec3(.2126, .7152, .0722));
         totalEmissiveRadiance = uCorLente * lumE * .9;
         // O corpo do vidro fica escuro: a cor vem só da luz própria, não da luz quente do estúdio.
-        ${xf ? "" : "diffuseColor.rgb = uCorLente * dot(diffuseColor.rgb, vec3(.2126, .7152, .0722)) * .05;"}
+        ${Cf ? "" : "diffuseColor.rgb = uCorLente * dot(diffuseColor.rgb, vec3(.2126, .7152, .0722)) * .05;"}
         #include <lights_physical_fragment>`);
-		}, t.customProgramCacheKey = () => "cao-lente-" + yf, t.roughness = .75, t.needsUpdate = !0, j.color.copy(e), C.tingir(e);
+		}, t.customProgramCacheKey = () => "cao-lente-" + xf, t.roughness = .75, t.needsUpdate = !0, j.color.copy(e), C.tingir(e);
 	}
 	if ($.icone) {
 		let e = /^(C-disco|nariz|O-aro|O-lente)$/;
@@ -16175,7 +16206,7 @@ async function Tf() {
 		margem: $.margem ?? .84
 	};
 	function I() {
-		let e = hf(), t = gf(), r = e / t;
+		let e = _f(), t = vf(), r = e / t;
 		n.setSize(e, t, !1), P.setSize(e, t, !1), d.aspect = r;
 		let i = Math.max(F.h, F.w / r) / F.margem, a = i / 2 / Math.tan(d.fov / 2 * Math.PI / 180), o = r < .8 ? i * .12 : 0;
 		d.position.set(F.cx, F.cy - o, a), d.lookAt(F.cx, F.cy - o, 0), d.near = a - 12, d.far = a + 20, d.updateProjectionMatrix();
@@ -16184,7 +16215,7 @@ async function Tf() {
 	let L = () => {
 		I(), $.t !== null && ie($.t);
 	};
-	addEventListener("resize", L), ff && new ResizeObserver(L).observe(e);
+	addEventListener("resize", L), mf && new ResizeObserver(L).observe(e);
 	let te = new Float32Array(kd), ne = {
 		t: 0,
 		boca: 0,
@@ -16193,43 +16224,46 @@ async function Tf() {
 		abertura: 1,
 		piscada: 0,
 		expr: null
-	}, R = df();
+	}, R = pf();
 	function re(e) {
 		let t = R.ler();
 		Id(s, e, te);
 		let n = (e) => te[Dd[e]], r = Math.max($.abertura === null ? Rd(s, e, { sozinho: $.piscar }) : 0, t?.piscada ?? 0), i = $.abertura ?? n("abertura") * (1 - r), a = n("luz"), o = t?.boca ?? Vd(c, e), l = n("rx") + zd(s, e) + .018 * Math.sin(e * .71) + .02 * o, u = n("ry") + .03 * Math.sin(e * .43 + 1), d = n("rz") + .012 * Math.sin(e * .31 + 2);
 		m.raiz.rotation.set(l + (t?.rx ?? 0), u + (t?.ry ?? 0), d + (t?.rz ?? 0)), m.raiz.position.y = .035 * Math.sin(e * 1.1), $.giro && (m.raiz.rotation.set($.giro[0] || 0, $.giro[1] || 0, $.giro[2] || 0), m.raiz.position.y = 0);
-		let f = n("realce");
+		let f = n("realce"), h = n("presenca"), _ = of({
+			presenca: h,
+			realce: f
+		});
 		x.atualizar(te, Dd.esq, {
 			centro: md,
-			z: .05 * f,
-			escalaY: 1 - .82 * r
-		});
-		let h = n("presenca");
-		S.atualizar(te, Dd.dir, {
+			..._.C
+		}), S.atualizar(te, Dd.dir, {
 			centro: hd,
-			z: -.03 + .14 * h,
-			largura: .3 + .7 * h,
-			escalaY: 1 - .82 * r * h
+			..._.O
 		});
 		for (let e of S.blocos) e.visible = h > .003;
-		y.userData.luz.value = a * (.92 + .08 * Math.sin(e * 1.7)), C.atualizar({
+		y.userData.luz.value = a * (.92 + .08 * Math.sin(e * 1.7));
+		let v = sf({
+			montado: !!mf,
 			abertura: i,
 			inclinacao: n("inclinacao"),
 			centro: n("centro"),
 			sorriso: n("sorriso"),
-			luz: a,
+			luz: a
+		});
+		C.atualizar({
+			...v,
 			focoValor: n("foco")
 		}), k.atualizar({ visivel: h <= .003 && !$.icone });
-		let _ = (.06 + .94 * i) * a;
-		p.lampada.emissiveIntensity = (1.5 + Math.sin(e * 1.7) * .3) * _, D.mesh.getWorldPosition(j.position), j.position.z += 1.2, j.intensity = 6 * _;
-		let v = Math.min(1, n("boca") + o);
-		w.atualizar(v), T(e, Math.min(1, v * 4), Math.max(.15, o));
+		let b = (.06 + .94 * v.abertura) * v.luz;
+		p.lampada.emissiveIntensity = (1.5 + Math.sin(e * 1.7) * .3) * b, D.mesh.getWorldPosition(j.position), j.position.z += 1.2, j.intensity = 6 * b;
+		let O = Math.min(1, n("boca") + o);
+		w.atualizar(O), T(e, Math.min(1, O * 4), Math.max(.15, o));
 		for (let e of M) e.aberto = 0;
-		for (let e of w.ids) N.get(e).aberto = Math.min(1, v * 2.5);
+		for (let e of w.ids) N.get(e).aberto = Math.min(1, O * 2.5);
 		for (let e of E) N.get(e).aberto = .45 * f;
 		g.atualizar(1, e, M);
-		let b = s.exprs.filter((t) => t.t <= e).at(-1)?.expr ?? "neutro";
+		let A = s.exprs.filter((t) => t.t <= e).at(-1)?.expr ?? "neutro";
 		Object.assign(ne, {
 			t: e,
 			boca: w.estado.abertura,
@@ -16239,7 +16273,7 @@ async function Tf() {
 			piscada: r,
 			presenca: h,
 			realce: f,
-			expr: b
+			expr: A
 		});
 	}
 	function ie(e) {
@@ -16287,7 +16321,7 @@ async function Tf() {
 			[t, i],
 			[r, i]
 		]) {
-			let t = new U(_(e), v(s), 0).applyMatrix4(m.raiz.matrixWorld).project(d), n = (t.x + 1) / 2 * hf(), r = (1 - t.y) / 2 * gf();
+			let t = new U(_(e), v(s), 0).applyMatrix4(m.raiz.matrixWorld).project(d), n = (t.x + 1) / 2 * _f(), r = (1 - t.y) / 2 * vf();
 			a = [Math.min(a[0], n), Math.min(a[1], r)], o = [Math.max(o[0], n), Math.max(o[1], r)];
 		}
 		return {
@@ -16300,6 +16334,15 @@ async function Tf() {
 	let ae = cd(i, h).estado;
 	if (ae.chips || await new Promise((e) => ae.ouvintes.push(e)), await n.compileAsync(l, d), window.__cao = {
 		aoVivo: R,
+		proporcoes: () => ({
+			letraO: S.blocos[0].scale.toArray(),
+			letraC: x.blocos[0].scale.toArray(),
+			lente: D.mesh.scale.toArray(),
+			palpebra: C.malha.scale.toArray(),
+			aberturaReal: C.diagnostico(),
+			crt: k.malha ? k.malha.scale.toArray() : null,
+			raiz: m.raiz.scale.toArray()
+		}),
 		farol: (e = null) => k.ligar(e),
 		farolDiagnostico: () => k.diagnostico(),
 		desenhar: ie,
@@ -16333,8 +16376,8 @@ async function Tf() {
 		};
 		requestAnimationFrame(t);
 	}
-	Sf.dataset.pronto = "1";
+	wf.dataset.pronto = "1";
 }
-Tf().catch((e) => {
-	console.error("apresentador não iniciou:", e), Sf.dataset.pronto = "erro";
+Df().catch((e) => {
+	console.error("apresentador não iniciou:", e), wf.dataset.pronto = "erro";
 });

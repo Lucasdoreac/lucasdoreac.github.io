@@ -130,7 +130,7 @@ try {
       await foto(`chat-${largura}`);
       await tecla("Escape", 27);
       await ate(`document.querySelector('.cao-suporte-lancador').getAttribute('aria-expanded') === 'false'`);
-      await ate(`document.activeElement?.textContent === 'Chat de suporte'`, 3);
+      await ate(`document.activeElement?.getAttribute('aria-label') === 'Chat de suporte'`, 3);
       await clicar(botao("Fechar"));
       await ate(`!!document.getElementById('cao-chamar') && !document.getElementById('cao-agente')`);
       assert.equal(await js(`sessionStorage.length`), 0);
@@ -340,6 +340,12 @@ try {
   for(const [largura,altura,movel] of [[1280,800,false],[390,844,true]]) await navegador(async ({cdp,s,js,ate,ir,clicar,pedir,foto})=>{
     await cdp("Emulation.setDeviceMetricsOverride",{width:largura,height:altura,deviceScaleFactor:1,mobile:movel},s);
     await ir("/");await clicar(`document.getElementById('cao-chamar')`);await ate(pronto);
+    const medidas=await js(`(()=>{const m=window.__cao, todas=[];for(const expr of m.expressoes){m.trocar({expr});for(const piscada of [0,.5,1]){m.aoVivo.enviar({fonte:"webcam",boca:.5,piscada,rx:.15,ry:.2,rz:0});m.desenhar(1);todas.push({expr,piscada,...m.proporcoes()});}}m.aoVivo.parar();return todas})()`);
+    assert.ok(medidas.length>=18);
+    for (const d of medidas){assert.deepEqual(d.aberturaReal,{abertura:1,inclinacao:0,centro:0,sorriso:0});assert.equal(d.letraO[0],d.letraO[1]);assert.equal(d.lente[0],d.lente[1]);}
+    await js(`window.__cao.trocar({expr:"neutro"});window.__cao.aoVivo.enviar({fonte:"webcam",boca:.3,piscada:1,rx:0,ry:0,rz:0});window.__cao.farol("audio");window.__cao.desenhar(1);true`);
+    await foto(`lente-circular-piscada-${largura}`);
+    await js(`window.__cao.aoVivo.parar();window.__cao.trocar({expr:"feliz"});true`);
     const diag=await js(`window.__cao.farolDiagnostico()`);
     assert.equal(diag.cabe,true);assert.equal(diag.erro,null);assert.ok(diag.z>.04&&diag.z<.048);
     await ate(`window.__cao.estado.expr==="feliz" && !window.__cao.farolDiagnostico().visivel`);
