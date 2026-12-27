@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [gh-pages]
   push:
-    branches: [guia-cao-estavel-20261227]
+    branches: [guia-cao-estavel-20261227, guia-cao-ia-20261227]
 permissions:
   contents: read
 jobs:

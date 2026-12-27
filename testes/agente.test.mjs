@@ -80,9 +80,53 @@ test("roteiro de teste só propõe ações da allowlist, com argumentos que pass
 });
 
 
-test("o artefato publicado não leva voz, câmera, modelo remoto nem movimento de boca", () => {
+test("o artefato publicado não leva voz, câmera nem movimento de boca", () => {
   const fontes = readdirSync("agente").filter((f) => /\.(js|css)$/.test(f)).map((f) => readFileSync("agente/" + f, "utf8")).join("\n");
-  for (const proibido of [/getUserMedia/, /piper/i, /voz-experimental/, /components\/voz/, /mediapipe/i, /api\/support/, /aoVivo/, /speechSynthesis/])
+  for (const proibido of [/getUserMedia/, /piper/i, /voz-experimental/, /components\/voz/, /mediapipe/i, /aoVivo/, /speechSynthesis/])
     assert.doesNotMatch(fontes, proibido);
   assert.equal(existsSync("components/voz"), false);
+});
+
+import { consultarIA, ENDPOINT } from "../agente/consulta.js";
+const fonteIA = ORIGEM + "/hako-team/";
+const respostaIA = () => ({
+  status: "generated", answer: "CAO (IA) — Java 25.", sources: [{ url: fonteIA, title: "HAKO Team" }],
+  message: { role: "assistant", content: "CAO (IA) — Java 25.", tool_calls: [{ id: "a", type: "function", function: { name: "search_site", arguments: '{"query":"Guardião"}' } }] },
+});
+const opcoesIA = { consentiu: true, permitidos: new Set([fonteIA]) };
+test("IA exige consentimento, envia apenas uma pergunta e não executa ferramentas no navegador", async () => {
+  let chamadas = 0;
+  const buscar = async (url, req) => {
+    chamadas++; assert.equal(url, ENDPOINT);
+    assert.equal(req.credentials, "omit"); assert.equal(req.redirect, "error");
+    assert.deepEqual(JSON.parse(req.body), { consent: true, locale: "pt-BR", messages: [{ role: "user", content: "Guardião" }] });
+    return Response.json(respostaIA());
+  };
+  assert.match((await consultarIA("Guardião", { ...opcoesIA, consentiu: false, buscar })).fala, /Autorize/);
+  assert.equal(chamadas, 0);
+  const r = await consultarIA("Guardião", { ...opcoesIA, buscar });
+  assert.equal(chamadas, 1); assert.equal(r.fala, respostaIA().answer);
+  assert.deepEqual(r.opcoes, [{ url: fonteIA, titulo: "HAKO Team" }]);
+  assert.deepEqual(r.ferramentas, ["search_site"]);
+  assert.equal(r.acoes, undefined);
+});
+test("fontes externas, chamada de escrita, resposta incorreta e rate limit não executam ações", async () => {
+  for (const adulterar of [
+    d => d.sources[0].url = "https://exemplo.invalid/",
+    d => d.message.tool_calls[0].function.name = "open_page",
+    d => d.message.content = "outro",
+    d => d.message.tool_calls = [],
+  ]) {
+    const d = respostaIA(); adulterar(d);
+    const r = await consultarIA("Guardião", { ...opcoesIA, buscar: async () => Response.json(d) });
+    assert.equal(r.opcoes.length, 0); assert.equal(r.acoes, undefined);
+  }
+  assert.match((await consultarIA("Guardião", { ...opcoesIA, buscar: async () => new Response(null, { status: 429 }) })).fala, /Limite temporário/);
+});
+test("consulta cancelada rejeita resposta tardia e limite de tamanho antes do envio", async () => {
+  const c = new AbortController(); let chamadas = 0;
+  const r = await consultarIA("Guardião", { ...opcoesIA, signal: c.signal, buscar: async () => { chamadas++; c.abort(); return Response.json(respostaIA()); } });
+  assert.equal(chamadas, 1); assert.equal(r.fala, "Consulta cancelada."); assert.equal(r.opcoes.length, 0);
+  const l = await consultarIA("x".repeat(301), { ...opcoesIA, buscar: async () => { chamadas++; return Response.json(respostaIA()); } });
+  assert.match(l.fala, /300 caracteres/); assert.equal(chamadas, 1);
 });

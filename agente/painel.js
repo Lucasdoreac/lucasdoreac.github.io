@@ -1,6 +1,7 @@
-// Guia 3D do CAO no próprio site: rosto original montado na página e navegação por texto. Sem voz, câmera ou modelo remoto.
-import { criarAgente, ORIGEM } from "./ferramentas.js";
+// Guia 3D do CAO no próprio site: rosto original montado na página e navegação por texto. Sem voz ou câmera; IA remota somente com consentimento.
+import { criarAgente, enderecos, ORIGEM } from "./ferramentas.js";
 import { planejarRoteiro } from "./planejador.js";
+import { consultarIA } from "./consulta.js";
 
 const CHAVE_ABERTO = "cao-aberto";
 const no = (tag, props = {}, ...filhos) => { const n = Object.assign(document.createElement(tag), props); n.append(...filhos); return n; };
@@ -20,12 +21,15 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const entrada = no("input", { type: "text", maxLength: 100, placeholder: "Peça: abre o currículo", autocomplete: "off" });
   entrada.setAttribute("aria-label", "Pedido ao guia");
   const lembrar = no("input", { type: "checkbox" });
+  const modelo = no("input", { type: "checkbox", id: "cao-ia" });
+  const parar = no("button", { type: "button", textContent: "Parar consulta", disabled: true });
   const fechar = no("button", { type: "button", textContent: "Fechar" });
-  const botoes = no("div", { className: "cao-botoes" }, fechar);
+  const botoes = no("div", { className: "cao-botoes" }, parar, fechar);
   const form = no("form", {}, entrada, no("button", { type: "submit", textContent: "Pedir" }));
   const painel = no("aside", { id: "cao-agente" }, canvas, fala, opcoes, form, botoes,
-    no("label", {}, lembrar, " Lembrar os pedidos nesta aba"),
-    no("p", { className: "cao-nota", textContent: "Guia por texto: abre páginas, busca e destaca seções. Não conversa nem fala; o que você digita não sai deste aparelho. Só o destino público é lembrado até a chegada à página." }));
+    no("label", {}, modelo, " Perguntar à IA: envia somente a pergunta à Cloudflare (não envie dados pessoais)"),
+    no("label", {}, lembrar, " Lembrar pedidos do guia local nesta aba"),
+    no("p", { className: "cao-nota", textContent: "Guia por texto: abre páginas, busca e destaca seções localmente. A IA consulta uma base pública quando autorizada, sem histórico remoto. Voz e câmera ainda não estão disponíveis." }));
   painel.setAttribute("aria-label", "Guia 3D do CAO");
 
   // O chat de suporte que já existe na página continua a um toque.
@@ -45,9 +49,23 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   document.documentElement.classList.add("com-cao");
   sessao.setItem(CHAVE_ABERTO, "1");
 
+  const permitidos = enderecos(dados);
   const agente = criarAgente({ dados, documento: document, sessao, navegar: (u) => location.assign(u.replace(ORIGEM, raiz.origin)) });
   const aqui = () => location.href.replace(raiz.origin, ORIGEM);
   const dizer = (texto) => { fala.textContent = texto; };
+  let consulta = null;
+  const cancelar = () => {
+    if (!consulta) return;
+    consulta.abort(); consulta = null; parar.disabled = true;
+  };
+  parar.onclick = () => { cancelar(); dizer("Consulta cancelada."); };
+  modelo.onchange = () => {
+    cancelar(); opcoes.replaceChildren();
+    entrada.maxLength = modelo.checked ? 300 : 100;
+    dizer(modelo.checked ? "Modo IA: envie sua pergunta. Nenhum histórico será enviado." : "Guia local ativado.");
+  };
+  addEventListener("pagehide", cancelar);
+
 
   // Motor canônico do CAO (repositório cao), empacotado em agente/motor/. Sem ele a navegação continua.
   const semRosto = () => canvas.replaceWith(no("p", { className: "cao-nota", textContent: "O rosto 3D não abriu neste navegador; a navegação continua funcionando." }));
@@ -72,11 +90,21 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
       return no("li", {}, b);
     }));
   };
-  form.onsubmit = (e) => {
+  form.onsubmit = async (e) => {
     e.preventDefault();
     const texto = entrada.value.trim();
     if (!texto) return;
     entrada.value = "";
+    cancelar(); opcoes.replaceChildren();
+    if (modelo.checked) {
+      const atual = new AbortController(); consulta = atual; parar.disabled = false;
+      dizer("Consultando a documentação pública…");
+      const r = await consultarIA(texto, { consentiu: true, permitidos, signal: atual.signal });
+      if (consulta !== atual || atual.signal.aborted || !painel.isConnected) return;
+      consulta = null; parar.disabled = true; dizer(r.fala);
+      mostrarOpcoes(r.opcoes.map(f => ({ ...f, titulo: "Abrir fonte: " + f.titulo })));
+      return;
+    }
     agente.anotar({ de: "pessoa", texto });
     const plano = planejarRoteiro(texto, agente);
     agente.anotar({ de: "cao", texto: plano.fala });
@@ -86,7 +114,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   };
   lembrar.onchange = () => agente.lembrarNestaAba(lembrar.checked);
   // O motor não tem desmontagem: fechar recarrega sem ele.
-  fechar.onclick = () => { sessao.removeItem(CHAVE_ABERTO); agente.lembrarNestaAba(false); location.reload(); };
+  fechar.onclick = () => { cancelar(); sessao.removeItem(CHAVE_ABERTO); agente.lembrarNestaAba(false); location.reload(); };
 
   const volta = agente.retomar(aqui());
   if (volta?.lembrando) lembrar.checked = true;
