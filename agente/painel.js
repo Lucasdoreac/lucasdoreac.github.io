@@ -1,7 +1,9 @@
-// Guia 3D do CAO no próprio site: rosto original montado na página e navegação por texto. Sem voz; espelho facial e IA somente com consentimento.
+// Guia 3D do CAO no próprio site: rosto original montado na página e navegação por texto. Voz sintética local, espelho facial e IA somente com consentimento.
 import { criarAgente, enderecos, ORIGEM } from "./ferramentas.js";
 import { planejarRoteiro } from "./planejador.js";
 import { consultarIA } from "./consulta.js";
+import { misturar, REPOUSO } from "./rosto.js";
+import { criarVoz } from "./voz.js";
 
 const CHAVE_ABERTO = "cao-aberto";
 const no = (tag, props = {}, ...filhos) => { const n = Object.assign(document.createElement(tag), props); n.append(...filhos); return n; };
@@ -26,13 +28,18 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const camera = no("button", { type: "button", textContent: "Usar minha câmera", disabled: true });
   const estadoCamera = no("p", { className: "cao-nota", textContent: "Espelho opcional: baixa o detector e usa a câmera apenas neste aparelho, sem gravar nem enviar vídeo." });
   estadoCamera.setAttribute("role", "status");
+  const botaoVoz = no("button", { type: "button", textContent: "Ativar voz sintética" });
+  botaoVoz.setAttribute("aria-pressed", "false");
+  const estadoVoz = no("p", { className: "cao-nota", textContent: "Voz experimental Pingo-PTBR (SemFence): baixa o modelo e o runtime, gera a fala neste aparelho, sem enviar o texto. Desativar libera o motor." });
+  estadoVoz.setAttribute("role", "status");
   const fechar = no("button", { type: "button", textContent: "Fechar" });
-  const botoes = no("div", { className: "cao-botoes" }, parar, camera, fechar);
+  const botoes = no("div", { className: "cao-botoes" }, parar, camera, botaoVoz, fechar);
   const form = no("form", {}, entrada, no("button", { type: "submit", textContent: "Pedir" }));
-  const painel = no("aside", { id: "cao-agente" }, canvas, fala, opcoes, form, botoes, estadoCamera,
+  const controles = no("div", { className: "cao-controles" }, fala, opcoes, form, botoes, estadoCamera, estadoVoz,
     no("label", {}, modelo, " Perguntar à IA: envia somente a pergunta à Cloudflare (não envie dados pessoais)"),
     no("label", {}, lembrar, " Lembrar pedidos do guia local nesta aba"),
-    no("p", { className: "cao-nota", textContent: "Guia por texto: abre páginas, busca e destaca seções localmente. A IA consulta uma base pública quando autorizada, sem histórico remoto. A voz ainda não está disponível." }));
+    no("p", { className: "cao-nota", textContent: "Guia por texto: abre páginas, busca e destaca seções localmente. A IA consulta uma base pública quando autorizada, sem histórico remoto. A voz local é opcional; o texto continua disponível." }));
+  const painel = no("aside", { id: "cao-agente" }, canvas, controles);
   painel.setAttribute("aria-label", "Guia 3D do CAO");
 
   // O chat de suporte que já existe na página continua a um toque.
@@ -55,13 +62,53 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const permitidos = enderecos(dados);
   const agente = criarAgente({ dados, documento: document, sessao, navegar: (u) => location.assign(u.replace(ORIGEM, raiz.origin)) });
   const aqui = () => location.href.replace(raiz.origin, ORIGEM);
-  const dizer = (texto) => { fala.textContent = texto; };
+  let voz = null, pedidoVoz = null, vozAtiva = false, bocaVoz = null, ultimoRosto = null;
+  const atualizarRosto = () => {
+    const controle = globalThis.__cao?.aoVivo;
+    if (!controle) return;
+    const base = ultimoRosto ?? REPOUSO;
+    if (bocaVoz === null && !ultimoRosto) return controle.parar();
+    controle.enviar({ fonte: bocaVoz === null ? "webcam" : "voz", ...misturar(base, bocaVoz) });
+  };
+  const dizer = (texto, falar = true) => {
+    fala.textContent = texto;
+    if (falar && vozAtiva && voz) void voz.sintetizar(texto.slice(0, 500));
+  };
+  const soltarVoz = () => {
+    pedidoVoz = null; vozAtiva = false; voz?.liberar(); voz = null; bocaVoz = null; atualizarRosto();
+    botaoVoz.textContent = "Ativar voz sintética"; botaoVoz.setAttribute("aria-pressed", "false");
+    estadoVoz.textContent = "Voz desligada. O texto permanece disponível.";
+  };
+  botaoVoz.onclick = async () => {
+    if (pedidoVoz || vozAtiva) return soltarVoz();
+    const pedido = {}; pedidoVoz = pedido;
+    botaoVoz.textContent = "Cancelar voz";
+    estadoVoz.textContent = "Preparando voz local…";
+    try {
+      // O próprio clique permite iniciar o contexto de áudio: importar módulo antes não deve baixar o modelo.
+      const nova = criarVoz({
+        aoAmplitude: (x) => { if (pedidoVoz === pedido || vozAtiva && voz === nova) { bocaVoz = x; atualizarRosto(); } },
+        aoEstado: (s) => { if (pedidoVoz === pedido || vozAtiva && voz === nova) {
+          const textos = { "baixando-modelo": "Preparando voz local…", pronto: "Voz sintética local pronta.", sintetizando: "Gerando fala…", falando: "Falando (voz sintética local).", repouso: "Voz local pronta.", erro: "Voz indisponível. O texto continua disponível." };
+          if (textos[s]) estadoVoz.textContent = textos[s];
+        } },
+      });
+      voz = nova;
+      const ok = await nova.autorizar(true);
+      if (pedidoVoz !== pedido || !ok) { nova.liberar(); return; }
+      pedidoVoz = null; vozAtiva = true;
+      botaoVoz.textContent = "Desativar voz"; botaoVoz.setAttribute("aria-pressed", "true");
+      await nova.sintetizar(fala.textContent.slice(0, 500));
+    } catch { if (pedidoVoz === pedido) { soltarVoz(); estadoVoz.textContent = "Não consegui iniciar a voz local. O texto continua disponível."; } }
+  };
+  addEventListener("pagehide", soltarVoz);
+  document.addEventListener("visibilitychange", () => { if (document.hidden && (pedidoVoz || vozAtiva)) soltarVoz(); });
   let consulta = null;
   const cancelar = () => {
     if (!consulta) return;
     consulta.abort(); consulta = null; parar.disabled = true;
   };
-  parar.onclick = () => { cancelar(); dizer("Consulta cancelada."); };
+  parar.onclick = () => { cancelar(); dizer("Consulta cancelada.", false); voz?.cancelar(); };
   modelo.onchange = () => {
     cancelar(); opcoes.replaceChildren();
     entrada.maxLength = modelo.checked ? 300 : 100;
@@ -72,7 +119,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const soltarCamera = () => {
     pedidoCamera?.abort(); pedidoCamera = null;
     espelho?.desligar(); espelho = null;
-    globalThis.__cao?.aoVivo?.parar();
+    ultimoRosto = null; atualizarRosto();
     camera.textContent = "Usar minha câmera"; camera.setAttribute("aria-pressed", "false");
     estadoCamera.textContent = "Câmera desligada. Nenhum vídeo é gravado ou enviado.";
   };
@@ -86,7 +133,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
       if (pedido.signal.aborted) return;
       const novo = await ligarCamera({
         signal: pedido.signal,
-        enviar: (v) => globalThis.__cao?.aoVivo.enviar(v),
+        enviar: (v) => { const { fonte, ...rosto } = v; ultimoRosto = rosto; atualizarRosto(); },
         aoMudar: (viu) => { if (!pedido.signal.aborted) estadoCamera.textContent = viu ? "Espelho ativo: boca, piscada e cabeça." : "Espelho ativo. Posicione o rosto na câmera."; },
         aoErro: () => { soltarCamera(); estadoCamera.textContent = "O espelho parou. A câmera foi desligada."; },
       });
@@ -130,10 +177,10 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     const texto = entrada.value.trim();
     if (!texto) return;
     entrada.value = "";
-    cancelar(); opcoes.replaceChildren();
+    cancelar(); voz?.cancelar(); opcoes.replaceChildren();
     if (modelo.checked) {
       const atual = new AbortController(); consulta = atual; parar.disabled = false;
-      dizer("Consultando a documentação pública…");
+      dizer("Consultando a documentação pública…", false);
       const r = await consultarIA(texto, { consentiu: true, permitidos, signal: atual.signal });
       if (consulta !== atual || atual.signal.aborted || !painel.isConnected) return;
       consulta = null; parar.disabled = true; dizer(r.fala);
@@ -149,7 +196,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   };
   lembrar.onchange = () => agente.lembrarNestaAba(lembrar.checked);
   // O motor não tem desmontagem: fechar recarrega sem ele.
-  fechar.onclick = () => { cancelar(); soltarCamera(); sessao.removeItem(CHAVE_ABERTO); agente.lembrarNestaAba(false); location.reload(); };
+  fechar.onclick = () => { cancelar(); soltarVoz(); soltarCamera(); sessao.removeItem(CHAVE_ABERTO); agente.lembrarNestaAba(false); location.reload(); };
 
   const volta = agente.retomar(aqui());
   if (volta?.lembrando) lembrar.checked = true;
