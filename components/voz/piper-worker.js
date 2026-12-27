@@ -10,14 +10,26 @@ function lerWav(dados) {
   return { audio, sampling_rate };
 }
 
-onmessage = async ({ data: { id, texto, voz } }) => {
+// Interromper o worker no meio do download deixa um arquivo vazio no OPFS, que a biblioteca trata como válido.
+async function limparVazios() {
+  try {
+    const pasta = await (await navigator.storage.getDirectory()).getDirectoryHandle("piper");
+    for await (const [nome, arquivo] of pasta.entries())
+      if (arquivo.kind === "file" && (await arquivo.getFile()).size === 0) await pasta.removeEntry(nome);
+  } catch {} // ainda não há pasta
+}
+
+onmessage = async ({ data: { id, texto, voz, primeira } }) => {
   try {
     tts ||= await import(BIBLIOTECA);
+    if (primeira) await limparVazios();
     // predict() espera a gravação no OPFS; download() da 1.0.3 não espera, por isso não é usado.
     const wav = await tts.predict({ text: texto, voiceId: voz }, (progresso) => postMessage({ progresso }));
     const { audio, sampling_rate } = lerWav(await wav.arrayBuffer());
     postMessage({ id, audio, sampling_rate }, [audio.buffer]);
   } catch (e) {
+    // Falha na primeira carga (ex.: resposta de erro guardada como modelo): não deixar o cache quebrado.
+    if (primeira) await tts?.remove(voz).catch(() => {});
     postMessage({ id, erro: String(e?.message ?? e).slice(0, 200) });
   }
 };

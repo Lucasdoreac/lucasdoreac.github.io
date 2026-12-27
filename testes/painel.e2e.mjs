@@ -51,7 +51,7 @@ async function navegador(flags, usar) {
   } finally {
     p.kill();
     await new Promise((ok) => (p.exitCode === null ? p.once("exit", ok) : ok()));
-    rmSync(perfil, { recursive: true, force: true, maxRetries: 5 });
+    rmSync(perfil, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 });
   }
 }
 

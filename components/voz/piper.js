@@ -18,17 +18,17 @@ export function carregarPiper({ voz = "pt_BR-faber-medium", aoProgresso = () => 
     };
     trabalhador.onerror = (e) => fechar(e.message || "falha no trabalhador de voz");
   };
-  const pedir = (texto, v) => new Promise((ok, erro) => {
+  const pedir = (texto, v, primeira = false) => new Promise((ok, erro) => {
     if (!trabalhador) abrir();
     const id = ++n;
     pendentes.set(id, { ok, erro });
-    trabalhador.postMessage({ id, texto, voz: v });
+    trabalhador.postMessage({ id, texto, voz: v, primeira });
   });
   return async ({ signal } = {}) => {
     signal?.throwIfAborted();
     const desistir = () => fechar("liberado"); // encerrar o worker interrompe o download
     signal?.addEventListener("abort", desistir);
-    try { await pedir("oi", voz); } // baixa e confere o modelo com uma síntese curta
+    try { await pedir("oi", voz, true); } // baixa e confere o modelo com uma síntese curta
     finally { signal?.removeEventListener("abort", desistir); }
     return {
       generate: async (texto, { voice }) => { const { audio, sampling_rate } = await pedir(texto, voice); return { audio, sampling_rate }; },

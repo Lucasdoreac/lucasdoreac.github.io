@@ -15,6 +15,9 @@ O cartão atual em `rhasspy/piper-voices` (Piper 1.5) descreve outro arquivo, qu
 - O README do `piper-wasm` compila com `git clone --depth 1` de `rhasspy/espeak-ng` e `wide-video/piper-phonemize`, **sem commit**, em `debian:11.3` com emsdk 3.1.47. O código-fonte correspondente ao binário publicado não é identificável (o repositório não tem LICENSE).
 - O worker isola a execução, mas isso não resolve a licença; a compatibilidade não está comprovada. A licença deste repositório não foi alterada.
 
+## Defeito conhecido da biblioteca, contornado
+`vits-web` 1.0.3 grava no OPFS sem conferir a resposta nem o tamanho: desistir no meio do download deixava um arquivo vazio e a voz nunca mais carregava. O worker apaga arquivos vazios antes da carga e o modelo quando a primeira carga falha.
+
 ## Saídas possíveis
 1. Compilar o `espeak-ng` + `piper-phonemize` em CI a partir de commits fixos e hospedar como componente GPL separado, com fonte e avisos. Precisa de revisão de licença antes.
 2. Supertonic 2/3 (modelo OpenRAIL-M, exemplos MIT, sem `espeak`, lista `pt` sem dizer a variante): 267 a 401 MB, pesado para um site; qualidade em PT-BR não medida.

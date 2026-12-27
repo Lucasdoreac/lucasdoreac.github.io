@@ -111,6 +111,6 @@ try {
   }
 } finally {
   writeFileSync(join(PASTA, "painel.json"), JSON.stringify(resultado, null, 1));
-  p.kill("SIGKILL"); await espera(300); rmSync(perfil, { recursive: true, force: true, maxRetries: 5 }); servidor.close();
+  p.kill("SIGKILL"); await espera(300); rmSync(perfil, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 }); servidor.close();
 }
 process.exit();
