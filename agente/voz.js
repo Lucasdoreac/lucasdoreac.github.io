@@ -1,6 +1,7 @@
 // Adaptador local: preserva o contrato de consentimento, lifecycle e barge-in do candidato Muse V3.
 // Vozes sintéticas Pingo-PTBR (SemFence), não identidade definitiva. Sem SpeechSynthesis genérico.
 const VOZES = new Map([["F_s4", 0], ["M_sm4", 1]]);
+export const pronunciar = (texto) => String(texto).replace(/\bCAO\b/g, "Cal");
 const mensagem = (e) => e instanceof Error ? e.message : String(e);
 
 export function criarMotorPingo(fabrica = () => new Worker(new URL("./pingo/worker.js", import.meta.url), { type: "module" })) {
@@ -78,7 +79,7 @@ export function criarVoz({ aoAmplitude = () => {}, aoEstado = () => {},
     const meu = ++turno, v = vida, m = motor; pararFonte(); m.cancelar(); estado("sintetizando");
     const atual = () => meu === turno && v === vida && m === motor && permitido;
     try {
-      const r = await m.gerar(t, voz);
+      const r = await m.gerar(pronunciar(t), voz);
       if (!atual()) return { cancelado: true };
       const amostras = r.audio, taxa = r.sampleRate;
       if (!(amostras instanceof Float32Array) || taxa !== 16000 || !amostras.length || amostras.length > 16000 * 60 || amostras.some(x => !Number.isFinite(x))) throw Error("Áudio inválido");

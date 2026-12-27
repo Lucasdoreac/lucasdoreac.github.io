@@ -23,3 +23,10 @@ Prova real ASR 27/12: em Chrome no domínio público, voz sintética Pingo gerou
 
 ## Farol CRT original
 O motor incorpora o mapa de 12 pictogramas do CAO (fonte 184750de), usa seis contextos reais no guia e protege a letra mecânica O: se ela aparece, a tela fica oculta. O farol só mostra atividade observável (fala, gravação, consulta, leitura, resultado, erro), sem inferir emoção. A ausência do asset não derruba o rosto original; diagnóstico e prova de render isolados na CI.
+
+## Conversa ao vivo
+Reconhecimento nativo Web Speech (pt-BR) com resultados parciais e final, sem WAV ou POST de áudio à Cloudflare. Um gesto inicia, outro encerra; a fala final segue ao guia e a voz Pingo local, sem etapa de confirmação. Durante a resposta, a escuta suspende para evitar ouvir a própria voz e retoma ao terminar. O navegador **pode processar áudio em seu próprio serviço remoto**; essa informação permanece visível antes de iniciar. Navegadores sem suporte mantêm texto e a gravação alternativa explicitamente consentida. Não alegar teste acústico real a partir do fixture; a CI prova integração e ações reais no navegador com eventos simulados da API. A grafia CAO permanece, mas Pingo recebe “Cal”.
+Pesquisa: https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition ; https://developers.cloudflare.com/workers-ai/models/nova-3/ ; https://developers.cloudflare.com/workers-ai/platform/pricing/ . Streaming Nova-3 tem quota Free compartilhada (~12 min/dia sem outras inferências); não é a rota padrão. Sem novo provedor pago.
+
+## Lente circular
+Fonte ba780f368: letras sem compressão geométrica e obturador do guia embutido com abertura física circular constante; a piscada reduz a intensidade sem converter a lente em fenda oval. O estudo independente conserva a abertura mecânica. Teste verifica os uniforms reais em todas as expressões, com piscada e pose de webcam, e renderiza a lente durante piscada.
