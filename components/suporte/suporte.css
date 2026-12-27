@@ -1,0 +1,24 @@
+/* Suporte público CAO: tokens e avatar canônicos do portfólio. */
+.cao-suporte-raiz{font-family:var(--texto,system-ui,sans-serif);color:var(--tinta);font-size:1rem;line-height:1.45}
+.cao-suporte-raiz [hidden]{display:none!important}
+.cao-suporte-lancador{display:flex;align-items:center;gap:.65rem;position:fixed;z-index:1000;inset-block-end:max(1rem,env(safe-area-inset-bottom));inset-inline-end:max(1rem,env(safe-area-inset-right));max-inline-size:calc(100% - 2rem);padding:.5rem .85rem .5rem .5rem;min-block-size:56px;border:1px solid var(--acento);background:var(--chao);color:var(--tinta);box-shadow:0 8px 30px #0004;cursor:pointer;text-align:start}
+.cao-suporte-lancador img,.cao-suporte-topo img{flex:none;object-fit:contain;border:1px solid var(--linha)}
+.cao-suporte-lancador span{display:grid;gap:.15rem}
+.cao-suporte-lancador small,.cao-suporte-kicker{font-family:var(--mono,monospace);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--acento)}
+.cao-suporte-lancador strong{font-size:1rem}
+#cao-suporte-painel{box-sizing:border-box;position:fixed;inset:auto max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) auto;margin:0;width:min(30rem,calc(100% - 2rem));max-inline-size:100%;max-block-size:min(85dvh,44rem);padding:0;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--acento);background:var(--chao);color:var(--tinta);box-shadow:0 8px 40px #0005;z-index:1100}
+#cao-suporte-painel:is([open],:popover-open){display:block}
+.cao-suporte-topo{display:flex;align-items:center;gap:.75rem;padding:.9rem;background:var(--cartao);border-block-end:1px solid var(--linha)}
+.cao-suporte-topo div{flex:1;min-inline-size:0}.cao-suporte-topo h2{font-family:var(--display,sans-serif);font-size:clamp(1.4rem,5vw,2rem);line-height:1.05;text-wrap:balance;margin:.15rem 0;text-transform:uppercase}
+.cao-suporte-topo p{margin:0}.cao-suporte-topo a{font-size:.85rem}.cao-suporte-topo [data-fechar]{font-size:1.5rem;min-inline-size:44px}
+.cao-suporte-corpo{padding:1rem;min-inline-size:0}.cao-suporte-intro{color:var(--apagado);margin:0 0 .75rem;text-wrap:pretty}
+.cao-suporte-corpo [data-log]{max-block-size:12rem;min-block-size:2rem;overflow:auto;border:1px solid var(--linha);padding:.65rem;display:grid;gap:.65rem;overflow-wrap:break-word}.cao-suporte-corpo [data-log]:empty:before{content:"A conversa começa aqui.";color:var(--apagado);font-size:.88rem}
+.cao-suporte-corpo [data-log] p{margin:0;padding:.55rem;background:var(--cartao);border-inline-start:3px solid var(--linha)}.cao-suporte-corpo [data-log] strong{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}.cao-suporte-corpo .cao-suporte-resposta{border-inline-start-color:var(--acento)}.cao-suporte-corpo [data-log] ul{padding-inline-start:1.1rem;margin:.35rem 0 0}.cao-suporte-corpo a{color:var(--acento);overflow-wrap:anywhere}
+.cao-suporte-estado{min-block-size:1.5rem;margin:.5rem 0;font-size:.9rem;color:var(--apagado)}
+.cao-suporte-corpo form{display:grid;gap:.35rem;min-inline-size:0}.cao-suporte-corpo form>label{font-size:.9rem;font-weight:600}.cao-suporte-ajuda{margin:0 0 .25rem;font-size:.82rem;color:var(--apagado)}
+.cao-suporte-corpo :is(textarea,input[type=file]){box-sizing:border-box;font:inherit;font-size:max(1rem,1em);min-block-size:48px;width:100%;min-inline-size:0;border:1px solid var(--linha);background:var(--cartao);color:var(--tinta);padding:.5rem}.cao-suporte-corpo textarea{resize:vertical}
+.cao-suporte-consentimento{display:flex;gap:.5rem;align-items:flex-start;min-block-size:44px;padding:.4rem 0}.cao-suporte-consentimento input{accent-color:var(--acento);flex:none;width:20px;height:20px}
+.cao-suporte-acoes{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.cao-suporte-secundarias{margin-block-start:.7rem;border-block-start:1px solid var(--linha);padding-block-start:.7rem}
+#cao-suporte-painel button{font:inherit;min-block-size:44px;min-inline-size:44px;padding:.5rem .7rem;border:1px solid var(--linha);background:var(--cartao);color:var(--tinta);cursor:pointer}#cao-suporte-painel button:disabled{opacity:.5;cursor:default}#cao-suporte-painel .cao-suporte-enviar{border-color:var(--acento);background:var(--acento);color:var(--chao);font-weight:700}
+.cao-suporte-raiz :is(button,a,input,textarea,[tabindex]):focus-visible,#cao-suporte-painel :is(button,a,input,textarea,[tabindex]):focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+@media(max-width:480px){#cao-suporte-painel{inset:auto .5rem max(.5rem,env(safe-area-inset-bottom)) .5rem;width:calc(100% - 1rem);max-block-size:calc(100dvh - 1rem)}.cao-suporte-topo{padding:.65rem}.cao-suporte-corpo{padding:.75rem}}
