@@ -311,6 +311,34 @@ try {
     assert.equal(await js(`window.micProva.posts`),0);
     console.log(`ok microfone ${largura}: captura real, WAV, consentimento, fixture ASR revisável, navegação, cancelamento`);
   });
+  // Farol CRT: render real do asset original, estados observáveis e independentes das letras.
+  for(const [largura,altura,movel] of [[1280,800,false],[390,844,true]]) await navegador(async ({cdp,s,js,ate,ir,clicar,pedir,foto})=>{
+    await cdp("Emulation.setDeviceMetricsOverride",{width:largura,height:altura,deviceScaleFactor:1,mobile:movel},s);
+    await ir("/");await clicar(`document.getElementById('cao-chamar')`);await ate(pronto);
+    const diag=await js(`window.__cao.farolDiagnostico()`);
+    assert.equal(diag.cabe,true);assert.equal(diag.erro,null);assert.ok(diag.z>.04&&diag.z<.048);
+    await ate(`window.__cao.estado.expr==="feliz" && !window.__cao.farolDiagnostico().visivel`);
+    await js(`window.__cao.trocar({expr:"neutro"});window.__cao.farol("lendo");true`);
+    await ate(`window.__cao.farolDiagnostico().visivel && window.__cao.farolDiagnostico().estado==="lendo"`);
+    await foto(`farol-lendo-${largura}`);
+    await js(`window.__cao.farol("audio");true`);
+    await ate(`window.__cao.farolDiagnostico().visivel && window.__cao.farolDiagnostico().estado==="audio"`);
+    await foto(`farol-audio-${largura}`);
+    await js(`window.__cao.trocar({expr:"feliz"});true`);
+    await ate(`!window.__cao.farolDiagnostico().visivel`);
+    assert.equal(await js(`(()=>{try{window.__cao.farol("inventado");return false}catch{return true}})()`),true);
+    await pedir("xyzqwk");await ate(`window.__cao.farolDiagnostico().estado==="erro"`);
+    await foto(`farol-erro-${largura}`);
+    console.log(`ok CRT ${largura}: z, asset, estados, letra O e evento real`);
+  });
+  await navegador(async ({cdp,s,js,ate,ir,clicar,pedir})=>{
+    await cdp("Network.setBlockedURLs",{urls:["*arte/crt-pictogramas.json*"]},s);
+    await ir("/");await clicar(`document.getElementById('cao-chamar')`);await ate(pronto);
+    const diag=await js(`window.__cao.farolDiagnostico()`);
+    assert.equal(diag.cabe,false);assert.equal(diag.visivel,false);assert.ok(diag.erro);
+    await pedir("abre o currículo");await ate(`location.pathname==="/cv/" && ${pronto} && /^Chegamos/.test(${fala})`);
+    console.log("ok CRT fallback: farol original e navegação permanecem");
+  });
   // Se o guia não carregar, o chat antigo volta a ter botão e nada finge sucesso.
   await navegador(async ({ cdp, s, js, ate, ir, clicar, foto }) => {
     await cdp("Network.setBlockedURLs", { urls: ["*agente/painel.js*"] }, s);

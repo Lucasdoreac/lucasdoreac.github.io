@@ -174,3 +174,14 @@ test("espelho converte formas em letras existentes, sem reação a piscada breve
  assert.equal(f(olhos,80),"neutro");assert.equal(f(sorriso,100),"neutro");assert.equal(f(sorriso,360),"feliz");
  assert.equal(f([],400),null);
 });
+
+
+test("Farol mostra eventos reais e volta ao contexto quando a voz termina",async()=>{
+ const {estadoDoFarol}=await import("../agente/farol.js");
+ assert.equal(estadoDoFarol({contexto:"certo",voz:"falando"}),"audio");
+ assert.equal(estadoDoFarol({contexto:"certo",voz:"repouso"}),"certo");
+ assert.equal(estadoDoFarol({contexto:"conversa",mic:"gravando"}),"audio");
+ assert.equal(estadoDoFarol({mic:"transcrevendo"}),"pensando");
+ assert.equal(estadoDoFarol({voz:"baixando-modelo"}),"lendo");
+ assert.equal(estadoDoFarol({contexto:"cota"}),"conversa");
+});

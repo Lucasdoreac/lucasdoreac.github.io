@@ -20,3 +20,6 @@ Com IA ou sem ela, ordens positivas e diretas são roteadas no índice local e v
 Captura local MediaRecorder até 5 s, WAV PCM16 mono 16k, prévia e descarte, envio explícito por gravação ao Whisper Cloudflare, transcrição editável e confirmação de pergunta sem digitar. A prova de navegador usa áudio sintético e fixture de ASR; a inferência real ainda precisa ser comprovada na rota publicada. Comentários locais sobre a forma espelhada, selecionados em vez de inferir sentimentos; cooldown, não interrompem conversa ou gravação.
 
 Prova real ASR 27/12: em Chrome no domínio público, voz sintética Pingo gerou “Abra o currículo.”, WAV 40044 bytes, Whisper retornou exatamente “Abra o currículo.” em 3709 ms. CI 52153911686, artefato asr-real.json. A inferência automática de teste foi removida do workflow após essa única prova; não repete por push.
+
+## Farol CRT original
+O motor incorpora o mapa de 12 pictogramas do CAO (fonte 184750de), usa seis contextos reais no guia e protege a letra mecânica O: se ela aparece, a tela fica oculta. O farol só mostra atividade observável (fala, gravação, consulta, leitura, resultado, erro), sem inferir emoção. A ausência do asset não derruba o rosto original; diagnóstico e prova de render isolados na CI.

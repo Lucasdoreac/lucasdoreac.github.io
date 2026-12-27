@@ -5,6 +5,7 @@ import { consultarIA } from "./consulta.js";
 import { misturar, REPOUSO } from "./rosto.js";
 import { criarVoz } from "./voz.js";
 import { criarGravador, transcrever } from "./microfone.js";
+import { estadoDoFarol } from "./farol.js";
 
 const CHAVE_ABERTO = "cao-aberto";
 const no = (tag, props = {}, ...filhos) => { const n = Object.assign(document.createElement(tag), props); n.append(...filhos); return n; };
@@ -85,6 +86,12 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   };
   // As letras mecânicas reais do apresentador já estão no motor; não inventar outro rosto.
   let expressao = "neutro", espelhoExpr = null, aplicada = null;
+  let contextoFarol="conversa", vozEstado="repouso", farolAplicado=null;
+  const aplicarFarol=()=>{
+    const motor=globalThis.__cao;
+    const alvo=estadoDoFarol({contexto:contextoFarol,voz:vozEstado,mic:faseMic});
+    if(farolAplicado!==alvo&&typeof motor?.farol==="function"){motor.farol(alvo);farolAplicado=alvo;}
+  };
   const aplicarExpressao = () => {
     const motor = globalThis.__cao;
     const alvo = espelhoExpr ?? expressao;
@@ -95,11 +102,13 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   };
   const dizer = (texto, falar = true) => {
     fala.textContent = texto;
+    contextoFarol=/^Consultando/.test(texto)?"pensando":/^(Não|A IA não|Limite|Consulta cancelada)/.test(texto)?"erro":/^(Chegamos|Destaquei|Abrindo|CAO \(IA\))/.test(texto)?"certo":"conversa";
+    aplicarFarol();
     expressar(/^Consultando/.test(texto) ? "pensando" : /^(Não|A IA não|Limite|Consulta cancelada)/.test(texto) ? "cetico" : /^(Oi|Chegamos|Destaquei|CAO \(IA\))/.test(texto) ? "feliz" : "neutro");
     if (falar && vozAtiva && voz) void voz.sintetizar(texto.slice(0, 500));
   };
   const soltarVoz = () => {
-    pedidoVoz = null; vozAtiva = false; vozOcupada = false; voz?.liberar(); voz = null; bocaVoz = null; atualizarRosto();
+    pedidoVoz = null; vozAtiva = false; vozOcupada = false; vozEstado="repouso"; voz?.liberar(); aplicarFarol(); voz = null; bocaVoz = null; atualizarRosto();
     botaoVoz.textContent = "Ativar voz sintética"; botaoVoz.setAttribute("aria-pressed", "false");
     estadoVoz.textContent = "Voz desligada. O texto permanece disponível.";
   };
@@ -114,7 +123,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
       const nova = criarVoz({
         aoAmplitude: (x) => { if (pedidoVoz === pedido || vozAtiva && voz === nova) { bocaVoz = x; atualizarRosto(); } },
         aoEstado: (s) => { if (pedidoVoz === pedido || vozAtiva && voz === nova) {
-          vozOcupada = ["baixando-modelo","sintetizando","falando"].includes(s);
+          vozOcupada = ["baixando-modelo","sintetizando","falando"].includes(s); vozEstado=s; aplicarFarol();
           const textos = { "baixando-modelo": "Preparando voz local…", pronto: "Voz sintética local pronta.", sintetizando: "Gerando fala…", falando: "Falando (voz sintética local).", repouso: "Voz local pronta.", erro: "Voz indisponível. O texto continua disponível." };
           if (textos[s]) estadoVoz.textContent = textos[s];
         } },
@@ -147,7 +156,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   let faseMic="repouso", wav=null, urlMic=null, pedidoMic=null, textoMic=null, micIniciouVoz=false;
   const apagarPrevia=()=>{previa.pause();previa.removeAttribute("src");previa.load();previa.hidden=true;if(urlMic)URL.revokeObjectURL(urlMic);urlMic=null;wav=null;};
   const estadoGravacao=(fase)=>{
-    faseMic=fase;
+    faseMic=fase; aplicarFarol();
     const estados={permissao:"Pedindo acesso ao microfone…",gravando:"Estou ouvindo. Fale até 5 segundos.",convertendo:"Preparando áudio local…",pronto:"Confira a gravação. Só o botão de envio transmite à Cloudflare.",erro:"Microfone ou gravação indisponível. Você pode tentar de novo."};
     if(estados[fase])estadoMic.textContent=estados[fase];
     mic.textContent=fase==="gravando"?"Parar gravação":fase==="permissao"?"Cancelar microfone":"Falar com CAO";
@@ -246,7 +255,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const semRosto = () => canvas.replaceWith(no("p", { className: "cao-nota", textContent: "O rosto 3D não abriu neste navegador; a navegação continua funcionando." }));
   globalThis.CAO_MONTAGEM = { canvas, base: new URL("agente/motor/", raiz).href };
   import(new URL("agente/motor/cao-motor.js", raiz).href).then(() => {
-    const conferir = () => { if (canvas.dataset.pronto === "erro") semRosto(); else if (canvas.dataset.pronto === "1") { camera.disabled = false; aplicarExpressao(); } else if (canvas.isConnected) setTimeout(conferir, 200); };
+    const conferir = () => { if (canvas.dataset.pronto === "erro") semRosto(); else if (canvas.dataset.pronto === "1") { camera.disabled = false; aplicarExpressao(); aplicarFarol(); } else if (canvas.isConnected) setTimeout(conferir, 200); };
     conferir();
   }).catch(semRosto);
 
