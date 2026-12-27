@@ -33,13 +33,14 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const estadoVoz = no("p", { className: "cao-nota", textContent: "Voz experimental Pingo-PTBR (SemFence): baixa o modelo e o runtime, gera a fala neste aparelho, sem enviar o texto. Desativar libera o motor." });
   estadoVoz.setAttribute("role", "status");
   const fechar = no("button", { type: "button", textContent: "Fechar" });
-  const botoes = no("div", { className: "cao-botoes" }, parar, camera, botaoVoz, fechar);
+  const principal = no("div", { className: "cao-principal" }, botaoVoz, fechar);
+  const botoes = no("div", { className: "cao-botoes" }, parar, camera);
   const form = no("form", {}, entrada, no("button", { type: "submit", textContent: "Pedir" }));
   const controles = no("div", { className: "cao-controles" }, fala, opcoes, form, botoes, estadoCamera, estadoVoz,
     no("label", {}, modelo, " Perguntar à IA: envia somente a pergunta à Cloudflare (não envie dados pessoais)"),
     no("label", {}, lembrar, " Lembrar pedidos do guia local nesta aba"),
     no("p", { className: "cao-nota", textContent: "Guia por texto: abre páginas, busca e destaca seções localmente. A IA consulta uma base pública quando autorizada, sem histórico remoto. A voz local é opcional; o texto continua disponível." }));
-  const painel = no("aside", { id: "cao-agente" }, canvas, controles);
+  const painel = no("aside", { id: "cao-agente" }, canvas, principal, controles);
   painel.setAttribute("aria-label", "Guia 3D do CAO");
 
   // O chat de suporte que já existe na página continua a um toque.
@@ -70,8 +71,18 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     if (bocaVoz === null && !ultimoRosto) return controle.parar();
     controle.enviar({ fonte: bocaVoz === null ? "webcam" : "voz", ...misturar(base, bocaVoz) });
   };
+  // As letras mecânicas reais do apresentador já estão no motor; não inventar outro rosto.
+  let expressao = "neutro";
+  const aplicarExpressao = () => {
+    const motor = globalThis.__cao;
+    if (motor?.expressoes?.includes(expressao) && typeof motor.trocar === "function") motor.trocar({ expr: expressao });
+  };
+  const expressar = (nome) => {
+    if (nome !== expressao) { expressao = nome; aplicarExpressao(); }
+  };
   const dizer = (texto, falar = true) => {
     fala.textContent = texto;
+    expressar(/^Consultando/.test(texto) ? "pensando" : /^(Não|A IA não|Limite|Consulta cancelada)/.test(texto) ? "cetico" : /^(Oi|Chegamos|Destaquei|CAO \(IA\))/.test(texto) ? "feliz" : "neutro");
     if (falar && vozAtiva && voz) void voz.sintetizar(texto.slice(0, 500));
   };
   const soltarVoz = () => {
@@ -153,7 +164,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const semRosto = () => canvas.replaceWith(no("p", { className: "cao-nota", textContent: "O rosto 3D não abriu neste navegador; a navegação continua funcionando." }));
   globalThis.CAO_MONTAGEM = { canvas, base: new URL("agente/motor/", raiz).href };
   import(new URL("agente/motor/cao-motor.js", raiz).href).then(() => {
-    const conferir = () => { if (canvas.dataset.pronto === "erro") semRosto(); else if (canvas.dataset.pronto === "1") camera.disabled = false; else if (canvas.isConnected) setTimeout(conferir, 200); };
+    const conferir = () => { if (canvas.dataset.pronto === "erro") semRosto(); else if (canvas.dataset.pronto === "1") { camera.disabled = false; aplicarExpressao(); } else if (canvas.isConnected) setTimeout(conferir, 200); };
     conferir();
   }).catch(semRosto);
 
