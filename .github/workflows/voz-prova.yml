@@ -17,6 +17,9 @@ jobs:
       - run: node --test components/voz/voz.test.mjs
       - run: CHROME=google-chrome node testes/voz-piper.e2e.mjs prova-voz
       - run: CHROME=google-chrome node testes/voz-painel.e2e.mjs prova-voz
+      - name: Painel sem voz, desktop e celular
+        if: always()
+        run: CHROME=google-chrome CHROME_FLAGS=--enable-unsafe-swiftshader node testes/painel.e2e.mjs prova-voz
       - name: Origem dos arquivos baixados
         if: always()
         run: sh testes/voz-origens.sh | tee prova-voz/origens.txt

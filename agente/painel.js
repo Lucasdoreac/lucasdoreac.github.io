@@ -80,6 +80,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     if (falarAlto.checked) return ligarVoz();
     desligarVoz(); sessao.removeItem(CHAVE_VOZ); fala.textContent = "Voz desligada.";
   };
+  const historico = [];
   const interromper = () => {
     turno?.abort(); turno = null;
     voz.cancelar(); // falar por cima interrompe a fala anterior

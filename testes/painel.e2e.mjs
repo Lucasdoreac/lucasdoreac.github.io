@@ -63,7 +63,7 @@ const pedir = (js, texto) => js(`(() => { const f = document.querySelector('#cao
 try {
   const larguras = [[1280, 800, false], [390, 844, true]].filter(([l]) => !process.env.LARGURA || l === Number(process.env.LARGURA));
   for (const [largura, alto, movel] of larguras) {
-    await navegador(["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"], async (abrir) => {
+    await navegador([...(process.env.CHROME_FLAGS?.split(" ") ?? []), "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"], async (abrir) => {
     const js = await abrir("about:blank");
     const passo = (t) => console.log(`.. ${new Date().toTimeString().slice(0, 8)} ${t}`);
       await js.cdp("Emulation.setDeviceMetricsOverride", { width: largura, height: alto, deviceScaleFactor: 1, mobile: movel });
