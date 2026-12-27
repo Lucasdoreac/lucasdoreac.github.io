@@ -157,3 +157,20 @@ test("cancelar a solicitação de câmera encerra um stream que chega depois", a
   await assert.rejects(p,{name:"AbortError"});
   assert.equal(parou,1);assert.equal(detetou,0);
 });
+
+
+test("navegação explícita não confunde citação ou negação", async () => {
+ const {pedidoDeAcao}=await import("../agente/planejador.js");
+ for(const x of ["abre o currículo","CAO, me leva para o site","pode abrir o editorial","destaque a seção trabalho"]) assert.equal(pedidoDeAcao(x),true,x);
+ for(const x of ["não abre o currículo","se eu disser abre o currículo","por que ele abre o currículo?","Busque Guardião e diga qual Java"]) assert.equal(pedidoDeAcao(x),false,x);
+});
+test("espelho converte formas em letras existentes, sem reação a piscada breve",async()=>{
+ const {formaEspelho,criarEspelhoExpressao}=await import("../agente/rosto.js");
+ const c=(categoryName,score)=>({categoryName,score});
+ const sorriso=[c("mouthSmileLeft",.8),c("mouthSmileRight",.8)];
+ const olhos=[c("eyeBlinkLeft",.9),c("eyeBlinkRight",.9)];
+ assert.equal(formaEspelho(sorriso),"feliz");assert.equal(formaEspelho([]),null);
+ const f=criarEspelhoExpressao();assert.equal(f(olhos,0),"neutro");
+ assert.equal(f(olhos,80),"neutro");assert.equal(f(sorriso,100),"neutro");assert.equal(f(sorriso,360),"feliz");
+ assert.equal(f([],400),null);
+});

@@ -1,6 +1,6 @@
 // Guia 3D do CAO no próprio site: rosto original montado na página e navegação por texto. Voz sintética local, espelho facial e IA somente com consentimento.
 import { criarAgente, enderecos, ORIGEM } from "./ferramentas.js";
-import { planejarRoteiro } from "./planejador.js";
+import { planejarRoteiro, pedidoDeAcao } from "./planejador.js";
 import { consultarIA } from "./consulta.js";
 import { misturar, REPOUSO } from "./rosto.js";
 import { criarVoz } from "./voz.js";
@@ -72,10 +72,11 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     controle.enviar({ fonte: bocaVoz === null ? "webcam" : "voz", ...misturar(base, bocaVoz) });
   };
   // As letras mecânicas reais do apresentador já estão no motor; não inventar outro rosto.
-  let expressao = "neutro";
+  let expressao = "neutro", espelhoExpr = null, aplicada = null;
   const aplicarExpressao = () => {
     const motor = globalThis.__cao;
-    if (motor?.expressoes?.includes(expressao) && typeof motor.trocar === "function") motor.trocar({ expr: expressao });
+    const alvo = espelhoExpr ?? expressao;
+    if (aplicada !== alvo && motor?.expressoes?.includes(alvo) && typeof motor.trocar === "function") { motor.trocar({ expr: alvo }); aplicada = alvo; }
   };
   const expressar = (nome) => {
     if (nome !== expressao) { expressao = nome; aplicarExpressao(); }
@@ -130,7 +131,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const soltarCamera = () => {
     pedidoCamera?.abort(); pedidoCamera = null;
     espelho?.desligar(); espelho = null;
-    ultimoRosto = null; atualizarRosto();
+    ultimoRosto = null; espelhoExpr = null; aplicarExpressao(); atualizarRosto();
     camera.textContent = "Usar minha câmera"; camera.setAttribute("aria-pressed", "false");
     estadoCamera.textContent = "Câmera desligada. Nenhum vídeo é gravado ou enviado.";
   };
@@ -145,7 +146,8 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
       const novo = await ligarCamera({
         signal: pedido.signal,
         enviar: (v) => { const { fonte, ...rosto } = v; ultimoRosto = rosto; atualizarRosto(); },
-        aoMudar: (viu) => { if (!pedido.signal.aborted) estadoCamera.textContent = viu ? "Espelho ativo: boca, piscada e cabeça." : "Espelho ativo. Posicione o rosto na câmera."; },
+        aoMudar: (viu) => { if (!pedido.signal.aborted) estadoCamera.textContent = viu ? "Espelho ativo: letras mecânicas, boca, piscada e cabeça." : "Espelho ativo. Posicione o rosto na câmera."; },
+        aoExpressao: (nome) => { if (!pedido.signal.aborted && espelhoExpr !== nome) { espelhoExpr = nome; aplicarExpressao(); } },
         aoErro: () => { soltarCamera(); estadoCamera.textContent = "O espelho parou. A câmera foi desligada."; },
       });
       if (pedido.signal.aborted || pedidoCamera !== pedido) { novo.desligar(); return; }
@@ -189,6 +191,11 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     if (!texto) return;
     entrada.value = "";
     cancelar(); voz?.cancelar(); opcoes.replaceChildren();
+    // O visitante já deu a ordem explícita: o índice local decide, mesmo com IA ativada.
+    if (pedidoDeAcao(texto)) {
+      const plano=planejarRoteiro(texto,agente);
+      dizer(plano.fala); mostrarOpcoes(plano.opcoes); executar(plano.acoes); return;
+    }
     if (modelo.checked) {
       const atual = new AbortController(); consulta = atual; parar.disabled = false;
       dizer("Consultando a documentação pública…", false);

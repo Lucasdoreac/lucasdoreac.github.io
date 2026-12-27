@@ -1,5 +1,5 @@
 // Espelho facial: exclusivamente local, sem vídeo, áudio, identificação ou inferência de emoção enviados.
-import { paraRig, suavizar, REPOUSO } from "./rosto.js";
+import { paraRig, suavizar, REPOUSO, criarEspelhoExpressao } from "./rosto.js";
 const PACOTE = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35";
 const MODELO = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
 const SHA_MODELO = "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff";
@@ -21,7 +21,7 @@ async function carregarDetector(signal) {
   signal?.throwIfAborted();
   return FaceLandmarker.createFromOptions(arquivos, { baseOptions: { modelAssetBuffer: bytes }, runningMode: "VIDEO", numFaces: 1, outputFaceBlendshapes: true, outputFacialTransformationMatrixes: true });
 }
-export async function ligarCamera({ enviar, aoMudar = () => {}, aoErro = () => {}, signal,
+export async function ligarCamera({ enviar, aoMudar = () => {}, aoExpressao = () => {}, aoErro = () => {}, signal,
   midia = navigator.mediaDevices, detector = carregarDetector, video = document.createElement("video"),
   quadro = requestAnimationFrame, cancelarQuadro = cancelAnimationFrame }) {
   let fluxo, leitor, id, ligado = true;
@@ -45,6 +45,7 @@ export async function ligarCamera({ enviar, aoMudar = () => {}, aoErro = () => {
     await video.play(); signal?.throwIfAborted();
   } catch (e) { desligar(); throw e; }
   let atual = { ...REPOUSO }, antes = performance.now(), visto = -1;
+  const espelharExpressao=criarEspelhoExpressao();
   const laco = () => {
     if (!ligado) return;
     try {
@@ -54,7 +55,7 @@ export async function ligarCamera({ enviar, aoMudar = () => {}, aoErro = () => {
         const r = leitor.detectForVideo(video, agora);
         const rosto = r.faceBlendshapes?.[0]?.categories;
         atual = suavizar(atual, paraRig(rosto, angulos(r.facialTransformationMatrixes?.[0]?.data)), (agora - antes) / 1000);
-        antes = agora; enviar({ fonte: "webcam", ...atual }); aoMudar(Boolean(rosto));
+        antes = agora; enviar({ fonte: "webcam", ...atual }); aoMudar(Boolean(rosto)); aoExpressao(espelharExpressao(rosto,agora));
       }
       id = quadro(laco);
     } catch { desligar(); aoErro(); }

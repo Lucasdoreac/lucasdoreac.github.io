@@ -12,3 +12,6 @@ Prova: `node --test testes/agente.test.mjs` e `testes/guia.e2e.mjs` (CI `guia-pr
 
 ## Voz visível e expressões
 O botão de voz fica sempre no primeiro plano, acima da rolagem. Estados da conversa usam as letras mecânicas do motor original: feliz (saudação/resultado), pensando (consulta), cético (erro), neutro (repouso). O pictograma CRT do Farol ainda deve ser integrado pela fonte canônica, não confundido com essas letras.
+
+## Navegação explícita e espelho de letras
+Com IA ou sem ela, ordens positivas e diretas são roteadas no índice local e validadas pela allowlist; consultas informativas preservam os links clicáveis. O espelho seleciona formas de letras mecânicas pelos coeficientes geométricos locais e estabiliza por 240 ms (não identifica pessoa ou emoção). O CRT do farol continua um canal distinto.

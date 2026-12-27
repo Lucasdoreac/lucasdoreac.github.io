@@ -27,3 +27,30 @@ export function suavizar(atual, alvo, dt, tempo = 0.08) {
   const k = 1 - Math.exp(-Math.max(0, dt) / tempo);
   return Object.fromEntries(Object.keys(REPOUSO).map((c) => [c, atual[c] + (alvo[c] - atual[c]) * k]));
 }
+
+
+// Mapeamento de formas observáveis, não um diagnóstico da emoção da pessoa.
+// Usa os mesmos emoticons de cobre do CAO, nunca envia os coeficientes.
+export function formaEspelho(blendshapes) {
+  if (!blendshapes?.length) return null;
+  const v=Object.fromEntries(blendshapes.map(c=>[c.categoryName,faixa(c.score,0,1)]));
+  const media=(...k)=>k.reduce((a,n)=>a+(v[n]??0),0)/k.length;
+  if (media("eyeBlinkLeft","eyeBlinkRight")>.72) return "sonolento";
+  if (media("eyeWideLeft","eyeWideRight")>.34 && (v.jawOpen??0)>.25) return "surpreso";
+  if (media("mouthSmileLeft","mouthSmileRight")>.44) return "feliz";
+  if (media("eyeSquintLeft","eyeSquintRight")>.43 && media("browDownLeft","browDownRight")>.32) return "irritado";
+  if (Math.abs((v.browOuterUpLeft??0)-(v.browOuterUpRight??0))>.31) return "cetico";
+  if (Math.abs((v.eyeSquintLeft??0)-(v.eyeSquintRight??0))>.32) return "desconfiado";
+  if ((v.browInnerUp??0)>.36) return "pensando";
+  return "neutro";
+}
+export function criarEspelhoExpressao(duracao=240) {
+  let atual=null,candidato=null,desde=0;
+  return (formas,agora)=>{
+    const proxima=formaEspelho(formas);
+    if(proxima===null){atual=null;candidato=null;return null;}
+    if(proxima!==candidato){candidato=proxima;desde=agora;}
+    if(agora-desde>=duracao) atual=candidato;
+    return atual??"neutro";
+  };
+}

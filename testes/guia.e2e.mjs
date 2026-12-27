@@ -148,6 +148,10 @@ try {
       await clicar(`document.getElementById('cao-ia')`);
       await pedir("destaque a seção trabalho"); await ate(`/^Destaquei/.test(${fala})`);
       assert.equal(await js(`window.consultas.length`), 2);
+      await clicar(`document.getElementById('cao-ia')`);
+      await pedir("abre o currículo");
+      await ate(`location.pathname === "/cv/" && ${pronto} && /^Chegamos/.test(${fala})`);
+      assert.equal(await js(`window.consultas.length`), 0,"ordem local não envia pergunta ao modelo");
       await clicar(botao("Fechar")); await ate(`!!document.getElementById('cao-chamar') && !document.getElementById('cao-agente')`);
       console.log(`ok IA fixture ${largura}: consentimento, fontes sem navegação automática, cancelar, retorno ao guia`);
     }
@@ -214,9 +218,10 @@ try {
       await ate(`${pronto} && ![...document.querySelectorAll('#cao-agente button')].find(b=>b.textContent==="Usar minha câmera")?.disabled`);
       assert.equal(await js(`window.pediuMidia`), 0, "sem câmera antes do clique");
       await js(`(() => { const motor=window.__cao.aoVivo, original=motor.enviar.bind(motor); motor.enviar=v=>{if(v.fonte==="webcam")window.posesProva.push({boca:v.boca,piscada:v.piscada,rx:v.rx,ry:v.ry,rz:v.rz});return original(v);}; })()`);
+      await js(`(() => {window.expressoesProva=[];const trocar=window.__cao.trocar.bind(window.__cao);window.__cao.trocar=p=>{window.expressoesProva.push(p.expr);return trocar(p);};})()`);
       await clicar(botao("Usar minha câmera"));
       try {
-        await ate(`document.querySelector('#cao-agente')?.textContent.includes("Espelho ativo: boca, piscada e cabeça.") && window.posesProva.length>=6`,60);
+        await ate(`document.querySelector('#cao-agente')?.textContent.includes("Espelho ativo: letras mecânicas, boca, piscada e cabeça.") && window.posesProva.length>=6 && window.expressoesProva.length>=1`,60);
       } catch (e) {
         await foto(`camera-falha-${largura}`).catch(() => {});
         const estado = await js(`[...document.querySelectorAll("#cao-agente .cao-nota")].map(n=>n.textContent)`);
