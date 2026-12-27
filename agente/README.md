@@ -15,3 +15,6 @@ O botão de voz fica sempre no primeiro plano, acima da rolagem. Estados da conv
 
 ## Navegação explícita e espelho de letras
 Com IA ou sem ela, ordens positivas e diretas são roteadas no índice local e validadas pela allowlist; consultas informativas preservam os links clicáveis. O espelho seleciona formas de letras mecânicas pelos coeficientes geométricos locais e estabiliza por 240 ms (não identifica pessoa ou emoção). O CRT do farol continua um canal distinto.
+
+## Microfone e personalidade (candidato)
+Captura local MediaRecorder até 5 s, WAV PCM16 mono 16k, prévia e descarte, envio explícito por gravação ao Whisper Cloudflare, transcrição editável e confirmação de pergunta sem digitar. A prova de navegador usa áudio sintético e fixture de ASR; a inferência real ainda precisa ser comprovada na rota publicada. Comentários locais sobre a forma espelhada, selecionados em vez de inferir sentimentos; cooldown, não interrompem conversa ou gravação.

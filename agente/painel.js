@@ -4,6 +4,7 @@ import { planejarRoteiro, pedidoDeAcao } from "./planejador.js";
 import { consultarIA } from "./consulta.js";
 import { misturar, REPOUSO } from "./rosto.js";
 import { criarVoz } from "./voz.js";
+import { criarGravador, transcrever } from "./microfone.js";
 
 const CHAVE_ABERTO = "cao-aberto";
 const no = (tag, props = {}, ...filhos) => { const n = Object.assign(document.createElement(tag), props); n.append(...filhos); return n; };
@@ -33,10 +34,20 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const estadoVoz = no("p", { className: "cao-nota", textContent: "Voz experimental Pingo-PTBR (SemFence): baixa o modelo e o runtime, gera a fala neste aparelho, sem enviar o texto. Desativar libera o motor." });
   estadoVoz.setAttribute("role", "status");
   const fechar = no("button", { type: "button", textContent: "Fechar" });
-  const principal = no("div", { className: "cao-principal" }, botaoVoz, fechar);
+  const mic = no("button", { type: "button", textContent: "Falar com CAO" });
+  mic.disabled = !(navigator.mediaDevices?.getUserMedia && window.MediaRecorder && window.AudioContext && window.OfflineAudioContext);
+  const principal = no("div", { className: "cao-principal" }, mic, botaoVoz, fechar);
+  const estadoMic = no("p", {className:"cao-nota"}); estadoMic.setAttribute("role","status");
+  const previa = no("audio", { controls:true, preload:"metadata", hidden:true });
+  previa.setAttribute("aria-label","Ouvir minha gravação local");
+  const transcreverBtn=no("button",{type:"button",textContent:"Enviar áudio à Cloudflare e transcrever",hidden:true});
+  const confirmarMic=no("button",{type:"button",textContent:"Confirmar pergunta e ouvir resposta",hidden:true});
+  const descartarMic=no("button",{type:"button",textContent:"Descartar"});
+  const micBox=no("div",{className:"cao-mic",hidden:true},estadoMic,previa,transcreverBtn,confirmarMic,descartarMic);
+  const comentario=no("p",{className:"cao-comentario",hidden:true}); comentario.setAttribute("role","status");
   const botoes = no("div", { className: "cao-botoes" }, parar, camera);
   const form = no("form", {}, entrada, no("button", { type: "submit", textContent: "Pedir" }));
-  const controles = no("div", { className: "cao-controles" }, fala, opcoes, form, botoes, estadoCamera, estadoVoz,
+  const controles = no("div", { className: "cao-controles" }, fala, comentario, opcoes, micBox, form, botoes, estadoCamera, estadoVoz,
     no("label", {}, modelo, " Perguntar à IA: envia somente a pergunta à Cloudflare (não envie dados pessoais)"),
     no("label", {}, lembrar, " Lembrar pedidos do guia local nesta aba"),
     no("p", { className: "cao-nota", textContent: "Guia por texto: abre páginas, busca e destaca seções localmente. A IA consulta uma base pública quando autorizada, sem histórico remoto. A voz local é opcional; o texto continua disponível." }));
@@ -63,7 +74,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const permitidos = enderecos(dados);
   const agente = criarAgente({ dados, documento: document, sessao, navegar: (u) => location.assign(u.replace(ORIGEM, raiz.origin)) });
   const aqui = () => location.href.replace(raiz.origin, ORIGEM);
-  let voz = null, pedidoVoz = null, vozAtiva = false, bocaVoz = null, ultimoRosto = null;
+  let voz = null, pedidoVoz = null, vozAtiva = false, bocaVoz = null, ultimoRosto = null, vozOcupada = false;
   const atualizarRosto = () => {
     const controle = globalThis.__cao?.aoVivo;
     if (!controle) return;
@@ -87,12 +98,13 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     if (falar && vozAtiva && voz) void voz.sintetizar(texto.slice(0, 500));
   };
   const soltarVoz = () => {
-    pedidoVoz = null; vozAtiva = false; voz?.liberar(); voz = null; bocaVoz = null; atualizarRosto();
+    pedidoVoz = null; vozAtiva = false; vozOcupada = false; voz?.liberar(); voz = null; bocaVoz = null; atualizarRosto();
     botaoVoz.textContent = "Ativar voz sintética"; botaoVoz.setAttribute("aria-pressed", "false");
     estadoVoz.textContent = "Voz desligada. O texto permanece disponível.";
   };
-  botaoVoz.onclick = async () => {
-    if (pedidoVoz || vozAtiva) return soltarVoz();
+  const ativarVoz = async (saudar = true) => {
+    if (vozAtiva) return true;
+    if (pedidoVoz) return false;
     const pedido = {}; pedidoVoz = pedido;
     botaoVoz.textContent = "Cancelar voz";
     estadoVoz.textContent = "Preparando voz local…";
@@ -101,6 +113,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
       const nova = criarVoz({
         aoAmplitude: (x) => { if (pedidoVoz === pedido || vozAtiva && voz === nova) { bocaVoz = x; atualizarRosto(); } },
         aoEstado: (s) => { if (pedidoVoz === pedido || vozAtiva && voz === nova) {
+          vozOcupada = ["baixando-modelo","sintetizando","falando"].includes(s);
           const textos = { "baixando-modelo": "Preparando voz local…", pronto: "Voz sintética local pronta.", sintetizando: "Gerando fala…", falando: "Falando (voz sintética local).", repouso: "Voz local pronta.", erro: "Voz indisponível. O texto continua disponível." };
           if (textos[s]) estadoVoz.textContent = textos[s];
         } },
@@ -110,9 +123,11 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
       if (pedidoVoz !== pedido || !ok) { nova.liberar(); return; }
       pedidoVoz = null; vozAtiva = true;
       botaoVoz.textContent = "Desativar voz"; botaoVoz.setAttribute("aria-pressed", "true");
-      await nova.sintetizar(fala.textContent.slice(0, 500));
+      if (saudar) await nova.sintetizar(fala.textContent.slice(0, 500));
+      return true;
     } catch { if (pedidoVoz === pedido) { soltarVoz(); estadoVoz.textContent = "Não consegui iniciar a voz local. O texto continua disponível."; } }
   };
+  botaoVoz.onclick = () => (pedidoVoz || vozAtiva) ? soltarVoz() : void ativarVoz();
   addEventListener("pagehide", soltarVoz);
   document.addEventListener("visibilitychange", () => { if (document.hidden && (pedidoVoz || vozAtiva)) soltarVoz(); });
   let consulta = null;
@@ -127,11 +142,75 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     dizer(modelo.checked ? "Modo IA: envie sua pergunta. Nenhum histórico será enviado." : "Guia local ativado.");
   };
   addEventListener("pagehide", cancelar);
+  // Microfone: captura local, prévia, consentimento por gravação e texto revisável.
+  let faseMic="repouso", wav=null, urlMic=null, pedidoMic=null, textoMic=null;
+  const apagarPrevia=()=>{previa.pause();previa.removeAttribute("src");previa.load();previa.hidden=true;if(urlMic)URL.revokeObjectURL(urlMic);urlMic=null;wav=null;};
+  const estadoGravacao=(fase)=>{
+    faseMic=fase;
+    const estados={permissao:"Pedindo acesso ao microfone…",gravando:"Estou ouvindo. Fale até 5 segundos.",convertendo:"Preparando áudio local…",pronto:"Confira a gravação. Só o botão de envio transmite à Cloudflare.",erro:"Microfone ou gravação indisponível. Você pode tentar de novo."};
+    if(estados[fase])estadoMic.textContent=estados[fase];
+    mic.textContent=fase==="gravando"?"Parar gravação":fase==="permissao"?"Cancelar microfone":"Falar com CAO";
+    mic.disabled=!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder && window.AudioContext && window.OfflineAudioContext)||fase==="convertendo"||fase==="transcrevendo";
+  };
+  const gravador=criarGravador({aoEstado:estadoGravacao,aoAudio:(audio)=>{wav=audio;urlMic=URL.createObjectURL(audio);previa.src=urlMic;previa.hidden=false;transcreverBtn.hidden=false;}});
+  const limparMic=(preservarTexto=false)=>{
+    pedidoMic?.abort();pedidoMic=null;gravador.cancelar();apagarPrevia();transcreverBtn.hidden=true;transcreverBtn.disabled=false;confirmarMic.hidden=true;confirmarMic.disabled=false;micBox.hidden=true;
+    if(!preservarTexto && textoMic && entrada.value===textoMic)entrada.value="";
+    textoMic=null;
+  };
+  mic.onclick=()=>{
+    if(faseMic==="gravando")return gravador.parar();
+    if(faseMic==="permissao")return limparMic();
+    if(faseMic==="convertendo"||faseMic==="transcrevendo")return;
+    limparMic();cancelar();voz?.cancelar();micBox.hidden=false;micBox.scrollIntoView({block:"nearest"});
+    void gravador.iniciar();
+  };
+  descartarMic.onclick=()=>limparMic();
+  transcreverBtn.onclick=async()=>{
+    if(!wav||pedidoMic)return;
+    const atual=new AbortController();pedidoMic=atual;estadoGravacao("transcrevendo");
+    transcreverBtn.disabled=true;estadoMic.textContent="Transcrevendo este áudio na Cloudflare…";
+    try{
+      const texto=await transcrever(wav,{consentiu:true,signal:atual.signal});
+      if(pedidoMic!==atual||atual.signal.aborted)return;
+      entrada.maxLength=300;entrada.value=texto;textoMic=texto;confirmarMic.hidden=false;
+      estadoMic.textContent="Reconheci esta pergunta. Confirme ou corrija o texto, se quiser.";apagarPrevia();
+    }catch(e){if(pedidoMic===atual&&!atual.signal.aborted){estadoMic.textContent=e.message||"Não consegui transcrever.";apagarPrevia();}}
+    finally{if(pedidoMic===atual){pedidoMic=null;transcreverBtn.hidden=true;transcreverBtn.disabled=false;estadoGravacao("repouso");}}
+  };
+  confirmarMic.onclick=async()=>{
+    if(!textoMic||!entrada.value.trim())return;
+    const texto=entrada.value;
+    // O clique também autoriza a voz sintética local, mas não liga a IA sem consentimento.
+    confirmarMic.disabled=true;
+    if(!vozAtiva) await ativarVoz(false);
+    if(micBox.hidden||!textoMic)return;
+    confirmarMic.disabled=false;limparMic(true);entrada.value=texto;form.requestSubmit();
+  };
+  addEventListener("pagehide",()=>limparMic());
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)limparMic();});
+
+  const frases={
+    feliz:"Olha esse sorriso. Até meus parafusos perderam a pose.",
+    surpreso:"Opa. Até a minha lente abriu um chamado de emergência.",
+    cetico:"Uma sobrancelha ergueu a auditoria. Já estou revisando os meus próprios bugs.",
+    desconfiado:"Esse olho apertado veio com revisão de código embutida.",
+    irritado:"Olhos cerrados. O meu farol também não aceita gambiarra.",
+    sonolento:"Modo economia de energia: até os meus olhos de cobre pedem intervalo.",
+    pensando:"Atenção ao detalhe. O meu circuito está fazendo hora extra."
+  };
+  let ultimoComentario=0,comentado=null;
+  const comentar=(nome)=>{
+    if(!nome){comentado=null;comentario.hidden=true;return;}
+    if(!frases[nome]||nome===comentado||performance.now()-ultimoComentario<8000||consulta||faseMic!=="repouso"||vozOcupada)return;
+    comentado=nome;ultimoComentario=performance.now();comentario.textContent=frases[nome];comentario.hidden=false;
+    if(vozAtiva&&voz)void voz.sintetizar(frases[nome]);
+  };
   let espelho = null, pedidoCamera = null;
   const soltarCamera = () => {
     pedidoCamera?.abort(); pedidoCamera = null;
     espelho?.desligar(); espelho = null;
-    ultimoRosto = null; espelhoExpr = null; aplicarExpressao(); atualizarRosto();
+    ultimoRosto = null; espelhoExpr = null; comentar(null); aplicarExpressao(); atualizarRosto();
     camera.textContent = "Usar minha câmera"; camera.setAttribute("aria-pressed", "false");
     estadoCamera.textContent = "Câmera desligada. Nenhum vídeo é gravado ou enviado.";
   };
@@ -147,7 +226,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
         signal: pedido.signal,
         enviar: (v) => { const { fonte, ...rosto } = v; ultimoRosto = rosto; atualizarRosto(); },
         aoMudar: (viu) => { if (!pedido.signal.aborted) estadoCamera.textContent = viu ? "Espelho ativo: letras mecânicas, boca, piscada e cabeça." : "Espelho ativo. Posicione o rosto na câmera."; },
-        aoExpressao: (nome) => { if (!pedido.signal.aborted && espelhoExpr !== nome) { espelhoExpr = nome; aplicarExpressao(); } },
+        aoExpressao: (nome) => { if (!pedido.signal.aborted && espelhoExpr !== nome) { espelhoExpr = nome; aplicarExpressao(); } if(!pedido.signal.aborted)comentar(nome); },
         aoErro: () => { soltarCamera(); estadoCamera.textContent = "O espelho parou. A câmera foi desligada."; },
       });
       if (pedido.signal.aborted || pedidoCamera !== pedido) { novo.desligar(); return; }
@@ -190,7 +269,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     const texto = entrada.value.trim();
     if (!texto) return;
     entrada.value = "";
-    cancelar(); voz?.cancelar(); opcoes.replaceChildren();
+    limparMic(true); cancelar(); voz?.cancelar(); opcoes.replaceChildren();
     // O visitante já deu a ordem explícita: o índice local decide, mesmo com IA ativada.
     if (pedidoDeAcao(texto)) {
       const plano=planejarRoteiro(texto,agente);
@@ -214,7 +293,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   };
   lembrar.onchange = () => agente.lembrarNestaAba(lembrar.checked);
   // O motor não tem desmontagem: fechar recarrega sem ele.
-  fechar.onclick = () => { cancelar(); soltarVoz(); soltarCamera(); sessao.removeItem(CHAVE_ABERTO); agente.lembrarNestaAba(false); location.reload(); };
+  fechar.onclick = () => { limparMic(); cancelar(); soltarVoz(); soltarCamera(); sessao.removeItem(CHAVE_ABERTO); agente.lembrarNestaAba(false); location.reload(); };
 
   const volta = agente.retomar(aqui());
   if (volta?.lembrando) lembrar.checked = true;

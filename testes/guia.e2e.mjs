@@ -244,6 +244,46 @@ try {
       console.log(`ok câmera real ${largura}: detector, cabeça, encerramento; poses=${poses.length}`);
     }
   });
+  // Captura real WebAudio/MediaRecorder; Whisper substituído por fixture explícita de contrato.
+  for (const [largura, altura, movel] of [[1280,800,false],[390,844,true]]) await navegador(async ({cdp,s,js,ate,ir,clicar,foto})=>{
+    await cdp("Emulation.setDeviceMetricsOverride",{width:largura,height:altura,deviceScaleFactor:1,mobile:movel},s);
+    await cdp("Page.addScriptToEvaluateOnNewDocument",{source:`
+      window.micProva={pedidos:0,posts:0,tracks:[]};
+      navigator.mediaDevices.getUserMedia=async o=>{
+        if(o.audio!==true||o.video!==false)throw Error("somente microfone");
+        window.micProva.pedidos++;
+        const a=new AudioContext();await a.resume();const os=a.createOscillator(),dest=a.createMediaStreamDestination();
+        os.frequency.value=440;os.connect(dest);os.start();
+        for(const t of dest.stream.getTracks()){const stop=t.stop.bind(t);t.stop=()=>{stop();os.stop();void a.close();};window.micProva.tracks.push(t);}
+        return dest.stream;
+      };
+      const fetchReal=window.fetch.bind(window);
+      window.fetch=async (url,opt)=>{
+        if(String(url)!=="https://cao-suporte-demo.ludoc-dev.workers.dev/api/support/avatar/transcribe")return fetchReal(url,opt);
+        window.micProva.posts++;
+        const v=new DataView(await opt.body.arrayBuffer());
+        if(opt.headers["X-CAO-Audio-Consent"]!=="transcribe-pt-BR"||v.getUint32(24,true)!==16000||v.getUint16(22,true)!==1)throw Error("contrato inválido");
+        return Response.json({status:"review_required",transcript:"abre o currículo"});
+      };
+    `},s);
+    await ir("/");await clicar(`document.getElementById('cao-chamar')`);await ate(pronto);
+    assert.equal(await js(`window.micProva.pedidos`),0);
+    await clicar(botao("Falar com CAO"));await ate(`window.micProva.tracks.some(t=>t.readyState==="live")`);
+    await espera(650);await clicar(botao("Parar gravação"));
+    await ate(`!document.querySelector(".cao-mic audio").hidden && window.micProva.tracks.every(t=>t.readyState==="ended")`);
+    assert.equal(await js(`window.micProva.posts`),0);
+    await foto(`microfone-previa-${largura}`);
+    await clicar(botao("Enviar áudio à Cloudflare e transcrever"));
+    await ate(`document.querySelector("#cao-agente input[type=text]").value==="abre o currículo"`);
+    assert.equal(await js(`window.micProva.posts`),1);assert.equal(await js(`location.pathname`),"/");
+    await foto(`microfone-revisar-${largura}`);
+    await clicar(botao("Confirmar pergunta e ouvir resposta"));
+    await ate(`location.pathname==="/cv/" && ${pronto} && /^Chegamos/.test(${fala})`,60);
+    await clicar(botao("Falar com CAO"));await ate(`window.micProva.tracks.some(t=>t.readyState==="live")`);
+    await clicar(botao("Descartar"));await ate(`window.micProva.tracks.every(t=>t.readyState==="ended")`);
+    assert.equal(await js(`window.micProva.posts`),0);
+    console.log(`ok microfone ${largura}: captura real, WAV, consentimento, fixture ASR revisável, navegação, cancelamento`);
+  });
   // Se o guia não carregar, o chat antigo volta a ter botão e nada finge sucesso.
   await navegador(async ({ cdp, s, js, ate, ir, clicar, foto }) => {
     await cdp("Network.setBlockedURLs", { urls: ["*agente/painel.js*"] }, s);

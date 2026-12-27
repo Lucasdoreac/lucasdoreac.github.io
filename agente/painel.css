@@ -31,3 +31,9 @@ html.com-cao .topo-inner { flex-wrap: wrap; }
 #cao-agente .cao-principal { display: flex; gap: 8px; flex: 0 0 auto; }
 #cao-agente .cao-principal button:first-child { flex: 1; background: #b3261e; border-color: #b3261e; color: #fff; font-weight: 650; }
 #cao-agente .cao-principal button { min-height: 44px; }
+
+#cao-agente .cao-principal button { padding-inline: 8px; }
+#cao-agente .cao-principal button:nth-child(2) { flex: 1; }
+#cao-agente .cao-mic:not([hidden]) { display:grid; gap:8px; border:1px solid #6a716c; padding:9px; }
+#cao-agente .cao-mic audio { width:100%; max-width:100%; min-height:44px; }
+#cao-agente .cao-comentario { color:#ffc56d; }
