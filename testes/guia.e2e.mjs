@@ -83,6 +83,7 @@ try {
       const m = await js(`(() => { const p = document.getElementById('cao-agente').getBoundingClientRect(), main = document.querySelector('main').getBoundingClientRect(); return { rolagem: document.documentElement.scrollWidth, painelX: p.x, mainDireita: main.right }; })()`);
       assert.ok(m.rolagem <= largura, "rolagem lateral");
       if (!movel) assert.ok(m.mainDireita <= m.painelX + 1, "o painel cobre o conteúdo");
+      await ate(`window.__cao.estado.expr === "feliz"`);
       await foto(`guia-${largura}`);
       // Três rotas reais, por teclado.
       for (const [texto, caminho, titulo] of [["abre o currículo", "/cv/", "Currículo"], ["abre o editorial", "/editorial/", "Editorial"], ["abre o agora", "/agora/", "Agora"]]) {
@@ -158,6 +159,7 @@ try {
       await ir("/"); await clicar(`document.getElementById('cao-chamar')`); await ate(pronto);
       assert.equal(eventos.filter(e=>e.method==="Network.requestWillBeSent" && /pingo\/|onnxruntime-web/.test(e.params.request.url)).length,0,"modelo não deve carregar antes do gesto");
       await js(`(() => {window.vozProva=[]; const motor=window.__cao.aoVivo, original=motor.enviar.bind(motor); motor.enviar=v=>{if(v.fonte==="voz")window.vozProva.push(v.boca);return original(v);};})()`);
+      assert.ok(await js(`(() => { const b=[...document.querySelectorAll('#cao-agente button')].find(b=>b.textContent==="Ativar voz sintética"); const r=b.getBoundingClientRect(); return r.top>=0 && r.bottom<=innerHeight && !!b.closest(".cao-principal") && document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===b; })()`), "voz visível sem rolar no celular");
       await clicar(botao("Ativar voz sintética"));
       try {
         await ate(`window.vozProva.some(v=>v>.05)`,100);

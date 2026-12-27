@@ -26,3 +26,8 @@ html.com-cao .topo .menu { display: none; }
 html.com-cao .topo-inner { flex-wrap: wrap; }
 
 #cao-agente label { font-size: 0.85rem; min-height: 32px; }
+
+/* Voz no primeiro plano, fora da região de rolagem: visível ao abrir em celular. */
+#cao-agente .cao-principal { display: flex; gap: 8px; flex: 0 0 auto; }
+#cao-agente .cao-principal button:first-child { flex: 1; background: #b3261e; border-color: #b3261e; color: #fff; font-weight: 650; }
+#cao-agente .cao-principal button { min-height: 44px; }
