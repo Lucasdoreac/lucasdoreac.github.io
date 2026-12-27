@@ -300,8 +300,9 @@ try {
     assert.equal(await js(`window.micProva.posts`),0);
     await foto(`microfone-previa-${largura}`);
     await clicar(botao("Enviar áudio à Cloudflare e transcrever"));
-    await ate(`document.querySelector("#cao-agente input[type=text]").value==="abre o currículo"`);
+    await ate(`document.querySelector("#cao-agente textarea").value==="abre o currículo"`);
     assert.equal(await js(`window.micProva.posts`),1);assert.equal(await js(`location.pathname`),"/");
+    assert.ok(await js(`(() => {const r=document.querySelector("#cao-agente textarea").getBoundingClientRect(), b=[...document.querySelectorAll("#cao-agente button")].find(x=>x.textContent==="Confirmar pergunta e ouvir resposta").getBoundingClientRect();return r.top>=0 && r.bottom<=innerHeight&&b.top>=0&&b.bottom<=innerHeight;})()`),"transcrição e confirmação visíveis sem caçar controles");
     await foto(`microfone-revisar-${largura}`);
     await clicar(botao("Confirmar pergunta e ouvir resposta"));
     await ate(`location.pathname==="/cv/" && ${pronto} && /^Chegamos/.test(${fala})`,60);

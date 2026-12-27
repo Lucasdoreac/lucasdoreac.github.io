@@ -41,9 +41,10 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const previa = no("audio", { controls:true, preload:"metadata", hidden:true });
   previa.setAttribute("aria-label","Ouvir minha gravação local");
   const transcreverBtn=no("button",{type:"button",textContent:"Enviar áudio à Cloudflare e transcrever",hidden:true});
+  const revisao=no("textarea",{rows:2,maxLength:300,hidden:true}); revisao.setAttribute("aria-label","Transcrição editável");
   const confirmarMic=no("button",{type:"button",textContent:"Confirmar pergunta e ouvir resposta",hidden:true});
   const descartarMic=no("button",{type:"button",textContent:"Descartar"});
-  const micBox=no("div",{className:"cao-mic",hidden:true},estadoMic,previa,transcreverBtn,confirmarMic,descartarMic);
+  const micBox=no("div",{className:"cao-mic",hidden:true},estadoMic,previa,transcreverBtn,revisao,confirmarMic,descartarMic);
   const comentario=no("p",{className:"cao-comentario",hidden:true}); comentario.setAttribute("role","status");
   const botoes = no("div", { className: "cao-botoes" }, parar, camera);
   const form = no("form", {}, entrada, no("button", { type: "submit", textContent: "Pedir" }));
@@ -143,7 +144,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   };
   addEventListener("pagehide", cancelar);
   // Microfone: captura local, prévia, consentimento por gravação e texto revisável.
-  let faseMic="repouso", wav=null, urlMic=null, pedidoMic=null, textoMic=null;
+  let faseMic="repouso", wav=null, urlMic=null, pedidoMic=null, textoMic=null, micIniciouVoz=false;
   const apagarPrevia=()=>{previa.pause();previa.removeAttribute("src");previa.load();previa.hidden=true;if(urlMic)URL.revokeObjectURL(urlMic);urlMic=null;wav=null;};
   const estadoGravacao=(fase)=>{
     faseMic=fase;
@@ -152,17 +153,17 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     mic.textContent=fase==="gravando"?"Parar gravação":fase==="permissao"?"Cancelar microfone":"Falar com CAO";
     mic.disabled=!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder && window.AudioContext && window.OfflineAudioContext)||fase==="convertendo"||fase==="transcrevendo";
   };
-  const gravador=criarGravador({aoEstado:estadoGravacao,aoAudio:(audio)=>{wav=audio;urlMic=URL.createObjectURL(audio);previa.src=urlMic;previa.hidden=false;transcreverBtn.hidden=false;}});
+  const gravador=criarGravador({aoEstado:estadoGravacao,aoAudio:(audio)=>{wav=audio;urlMic=URL.createObjectURL(audio);previa.src=urlMic;previa.hidden=false;transcreverBtn.hidden=false;micBox.scrollIntoView({block:"start"});}});
   const limparMic=(preservarTexto=false)=>{
-    pedidoMic?.abort();pedidoMic=null;gravador.cancelar();apagarPrevia();transcreverBtn.hidden=true;transcreverBtn.disabled=false;confirmarMic.hidden=true;confirmarMic.disabled=false;micBox.hidden=true;
-    if(!preservarTexto && textoMic && entrada.value===textoMic)entrada.value="";
+    pedidoMic?.abort();pedidoMic=null;gravador.cancelar();apagarPrevia();
+    if(!preservarTexto&&micIniciouVoz)soltarVoz();micIniciouVoz=false;transcreverBtn.hidden=true;transcreverBtn.disabled=false;confirmarMic.hidden=true;confirmarMic.disabled=false;micBox.hidden=true;revisao.hidden=true;revisao.value="";document.documentElement.classList.remove("cao-mic-aberto");
     textoMic=null;
   };
   mic.onclick=()=>{
     if(faseMic==="gravando")return gravador.parar();
     if(faseMic==="permissao")return limparMic();
     if(faseMic==="convertendo"||faseMic==="transcrevendo")return;
-    limparMic();cancelar();voz?.cancelar();micBox.hidden=false;micBox.scrollIntoView({block:"nearest"});
+    limparMic();cancelar();voz?.cancelar();micBox.hidden=false;document.documentElement.classList.add("cao-mic-aberto");micBox.scrollIntoView({block:"start"});
     void gravador.iniciar();
   };
   descartarMic.onclick=()=>limparMic();
@@ -173,19 +174,19 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     try{
       const texto=await transcrever(wav,{consentiu:true,signal:atual.signal});
       if(pedidoMic!==atual||atual.signal.aborted)return;
-      entrada.maxLength=300;entrada.value=texto;textoMic=texto;confirmarMic.hidden=false;
+      revisao.value=texto;revisao.hidden=false;textoMic=texto;confirmarMic.hidden=false;micBox.scrollIntoView({block:"start"});
       estadoMic.textContent="Reconheci esta pergunta. Confirme ou corrija o texto, se quiser.";apagarPrevia();
     }catch(e){if(pedidoMic===atual&&!atual.signal.aborted){estadoMic.textContent=e.message||"Não consegui transcrever.";apagarPrevia();}}
     finally{if(pedidoMic===atual){pedidoMic=null;transcreverBtn.hidden=true;transcreverBtn.disabled=false;estadoGravacao("repouso");}}
   };
   confirmarMic.onclick=async()=>{
-    if(!textoMic||!entrada.value.trim())return;
-    const texto=entrada.value;
+    if(!textoMic||!revisao.value.trim())return;
+    const texto=revisao.value.trim();
     // O clique também autoriza a voz sintética local, mas não liga a IA sem consentimento.
     confirmarMic.disabled=true;
-    if(!vozAtiva) await ativarVoz(false);
+    if(!vozAtiva){micIniciouVoz=!pedidoVoz;await ativarVoz(false);}
     if(micBox.hidden||!textoMic)return;
-    confirmarMic.disabled=false;limparMic(true);entrada.value=texto;form.requestSubmit();
+    confirmarMic.disabled=false;limparMic(true);entrada.maxLength=300;entrada.value=texto;form.requestSubmit();
   };
   addEventListener("pagehide",()=>limparMic());
   document.addEventListener("visibilitychange",()=>{if(document.hidden)limparMic();});

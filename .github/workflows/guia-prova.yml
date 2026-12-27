@@ -17,11 +17,6 @@ jobs:
           node-version: "22"
       - run: curl -fsSL --retry 2 https://storage.googleapis.com/mediapipe-assets/business-person.png -o /tmp/prova-face.png
       - run: PROVA_FACE=/tmp/prova-face.png CHROME=google-chrome node testes/guia.e2e.mjs prova-guia
-      # Uma única inferência sintética autorizada de integração; remover este gatilho
-      # temporário após o resultado, não repetir se o provedor recusar.
-      - name: Prova real do Whisper pelo navegador público
-        if: github.event_name == 'pull_request' && github.event.pull_request.number == 39
-        run: PROVA_ASR_PUBLICA=1 CHROME=google-chrome node testes/guia.e2e.mjs prova-guia
       - uses: actions/upload-artifact@v4
         if: always()
         with:
