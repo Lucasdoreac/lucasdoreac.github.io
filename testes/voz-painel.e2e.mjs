@@ -46,7 +46,12 @@ const GRAVADOR = `(() => { const painel = document.querySelector('#cao-agente');
 let falas = 0;
 const falando = async () => { await ate(`window.estados.filter((e) => e === 'falando').length > ${falas}`); falas = await js(`window.estados.filter((e) => e === 'falando').length`); };
 const bocaNoMotor = async () => { await ate(`${estado} !== 'falando'`); const b = await js(`window.boca`); await js(`window.boca = {}`); return b; };
-const chamar = async (url) => { await cdp("Page.navigate", { url }, s); await ate(`!!document.getElementById('cao-chamar')`); await clicar(`document.getElementById('cao-chamar')`); await ate(`document.getElementById('cao-rosto')?.dataset.pronto === '1' && /^Oi/.test(${texto})`); };
+const chamar = async (url) => { await cdp("Page.navigate", { url }, s); await ate(`!!document.getElementById('cao-chamar')`); await espera(1000); await clicar(`document.getElementById('cao-chamar')`); await espera(1500);
+  if (!(await js(`!!document.getElementById('cao-agente')`))) { // diagnóstico: o que recebeu o toque
+    console.log("TOQUE", await js(`(() => { const b = document.getElementById('cao-chamar').getBoundingClientRect(), a = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return JSON.stringify([b.x, b.y, b.width, b.height, innerWidth, innerHeight, a?.tagName, a?.id, a?.className]); })()`));
+    await clicar(`document.getElementById('cao-chamar')`);
+  }
+  await ate(`document.getElementById('cao-rosto')?.dataset.pronto === '1' && /^Oi/.test(${texto})`); };
 const abrirOpcoes = () => clicar(`document.querySelector('#cao-agente summary')`);
 const resultado = {};
 try {
@@ -104,6 +109,7 @@ try {
     await espera(5000);
     m.aposVoltar = await js(`({ estado: ${estado}, fala: ${texto}, marcada: (${caixaVoz})?.checked })`);
     assert.equal(m.aposVoltar.marcada, true);
+    assert.match(m.aposNavegar.fala, /^Chegamos/, "a voz restaurada não pode apagar a chegada");
     await clicar(botao("Fechar")); await espera(2000);
     assert.equal(await js(`!!document.getElementById('cao-agente')`), false);
     assert.equal(await js(`sessionStorage.length`), 0);
@@ -111,6 +117,6 @@ try {
   }
 } finally {
   writeFileSync(join(PASTA, "painel.json"), JSON.stringify(resultado, null, 1));
-  p.kill("SIGKILL"); await espera(300); rmSync(perfil, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 }); servidor.close();
+  p.kill("SIGKILL"); await espera(300); try { rmSync(perfil, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch {} // o Chrome ainda pode estar escrevendo; servidor.close();
 }
 process.exit();

@@ -61,16 +61,17 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     pedidoVoz++; comVoz = false; falarAlto.checked = false;
     voz.liberar(); // encerra worker e áudio, inclusive no meio do download
   };
-  const ligarVoz = async () => {
+  // Ao restaurar (página nova ou volta do cache), fala o que já está na tela em vez de cumprimentar por cima.
+  const ligarVoz = async (restaurando = false) => {
     const meu = ++pedidoVoz;
     falarAlto.checked = true;
     voz.preparar(); // no próprio toque, para o navegador liberar o áudio
-    fala.textContent = "Carregando a voz… você pode continuar pedindo por texto.";
+    if (!restaurando) fala.textContent = "Carregando a voz… você pode continuar pedindo por texto.";
     try {
       await voz.autorizar(true);
       if (meu !== pedidoVoz) return;
       comVoz = true; sessao.setItem(CHAVE_VOZ, "1");
-      dizer("Voz ligada. Eu sou o CAO. O que você procura neste site?");
+      dizer(restaurando ? fala.textContent : "Voz ligada. Eu sou o CAO. O que você procura neste site?");
     } catch {
       if (meu !== pedidoVoz) return;
       desligarVoz(); fala.textContent = "Não consegui carregar a voz. Sigo por texto.";
@@ -162,7 +163,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   fechar.onclick = () => { encerrar(); location.reload(); };
   // Sair da página (inclusive para o cache de voltar/avançar) solta a câmera e deixa o botão coerente.
   addEventListener("pagehide", () => { interromper(); soltarCamera(); desligarVoz(); });
-  addEventListener("pageshow", (e) => { if (e.persisted && sessao.getItem(CHAVE_VOZ) === "1") ligarVoz(); });
+  addEventListener("pageshow", (e) => { if (e.persisted && sessao.getItem(CHAVE_VOZ) === "1") ligarVoz(true); });
 
   const volta = agente.retomar(aqui());
   if (volta) {
@@ -171,5 +172,5 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   }
   await prontoMotor;
   dizer(volta?.navegacao?.confirmed ? `Chegamos: ${document.title.split(/ [·|] /)[0]}.` : "Oi. Sou o CAO. O que você procura neste site?");
-  if (experimental && sessao.getItem(CHAVE_VOZ) === "1") ligarVoz(); // escolha desta aba; não trava a navegação
+  if (experimental && sessao.getItem(CHAVE_VOZ) === "1") ligarVoz(true); // escolha desta aba; não trava a navegação
 }

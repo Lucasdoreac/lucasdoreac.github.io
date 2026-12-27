@@ -51,7 +51,7 @@ async function navegador(flags, usar) {
   } finally {
     p.kill();
     await new Promise((ok) => (p.exitCode === null ? p.once("exit", ok) : ok()));
-    rmSync(perfil, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 });
+    try { rmSync(perfil, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch {} // o Chrome ainda pode estar escrevendo;
   }
 }
 
