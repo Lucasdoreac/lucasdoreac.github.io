@@ -6,6 +6,6 @@ Prova: `node --test testes/agente.test.mjs` e `testes/guia.e2e.mjs` (CI `guia-pr
 
 
 ## Origem e privacidade do espelho
-- MediaPipe Tasks Vision npm 1.5.0, Apache-2.0: https://github.com/google-ai-edge/mediapipe (versão fixada; downloads de JS/WASM só após clique).
+- MediaPipe Tasks Vision npm 0.10.35, Apache-2.0: https://github.com/google-ai-edge/mediapipe (versão fixada; bundle JS local, downloads de WASM só após clique). A versão 1.5.0 foi reprovada pela CI: POST de métricas de uso do SDK em odml.pa.googleapis.com. A 0.10.35 oficial não contém o uploader no bundle (SHA-256 55d7ab624fbb70dcc5adc4ae6d7ea9cfcb569139d3dbfbf2b1deafcb966bc0fe), e a prova de rede permanece obrigatória e sem exceção de POST. Justificativa e histórico: https://github.com/google-ai-edge/mediapipe/issues/6407 .
 - Face Landmarker FP16 v1, Apache-2.0: https://huggingface.co/litert-community/MediaPipe-FaceLandmarker . O SHA-256 do binário oficial, verificado em 27/12/2026, é 64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff; o navegador verifica os bytes antes de carregar.
 - A prova de CI usa exclusivamente a foto pública de exemplo 'business-person.png' dos exemplos oficiais do Google, em um stream de canvas de teste. A foto não é distribuída pelo site e nenhuma webcam física é acessada. A prova não equivale a validação em todos os dispositivos.

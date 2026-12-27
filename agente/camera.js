@@ -1,6 +1,6 @@
 // Espelho facial: exclusivamente local, sem vídeo, áudio, identificação ou inferência de emoção enviados.
 import { paraRig, suavizar, REPOUSO } from "./rosto.js";
-const PACOTE = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.5.0";
+const PACOTE = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35";
 const MODELO = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
 const SHA_MODELO = "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff";
 export function angulos(m) {
@@ -15,7 +15,7 @@ async function carregarDetector(signal) {
   const sha = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), x => x.toString(16).padStart(2, "0")).join("");
   if (sha !== SHA_MODELO) throw new Error("integridade do modelo");
   signal?.throwIfAborted();
-  const { FaceLandmarker, FilesetResolver } = await import(`${PACOTE}/vision_bundle.mjs`);
+  const { FaceLandmarker, FilesetResolver } = await import("./vendor-mediapipe/vision_bundle.mjs");
   signal?.throwIfAborted();
   const arquivos = await FilesetResolver.forVisionTasks(`${PACOTE}/wasm`);
   signal?.throwIfAborted();
