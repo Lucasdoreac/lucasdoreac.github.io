@@ -214,7 +214,7 @@ try {
       await ir("/"); await clicar(`document.getElementById('cao-chamar')`); await ate(pronto);
       assert.equal(eventos.filter(e=>e.method==="Network.requestWillBeSent" && /pingo\/|onnxruntime-web/.test(e.params.request.url)).length,0,"modelo não deve carregar antes do gesto");
       await js(`(() => {window.vozProva=[]; const motor=window.__cao.aoVivo, original=motor.enviar.bind(motor); motor.enviar=v=>{if(v.fonte==="voz")window.vozProva.push(v.boca);return original(v);};})()`);
-      assert.ok(await js(`(() => { const b=[...document.querySelectorAll('#cao-agente button')].find(b=>b.getAttribute("aria-label")==="Ativar voz sintética"); const r=b.getBoundingClientRect(); return r.top>=0 && r.bottom<=innerHeight && !!b.closest(".cao-principal") && document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===b; })()`), "voz visível sem rolar no celular");
+      assert.ok(await js(`(() => { const b=[...document.querySelectorAll('#cao-agente button')].find(b=>b.getAttribute("aria-label")==="Ativar voz sintética"); const r=b.getBoundingClientRect(); return r.top>=0 && r.bottom<=innerHeight && !!b.closest(".cao-principal") && b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)); })()`), "voz visível sem rolar no celular");
       await clicar(botao("Ativar voz sintética"));
       try {
         await ate(`window.vozProva.some(v=>v>.05)`,100);
