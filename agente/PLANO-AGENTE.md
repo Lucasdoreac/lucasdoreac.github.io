@@ -41,12 +41,27 @@ Pedido do Hako, 27/12 10h02: o chat de canto não é o produto. O produto é o a
 - Em 390 px passou 3 de 3 num Chrome novo. Com as duas larguras no mesmo navegador a página travou em duas rodadas, depois do uso da câmera: **causa não explicada**.
 
 ## Modelo escolhendo ações: bloqueio comprovado
-O endpoint atual devolve `{status, answer, sources}` (ver `components/suporte/suporte.js`), sem chamadas de ferramenta. Hoje: roteiro de teste sem modelo, e as fontes do modelo viram sugestões clicáveis. Para o modelo escolher, o Worker (frente Dot) precisa devolver `acoes: [{nome, args}]`; o site já valida esse formato. Sem novo provedor.
+O endpoint atual devolve `{status, answer, sources}` (ver `components/suporte/suporte.js`), sem chamadas de ferramenta. Hoje: roteiro de teste sem modelo, e as fontes do modelo viram sugestões clicáveis. Para o modelo escolher, o Worker (frente Dot) precisa mandar `ferramentasParaModelo()` como `tools` e devolver `message` (com `tool_calls`); o site já valida esse formato (`agente/contrato.js`). Sem novo provedor.
 
 ## Falta (portões antes de publicar)
 1. Voz própria PT-BR e sincronia com o áudio final; escuta por voz.
 2. Webcam com rosto real do Hako, com consentimento dele.
-3. Páginas de outros repositórios precisam incluir `/agente/entrada.js`, senão o CAO some ao navegar para elas.
-4. Explicar a travada, ajustar o celular (rosto pequeno, nota cortada), teclado e leitor de tela, detector e júri de design.
+3. Páginas de outros repositórios precisam incluir `/agente/v1.js`, senão o CAO some ao navegar para elas.
+4. Teclado e leitor de tela, detector e júri de design.
 5. Licença e hospedagem do MediaPipe (hoje vem de CDN) e peso do motor (820 kB, 190 kB comprimido).
 Sem transmissão no YouTube e sem ampliar OAuth.
+
+## Incluir em páginas de outros repositórios (mesma origem)
+`<script type="module" src="/agente/v1.js"></script>` antes de `</body>`. Só funciona depois de publicado; sem `?agente` não mostra nada.
+
+## Rodada de 27/12, 11h40 (candidato, não publicado)
+**Correção do registro anterior:** a "travada" ao reciclar o navegador depois da câmera não é do produto. Algo neste Mac manda SIGTERM a qualquer Chrome headless ~34 s após abrir; reproduzido com `about:blank`, sem CAO. Remetente não identificado. Não foi contornado; as provas rodam em menos de 30 s. A hipótese do `FaceLandmarker.close()` foi refutada.
+
+Medido (Chrome headless, Metal, câmera falsa sem rosto; `testes/sonda-ciclos.e2e.mjs`):
+- 2 ciclos na mesma sessão em 1280 e 390: liga, desliga, parar durante o carregamento, navegar com câmera ligada e voltar, fechar e reabrir. Zero trilhas de vídeo vivas depois de cada saída.
+- Corrigido: botão dizia "Desligar câmera" depois de voltar pelo histórico; fechar durante o carregamento deixaria a câmera ligar depois.
+- Celular: sem corte em 390×844 (rosto 204 px) e 360×640 (rosto 134 px).
+- `/agente/v1.js` numa cópia temporária da página do HAKO Team: destacou uma seção e navegou ao currículo.
+- `agente/contrato.js`: ferramentas no formato do Workers AI, validação, máximo de 3 chamadas, retorno `role:"tool"`; fixture com duas interações e parada (testes em Node).
+
+Falta: o backend devolver `message.tool_calls` (dono: Side Dot; hoje só devolve texto), voz real, rosto real na câmera e prova por Hako.

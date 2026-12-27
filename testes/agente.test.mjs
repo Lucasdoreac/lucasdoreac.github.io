@@ -6,6 +6,7 @@ import { paraRig, suavizar, REPOUSO } from "../agente/rosto.js";
 import { criarGuia } from "../agente/guia.js";
 import { planejarRoteiro, planejarPeloSuporte } from "../agente/planejador.js";
 import { ligarCamera, angulos } from "../agente/camera.js";
+import { interpretar, retornoParaModelo, ferramentasParaModelo } from "../agente/contrato.js";
 import { quadroSintetico } from "../agente/fixture-sintetica.js";
 
 const dados = JSON.parse(readFileSync("dados/mapa-paginas.json", "utf8"));
@@ -115,7 +116,8 @@ test("sem consentimento nada é enviado; fonte do modelo vira sugestão, não a�
 test("câmera falsa: envia só controles do rig e desligar solta a câmera", async () => {
   let parou = 0, fila = [];
   const midia = { getUserMedia: async (o) => { assert.equal(o.audio, false); return { getTracks: () => [{ stop: () => parou++ }] }; } };
-  const detector = async () => ({ detectForVideo: () => ({ faceBlendshapes: [{ categories: [{ categoryName: "jawOpen", score: 1 }] }] }), close() {} });
+  let fechados = 0;
+  const detector = async () => ({ detectForVideo: () => ({ faceBlendshapes: [{ categories: [{ categoryName: "jawOpen", score: 1 }] }] }), close: () => fechados++ });
   const enviados = [];
   const video = { currentTime: 1, play: async () => {} };
   const c = await ligarCamera({ enviar: (v) => enviados.push(v), midia, detector, video, quadro: (f) => fila.push(f) });
@@ -125,7 +127,38 @@ test("câmera falsa: envia só controles do rig e desligar solta a câmera", asy
   assert.equal(parou, 1);
   fila.shift()();
   assert.equal(enviados.length, 1);
+  c.desligar();
+  assert.equal(fechados, 1, "o detector é fechado uma única vez");
   await assert.rejects(ligarCamera({ enviar() {}, midia, detector: async () => { throw new Error("sem modelo"); }, video, quadro() {} }), /sem modelo/);
   assert.equal(parou, 2);
   assert.deepEqual(angulos([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), { x: 0, y: -0, z: 0 });
+});
+
+test("chamada do modelo (fixture no formato do Workers AI): valida, executa, devolve o observado e para", async () => {
+  const { agente, idas } = montar();
+  const chamada = (id, name, args) => ({ id, type: "function", function: { name, arguments: typeof args === "string" ? args : JSON.stringify(args) } });
+  // Primeira interação: buscar.
+  const um = { content: "", tool_calls: [chamada("a", "search_site", { query: "hako team" }), chamada("b", "delete_all", {}), chamada("c", "open_page", "{ruim")] };
+  const p1 = interpretar(um);
+  assert.deepEqual(p1.acoes.map((a) => a.nome), ["search_site"]);
+  assert.deepEqual(p1.recusadas.map((r) => r.erro), ["unknown tool", "arguments are not JSON"]);
+  const r1 = agente.chamar(p1.acoes[0].nome, p1.acoes[0].args);
+  const volta = retornoParaModelo(um, [{ id: "a", resultado: r1 }]);
+  assert.equal(volta[1].tool_call_id, "a");
+  assert.ok(volta[1].content.includes("HAKO Team"));
+  // Segunda interação: abrir o que a busca devolveu.
+  const p2 = interpretar({ tool_calls: [chamada("d", "open_page", { url: r1.results[0].url })] });
+  assert.equal(agente.chamar("open_page", p2.acoes[0].args).error, undefined);
+  assert.equal(idas.length, 1);
+  for (const args of [{ url: 1 }, { url: "x", extra: "y" }, {}, [], { url: "a".repeat(201) }])
+    assert.equal(interpretar({ tool_calls: [chamada("e", "open_page", args)] }).acoes.length, 0, JSON.stringify(args));
+  assert.equal(interpretar({ tool_calls: Array(5).fill(chamada("f", "list_sections", {})) }).acoes.length, 3);
+  assert.equal(ferramentasParaModelo().length, 5);
+  // Parar: o pedido ao modelo é cancelado e nada é executado.
+  const parar = new AbortController();
+  const buscar = (_, { signal }) => new Promise((_ok, erro) => signal.addEventListener("abort", () => erro(new Error("abortado"))));
+  const pendente = planejarPeloSuporte([{ role: "user", content: "oi" }], { consentiu: true, buscar, signal: parar.signal, endpoint: "x" });
+  parar.abort();
+  await assert.rejects(pendente, /abortado/);
+  assert.equal(idas.length, 1);
 });

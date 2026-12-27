@@ -22,9 +22,10 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const form = no("form", {}, entrada, no("button", { type: "submit", textContent: "Pedir" }));
   const painel = no("aside", { id: "cao-agente" }, canvas, fala, opcoes, form,
     no("div", { className: "cao-botoes" }, parar, camera, fechar),
-    no("label", {}, lembrar, " Lembrar a conversa nesta aba"),
-    no("label", {}, modelo, " Perguntar ao modelo (envia o texto à Cloudflare)"),
-    no("p", { className: "cao-nota", textContent: "Protótipo. Ainda sem voz: a boca usa um sinal sintético. A câmera é opcional e o vídeo não sai deste aparelho." }));
+    no("details", {}, no("summary", { textContent: "Opções e privacidade" }),
+      no("label", {}, lembrar, " Lembrar a conversa nesta aba"),
+      no("label", {}, modelo, " Perguntar ao modelo (envia o texto à Cloudflare)"),
+      no("p", { className: "cao-nota", textContent: "Protótipo sem voz: a boca usa um sinal sintético. O vídeo da câmera não sai deste aparelho." })));
   painel.setAttribute("aria-label", "CAO, guia do site");
   document.body.append(painel);
   document.documentElement.classList.add("com-cao");
@@ -42,7 +43,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     conferir();
   })).catch(() => { canvas.replaceWith(no("p", { className: "cao-nota", textContent: "O rosto 3D não abriu neste navegador; a navegação continua funcionando." })); });
 
-  let turno = null, quadro = 0, espelho = null;
+  let turno = null, quadro = 0, espelho = null, pedidoCamera = 0;
   const historico = [];
   const interromper = () => {
     turno?.abort(); turno = null;
@@ -66,8 +67,11 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     for (const { nome, args } of acoes) {
       if (sinal.aborted) return;
       const r = agente.chamar(nome, args);
+      agente.anotar({ de: "cao", texto: `${nome}: ${r.error ?? "ok"}`.slice(0, 120) }); // o que de fato aconteceu entra na conversa
       if (r.error) return dizer(nome === "highlight_section" ? "Não achei essa seção nesta página." : "Não consegui fazer isso.", sinal);
       if (r.highlighted) dizer(`Destaquei: ${r.highlighted}.`, sinal);
+      if (r.results) mostrarOpcoes(r.results.slice(0, 3).map((x) => ({ titulo: x.parte ?? x.titulo, url: x.url })));
+      if (r.sections) dizer(`Seções desta página: ${r.sections.slice(0, 5).join(", ")}.`, sinal);
     }
   };
   const mostrarOpcoes = (lista = []) => {
@@ -98,27 +102,37 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     mostrarOpcoes(plano.opcoes);
     executar(plano.acoes, meu.signal);
   };
-  parar.onclick = () => { interromper(); fala.textContent = "Parei."; };
+  parar.onclick = () => { interromper(); soltarCamera(); fala.textContent = "Parei."; };
   lembrar.onchange = () => agente.lembrarNestaAba(lembrar.checked);
+  const soltarCamera = () => {
+    pedidoCamera++; // invalida uma ativação ainda carregando
+    espelho?.desligar(); espelho = null;
+    motor?.aoVivo.parar();
+    camera.textContent = "Usar minha câmera"; camera.disabled = false;
+  };
   camera.onclick = async () => {
-    if (espelho) { espelho.desligar(); espelho = null; motor?.aoVivo.parar(); camera.textContent = "Usar minha câmera"; return; }
+    if (espelho) return soltarCamera();
+    const meu = ++pedidoCamera;
     camera.disabled = true; fala.textContent = "Ligando a câmera neste aparelho…";
     try {
       const { ligarCamera } = await import("./camera.js");
       await prontoMotor;
-      espelho = await ligarCamera({ enviar: (v) => motor?.aoVivo.enviar(v) });
+      const novo = await ligarCamera({ enviar: (v) => motor?.aoVivo.enviar(v) });
+      if (meu !== pedidoCamera) return novo.desligar(); // parou ou fechou enquanto carregava
+      espelho = novo;
       camera.textContent = "Desligar câmera"; fala.textContent = "Câmera ligada. O CAO copia boca, piscada e cabeça.";
-    } catch { fala.textContent = "Não consegui usar a câmera. Nada foi enviado."; }
+    } catch { if (meu === pedidoCamera) fala.textContent = "Não consegui usar a câmera. Nada foi enviado."; }
     camera.disabled = false;
   };
   const encerrar = () => {
-    interromper(); espelho?.desligar(); espelho = null;
+    interromper(); soltarCamera();
     painel.remove(); document.documentElement.classList.remove("com-cao");
     sessao.removeItem(CHAVE_ABERTO); agente.lembrarNestaAba(false);
   };
   // O motor não tem desmontagem: fechar recarrega sem ele.
   fechar.onclick = () => { encerrar(); location.reload(); };
-  addEventListener("pagehide", () => espelho?.desligar());
+  // Sair da página (inclusive para o cache de voltar/avançar) solta a câmera e deixa o botão coerente.
+  addEventListener("pagehide", () => { interromper(); soltarCamera(); });
 
   const volta = agente.retomar(aqui());
   if (volta) {

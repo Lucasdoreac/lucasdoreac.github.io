@@ -24,8 +24,9 @@ export async function ligarCamera({ enviar, aoMudar = () => {}, midia = navigato
     if (!ligado) return;
     ligado = false;
     fluxo.getTracks().forEach((t) => t.stop());
+    leitor?.close(); // libera GPU e memória do detector
+    video.pause?.();
     video.srcObject = null;
-    leitor?.close?.();
   };
   try {
     leitor = await detector();
