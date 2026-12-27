@@ -44,7 +44,7 @@ Pedido do Hako, 27/12 10h02: o chat de canto não é o produto. O produto é o a
 O endpoint atual devolve `{status, answer, sources}` (ver `components/suporte/suporte.js`), sem chamadas de ferramenta. Hoje: roteiro de teste sem modelo, e as fontes do modelo viram sugestões clicáveis. Para o modelo escolher, o Worker (frente Dot) precisa mandar `ferramentasParaModelo()` como `tools` e devolver `message` (com `tool_calls`); o site já valida esse formato (`agente/contrato.js`). Sem novo provedor.
 
 ## Falta (portões antes de publicar)
-1. Voz própria PT-BR e sincronia com o áudio final; escuta por voz.
+1. Voz própria PT-BR (a Piper é provisória) e escuta por voz.
 2. Webcam com rosto real do Hako, com consentimento dele.
 3. Páginas de outros repositórios precisam incluir `/agente/v1.js`, senão o CAO some ao navegar para elas.
 4. Teclado e leitor de tela, detector e júri de design.
@@ -71,3 +71,10 @@ Falta: o backend devolver `message.tool_calls` (dono: Side Dot; hoje só devolve
 - Prova: 10 testes em Node e `testes/voz.e2e.mjs` (Chrome real, gesto real, tom de teste). Nenhuma fala sintetizada.
 - **Bloqueio:** o `kokoro-js` 1.2.1 só tem vozes `af/am/bf/bm` (inglês) e fonemiza `en-us`/`en`; `pm_alex` é recusada (conferido no `dist/kokoro.web.js` publicado). O carregador e o importmap do patch foram removidos.
 - Caminho proposto: pré-renderizar as frases fixas em PT-BR (amostras do Qwen no Kaggle ou Kokoro em Python) e tocar por este adaptador. A voz Kokoro continua provisória.
+
+## Voz PT-BR no navegador (27/12, 12h): funciona como voz provisória
+- Motor: Piper pela `@diffusionstudio/vits-web` 1.0.3 (MIT) num Web Worker (`components/voz/piper.js`), voz `pt_BR-faber-medium` (cartão: dataset CC0; no espelho `diffusionstudio/piper-voices` a exportação é Piper 1.0.0). Fonemização por `piper-wasm` (espeak-ng, GPL-3: rever antes de publicar).
+- `pt_BR-edresson-low` (CC BY 4.0) descartada: falha em "Abri a página do currículo…" (fonema 141 fora do modelo), run 52126503003.
+- Medido na CI (Ubuntu, Chrome, run 52126765226): carga 2,5 s com rede da CI; frases de 2,9 e 3,3 s geradas em 1,4 e 1,5 s; barge-in volta em 1 ms; boca segue o áudio e zera no fim; o painel liga a voz por escolha, fala, para e fala de novo.
+- Não medido: voz junto do rosto 3D (a CI não tem GPU), tempo no M1 e no celular, pronúncia de "CAO" e nomes (falta ouvir). Amostras: artefato `prova-voz` do run e `~/.cache/cao-evidencias/agente-voz-20261227/`.
+- Ainda sem escuta (microfone): a conversa é por texto, com resposta falada.
