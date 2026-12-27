@@ -80,9 +80,9 @@ test("roteiro de teste só propõe ações da allowlist, com argumentos que pass
 });
 
 
-test("o artefato publicado não leva voz, câmera nem movimento de boca", () => {
+test("o artefato não inclui motor de voz nem síntese de fala", () => {
   const fontes = readdirSync("agente").filter((f) => /\.(js|css)$/.test(f)).map((f) => readFileSync("agente/" + f, "utf8")).join("\n");
-  for (const proibido of [/getUserMedia/, /piper/i, /voz-experimental/, /components\/voz/, /mediapipe/i, /aoVivo/, /speechSynthesis/])
+  for (const proibido of [/piper/i, /voz-experimental/, /components\/voz/, /speechSynthesis/])
     assert.doesNotMatch(fontes, proibido);
   assert.equal(existsSync("components/voz"), false);
 });
@@ -129,4 +129,31 @@ test("consulta cancelada rejeita resposta tardia e limite de tamanho antes do en
   assert.equal(chamadas, 1); assert.equal(r.fala, "Consulta cancelada."); assert.equal(r.opcoes.length, 0);
   const l = await consultarIA("x".repeat(301), { ...opcoesIA, buscar: async () => { chamadas++; return Response.json(respostaIA()); } });
   assert.match(l.fala, /300 caracteres/); assert.equal(chamadas, 1);
+});
+
+import { ligarCamera } from "../agente/camera.js";
+import { paraRig } from "../agente/rosto.js";
+test("espelho só usa três canais geométricos e retorna ao repouso sem rosto", () => {
+  const r = paraRig([{categoryName:"jawOpen",score:1},{categoryName:"eyeBlinkLeft",score:1},{categoryName:"eyeBlinkRight",score:1},{categoryName:"smile",score:1}],{x:40,y:-20,z:2});
+  assert.deepEqual(r,{boca:1,piscada:1,rx:0.3,ry:-0.45,rz:0.25});
+  assert.deepEqual(paraRig([]),{boca:0,piscada:0,rx:0,ry:0,rz:0});
+});
+test("cancelamento durante download encerra a câmera imediatamente e fecha detector tardio", async () => {
+  const c=new AbortController(); let parou=0, fechou=0, liberar;
+  const video={pause(){},play:async()=>{},srcObject:null};
+  const stream={getTracks:()=>[{stop(){parou++;}}]};
+  const p=ligarCamera({enviar(){},signal:c.signal,midia:{getUserMedia:async()=>stream}, detector:()=>new Promise(ok=>{liberar=ok}),video,quadro(){},cancelarQuadro(){}});
+  await Promise.resolve(); await Promise.resolve();
+  assert.equal(typeof liberar,"function");
+  c.abort(); assert.equal(parou,1);
+  liberar({close(){fechou++;}});
+  await assert.rejects(p,{name:"AbortError"});
+  assert.equal(fechou,1); assert.equal(parou,1); assert.equal(video.srcObject,null);
+});
+test("cancelar a solicitação de câmera encerra um stream que chega depois", async () => {
+  const c=new AbortController(); let resolver,parou=0,detetou=0;
+  const p=ligarCamera({enviar(){},signal:c.signal,midia:{getUserMedia:()=>new Promise(ok=>{resolver=ok;})},detector:async()=>{detetou++;},video:{pause(){}},quadro(){},cancelarQuadro(){}});
+  c.abort(); resolver({getTracks:()=>[{stop(){parou++;}}]});
+  await assert.rejects(p,{name:"AbortError"});
+  assert.equal(parou,1);assert.equal(detetou,0);
 });
