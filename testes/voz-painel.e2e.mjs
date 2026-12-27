@@ -21,8 +21,8 @@ const base = `http://127.0.0.1:${servidor.address().port}/`;
 const perfil = mkdtempSync(join(tmpdir(), "voz-painel-"));
 const p = spawn(CHROME, ["--headless=new", "--remote-debugging-pipe", `--user-data-dir=${perfil}`, "--no-first-run", "--mute-audio", "--enable-unsafe-swiftshader", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"], { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] });
 p.stdio[3].on("error", () => {});
-const esperas = new Map(); let id = 0, resto = "";
-p.stdio[4].on("data", (d) => { const x = (resto + d).split("\0"); resto = x.pop(); for (const t of x) { const m = JSON.parse(t); esperas.get(m.id)?.(m); } });
+const esperas = new Map(), excecoes = []; let id = 0, resto = "";
+p.stdio[4].on("data", (d) => { const x = (resto + d).split("\0"); resto = x.pop(); for (const t of x) { const m = JSON.parse(t); if (m.method === "Runtime.exceptionThrown") excecoes.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text); esperas.get(m.id)?.(m); } });
 const cdp = (method, params = {}, sessionId) => new Promise((ok, erro) => { const n = ++id, t = setTimeout(() => erro(new Error("sem resposta: " + method)), 60000); esperas.set(n, (m) => { clearTimeout(t); m.error ? erro(new Error(m.error.message)) : ok(m.result); }); p.stdio[3].write(JSON.stringify({ id: n, method, params, sessionId }) + "\0"); });
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 let s;
@@ -33,7 +33,10 @@ const ate = async (e, seg = 90) => { for (let i = 0; i < seg * 10; i++) { try { 
 const clicar = async (seletor) => { const { x, y } = await js(`(() => { const e = ${seletor}; e.scrollIntoView({ block: "center", behavior: "instant" }); const b = e.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; })()`); for (const type of ["mousePressed", "mouseReleased"]) await cdp("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 }, s); };
 const botao = (t) => `[...document.querySelectorAll('#cao-agente button')].find((b) => b.textContent === ${JSON.stringify(t)})`;
 const caixaVoz = `[...document.querySelectorAll('#cao-agente label')].find((l) => l.textContent.includes('Voz em português'))?.querySelector('input')`;
-const pedir = async (t) => { await js(`document.querySelector('#cao-agente input[type=text]').value = ${JSON.stringify(t)}`); await clicar(botao("Pedir")); };
+const pedir = async (t) => {
+  await js(`document.querySelector('#cao-agente input[type=text]').value = ${JSON.stringify(t)}`); await clicar(botao("Pedir")); await espera(300);
+  console.log("PEDIDO", JSON.stringify(await js(`(() => { const b = ${botao("Pedir")}.getBoundingClientRect(), alvo = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return { t: ${JSON.stringify(t)}, campo: document.querySelector('#cao-agente input[type=text]').value, fala: ${texto}, alvo: alvo?.tagName + " " + alvo?.textContent?.slice(0, 30), pos: [Math.round(b.x), Math.round(b.y)], estados: window.estados }; })()`)), excecoes.slice(-3).join(" | ").slice(0, 400));
+};
 const foto = async (nome) => { const { data } = await cdp("Page.captureScreenshot", { format: "png" }, s); writeFileSync(join(PASTA, nome + ".png"), Buffer.from(data, "base64")); };
 // Grava dentro da página os estados da voz e a maior boca vista no motor por fonte: a fala dura poucos
 // segundos e, com WebGL por software, perguntar de fora pode perder a janela inteira.
@@ -49,6 +52,7 @@ const resultado = {};
 try {
   const { targetId } = await cdp("Target.createTarget", { url: "about:blank" });
   s = (await cdp("Target.attachToTarget", { targetId, flatten: true })).sessionId;
+  await cdp("Runtime.enable", {}, s);
   for (const [nome, width, height, mobile] of [["desktop", 1280, 800, false], ["celular", 390, 844, true]]) {
     const m = (resultado[nome] = {});
     await cdp("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile }, s);
