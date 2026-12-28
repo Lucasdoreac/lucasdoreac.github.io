@@ -45,8 +45,15 @@ async function navegador(usar) {
     const clicar = async (seletor) => {
       await ate(`!!(${seletor})`);
       await js(`(${seletor}).scrollIntoView({ block: "center", behavior: "instant" })`); await espera(200);
-      const { x, y, livre } = await js(`(() => { const e = ${seletor}, b = e.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2; return { x, y, livre: e.contains(document.elementFromPoint(x, y)) }; })()`);
-      assert.ok(livre, "alvo coberto: " + seletor);
+      // Logo depois de navegar, a transição entre páginas (@view-transition) pode segurar o teste de
+      // toque por um instante. Espera no máximo 5 s, registra o que estava por cima e reprova se persistir.
+      let x, y, livre, topo;
+      for (let fim = Date.now() + 5000, avisou = false; ; await espera(150)) {
+        ({ x, y, livre, topo } = await js(`(() => { const e = ${seletor}, b = e.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2, t = document.elementFromPoint(x, y); return { x, y, livre: e.contains(t), topo: (t ? t.tagName + "#" + t.id + "." + t.className : "nada") + " em " + location.pathname + " " + Math.round(x) + "," + Math.round(y) + " de " + innerWidth + "x" + innerHeight + ", animações " + document.getAnimations().map((a) => a.effect?.pseudoElement || a.animationName || a.transitionProperty).join(" ") }; })()`));
+        if (livre || Date.now() > fim) break;
+        if (!avisou) { avisou = true; console.log("coberto:", topo); }
+      }
+      assert.ok(livre, "alvo coberto: " + seletor + " por " + topo);
       for (const type of ["mousePressed", "mouseReleased"]) await cdp("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 }, s);
     };
     const tecla = async (key, code, texto) => { await cdp("Input.dispatchKeyEvent", { type: "keyDown", key, windowsVirtualKeyCode: code, text: texto }, s); await cdp("Input.dispatchKeyEvent", { type: "keyUp", key, windowsVirtualKeyCode: code }, s); };
@@ -63,43 +70,73 @@ async function navegador(usar) {
   }
 }
 
-// Inspeção das peças no rosto montado: liga, puxa com mouse ou toque a peça que está sob o ponteiro
-// no instante do toque (o CAO respira), solta, espera voltar e desliga.
-async function puxarPeca({ cdp, s, js, ate, clicar, foto }, largura, movel) {
-  if (movel) await cdp("Emulation.setTouchEmulationEnabled", { enabled: true }, s);
-  const estado = () => js(`window.__cao.interacao.estado()`);
-  await clicar(botao("Inspecionar peças"));
-  assert.equal(await js(`window.__cao.interacao.ativo()`), true);
-  await js(`document.getElementById('cao-rosto').scrollIntoView({ block: "nearest", behavior: "instant" })`); await espera(300);
-  const alvo = await js(`(() => { const r = document.getElementById('cao-rosto').getBoundingClientRect(), o = window.__cao.interacao;
-    for (const [passo, margem] of [[4, 2], [2, 1]]) for (let y = r.top + 8; y < r.bottom - 8; y += passo) for (let x = r.left + 8; x < r.right - 8; x += passo) {
-      const p = o.pecaEm(x, y);
-      if (p && [[-margem, 0], [margem, 0], [0, -margem], [0, margem]].every(([i, j]) => o.pecaEm(x + i, y + j) === p)) return { x, y };
-    }
-    return null; })()`);
-  assert.ok(alvo, "nenhuma peça ao alcance no painel");
-  await js(`addEventListener("pointerdown", (e) => { window.__sob = window.__cao.interacao.pecaEm(e.clientX, e.clientY); }, { capture: true, once: true })`);
-  const ponteiro = (fase, x, y) => movel
-    ? cdp("Input.dispatchTouchEvent", { type: { desce: "touchStart", move: "touchMove", sobe: "touchEnd" }[fase], touchPoints: fase === "sobe" ? [] : [{ x, y }] }, s)
-    : cdp("Input.dispatchMouseEvent", { type: { desce: "mousePressed", move: "mouseMoved", sobe: "mouseReleased" }[fase], x, y, button: "left", buttons: fase === "sobe" ? 0 : 1, clickCount: 1 }, s);
-  const rolagem = await js(`scrollY`);
-  await ponteiro("desce", alvo.x, alvo.y);
-  const sob = await js(`window.__sob`);
-  assert.ok(sob, "não havia peça sob o ponteiro");
-  assert.equal((await estado()).peca, sob, "não pegou a peça sob o ponteiro");
-  for (let i = 1; i <= 5; i++) await ponteiro("move", alvo.x + i * 4, alvo.y - i * 3);
-  await espera(300);
-  const puxada = await estado();
-  assert.equal(puxada.peca, sob, "largou a peça no meio do arrasto");
-  assert.ok(Math.hypot(...puxada.offset) > 0.02, "a peça não saiu do lugar");
-  assert.equal(await js(`scrollY`), rolagem, "puxar a peça rolou a página");
-  await foto(`peca-puxada-${largura}`);
-  await ponteiro("sobe", alvo.x + 20, alvo.y - 15);
-  await ate(`window.__cao.interacao.estado().peca === null && window.__cao.interacao.estado().voltando.length === 0`, 90);
-  await clicar(botao("Inspecionar peças"));
-  assert.equal(await js(`window.__cao.interacao.ativo()`), false);
-  if (movel) await cdp("Emulation.setTouchEmulationEnabled", { enabled: false }, s);
-  console.log(`ok ${largura}: puxou ${sob} no painel`);
+// Busto 2.5D no painel: estados, farol, boca, olhar para o cursor e movimento reduzido.
+async function provarBusto({ cdp, s, js, ate, pedir, foto }, largura) {
+  // Soma dos pixels de um retângulo do busto (coordenadas da base 512x432).
+  const soma = (x, y, w, h) => js(`(() => { const d = document.getElementById('cao-rosto').getContext('2d').getImageData(${x}, ${y}, ${w}, ${h}).data; let t = 0; for (let i = 0; i < d.length; i += 4) t = (t * 31 + d[i] + d[i + 1] * 3 + d[i + 2] * 7 + d[i + 3]) % 1000000007; return t; })()`);
+  const boca = [170, 330, 120, 60], chapeu = [100, 20, 200, 150];
+  const antes = { boca: await soma(...boca), chapeu: await soma(...chapeu) };
+  // Farol: mesmos seis estados e a mesma regra do motor. A lente é o retângulo 222,210 (80x80).
+  const lente = [222, 210, 80, 80];
+  await js(`window.__cao.trocar({ expr: "neutro" }); window.__cao.farol(null)`);
+  antes.lente = await soma(...lente);
+  const vistas = new Set([antes.lente]);
+  for (const nome of ["conversa", "pensando", "audio", "certo", "erro", "lendo"]) {
+    await js(`window.__cao.farol("${nome}")`);
+    assert.equal(await js(`window.__cao.estado.pictograma`), nome);
+    assert.equal(await js(`window.__cao.estado.quadro`), 0, "o farol mudou a expressão");
+    vistas.add(await soma(...lente));
+    assert.equal(await soma(...boca), antes.boca); assert.equal(await soma(...chapeu), antes.chapeu);
+    await foto(`busto-farol-${nome}-${largura}`);
+  }
+  assert.equal(vistas.size, 7, "cada estado precisa de um pictograma próprio na lente");
+  await js(`window.__cao.trocar({ expr: "feliz" })`);
+  assert.equal(await js(`window.__cao.estado.pictograma`), null, "letra no olho direito apaga a tela");
+  await js(`window.__cao.trocar({ expr: "neutro" })`);
+  assert.equal(await js(`(()=>{try{window.__cao.farol("inventado");return false}catch{return true}})()`), true);
+  await pedir("xyzqwk"); await ate(`window.__cao.estado.pictograma === "erro"`);
+  await foto(`busto-erro-real-${largura}`);
+  await js(`window.__cao.farol("audio"); window.__cao.aoVivo.enviar({ fonte: "voz", boca: 1, piscada: 0, rx: 0, ry: 0, rz: 0 })`);
+  assert.equal(await js(`window.__cao.estado.pictograma`), "audio");
+  assert.notEqual(await soma(...boca), antes.boca, "a boca não abriu");
+  assert.equal(await soma(...chapeu), antes.chapeu, "falar mexeu fora de olhos e boca");
+  await foto(`busto-falando-${largura}`);
+  await js(`window.__cao.aoVivo.parar(); window.__cao.farol("conversa")`);
+  assert.equal(await soma(...boca), antes.boca, "a boca não voltou");
+  // Três quartos: só com o farol apagado, cursor à esquerda e sem movimento reduzido.
+  // O pedido sem resposta deixou a expressão cética; três quartos só vale em repouso neutro.
+  await js(`window.__cao.trocar({ expr: "neutro" }); window.__cao.farol(null)`);
+  await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] }, s);
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: 0, y: 4 }, s);
+  // No painel o busto fica à direita; em tela estreita o cursor pode não chegar longe o bastante.
+  if (largura >= 1000) {
+    await ate(`window.__cao.estado.lado`);
+    await foto(`busto-tres-quartos-${largura}`);
+    await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: largura - 4, y: 4 }, s);
+    await ate(`!window.__cao.estado.lado`);
+    assert.equal(await soma(...lente), antes.lente, "a lente aprovada não voltou");
+  }
+  await js(`window.__cao.farol("conversa")`);
+  // Parado, o busto não redesenha sozinho além da piscada.
+  const desenhos = await js(`window.__cao.estado.desenhos`); await espera(2000);
+  assert.ok(await js(`window.__cao.estado.desenhos`) - desenhos <= 2, "redesenho contínuo em repouso");
+  const giro = () => js(`document.getElementById('cao-rosto').style.transform`);
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: 4, y: 4 }, s); await espera(300);
+  const esquerda = await giro();
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: largura - 4, y: 4 }, s); await espera(300);
+  assert.notEqual(await giro(), esquerda, "o busto não acompanhou o cursor");
+  // Inclinado para qualquer lado, o busto não cobre a barra de botões (inclusive a borda de cima).
+  for (const x of [4, largura - 4]) {
+    await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x, y: 4 }, s); await espera(300);
+    assert.deepEqual(await js(`[...document.querySelectorAll('#cao-agente .cao-principal button')].filter((b) => { const r = b.getBoundingClientRect(); return [r.x + 3, r.right - 3].some((px) => !b.contains(document.elementFromPoint(px, r.y + 2))); }).map((b) => b.getAttribute("aria-label"))`), [], "busto cobre a barra");
+  }
+  await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] }, s);
+  const parado = await giro();
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: 4, y: 4 }, s); await espera(300);
+  assert.equal(await giro(), parado, "seguiu o cursor com movimento reduzido");
+  assert.equal(await js(`getComputedStyle(document.getElementById('cao-rosto')).animationName`), "none");
+  await cdp("Emulation.setEmulatedMedia", { features: [] }, s);
+  console.log(`ok ${largura}: busto com estados, boca, cursor e movimento reduzido`);
 }
 
 const fala = `document.querySelector('.cao-fala')?.textContent`;
@@ -141,7 +178,14 @@ try {
       await ate(`!!document.getElementById('cao-chamar')`);
       assert.equal(await js(visivel("#cao-chamar, .cao-suporte-lancador")), 1, "um só botão flutuante");
       assert.equal(await js(`!!document.getElementById('cao-agente')`), false);
-      assert.equal(eventos.filter((e) => e.method === "Network.requestWillBeSent" && /cao-motor|painel\.js/.test(e.params.request.url)).length, 0, "o motor só baixa depois do clique");
+      assert.equal(eventos.filter((e) => e.method === "Network.requestWillBeSent" && /cao-motor|painel\.js|mediapipe|pingo/.test(e.params.request.url)).length, 0, "painel, voz e câmera só depois do clique");
+      // O lançador é só o busto: sem texto, com nome acessível, alvo de toque e foco pelo teclado.
+      await ate(`!!document.querySelector('#cao-chamar canvas')?.dataset.pronto`);
+      const lancador = await js(`(() => { const b = document.getElementById('cao-chamar'), r = b.getBoundingClientRect(); b.focus(); return { texto: b.textContent.trim(), nome: b.getAttribute('aria-label'), w: r.width, h: r.height, foco: document.activeElement === b, baixado: performance.getEntriesByType('resource').filter((e) => e.name.includes('/agente/busto/')).reduce((t, e) => t + e.decodedBodySize, 0) }; })()`);
+      assert.equal(lancador.texto, ""); assert.equal(lancador.nome, "Abrir o guia do CAO");
+      assert.ok(lancador.w >= 44 && lancador.h >= 44 && lancador.foco, JSON.stringify(lancador));
+      assert.ok(lancador.baixado > 0 && lancador.baixado < 80_000, "arte do busto: " + lancador.baixado + " bytes");
+      console.log(`ok ${largura}: busto como único lançador, ${lancador.baixado} bytes`);
       await foto(`entrada-${largura}`);
       await clicar(`document.getElementById('cao-chamar')`);
       await ate(`${pronto} && /^Oi/.test(${fala})`);
@@ -150,7 +194,7 @@ try {
       if (!movel) assert.ok(m.mainDireita <= m.painelX + 1, "o painel cobre o conteúdo");
       await ate(`window.__cao.estado.expr === "feliz"`);
       await foto(`guia-${largura}`);
-      await puxarPeca({ cdp, s, js, ate, clicar, foto }, largura, movel);
+      await provarBusto({ cdp, s, js, ate, pedir, foto }, largura);
       // Três rotas reais, por teclado.
       for (const [texto, caminho, titulo] of [["abre o currículo", "/cv/", "Currículo"], ["abre o editorial", "/editorial/", "Editorial"], ["abre o agora", "/agora/", "Agora"]]) {
         await pedir(texto);
@@ -378,40 +422,6 @@ try {
     assert.equal(await js(`window.micProva.posts`),0);
     console.log(`ok microfone ${largura}: captura real, WAV, consentimento, fixture ASR revisável, navegação, cancelamento`);
   });
-  // Farol CRT: render real do asset original, estados observáveis e independentes das letras.
-  for(const [largura,altura,movel] of [[1280,800,false],[390,844,true]]) await navegador(async ({cdp,s,js,ate,ir,clicar,pedir,foto})=>{
-    await cdp("Emulation.setDeviceMetricsOverride",{width:largura,height:altura,deviceScaleFactor:1,mobile:movel},s);
-    await ir("/");await clicar(`document.getElementById('cao-chamar')`);await ate(pronto);
-    const medidas=await js(`(()=>{const m=window.__cao, todas=[];for(const expr of m.expressoes){m.trocar({expr});for(const piscada of [0,.5,1]){m.aoVivo.enviar({fonte:"webcam",boca:.5,piscada,rx:.15,ry:.2,rz:0});m.desenhar(1);todas.push({expr,piscada,...m.proporcoes()});}}m.aoVivo.parar();return todas})()`);
-    assert.ok(medidas.length>=18);
-    for (const d of medidas){assert.deepEqual(d.aberturaReal,{abertura:1,inclinacao:0,centro:0,sorriso:0});assert.equal(d.letraO[0],d.letraO[1]);assert.equal(d.lente[0],d.lente[1]);}
-    await js(`window.__cao.trocar({expr:"neutro"});window.__cao.aoVivo.enviar({fonte:"webcam",boca:.3,piscada:1,rx:0,ry:0,rz:0});window.__cao.farol("audio");window.__cao.desenhar(1);true`);
-    await foto(`lente-circular-piscada-${largura}`);
-    await js(`window.__cao.aoVivo.parar();window.__cao.trocar({expr:"feliz"});true`);
-    const diag=await js(`window.__cao.farolDiagnostico()`);
-    assert.equal(diag.cabe,true);assert.equal(diag.erro,null);assert.ok(diag.z>.04&&diag.z<.048);
-    await ate(`window.__cao.estado.expr==="feliz" && !window.__cao.farolDiagnostico().visivel`);
-    await js(`window.__cao.trocar({expr:"neutro"});window.__cao.farol("lendo");true`);
-    await ate(`window.__cao.farolDiagnostico().visivel && window.__cao.farolDiagnostico().estado==="lendo"`);
-    await foto(`farol-lendo-${largura}`);
-    await js(`window.__cao.farol("audio");true`);
-    await ate(`window.__cao.farolDiagnostico().visivel && window.__cao.farolDiagnostico().estado==="audio"`);
-    await foto(`farol-audio-${largura}`);
-    await js(`window.__cao.trocar({expr:"feliz"});true`);
-    await ate(`!window.__cao.farolDiagnostico().visivel`);
-    assert.equal(await js(`(()=>{try{window.__cao.farol("inventado");return false}catch{return true}})()`),true);
-    await pedir("xyzqwk");await ate(`window.__cao.farolDiagnostico().estado==="erro"`);
-    await foto(`farol-erro-${largura}`);
-    console.log(`ok CRT ${largura}: z, asset, estados, letra O e evento real`);
-  });
-  await navegador(async ({cdp,s,js,ate,ir,clicar,pedir})=>{
-    await cdp("Network.setBlockedURLs",{urls:["*arte/crt-pictogramas.json*"]},s);
-    await ir("/");await clicar(`document.getElementById('cao-chamar')`);await ate(pronto);
-    const diag=await js(`window.__cao.farolDiagnostico()`);
-    assert.equal(diag.cabe,false);assert.equal(diag.visivel,false);assert.ok(diag.erro);
-    await pedir("abre o currículo");await ate(`location.pathname==="/cv/" && ${pronto} && /^Chegamos/.test(${fala})`);
-    console.log("ok CRT fallback: farol original e navegação permanecem");
-  });
   // Se o guia não carregar, o chat antigo volta a ter botão e nada finge sucesso.
   await navegador(async ({ cdp, s, js, ate, ir, clicar, foto }) => {
     await cdp("Network.setBlockedURLs", { urls: ["*agente/painel.js*"] }, s);
@@ -422,13 +432,24 @@ try {
     await foto("falha-guia");
     console.log("ok falha do guia: chat antigo de volta");
   });
-  // Sem o motor 3D, a navegação continua e a página diz que o rosto não abriu.
-  await navegador(async ({ cdp, s, js, ate, ir, clicar, pedir }) => {
-    await cdp("Network.setBlockedURLs", { urls: ["*agente/motor/cao-motor.js*"] }, s);
+  // Sem a tela do farol, o busto segue com a lente original e a navegação continua.
+  await navegador(async ({ cdp, s, js, ate, ir, clicar, pedir, foto }) => {
+    await cdp("Network.setBlockedURLs", { urls: ["*agente/busto/farol.webp*"] }, s);
     await ir("/");
     await clicar(`document.getElementById('cao-chamar')`);
-    await ate(`/rosto 3D não abriu/.test(document.getElementById('cao-agente')?.textContent)`);
-    assert.equal(await js(`${botao("Inspecionar peças")}.getClientRects().length`), 0, "sem motor não há o que inspecionar");
+    await ate(`document.getElementById('cao-rosto')?.dataset.pronto === "1"`);
+    assert.equal(await js(`window.__cao.estado.pictograma`), null);
+    await foto("busto-sem-tela-do-farol");
+    await pedir("abre o currículo");
+    await ate(`location.pathname === '/cv/' && /^Chegamos/.test(${fala})`);
+    console.log("ok farol fallback: lente original e navegação permanecem");
+  });
+  // Sem a arte do busto, a navegação continua e a página diz que ele não abriu.
+  await navegador(async ({ cdp, s, js, ate, ir, clicar, pedir }) => {
+    await cdp("Network.setBlockedURLs", { urls: ["*agente/busto/*.webp*"] }, s);
+    await ir("/");
+    await clicar(`document.getElementById('cao-chamar')`);
+    await ate(`/busto do CAO não abriu/.test(document.getElementById('cao-agente')?.textContent)`);
     await pedir("abre o currículo");
     await ate(`location.pathname === '/cv/' && /^Chegamos/.test(${fala})`);
     console.log("ok sem motor: navegação continua");

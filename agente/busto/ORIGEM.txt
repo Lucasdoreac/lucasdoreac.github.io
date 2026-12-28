@@ -1,0 +1,33 @@
+Busto 2.5D do CAO. Derivado sem redesenho da arte aprovada pelo Hako (19/12/2026): cadernos/2026-12-guilty-gear-3d-2d/rosto-cao-real/olhos-padrao (ramo rosto-cao-2d3d).
+base.webp: 1-frente-1, corte 1000x843+0+157, 512x432. olhos.webp: retângulo 184x96+116+210 das nove expressões frontais, empilhado.
+
+sha256 das fontes:
+bfcc2bf4e5b64d70993f1b8d8a45b7f20b79e44d4afe60924487c89bcfb487de  1-frente-1.png
+ee828ba4f88476b353b81e3e575bc1e5653a901ba6e9b9d7562007f38912d9a2  2-frente-1.png
+ef1ae750e7e35e643c55692f9974d75b7b8b2c903f69c0620f4a065409f25771  3-frente-1.png
+7e09a0030dc3868e03f6a99417c60ed2f53bf1df9ef8e51e8aab264b5f93cd46  4-frente-1.png
+ac9a934c695566bd360df1644471cad391f4541a8d0abafb4e5cf163700a2bc4  5-frente-1.png
+32567887ff838f61a05c82c26026dbb07a1dab552a2329f62ea3106328d943f2  6-frente-1.png
+1fdad98f2da6393537b2a97d2ee4bc6b84383a820d70fdf0a6418e6e2a5c6f1a  7-frente-1.png
+563486c6f1ebd6a8325271c01da4c4fc810799d7ce35d28e5749d1b826d1c585  8-frente-1.png
+c8a7a83730e491151bc3582b1388e6a6f532de29835904499932ff5ccf4bf9bc  9-frente-1.png
+
+sha256 dos derivados:
+12fca21d9395fe1ed0aa5f8bbab66b53a7db0e29a8a47b2d0e0ac1763abbf6a5  base.webp
+5be51ec316da5e8ef7c431348fbed99e8b9547e111dcb95d3a96d0df50cef968  olhos.webp
+
+farol.webp: lente redonda (80x80 em 222,210 da base) dos quadros aprovados pictogramas/*-frente.png, empilhada na ordem conversa, pensando, audio, certo, erro, lendo. Recorte 460x260 alinhado em 175,532 sobre 1-frente-1 (diferença zero no olho esquerdo).
+tres-quartos.webp: olhos-padrao/1-tres-quartos-1, mesmo corte da base.
+
+sha256 das fontes:
+dc84e1fdd29d20ad97b35405bbcc2ef5860bdd97fd3348f0baf947d4e1e036c2  10-conversa-frente.png
+bb728188c1b6d6a0045d87144bcb2a433f647ff8f7a5d25b9fb4467243ed48c7  01-pensando-frente.png
+f3b50e0584b26593d1e8efc5cc81f267bd929ea9f301d17a90f62f558e718ebd  11-audio-frente.png
+b521ed40ebab51626a3e2903d862048720c414b17dafb38c70196ac1315ba4f0  12-certo-frente.png
+e60ebb31228ebb708dfec7ebd8976e99655d85eebd174c6fa7b536da5e0910a4  06-erro-frente.png
+0f3c3c6fa402a0764b5e7aea82b42e6185919c63e3f6f6a6274c249ed5aa83e7  09-lendo-frente.png
+4847d0919c113018100b82ed56491439748b4097fbd64d7393f0bf679f1a03fb  1-tres-quartos-1.png
+
+sha256 dos derivados:
+624aa6bd212b10fa6f71923395d3b72f8b14d1c5555fb262865b4adc11d7b5b8  farol.webp
+baef4c70767ab8d8afd3329855339015f90ae1135deee9966174617d1bd27dc3  tres-quartos.webp
