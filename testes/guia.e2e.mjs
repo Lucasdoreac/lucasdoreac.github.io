@@ -45,9 +45,15 @@ async function navegador(usar) {
     const clicar = async (seletor) => {
       await ate(`!!(${seletor})`);
       await js(`(${seletor}).scrollIntoView({ block: "center", behavior: "instant" })`); await espera(200);
-      const { x, y, livre } = await js(`(() => { const e = ${seletor}, b = e.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2; return { x, y, livre: e.contains(document.elementFromPoint(x, y)) }; })()`);
-      if (!livre) console.log("coberto:", await js(`(() => { const e = ${seletor}, b = e.getBoundingClientRect(), t = document.elementFromPoint(${x}, ${y}); return JSON.stringify({ alvo: [b.x, b.y, b.width, b.height], tela: [innerWidth, innerHeight], topo: t && (t.tagName + "#" + t.id + "." + t.className), dentro: t && t.closest("[id]")?.id, texto: t?.textContent?.slice(0, 60), painel: document.getElementById("cao-agente")?.scrollTop, pagina: location.pathname }); })()`));
-      assert.ok(livre, "alvo coberto: " + seletor);
+      // Logo depois de navegar, a transição entre páginas (@view-transition) pode segurar o teste de
+      // toque por um instante. Espera no máximo 5 s, registra o que estava por cima e reprova se persistir.
+      let x, y, livre, topo;
+      for (let fim = Date.now() + 5000, avisou = false; ; await espera(150)) {
+        ({ x, y, livre, topo } = await js(`(() => { const e = ${seletor}, b = e.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2, t = document.elementFromPoint(x, y); return { x, y, livre: e.contains(t), topo: (t ? t.tagName + "#" + t.id + "." + t.className : "nada") + " em " + location.pathname + " " + Math.round(x) + "," + Math.round(y) + " de " + innerWidth + "x" + innerHeight + ", animações " + document.getAnimations().map((a) => a.effect?.pseudoElement || a.animationName || a.transitionProperty).join(" ") }; })()`));
+        if (livre || Date.now() > fim) break;
+        if (!avisou) { avisou = true; console.log("coberto:", topo); }
+      }
+      assert.ok(livre, "alvo coberto: " + seletor + " por " + topo);
       for (const type of ["mousePressed", "mouseReleased"]) await cdp("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 }, s);
     };
     const tecla = async (key, code, texto) => { await cdp("Input.dispatchKeyEvent", { type: "keyDown", key, windowsVirtualKeyCode: code, text: texto }, s); await cdp("Input.dispatchKeyEvent", { type: "keyUp", key, windowsVirtualKeyCode: code }, s); };
