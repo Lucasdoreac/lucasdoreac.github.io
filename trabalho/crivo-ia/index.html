@@ -95,14 +95,14 @@
         </div>
 
         <h3 style="margin-top: 2.5rem">Como a entrega é conferida</h3>
-        <p>Cada pull request e cada push na main passam por uma esteira na nuvem. O método vem de um projeto anterior, cujo contrato de verificação tem 62 testes. Na <a href="https://github.com/Lucasdoreac/crivo-ia/pull/5">versão integrada à main</a> (commit <code>cbf6d0d</code>), o <a href="https://github.com/Lucasdoreac/crivo-ia/actions/runs/52395995092">build público</a> registrou:</p>
+        <p>Cada pull request e cada push na main passam por uma esteira na nuvem. A suíte do Crivo passou por 62 testes no <a href="https://github.com/Lucasdoreac/crivo-ia/actions/runs/52395995218">CI de verificação</a>. Na <a href="https://github.com/Lucasdoreac/crivo-ia/pull/5">versão integrada à main</a> (commit <code>cbf6d0d</code>), o <a href="https://github.com/Lucasdoreac/crivo-ia/actions/runs/52395995092">build público</a> registrou:</p>
         <ul style="max-width: 65ch">
           <li>Duas construções com a mesma data de referência: wheel idêntico byte a byte; no pacote de código-fonte (sdist), o conteúdo dos arquivos é igual, mas os bytes do arquivo compactado não.</li>
           <li>Instalação em ambiente limpo: a suíte válida passa (2 de 2) e a suíte com erro proposital reprova (1 de 2), como previsto.</li>
           <li>Lint, análise estática de segurança, auditoria das dependências travadas e varredura de segredos, dentro do escopo desse workflow.</li>
           <li>SBOM no formato SPDX do conteúdo do wheel e proveniência atestada, ambos vinculados a esse commit.</li>
         </ul>
-        <p>Vale para os arquivos dessa construção, que não publica nenhuma versão. A <a href="https://lucasdoreac.github.io/crivo-ia/">página do projeto</a> explica o que o crivo-ia confere e o que ele ainda não faz.</p>
+        <p>Vale para os arquivos dessa construção, que não publica nenhuma versão. Os artefatos do run ficam retidos por 3 dias; a página do run continua. A <a href="https://lucasdoreac.github.io/crivo-ia/">página do projeto</a> explica o que o crivo-ia confere e o que ele ainda não faz.</p>
       </div>
     </section>
 
