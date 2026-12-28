@@ -1,5 +1,8 @@
 # Guia 3D do CAO
 
+## Busto 2.5D: reprovado e fora de produção (28/12/2026)
+O Hako reprovou o busto publicado pelo PR 45 (letra torta e pupila estranha) e pediu a versão anterior para testar. A home voltou à árvore de `6f55223` pela reversão dos PRs 45 e 46. A fonte fica, sem produção, nos ramos `busto-cao-20261228` (`a20cd59`) e `busto-cao-prova-20261228` (`ac359c9`). Não republicar sem novo aceite visual do Hako sobre imagem do rosto inteiro.
+
 Botão "Guia 3D do CAO" nas páginas que incluem `agente/entrada.js`. Rosto original (motor em `motor/`, ver `motor/ORIGEM.txt`) e navegação por texto com regras fixas, só para endereços do índice (`dados/mapa-paginas.json`). Não fala. O espelho facial é opt-in: três canais geométricos locais (boca, piscada, cabeça), sem reconhecimento ou armazenamento de identidade. O sensor é desligado ao cancelar, fechar, esconder ou sair. A caixa opt-in de IA envia somente a pergunta ao Worker /api/support/avatar, que executa buscas públicas e retorna fontes; nenhuma ação remota de navegação. O visitante escolhe abrir uma fonte. O modo local nunca depende do Worker. O chat de suporte da home continua acessível.
 
 Prova: `node --test testes/agente.test.mjs` e `testes/guia.e2e.mjs` (CI `guia-prova.yml`). O candidato com voz e câmera segue no ramo `agente-cao-candidato-20261227`.
