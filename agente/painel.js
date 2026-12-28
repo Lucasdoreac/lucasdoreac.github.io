@@ -1,4 +1,4 @@
-// Guia do CAO no próprio site: busto 2.5D da arte aprovada e navegação por texto. Voz sintética local, espelho facial e IA somente com consentimento.
+// Guia 3D do CAO no próprio site: rosto original montado na página e navegação por texto. Voz sintética local, espelho facial e IA somente com consentimento.
 import { criarAgente, enderecos, ORIGEM } from "./ferramentas.js";
 import { planejarRoteiro, pedidoDeAcao } from "./planejador.js";
 import { consultarAgente } from "./agente-remoto.js";
@@ -8,7 +8,6 @@ import { criarGravador, transcrever } from "./microfone.js";
 import { estadoDoFarol } from "./farol.js";
 import { criarEscuta, reconhecimentoNativo } from "./escuta.js";
 import { rotular } from "./icones.js";
-import { criarBusto } from "./busto/busto.js";
 
 const CHAVE_ABERTO = "cao-aberto";
 const no = (tag, props = {}, ...filhos) => { const n = Object.assign(document.createElement(tag), props); n.append(...filhos); return n; };
@@ -22,7 +21,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   document.head.append(no("link", { rel: "stylesheet", href: new URL("agente/painel.css", raiz).href }));
   const canvas = no("canvas", { id: "cao-rosto" });
   canvas.setAttribute("role", "img");
-  canvas.setAttribute("aria-label", "Busto do CAO");
+  canvas.setAttribute("aria-label", "Rosto 3D do CAO");
   const fala = no("p", { className: "cao-fala" }); fala.setAttribute("role", "status");
   const opcoes = no("ul", { className: "cao-opcoes" });
   const trilha=no("details",{className:"cao-trilha",hidden:true},no("summary",{textContent:"Ferramentas do agente"}));
@@ -41,6 +40,8 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const estadoVoz = no("p", { className: "cao-nota", textContent: "Voz experimental Pingo-PTBR (SemFence): baixa o modelo e o runtime, gera a fala neste aparelho, sem enviar o texto. Desativar libera o motor." });
   estadoVoz.setAttribute("role", "status");
   const fechar = no("button", { type: "button", textContent: "Fechar" });
+  const pecas = no("button", { type: "button", hidden: true }); // o motor mostra quando souber inspecionar
+  pecas.setAttribute("aria-pressed", "false"); rotular(pecas, "Inspecionar peças", "pecas");
   const live = no("button", { type: "button" });
   live.setAttribute("aria-pressed","false");
   rotular(live,"Conversar ao vivo com CAO","mic");
@@ -50,7 +51,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const liveNota=no("p",{className:"cao-live-nota",textContent: live.disabled?"Seu navegador não oferece reconhecimento ao vivo. Use texto ou gravação alternativa.":"Ao conversar, o navegador reconhece a voz; a IA recebe só a pergunta em texto. Desative a IA para usar o guia local."});
   liveNota.setAttribute("role","status");
   const liveTexto=no("p",{className:"cao-live-texto",hidden:true});liveTexto.setAttribute("aria-live","polite");
-  const principal = no("div", { className: "cao-principal" }, live, botaoVoz, camera, fechar);
+  const principal = no("div", { className: "cao-principal" }, live, botaoVoz, camera, pecas, fechar);
   rotular(botaoVoz,"Ativar voz sintética","voz");rotular(camera,"Usar minha câmera","camera");rotular(fechar,"Fechar","fechar");rotular(parar,"Parar consulta","parar");
   const estadoMic = no("p", {className:"cao-nota"}); estadoMic.setAttribute("role","status");
   const previa = no("audio", { controls:true, preload:"metadata", hidden:true });
@@ -65,13 +66,12 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const enviar=no("button",{type:"submit"});rotular(enviar,"Pedir","enviar");
   const form = no("form", {}, entrada, enviar);
   const alternativa=no("details",{className:"cao-alternativa"},no("summary",{textContent:"Alternativa de gravação"}),mic);
-  const em3d = no("p", { className: "cao-nota" }, no("a", { href: new URL("/cao/", "https://lucasdoreac.github.io").href, textContent: "Ver o CAO em 3D, peça por peça →" }));
   const controles = no("div", { className: "cao-controles" }, liveNota, liveTexto, fala, comentario, trilha, acoesEl, opcoes, micBox, form, botoes, alternativa, estadoCamera, estadoVoz,
     no("label", {}, modelo, " IA com ferramentas: envia somente a pergunta e contexto público à Cloudflare (sem dados pessoais)"),
     no("label", {}, lembrar, " Lembrar pedidos do guia local nesta aba"),
-    no("p", { className: "cao-nota", textContent: "Converse ao vivo ou digite; o guia abre páginas, busca e destaca seções localmente. A IA consulta uma base pública quando autorizada, sem histórico remoto. A voz local é opcional; o texto continua disponível." }), em3d);
+    no("p", { className: "cao-nota", textContent: "Converse ao vivo ou digite; o guia abre páginas, busca e destaca seções localmente. A IA consulta uma base pública quando autorizada, sem histórico remoto. A voz local é opcional; o texto continua disponível." }));
   const painel = no("aside", { id: "cao-agente" }, canvas, principal, controles);
-  painel.setAttribute("aria-label", "Guia do CAO");
+  painel.setAttribute("aria-label", "Guia 3D do CAO");
 
   // O chat de suporte que já existe na página continua a um toque.
   const suporte = () => document.querySelector("#cao-suporte [data-abrir]");
@@ -305,11 +305,13 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
 
 
 
-  // Busto 2.5D: a mesma interface que o painel já usava, sem baixar o motor 3D. Sem a arte, a navegação continua.
-  const semRosto = () => canvas.replaceWith(no("p", { className: "cao-nota", textContent: "O busto do CAO não abriu neste navegador; a navegação continua funcionando." }));
-  const busto = criarBusto(canvas);
-  globalThis.__cao = busto;
-  busto.pronto.then(() => { camera.disabled = false; aplicada = null; farolAplicado = null; aplicarExpressao(); aplicarFarol(); atualizarRosto(); }).catch(semRosto);
+  // Motor canônico do CAO (repositório cao), empacotado em agente/motor/. Sem ele a navegação continua.
+  const semRosto = () => (pecas.hidden = true, canvas.replaceWith(no("p", { className: "cao-nota", textContent: "O rosto 3D não abriu neste navegador; a navegação continua funcionando." })));
+  globalThis.CAO_MONTAGEM = { canvas, base: new URL("agente/motor/", raiz).href, botaoInspecionar: pecas };
+  import(new URL("agente/motor/cao-motor.js", raiz).href).then(() => {
+    const conferir = () => { if (canvas.dataset.pronto === "erro") semRosto(); else if (canvas.dataset.pronto === "1") { camera.disabled = false; aplicarExpressao(); aplicarFarol(); } else if (canvas.isConnected) setTimeout(conferir, 200); };
+    conferir();
+  }).catch(semRosto);
 
   const executar = (acoes) => {
     for (const { nome, args } of acoes) {
