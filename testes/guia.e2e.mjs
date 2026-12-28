@@ -97,7 +97,8 @@ async function provarBusto({ cdp, s, js, ate, pedir, foto }, largura) {
   await js(`window.__cao.aoVivo.parar(); window.__cao.farol("conversa")`);
   assert.equal(await soma(...boca), antes.boca, "a boca não voltou");
   // Três quartos: só com o farol apagado, cursor à esquerda e sem movimento reduzido.
-  await js(`window.__cao.farol(null)`);
+  // O pedido sem resposta deixou a expressão cética; três quartos só vale em repouso neutro.
+  await js(`window.__cao.trocar({ expr: "neutro" }); window.__cao.farol(null)`);
   await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] }, s);
   await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: 0, y: 4 }, s);
   // No painel o busto fica à direita; em tela estreita o cursor pode não chegar longe o bastante.
