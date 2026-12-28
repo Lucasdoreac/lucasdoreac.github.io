@@ -31,6 +31,13 @@ for (const [titulo, pasta] of [["Antes (candidato a20cd59)", "./antes/agente/bus
     figura(todos, canvas, nome, 142);
     busto.descartar();
   }
+  const rostos = linha(titulo + ": expressões"), pequenos = linha(titulo + ": expressões em 64 px");
+  for (const expr of ["neutro", "desconfiado", "sonolento", "feliz", "surpreso", "irritado", "cetico", "pensando"]) {
+    const canvas = document.createElement("canvas"), busto = criarBusto(canvas);
+    await busto.pronto; busto.trocar({ expr });
+    figura(rostos, canvas, expr, 160); figura(pequenos, canvas, expr, 64);
+    busto.descartar();
+  }
 }
 document.body.dataset.pronto = "1";
 </script>

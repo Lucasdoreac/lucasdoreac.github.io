@@ -87,9 +87,16 @@ async function provarBusto({ cdp, s, js, ate, pedir, foto }, largura) {
     await foto(`busto-farol-${nome}-${largura}`);
   }
   assert.equal(vistas.size, 7, "cada estado precisa de um pictograma próprio na lente");
-  await js(`window.__cao.farol(null); window.__cao.trocar({ expr: "sonolento" })`);
-  assert.notEqual(await soma(...lente), antes.lente, "a expressão não mudou a força da lente");
-  assert.equal(await soma(...c), antes.c, "a expressão mexeu no C");
+  // Expressões: as oito combinações de letras do motor, cada uma distinta, sem mexer no chapéu.
+  await js(`window.__cao.farol(null)`);
+  const rostos = new Set();
+  for (const expr of ["neutro", "desconfiado", "sonolento", "feliz", "surpreso", "irritado", "cetico", "pensando"]) {
+    await js(`window.__cao.trocar({ expr: "${expr}" })`);
+    rostos.add(`${await soma(...c)}/${await soma(...lente)}`);
+    assert.equal(await soma(...chapeu), antes.chapeu);
+    await foto(`busto-expr-${expr}-${largura}`);
+  }
+  assert.equal(rostos.size, 8, "cada expressão precisa de um rosto próprio");
   await js(`window.__cao.trocar({ expr: "neutro" })`);
   assert.equal(await js(`(()=>{try{window.__cao.farol("inventado");return false}catch{return true}})()`), true);
   await pedir("xyzqwk"); await ate(`window.__cao.estado.pictograma === "erro"`);

@@ -4,6 +4,8 @@ base.webp e tres-quartos.webp: render original expressoes-25d/fontes/bases/<vist
 emblema.webp: máscara isolada, só de frente, em 159,128 da base: preenche com o feltro vizinho a faixa cinza entre a foice e a aba. Apagar o arquivo desliga o retoque.
 farol.webp: lente redonda (80x80 em 222,210) dos quadros aprovados pictogramas/*-frente.png: conversa, pensando, audio, certo, erro, lendo.
 
+glifos.js: LETRAS de Lucasdoreac/cao, estudio/src/expressoes.js; posição pelos centros dos olhos no render (157,265 e 261,249 na base), inclinação -8,9 graus, escala 0,461.
+
 sha256 das fontes:
 49f882d44048041ddf1b10207002f96166e8951be2c1897252115cd19eea0ef0  expressoes-25d/fontes/bases/frente/_base_1-c_o.png
 a730b6ecef1f036d682c6f1fe4270a02c75eb02125e2650e2b3415e649896e37  expressoes-25d/fontes/bases/tres-quartos/_base_1-c_o.png

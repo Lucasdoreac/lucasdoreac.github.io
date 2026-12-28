@@ -9,8 +9,10 @@ test("farol: seis pictogramas na lente, apagado sem estado e durante a piscada",
   assert.ok(quadro({ piscada: 1 }).luz < 0.5);
 });
 
-test("expressão muda lente, cabeça e boca; nunca troca o pictograma", () => {
-  for (const expr of Object.keys(EXPRESSOES)) assert.equal(quadro({ expr, farol: "certo" }).pictograma, 3);
+test("letras do motor: com letra nos dois olhos a tela apaga", () => {
+  const letras = Object.fromEntries(Object.keys(EXPRESSOES).map((e) => [e, quadro({ expr: e }).esq + (quadro({ expr: e }).dir ?? "")]));
+  assert.deepEqual(letras, { neutro: "C", desconfiado: "cc", sonolento: "uu", feliz: "^^", surpreso: "O", irritado: "><", cetico: "¬", pensando: "o" });
+  for (const expr of Object.keys(EXPRESSOES)) assert.equal(quadro({ expr, farol: "certo" }).pictograma, EXPRESSOES[expr].dir ? null : 3);
   assert.equal(quadro({ expr: "sonolento" }).luz, 0.75);
   assert.equal(quadro({ expr: "surpreso" }).boca, 0.45);
   assert.equal(quadro({ expr: "surpreso", boca: 1 }).boca, 1);

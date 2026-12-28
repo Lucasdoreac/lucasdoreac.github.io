@@ -1,27 +1,51 @@
 // Busto 2.5D do CAO: render original (C de metal e lente sem pupila) com a boca oficial. Sem 3D e sem laço
 // de quadros: o canvas só é redesenhado quando o estado muda; balanço e olhar são CSS.
+import { LETRAS } from "./glifos.js";
 const LARGURA = 512, ALTURA = 432;
 // Metade de baixo da boca oficial, cortada na linha do meio dos dentes (ver ORIGEM.txt).
 const MANDIBULA = [[157, 344], [291, 321], [295, 343], [162, 367]];
 const ABERTURA = 9; // px da base com a boca toda aberta
 const EMBLEMA = { x: 159, y: 128 };
 // Lente no aro fixo e a tela dos pictogramas, redonda, dentro dela.
-const LENTE = { x: 261.5, y: 249.5, r: 33 };
+const LENTE = { x: 261.5, y: 249.5, r: 34 };
 const TELA = { x: 222, y: 210, lado: 80 };
 
-// Expressão sem trocar peça: inclinação da cabeça, força da lente e boca do motor (estudio/src/expressoes.js).
+// As mesmas expressões do motor (estudio/src/expressoes.js): letra de cada olho, inclinação, lente e boca.
+// dir ausente = o olho direito é a própria lente, onde passam os pictogramas do Farol.
 export const EXPRESSOES = {
-  neutro: {}, desconfiado: { cabeca: [0.03, -0.07, -0.025] }, sonolento: { cabeca: [0.07, 0, 0.04], luz: 0.75 },
-  feliz: { cabeca: [-0.035, 0, -0.03], luz: 1.15 }, surpreso: { cabeca: [-0.05, 0, 0], luz: 1.3, boca: 0.45 },
-  irritado: { cabeca: [0.06, 0, 0], luz: 1.2 }, cetico: { cabeca: [0.02, 0.05, -0.05] }, pensando: { cabeca: [-0.05, 0.08, 0.07] },
+  neutro: { esq: "C" }, desconfiado: { esq: "c", dir: "c", cabeca: [0.03, -0.07, -0.025] },
+  sonolento: { esq: "u", dir: "u", cabeca: [0.07, 0, 0.04], luz: 0.75 }, feliz: { esq: "^", dir: "^", cabeca: [-0.035, 0, -0.03], luz: 1.15 },
+  surpreso: { esq: "O", cabeca: [-0.05, 0, 0], luz: 1.3, boca: 0.45 }, irritado: { esq: ">", dir: "<", cabeca: [0.06, 0, 0], luz: 1.2 },
+  cetico: { esq: "¬", cabeca: [0.02, 0.05, -0.05] }, pensando: { esq: "o", cabeca: [-0.05, 0.08, 0.07] },
 };
+// Os dois aros na base, a inclinação da cabeça no render e a escala prancha -> base (distância entre olhos).
+const OLHO_C = { x: 157.2, y: 264.7, r: 40 };
+const INCLINACAO = -0.155, ESCALA = 0.461;
 export const FAROL_ESTADOS = ["conversa", "pensando", "audio", "certo", "erro", "lendo"];
 
 /** O que o canvas mostra: pictograma na lente (ou null), força da lente e abertura da boca. */
 export function quadro({ expr = "neutro", farol = null, boca = 0, piscada = 0 }) {
   const e = EXPRESSOES[expr] ?? EXPRESSOES.neutro, i = FAROL_ESTADOS.indexOf(farol);
   const fechou = piscada > 0.5;
-  return { pictograma: i < 0 || fechou ? null : i, luz: fechou ? 0.2 : e.luz ?? 1, boca: Math.max(boca, e.boca ?? 0) };
+  return { esq: e.esq, dir: e.dir ?? null, pictograma: i < 0 || fechou || e.dir ? null : i, luz: fechou ? 0.2 : e.luz ?? 1, boca: Math.max(boca, e.boca ?? 0) };
+}
+
+/** Uma letra de blocos de cobre dentro de um aro redondo, na inclinação da cabeça. */
+function desenharLetra(c, olho, letra) {
+  const { largura, blocos } = LETRAS[letra];
+  c.save();
+  c.fillStyle = "#1c1030"; c.beginPath(); c.arc(olho.x, olho.y, olho.r, 0, 7); c.fill();
+  c.translate(olho.x, olho.y); c.rotate(INCLINACAO); c.scale(ESCALA, ESCALA);
+  c.lineCap = "butt"; c.lineJoin = "round";
+  for (const bloco of blocos) {
+    const traco = (cor, espessura, dy) => {
+      c.strokeStyle = cor; c.lineWidth = espessura; c.beginPath();
+      for (let i = 0; i < bloco.length; i += 2) c[i ? "lineTo" : "moveTo"](bloco[i], bloco[i + 1] + dy);
+      c.stroke();
+    };
+    traco("#140b16", largura + 7, 2); traco("#8f4c2c", largura, 0); traco("#c8794a", largura * 0.6, -largura * 0.14); traco("#f0a86c", 3, -largura * 0.4);
+  }
+  c.restore();
 }
 
 const carregar = (nome) => new Promise((ok, erro) => {
@@ -47,7 +71,7 @@ export function criarBusto(canvas, { janela = window } = {}) {
     if (!base) return;
     const aoLado = deLado(), q = atual(), pictograma = pictogramaAtual();
     const dy = Math.round(q.boca * ABERTURA);
-    const chave = aoLado ? "lado" : `${pictograma}/${q.luz}/${dy}`;
+    const chave = aoLado ? "lado" : `${q.esq}${q.dir}/${pictograma}/${q.luz}/${dy}`;
     if (chave === desenhado) return;
     desenhado = chave; desenhos++;
     const c = canvas.getContext("2d");
@@ -58,8 +82,12 @@ export function criarBusto(canvas, { janela = window } = {}) {
     c.drawImage(base, 0, 0);
     if (emblema) c.drawImage(emblema, EMBLEMA.x, EMBLEMA.y);
     if (pictograma !== null) c.drawImage(tela, 0, pictograma * TELA.lado, TELA.lado, TELA.lado, TELA.x, TELA.y, TELA.lado, TELA.lado);
+    // Como no motor: o C do render só dá lugar a outra letra; com letra também à direita, a lente fecha atrás dela.
+    if (q.esq !== "C") desenharLetra(c, OLHO_C, q.esq);
+    if (q.dir) desenharLetra(c, LENTE, q.dir);
     // A lente só muda de intensidade; o aro e a abertura continuam redondos.
-    if (q.luz < 1) lente(`rgba(12,8,14,${1 - q.luz})`, "source-over");
+    if (q.dir) { /* lente coberta pela letra */ }
+    else if (q.luz < 1) lente(`rgba(12,8,14,${1 - q.luz})`, "source-over");
     else if (q.luz > 1) lente(`rgba(255,190,90,${(q.luz - 1) * 0.6})`, "lighter");
     if (dy > 0) {
       contorno(0); c.fillStyle = "#150c1a"; c.fill();

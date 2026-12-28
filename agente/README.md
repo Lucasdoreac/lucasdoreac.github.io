@@ -2,7 +2,7 @@
 
 ## Busto 2.5D v2 (candidato, sem aceite visual)
 Corrige só os três defeitos apontados pelo Hako, mantendo estilo, cor e enquadramento. Olhos: C de metal e lente sem pupila do render original; os pictogramas do Farol aparecem dentro do aro. Boca: a oficial, que abre pela linha do meio. Emblema: retoque isolado em `busto/emblema.webp`. Fontes e hashes em `busto/ORIGEM.txt`.
-- Expressões não trocam mais letras (dependiam do desenho reprovado): mudam inclinação da cabeça, força da lente e, na surpresa, a boca, com os valores do motor.
+- Expressões: as oito do motor, com as letras mecânicas de `/cao` (`busto/glifos.js`, cópia sem alteração de `estudio/src/expressoes.js`), na inclinação do render e em aro redondo, sem pálpebra em fenda. O C neutro é o do render; com letra à direita a tela do Farol apaga, como no motor. O acabamento em 2D dos blocos (cobre chapado com contorno) é novo e ainda não foi aceito.
 - Retoque do emblema é hipótese: a forma cinza já vem no render. Para corrigir na origem, renderizar `cao-corpo-roupao-v4.blend` sem o realce em faixa (`scripts/rosto_cao_metodo.py`) em Blender na nuvem e comparar; isso envia o modelo para fora e pede ok do Hako.
 - Prova: artefato `prova-guia` da CI (`folha-busto.png` compara com o candidato anterior).
 
