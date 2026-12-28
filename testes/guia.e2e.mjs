@@ -87,6 +87,19 @@ async function provarBusto({ cdp, s, js, ate, pedir, foto }, largura) {
     await foto(`busto-farol-${nome}-${largura}`);
   }
   assert.equal(vistas.size, 7, "cada estado precisa de um pictograma próprio na lente");
+  // Referência independente dos olhos neutros, recortada do render original: reprova pupila, fenda ou outro C.
+  const desvio = (pupila) => js(`(async () => {
+    const ref = new Image(); ref.src = "/testes/ref/olhos-neutro.png"; await ref.decode();
+    const plano = (fonte, sx, sy) => { const c = document.createElement("canvas"); c.width = ref.width; c.height = ref.height; const x = c.getContext("2d"); x.fillStyle = "rgb(16,16,16)"; x.fillRect(0, 0, c.width, c.height); x.drawImage(fonte, sx, sy, c.width, c.height, 0, 0, c.width, c.height); return x; };
+    const atual = plano(document.getElementById("cao-rosto"), 116, 220);
+    if (${pupila}) { atual.fillStyle = "#140c14"; atual.beginPath(); atual.moveTo(145, 23); atual.lineTo(150, 29); atual.lineTo(145, 35); atual.lineTo(140, 29); atual.fill(); }
+    const a = atual.getImageData(0, 0, ref.width, ref.height).data, b = plano(ref, 0, 0).getImageData(0, 0, ref.width, ref.height).data;
+    let fora = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) * 0.299 + Math.abs(a[i + 1] - b[i + 1]) * 0.587 + Math.abs(a[i + 2] - b[i + 2]) * 0.114 > 48) fora++;
+    return fora / (a.length / 4);
+  })()`);
+  await js(`window.__cao.trocar({ expr: "neutro" }); window.__cao.farol(null)`);
+  assert.ok(await desvio(false) < 0.001, "olhos neutros diferem do render original");
+  assert.ok(await desvio(true) > 0.001, "a referência não detectaria uma pupila");
   // Expressões: as oito combinações de letras do motor, cada uma distinta, sem mexer no chapéu.
   await js(`window.__cao.farol(null)`);
   const rostos = new Set();

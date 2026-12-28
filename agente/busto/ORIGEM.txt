@@ -23,3 +23,5 @@ sha256 dos derivados:
 ed1c228d4691451e20f0dba10239ab6cef70552e53edee9964fbb69bcb1b92df  tres-quartos.webp
 a2e0e33edd96ee633daeb766303ed7f0ad07c4964203c8c7b2515693791f2a55  emblema.webp
 624aa6bd212b10fa6f71923395d3b72f8b14d1c5555fb262865b4adc11d7b5b8  farol.webp
+
+testes/ref/olhos-neutro.png: retângulo 116,220,182x72 da mesma fonte frontal, sem passar pelo busto; a CI compara o rosto neutro com ele.
