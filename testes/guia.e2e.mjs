@@ -63,22 +63,52 @@ async function navegador(usar) {
   }
 }
 
-// Busto 2.5D no painel: estados, boca, lente intacta, olhar para o cursor e movimento reduzido.
-async function provarBusto({ cdp, s, js, foto }, largura) {
+// Busto 2.5D no painel: estados, farol, boca, olhar para o cursor e movimento reduzido.
+async function provarBusto({ cdp, s, js, ate, pedir, foto }, largura) {
   // Soma dos pixels de um retângulo do busto (coordenadas da base 512x432).
   const soma = (x, y, w, h) => js(`(() => { const d = document.getElementById('cao-rosto').getContext('2d').getImageData(${x}, ${y}, ${w}, ${h}).data; let t = 0; for (let i = 0; i < d.length; i += 4) t = (t * 31 + d[i] + d[i + 1] * 3 + d[i + 2] * 7 + d[i + 3]) % 1000000007; return t; })()`);
   const boca = [170, 330, 120, 60], chapeu = [100, 20, 200, 150];
   const antes = { boca: await soma(...boca), chapeu: await soma(...chapeu) };
-  await js(`window.__cao.farol("audio")`);
-  assert.equal(await js(`window.__cao.estado.quadro`), 6, "ouvindo");
-  await foto(`busto-ouvindo-${largura}`);
-  await js(`window.__cao.aoVivo.enviar({ fonte: "voz", boca: 1, piscada: 0, rx: 0, ry: 0, rz: 0 })`);
-  assert.notEqual(await js(`window.__cao.estado.quadro`), 6, "falando não é ouvindo");
+  // Farol: mesmos seis estados e a mesma regra do motor. A lente é o retângulo 222,210 (80x80).
+  const lente = [222, 210, 80, 80];
+  await js(`window.__cao.trocar({ expr: "neutro" }); window.__cao.farol(null)`);
+  antes.lente = await soma(...lente);
+  const vistas = new Set([antes.lente]);
+  for (const nome of ["conversa", "pensando", "audio", "certo", "erro", "lendo"]) {
+    await js(`window.__cao.farol("${nome}")`);
+    assert.equal(await js(`window.__cao.estado.pictograma`), nome);
+    assert.equal(await js(`window.__cao.estado.quadro`), 0, "o farol mudou a expressão");
+    vistas.add(await soma(...lente));
+    assert.equal(await soma(...boca), antes.boca); assert.equal(await soma(...chapeu), antes.chapeu);
+    await foto(`busto-farol-${nome}-${largura}`);
+  }
+  assert.equal(vistas.size, 7, "cada estado precisa de um pictograma próprio na lente");
+  await js(`window.__cao.trocar({ expr: "feliz" })`);
+  assert.equal(await js(`window.__cao.estado.pictograma`), null, "letra no olho direito apaga a tela");
+  await js(`window.__cao.trocar({ expr: "neutro" })`);
+  assert.equal(await js(`(()=>{try{window.__cao.farol("inventado");return false}catch{return true}})()`), true);
+  await pedir("xyzqwk"); await ate(`window.__cao.estado.pictograma === "erro"`);
+  await foto(`busto-erro-real-${largura}`);
+  await js(`window.__cao.farol("audio"); window.__cao.aoVivo.enviar({ fonte: "voz", boca: 1, piscada: 0, rx: 0, ry: 0, rz: 0 })`);
+  assert.equal(await js(`window.__cao.estado.pictograma`), "audio");
   assert.notEqual(await soma(...boca), antes.boca, "a boca não abriu");
   assert.equal(await soma(...chapeu), antes.chapeu, "falar mexeu fora de olhos e boca");
   await foto(`busto-falando-${largura}`);
   await js(`window.__cao.aoVivo.parar(); window.__cao.farol("conversa")`);
   assert.equal(await soma(...boca), antes.boca, "a boca não voltou");
+  // Três quartos: só com o farol apagado, cursor à esquerda e sem movimento reduzido.
+  await js(`window.__cao.farol(null)`);
+  await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] }, s);
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: 0, y: 4 }, s);
+  // No painel o busto fica à direita; em tela estreita o cursor pode não chegar longe o bastante.
+  if (largura >= 1000) {
+    await ate(`window.__cao.estado.lado`);
+    await foto(`busto-tres-quartos-${largura}`);
+    await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: largura - 4, y: 4 }, s);
+    await ate(`!window.__cao.estado.lado`);
+    assert.equal(await soma(...lente), antes.lente, "a lente aprovada não voltou");
+  }
+  await js(`window.__cao.farol("conversa")`);
   // Parado, o busto não redesenha sozinho além da piscada.
   const desenhos = await js(`window.__cao.estado.desenhos`); await espera(2000);
   assert.ok(await js(`window.__cao.estado.desenhos`) - desenhos <= 2, "redesenho contínuo em repouso");
@@ -151,7 +181,7 @@ try {
       if (!movel) assert.ok(m.mainDireita <= m.painelX + 1, "o painel cobre o conteúdo");
       await ate(`window.__cao.estado.expr === "feliz"`);
       await foto(`guia-${largura}`);
-      await provarBusto({ cdp, s, js, foto }, largura);
+      await provarBusto({ cdp, s, js, ate, pedir, foto }, largura);
       // Três rotas reais, por teclado.
       for (const [texto, caminho, titulo] of [["abre o currículo", "/cv/", "Currículo"], ["abre o editorial", "/editorial/", "Editorial"], ["abre o agora", "/agora/", "Agora"]]) {
         await pedir(texto);
@@ -388,6 +418,18 @@ try {
     assert.equal(await js(visivel(".cao-suporte-lancador")), 1);
     await foto("falha-guia");
     console.log("ok falha do guia: chat antigo de volta");
+  });
+  // Sem a tela do farol, o busto segue com a lente original e a navegação continua.
+  await navegador(async ({ cdp, s, js, ate, ir, clicar, pedir, foto }) => {
+    await cdp("Network.setBlockedURLs", { urls: ["*agente/busto/farol.webp*"] }, s);
+    await ir("/");
+    await clicar(`document.getElementById('cao-chamar')`);
+    await ate(`document.getElementById('cao-rosto')?.dataset.pronto === "1"`);
+    assert.equal(await js(`window.__cao.estado.pictograma`), null);
+    await foto("busto-sem-tela-do-farol");
+    await pedir("abre o currículo");
+    await ate(`location.pathname === '/cv/' && /^Chegamos/.test(${fala})`);
+    console.log("ok farol fallback: lente original e navegação permanecem");
   });
   // Sem a arte do busto, a navegação continua e a página diz que ele não abriu.
   await navegador(async ({ cdp, s, js, ate, ir, clicar, pedir }) => {

@@ -1,11 +1,11 @@
 # Guia do CAO
 
-## Busto 2.5D (candidato de 28/12/2026, aguarda o aceite visual do Hako)
+## Busto 2.5D (28/12/2026; direção e arte canônica aprovadas pelo Hako)
 Pedido do Hako: sem botão de texto, só o busto ativo, com a arte 3D→2D do caderno; o 3D detalhado segue em `/cao/`.
-- O lançador e o painel usam `busto/busto.js`: arte aprovada em camadas (`busto/ORIGEM.txt`, 55 KB), canvas 2D redesenhado só quando o estado muda, balanço por CSS e olhar para o cursor por transformação. Com movimento reduzido, não balança, não pisca e não segue o cursor.
+- O lançador e o painel usam `busto/busto.js`: arte aprovada em camadas (`busto/ORIGEM.txt`), canvas 2D redesenhado só quando o estado muda, balanço por CSS e olhar para o cursor por transformação. Com movimento reduzido, não balança, não pisca, não segue o cursor e não vira.
 - O lançador é um botão sem texto, com nome "Abrir o guia do CAO". Painel, voz, câmera, microfone e IA continuam só depois do clique.
-- Estados nos olhos: repouso, ouvindo, falando (boca), pensando, certo, erro, piscada. Espelho da câmera move boca, piscada e cabeça.
-- O que a home deixa de ter: o rosto 3D, o botão "Inspecionar peças" e os pictogramas CRT do Farol (continuam no motor em `motor/`, hoje sem uso). Vista de três quartos ainda não usada.
+- Farol: os seis pictogramas aprovados do caderno (conversa, pensando, áudio, certo, erro, lendo) na lente redonda, com a mesma regra do motor: o estado nunca troca a expressão, e a tela só aparece quando o olho direito é a lente (neutro, pensando, surpreso, cético). Boca segue voz e câmera; piscada e cabeça, a câmera. No lançador o farol fica apagado (pupila aprovada) e o cursor à esquerda mostra o quadro de três quartos, baixado só nesse momento.
+- O que a home deixa de ter: o rosto 3D e o botão "Inspecionar peças", que ficam em `/cao/` (o motor segue em `motor/`, hoje sem uso na home). Custos medidos na CI 52283531264 (antes das lentes): publicado 1.287.773 bytes depois do clique e ~99% de CPU em repouso; busto 123.687 bytes e ~1%.
 - Desfazer: reverter o merge deste PR; `motor/` não foi apagado.
 
 Navegação por texto com regras fixas, só para endereços do índice (`dados/mapa-paginas.json`). O espelho facial é opt-in: três canais geométricos locais (boca, piscada, cabeça), sem reconhecimento ou armazenamento de identidade. O sensor é desligado ao cancelar, fechar, esconder ou sair. A caixa opt-in de IA envia somente a pergunta ao Worker /api/support/avatar, que executa buscas públicas e retorna fontes; nenhuma ação remota de navegação. O visitante escolhe abrir uma fonte. O modo local nunca depende do Worker. O chat de suporte da home continua acessível.
@@ -19,7 +19,7 @@ Prova: `node --test testes/*.test.mjs` e `testes/guia.e2e.mjs` (CI `guia-prova.y
 - A prova de CI usa exclusivamente a foto pública de exemplo 'business-person.png' dos exemplos oficiais do Google, em um stream de canvas de teste. A foto não é distribuída pelo site e nenhuma webcam física é acessada. A prova não equivale a validação em todos os dispositivos.
 
 ## Voz visível e expressões
-O botão de voz fica sempre no primeiro plano, acima da rolagem. Estados da conversa usam as letras mecânicas do motor original: feliz (saudação/resultado), pensando (consulta), cético (erro), neutro (repouso). O pictograma CRT do Farol ainda deve ser integrado pela fonte canônica, não confundido com essas letras.
+O botão de voz fica sempre no primeiro plano, acima da rolagem. Estados da conversa aparecem no pictograma do Farol; as letras dos olhos são a expressão (comando do visitante ou espelho da câmera).
 
 ## Navegação explícita e espelho de letras
 Com IA ou sem ela, ordens positivas e diretas são roteadas no índice local e validadas pela allowlist; consultas informativas preservam os links clicáveis. O espelho seleciona formas de letras mecânicas pelos coeficientes geométricos locais e estabiliza por 240 ms (não identifica pessoa ou emoção). O CRT do farol continua um canal distinto.
@@ -29,7 +29,7 @@ Captura local MediaRecorder até 5 s, WAV PCM16 mono 16k, prévia e descarte, en
 
 Prova real ASR 27/12: em Chrome no domínio público, voz sintética Pingo gerou “Abra o currículo.”, WAV 40044 bytes, Whisper retornou exatamente “Abra o currículo.” em 3709 ms. CI 52153911686, artefato asr-real.json. A inferência automática de teste foi removida do workflow após essa única prova; não repete por push.
 
-## Farol CRT original (motor 3D; a home com o busto não o usa)
+## Farol CRT original (motor 3D em `motor/` e `/cao/`)
 O motor incorpora o mapa de 12 pictogramas do CAO (fonte 184750de), usa seis contextos reais no guia e protege a letra mecânica O: se ela aparece, a tela fica oculta. O farol só mostra atividade observável (fala, gravação, consulta, leitura, resultado, erro), sem inferir emoção. A ausência do asset não derruba o rosto original; diagnóstico e prova de render isolados na CI.
 
 ## Conversa ao vivo
