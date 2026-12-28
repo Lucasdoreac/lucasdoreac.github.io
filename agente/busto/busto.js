@@ -37,7 +37,7 @@ export function criarBusto(canvas, { janela = window } = {}) {
   canvas.classList.add("cao-busto");
   const calmo = janela.matchMedia("(prefers-reduced-motion: reduce)");
   const estado = { expr: "neutro", farol: null, falando: false, boca: 0, piscada: 0 };
-  let artes = null, desenhado = "", desenhos = 0, piscando = 0, proxima = 0, quadroPedido = 0, mira = { x: 0, y: 0 }, cabeca = null, vivo = null;
+  let artes = null, desenhado = "", desenhos = 0, piscando = 0, proxima = 0, abrir = 0, quadroPedido = 0, mira = { x: 0, y: 0 }, cabeca = null, vivo = null;
   let tela = null, lado = null, ladoPedido = false;
 
   // Olhar de três quartos (rosto virado para a esquerda): só em repouso, com o farol apagado.
@@ -90,7 +90,7 @@ export function criarBusto(canvas, { janela = window } = {}) {
       if (!canvas.isConnected) return api.descartar();
       if (!calmo.matches && !janela.document.hidden) {
         piscando = 1; desenhar();
-        janela.setTimeout(() => { piscando = 0; desenhar(); }, 130);
+        abrir = janela.setTimeout(() => { piscando = 0; desenhar(); }, 130);
       }
       agendarPiscada();
     }, 3500 + Math.random() * 3000);
@@ -118,7 +118,7 @@ export function criarBusto(canvas, { janela = window } = {}) {
       parar() { vivo = null; cabeca = null; estado.falando = false; estado.boca = 0; estado.piscada = 0; desenhar(); pedirPose(); },
       ler: () => vivo,
     },
-    descartar() { janela.clearTimeout(proxima); janela.removeEventListener("pointermove", aoMover); },
+    descartar() { janela.clearTimeout(proxima); janela.clearTimeout(abrir); janela.removeEventListener("pointermove", aoMover); },
     pronto: null,
   };
 
