@@ -46,6 +46,7 @@ async function navegador(usar) {
       await ate(`!!(${seletor})`);
       await js(`(${seletor}).scrollIntoView({ block: "center", behavior: "instant" })`); await espera(200);
       const { x, y, livre } = await js(`(() => { const e = ${seletor}, b = e.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2; return { x, y, livre: e.contains(document.elementFromPoint(x, y)) }; })()`);
+      if (!livre) console.log("coberto:", await js(`(() => { const e = ${seletor}, b = e.getBoundingClientRect(), t = document.elementFromPoint(${x}, ${y}); return JSON.stringify({ alvo: [b.x, b.y, b.width, b.height], tela: [innerWidth, innerHeight], topo: t && (t.tagName + "#" + t.id + "." + t.className), dentro: t && t.closest("[id]")?.id, texto: t?.textContent?.slice(0, 60), painel: document.getElementById("cao-agente")?.scrollTop, pagina: location.pathname }); })()`));
       assert.ok(livre, "alvo coberto: " + seletor);
       for (const type of ["mousePressed", "mouseReleased"]) await cdp("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 }, s);
     };
