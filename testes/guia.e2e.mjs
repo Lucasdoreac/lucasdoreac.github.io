@@ -118,6 +118,11 @@ async function provarBusto({ cdp, s, js, ate, pedir, foto }, largura) {
   const esquerda = await giro();
   await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: largura - 4, y: 4 }, s); await espera(300);
   assert.notEqual(await giro(), esquerda, "o busto não acompanhou o cursor");
+  // Inclinado para qualquer lado, o busto não cobre a barra de botões (inclusive a borda de cima).
+  for (const x of [4, largura - 4]) {
+    await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x, y: 4 }, s); await espera(300);
+    assert.deepEqual(await js(`[...document.querySelectorAll('#cao-agente .cao-principal button')].filter((b) => { const r = b.getBoundingClientRect(); return [r.x + 3, r.right - 3].some((px) => !b.contains(document.elementFromPoint(px, r.y + 2))); }).map((b) => b.getAttribute("aria-label"))`), [], "busto cobre a barra");
+  }
   await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] }, s);
   const parado = await giro();
   await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: 4, y: 4 }, s); await espera(300);
