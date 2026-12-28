@@ -1,0 +1,23 @@
+Busto 2.5D do CAO, candidato v2 de 28/12/2026 (sem aceite visual). Fontes no repositório estudos, ramo rosto-cao-2d3d, cadernos/2026-12-guilty-gear-3d-2d/rosto-cao-real. Corte comum: 1000x843+0+157, reduzido a 512x432.
+
+base.webp e tres-quartos.webp: render original expressoes-25d/fontes/bases/<vista>/_base_1-c_o.png (C de metal, lente sem pupila), com a boca oficial de pacote-decisao/expressoes/<vista>/1-c_o.png colada abaixo de y=728 (olhos excluídos por círculo).
+emblema.webp: máscara isolada, só de frente, em 159,128 da base: preenche com o feltro vizinho a faixa cinza entre a foice e a aba. Apagar o arquivo desliga o retoque.
+farol.webp: lente redonda (80x80 em 222,210) dos quadros aprovados pictogramas/*-frente.png: conversa, pensando, audio, certo, erro, lendo.
+
+sha256 das fontes:
+49f882d44048041ddf1b10207002f96166e8951be2c1897252115cd19eea0ef0  expressoes-25d/fontes/bases/frente/_base_1-c_o.png
+a730b6ecef1f036d682c6f1fe4270a02c75eb02125e2650e2b3415e649896e37  expressoes-25d/fontes/bases/tres-quartos/_base_1-c_o.png
+1d5a79eb370a46d7053baf1044a0a8dd11c2a08f9e20c2bf24347ad1bb2ffc5b  pacote-decisao/expressoes/frente/1-c_o.png
+bef7e63be6f517bf10a99dad5b8e05c19f14c96c3b20405b62b26e18d70cd751  pacote-decisao/expressoes/tres-quartos/1-c_o.png
+dc84e1fdd29d20ad97b35405bbcc2ef5860bdd97fd3348f0baf947d4e1e036c2  pictogramas/10-conversa-frente.png
+bb728188c1b6d6a0045d87144bcb2a433f647ff8f7a5d25b9fb4467243ed48c7  pictogramas/01-pensando-frente.png
+f3b50e0584b26593d1e8efc5cc81f267bd929ea9f301d17a90f62f558e718ebd  pictogramas/11-audio-frente.png
+b521ed40ebab51626a3e2903d862048720c414b17dafb38c70196ac1315ba4f0  pictogramas/12-certo-frente.png
+e60ebb31228ebb708dfec7ebd8976e99655d85eebd174c6fa7b536da5e0910a4  pictogramas/06-erro-frente.png
+0f3c3c6fa402a0764b5e7aea82b42e6185919c63e3f6f6a6274c249ed5aa83e7  pictogramas/09-lendo-frente.png
+
+sha256 dos derivados:
+6961dca439b7ca35bedfe2300638674cae7821db2be9d5f02ee1b58649355740  base.webp
+ed1c228d4691451e20f0dba10239ab6cef70552e53edee9964fbb69bcb1b92df  tres-quartos.webp
+a2e0e33edd96ee633daeb766303ed7f0ad07c4964203c8c7b2515693791f2a55  emblema.webp
+624aa6bd212b10fa6f71923395d3b72f8b14d1c5555fb262865b4adc11d7b5b8  farol.webp

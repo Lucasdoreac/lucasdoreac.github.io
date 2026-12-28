@@ -17,6 +17,21 @@ jobs:
           node-version: "22"
       - run: curl -fsSL --retry 2 https://storage.googleapis.com/mediapipe-assets/business-person.png -o /tmp/prova-face.png
       - run: PROVA_FACE=/tmp/prova-face.png CHROME=google-chrome node testes/guia.e2e.mjs prova-guia
+      # Só medição, para comparar o custo com a versão publicada.
+      - if: github.event_name == 'pull_request'
+        run: |
+          git fetch -q --depth 1 origin gh-pages
+          git worktree add -q /tmp/atual FETCH_HEAD
+          CHROME=google-chrome node testes/medir-guia.mjs /tmp/atual publicado
+          CHROME=google-chrome node testes/medir-guia.mjs . busto
+      # Folha lado a lado: candidato anterior do busto e o atual, desenhados pelo próprio código.
+      - if: github.event_name == 'pull_request'
+        run: |
+          git fetch -q --depth 1 origin a20cd591f95ab08c665bf1124cf5baf9fc3c52a0
+          mkdir -p testes/antes prova-guia && git archive FETCH_HEAD agente/busto | tar -x -C testes/antes
+          python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          timeout 60 google-chrome --headless=new --window-size=1400,1420 --virtual-time-budget=10000 --screenshot=prova-guia/folha-busto.png http://127.0.0.1:8765/testes/folha-busto.html
+          test -s prova-guia/folha-busto.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
