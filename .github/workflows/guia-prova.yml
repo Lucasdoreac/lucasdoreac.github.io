@@ -17,6 +17,13 @@ jobs:
           node-version: "22"
       - run: curl -fsSL --retry 2 https://storage.googleapis.com/mediapipe-assets/business-person.png -o /tmp/prova-face.png
       - run: PROVA_FACE=/tmp/prova-face.png CHROME=google-chrome node testes/guia.e2e.mjs prova-guia
+      # Só medição, para comparar o custo com a versão publicada.
+      - if: github.event_name == 'pull_request'
+        run: |
+          git fetch -q --depth 1 origin gh-pages
+          git worktree add -q /tmp/atual FETCH_HEAD
+          CHROME=google-chrome node testes/medir-guia.mjs /tmp/atual publicado
+          CHROME=google-chrome node testes/medir-guia.mjs . busto
       - uses: actions/upload-artifact@v4
         if: always()
         with:
