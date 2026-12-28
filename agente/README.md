@@ -1,8 +1,16 @@
-# Guia 3D do CAO
+# Guia do CAO
 
-Botão "Guia 3D do CAO" nas páginas que incluem `agente/entrada.js`. Rosto original (motor em `motor/`, ver `motor/ORIGEM.txt`) e navegação por texto com regras fixas, só para endereços do índice (`dados/mapa-paginas.json`). Não fala. O espelho facial é opt-in: três canais geométricos locais (boca, piscada, cabeça), sem reconhecimento ou armazenamento de identidade. O sensor é desligado ao cancelar, fechar, esconder ou sair. A caixa opt-in de IA envia somente a pergunta ao Worker /api/support/avatar, que executa buscas públicas e retorna fontes; nenhuma ação remota de navegação. O visitante escolhe abrir uma fonte. O modo local nunca depende do Worker. O chat de suporte da home continua acessível.
+## Busto 2.5D (candidato de 28/12/2026, aguarda o aceite visual do Hako)
+Pedido do Hako: sem botão de texto, só o busto ativo, com a arte 3D→2D do caderno; o 3D detalhado segue em `/cao/`.
+- O lançador e o painel usam `busto/busto.js`: arte aprovada em camadas (`busto/ORIGEM.txt`, 55 KB), canvas 2D redesenhado só quando o estado muda, balanço por CSS e olhar para o cursor por transformação. Com movimento reduzido, não balança, não pisca e não segue o cursor.
+- O lançador é um botão sem texto, com nome "Abrir o guia do CAO". Painel, voz, câmera, microfone e IA continuam só depois do clique.
+- Estados nos olhos: repouso, ouvindo, falando (boca), pensando, certo, erro, piscada. Espelho da câmera move boca, piscada e cabeça.
+- O que a home deixa de ter: o rosto 3D, o botão "Inspecionar peças" e os pictogramas CRT do Farol (continuam no motor em `motor/`, hoje sem uso). Vista de três quartos ainda não usada.
+- Desfazer: reverter o merge deste PR; `motor/` não foi apagado.
 
-Prova: `node --test testes/agente.test.mjs` e `testes/guia.e2e.mjs` (CI `guia-prova.yml`). O candidato com voz e câmera segue no ramo `agente-cao-candidato-20261227`.
+Navegação por texto com regras fixas, só para endereços do índice (`dados/mapa-paginas.json`). O espelho facial é opt-in: três canais geométricos locais (boca, piscada, cabeça), sem reconhecimento ou armazenamento de identidade. O sensor é desligado ao cancelar, fechar, esconder ou sair. A caixa opt-in de IA envia somente a pergunta ao Worker /api/support/avatar, que executa buscas públicas e retorna fontes; nenhuma ação remota de navegação. O visitante escolhe abrir uma fonte. O modo local nunca depende do Worker. O chat de suporte da home continua acessível.
+
+Prova: `node --test testes/*.test.mjs` e `testes/guia.e2e.mjs` (CI `guia-prova.yml`). O candidato com voz e câmera segue no ramo `agente-cao-candidato-20261227`.
 
 
 ## Origem e privacidade do espelho
@@ -21,14 +29,14 @@ Captura local MediaRecorder até 5 s, WAV PCM16 mono 16k, prévia e descarte, en
 
 Prova real ASR 27/12: em Chrome no domínio público, voz sintética Pingo gerou “Abra o currículo.”, WAV 40044 bytes, Whisper retornou exatamente “Abra o currículo.” em 3709 ms. CI 52153911686, artefato asr-real.json. A inferência automática de teste foi removida do workflow após essa única prova; não repete por push.
 
-## Farol CRT original
+## Farol CRT original (motor 3D; a home com o busto não o usa)
 O motor incorpora o mapa de 12 pictogramas do CAO (fonte 184750de), usa seis contextos reais no guia e protege a letra mecânica O: se ela aparece, a tela fica oculta. O farol só mostra atividade observável (fala, gravação, consulta, leitura, resultado, erro), sem inferir emoção. A ausência do asset não derruba o rosto original; diagnóstico e prova de render isolados na CI.
 
 ## Conversa ao vivo
 Reconhecimento nativo Web Speech (pt-BR) com resultados parciais e final, sem WAV ou POST de áudio à Cloudflare. Um gesto inicia, outro encerra; a fala final segue ao guia e a voz Pingo local, sem etapa de confirmação. Durante a resposta, a escuta suspende para evitar ouvir a própria voz e retoma ao terminar. O navegador **pode processar áudio em seu próprio serviço remoto**; essa informação permanece visível antes de iniciar. Navegadores sem suporte mantêm texto e a gravação alternativa explicitamente consentida. Não alegar teste acústico real a partir do fixture; a CI prova integração e ações reais no navegador com eventos simulados da API. A grafia CAO permanece, mas Pingo recebe “Cal”.
 Pesquisa: https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition ; https://developers.cloudflare.com/workers-ai/models/nova-3/ ; https://developers.cloudflare.com/workers-ai/platform/pricing/ . Streaming Nova-3 tem quota Free compartilhada (~12 min/dia sem outras inferências); não é a rota padrão. Sem novo provedor pago.
 
-## Lente circular
+## Lente circular (motor 3D)
 Fonte ba780f368: letras sem compressão geométrica e obturador do guia embutido com abertura física circular constante; a piscada reduz a intensidade sem converter a lente em fenda oval. O estudo independente conserva a abertura mecânica. Teste verifica os uniforms reais em todas as expressões, com piscada e pose de webcam, e renderiza a lente durante piscada.
 
 ## Agente v1 — ferramentas reais e conversa
