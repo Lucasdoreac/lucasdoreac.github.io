@@ -3,6 +3,19 @@
 ## Busto 2.5D: candidato guardado, fora da produção por ora (28/12/2026)
 O Hako avaliou o busto publicado pelo PR 45 como um ensaio que ainda não está perfeito (letra torta e pupila estranha), sem descartá-lo, e pediu a versão anterior na home para comparar. A home voltou à árvore de `6f55223` pela reversão dos PRs 45 e 46. O candidato é reaproveitável e está inteiro nos ramos `busto-cao-20261228` (`a20cd59`: fonte, `agente/busto/ORIGEM.txt` e provas) e `busto-cao-prova-20261228` (`ac359c9`). Volta à produção só depois que o Hako vir o rosto inteiro e aceitar.
 
+### Retorno do Hako e origem dos três defeitos (28/12)
+Aprovados: estilo, cor e busto. A corrigir, sem refazer o resto: olhos (letra torta e pupila estranha), boca errada e emblema do chapéu que parece duplicado. Nada visual novo é publicado sem prova lado a lado e aceite.
+
+Publicado e conferido: merge `8f83f78`, árvore igual à de `6f55223` fora deste documento; `entrada.js`, `painel.js`, `painel.css`, `icones.js` e `index.html` públicos com o mesmo SHA-256. Fontes abaixo no repositório `estudos`, ramo `rosto-cao-2d3d`, pasta `cadernos/2026-12-guilty-gear-3d-2d/rosto-cao-real`.
+
+| Detalhe | Origem observada | Situação |
+|---|---|---|
+| Boca | O candidato usou `olhos-padrao/1-frente-1.png` (SHA-256 `bfcc2bf4…`), com a boca do modelo 3D antigo. | Já há correção: `pacote-decisao/` (24/12, `fe58f99`), com a malha oficial, 18 quadros de frente e 3/4. O Hako ainda não revisou. |
+| Olhos | Letra quadrada (com giro de −6° somado à inclinação da cabeça) e pupila em losango desenhadas por `scripts/laboratorio_olhos.py` (`dc8e8ff`). A arte oficial (`cao-1024.webp`) tem C redondo rebitado e lente em anéis. | Em aberto; `pacote-decisao/` mantém os mesmos olhos. |
+| Emblema | Forma cinza deslocada sob a foice e o martelo já no render sem pintura (`expressoes-25d/fontes/bases/frente/_base_1-c_o.png`). | Hipótese: geometria antiga sob o emblema ou realce de luz. Só se confirma abrindo o modelo no Blender. |
+
+A escolha de 19/12 (`f7c6312`) foi entre duas tramas da tela ("passo fino" e "passo duplo"), com a mesma letra e a mesma pupila nas duas. Não aprovou o rosto inteiro.
+
 Botão "Guia 3D do CAO" nas páginas que incluem `agente/entrada.js`. Rosto original (motor em `motor/`, ver `motor/ORIGEM.txt`) e navegação por texto com regras fixas, só para endereços do índice (`dados/mapa-paginas.json`). Não fala. O espelho facial é opt-in: três canais geométricos locais (boca, piscada, cabeça), sem reconhecimento ou armazenamento de identidade. O sensor é desligado ao cancelar, fechar, esconder ou sair. A caixa opt-in de IA envia somente a pergunta ao Worker /api/support/avatar, que executa buscas públicas e retorna fontes; nenhuma ação remota de navegação. O visitante escolhe abrir uma fonte. O modo local nunca depende do Worker. O chat de suporte da home continua acessível.
 
 Prova: `node --test testes/agente.test.mjs` e `testes/guia.e2e.mjs` (CI `guia-prova.yml`). O candidato com voz e câmera segue no ramo `agente-cao-candidato-20261227`.
