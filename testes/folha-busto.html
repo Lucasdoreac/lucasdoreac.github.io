@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8"><title>Folha de prova do busto</title>
+<style>body{margin:0;padding:16px;background:#0c0e0d;color:#f1ece4;font:14px sans-serif;width:1360px}
+.linha{display:flex;gap:8px;align-items:flex-end;margin-bottom:14px}figure{margin:0;text-align:center}
+canvas,img{display:block;background:#161917}h2{font-size:16px;margin:8px 0}</style>
+<div id="folha"></div>
+<script type="module">
+// Desenha cada estado com o próprio busto. "antes" é o candidato a20cd59, extraído pela CI em testes/antes/.
+const folha = document.getElementById("folha");
+const casos = [
+  ["repouso", (b) => {}], ["conversa", (b) => b.farol("conversa")], ["pensando", (b) => b.farol("pensando")],
+  ["áudio", (b) => b.farol("audio")], ["certo", (b) => b.farol("certo")], ["erro", (b) => b.farol("erro")], ["lendo", (b) => b.farol("lendo")],
+  ["piscada", (b) => b.aoVivo.enviar({ fonte: "webcam", boca: 0, piscada: 1, rx: 0, ry: 0, rz: 0 })],
+  ["boca aberta", (b) => b.aoVivo.enviar({ fonte: "voz", boca: 1, piscada: 0, rx: 0, ry: 0, rz: 0 })],
+];
+const linha = (titulo) => { const h = document.createElement("h2"); h.textContent = titulo; const d = document.createElement("div"); d.className = "linha"; folha.append(h, d); return d; };
+const figura = (destino, origem, rotulo, largura) => {
+  const f = document.createElement("figure"), c = document.createElement("canvas"), n = document.createElement("figcaption");
+  c.width = largura; c.height = Math.round(largura * 432 / 512); c.getContext("2d").drawImage(origem, 0, 0, c.width, c.height);
+  n.textContent = rotulo; f.append(c, n); destino.append(f);
+};
+const imagem = (src) => new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = src; });
+for (const [titulo, pasta] of [["Antes (candidato a20cd59)", "./antes/agente/busto/"], ["Agora", "../agente/busto/"]]) {
+  const { criarBusto } = await import(pasta + "busto.js");
+  const grande = linha(titulo + ": frente, três quartos e 64 px");
+  const todos = linha(titulo + ": estados");
+  for (const [nome, aplicar] of casos) {
+    const canvas = document.createElement("canvas"), busto = criarBusto(canvas);
+    await busto.pronto; aplicar(busto);
+    if (nome === "repouso") { figura(grande, canvas, "frente", 420); figura(grande, await imagem(pasta + "tres-quartos.webp"), "três quartos", 420); figura(grande, canvas, "64 px", 64); }
+    figura(todos, canvas, nome, 142);
+    busto.descartar();
+  }
+  const rostos = linha(titulo + ": expressões"), pequenos = linha(titulo + ": expressões em 64 px");
+  for (const expr of ["neutro", "desconfiado", "sonolento", "feliz", "surpreso", "irritado", "cetico", "pensando"]) {
+    const canvas = document.createElement("canvas"), busto = criarBusto(canvas);
+    await busto.pronto; busto.trocar({ expr });
+    figura(rostos, canvas, expr, 160); figura(pequenos, canvas, expr, 64);
+    busto.descartar();
+  }
+}
+document.body.dataset.pronto = "1";
+</script>
