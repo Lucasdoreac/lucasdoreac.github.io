@@ -1,7 +1,7 @@
 # Guia 3D do CAO
 
-## Busto 2.5D: reprovado e fora de produção (28/12/2026)
-O Hako reprovou o busto publicado pelo PR 45 (letra torta e pupila estranha) e pediu a versão anterior para testar. A home voltou à árvore de `6f55223` pela reversão dos PRs 45 e 46. A fonte fica, sem produção, nos ramos `busto-cao-20261228` (`a20cd59`) e `busto-cao-prova-20261228` (`ac359c9`). Não republicar sem novo aceite visual do Hako sobre imagem do rosto inteiro.
+## Busto 2.5D: candidato guardado, fora da produção por ora (28/12/2026)
+O Hako avaliou o busto publicado pelo PR 45 como um ensaio que ainda não está perfeito (letra torta e pupila estranha), sem descartá-lo, e pediu a versão anterior na home para comparar. A home voltou à árvore de `6f55223` pela reversão dos PRs 45 e 46. O candidato é reaproveitável e está inteiro nos ramos `busto-cao-20261228` (`a20cd59`: fonte, `agente/busto/ORIGEM.txt` e provas) e `busto-cao-prova-20261228` (`ac359c9`). Volta à produção só depois que o Hako vir o rosto inteiro e aceitar.
 
 Botão "Guia 3D do CAO" nas páginas que incluem `agente/entrada.js`. Rosto original (motor em `motor/`, ver `motor/ORIGEM.txt`) e navegação por texto com regras fixas, só para endereços do índice (`dados/mapa-paginas.json`). Não fala. O espelho facial é opt-in: três canais geométricos locais (boca, piscada, cabeça), sem reconhecimento ou armazenamento de identidade. O sensor é desligado ao cancelar, fechar, esconder ou sair. A caixa opt-in de IA envia somente a pergunta ao Worker /api/support/avatar, que executa buscas públicas e retorna fontes; nenhuma ação remota de navegação. O visitante escolhe abrir uma fonte. O modo local nunca depende do Worker. O chat de suporte da home continua acessível.
 
