@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { criarVoz, criarMotorPingo } from "../agente/voz.js";
-import { misturar, REPOUSO } from "../agente/rosto.js";
 const audio = () => ({ audio: new Float32Array(16000).fill(.2), sampleRate: 16000 });
 function contexto() {
   const sources = [], c = { currentTime: 0, destination: {}, resume: async () => {}, close: async () => {},
@@ -46,7 +45,4 @@ test("motor Worker termina e descarta resultado tardio, nova geração usa novo 
   const p=m.carregar();workers[0].onmessage({data:{type:"ready"}});await p;
   const g=m.gerar("oi","M_sm4");await Promise.resolve();const old=workers[0].onmessage;m.cancelar();await assert.rejects(g);assert.equal(workers[0].terminou,true);old({data:{type:"done",id:workers[0].msg.id,...audio()}});
   const n=m.gerar("novo","M_sm4");workers[1].onmessage({data:{type:"ready"}});await Promise.resolve();await Promise.resolve();workers[1].onmessage({data:{type:"done",id:workers[1].msg.id,...audio()}});assert.equal((await n).sampleRate,16000);m.liberar();
-});
-test("mistura mantém cabeça e piscada da câmera durante fala, e devolve boca no fim", () => {
-  const rosto={...REPOUSO,boca:.2,rx:.1,piscada:.7};assert.deepEqual(misturar(rosto,.9),{...rosto,boca:.9});assert.equal(misturar(rosto,null).boca,.2);
 });
