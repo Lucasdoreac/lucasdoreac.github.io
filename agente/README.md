@@ -22,24 +22,22 @@ Publicado e conferido: merge `8f83f78`, árvore igual à de `6f55223` fora deste
 
 A escolha de 19/12 (`f7c6312`) foi entre duas tramas da tela ("passo fino" e "passo duplo"), com a mesma letra e a mesma pupila nas duas. Não aprovou o rosto inteiro.
 
-Botão "Guia 3D do CAO" nas páginas que incluem `agente/entrada.js`. Rosto original (motor em `motor/`, ver `motor/ORIGEM.txt`) e navegação por texto com regras fixas, só para endereços do índice (`dados/mapa-paginas.json`). Não fala. O espelho facial é opt-in: três canais geométricos locais (boca, piscada, cabeça), sem reconhecimento ou armazenamento de identidade. O sensor é desligado ao cancelar, fechar, esconder ou sair. A caixa opt-in de IA envia somente a pergunta ao Worker /api/support/avatar, que executa buscas públicas e retorna fontes; nenhuma ação remota de navegação. O visitante escolhe abrir uma fonte. O modo local nunca depende do Worker. O chat de suporte da home continua acessível.
+Botão "Guia 3D do CAO" nas páginas que incluem `agente/entrada.js`. Rosto original (motor em `motor/`, ver `motor/ORIGEM.txt`) e navegação por texto com regras fixas, só para endereços do índice (`dados/mapa-paginas.json`). Não fala. O guia não usa câmera. A caixa opt-in de IA envia somente a pergunta ao Worker /api/support/avatar, que executa buscas públicas e retorna fontes; nenhuma ação remota de navegação. O visitante escolhe abrir uma fonte. O modo local nunca depende do Worker. O chat de suporte da home continua acessível.
 
-Prova: `node --test testes/agente.test.mjs` e `testes/guia.e2e.mjs` (CI `guia-prova.yml`). O candidato com voz e câmera segue no ramo `agente-cao-candidato-20261227`.
+Prova: `node --test testes/agente.test.mjs` e `testes/guia.e2e.mjs` (CI `guia-prova.yml`).
 
 
-## Origem e privacidade do espelho
-- MediaPipe Tasks Vision npm 0.10.35, Apache-2.0: https://github.com/google-ai-edge/mediapipe (versão fixada; bundle JS local, downloads de WASM só após clique). A versão 1.5.0 foi reprovada pela CI: POST de métricas de uso do SDK em odml.pa.googleapis.com. A 0.10.35 oficial não contém o uploader no bundle (SHA-256 55d7ab624fbb70dcc5adc4ae6d7ea9cfcb569139d3dbfbf2b1deafcb966bc0fe), e a prova de rede permanece obrigatória e sem exceção de POST. Justificativa e histórico: https://github.com/google-ai-edge/mediapipe/issues/6407 .
-- Face Landmarker FP16 v1, Apache-2.0: https://huggingface.co/litert-community/MediaPipe-FaceLandmarker . O SHA-256 do binário oficial, verificado em 27/12/2026, é 64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff; o navegador verifica os bytes antes de carregar.
-- A prova de CI usa exclusivamente a foto pública de exemplo 'business-person.png' dos exemplos oficiais do Google, em um stream de canvas de teste. A foto não é distribuída pelo site e nenhuma webcam física é acessada. A prova não equivale a validação em todos os dispositivos.
+## Sem câmera (29/12/2026)
+O espelho facial saiu do painel: sem botão, prévia, detector, MediaPipe ou `getUserMedia` de vídeo. `testes/guia.e2e.mjs` reprova qualquer um deles em todos os cenários. O microfone continua opcional. O código antigo está no histórico do git.
 
 ## Voz visível e expressões
 O botão de voz fica sempre no primeiro plano, acima da rolagem. Estados da conversa usam as letras mecânicas do motor original: feliz (saudação/resultado), pensando (consulta), cético (erro), neutro (repouso). O pictograma CRT do Farol ainda deve ser integrado pela fonte canônica, não confundido com essas letras.
 
-## Navegação explícita e espelho de letras
-Com IA ou sem ela, ordens positivas e diretas são roteadas no índice local e validadas pela allowlist; consultas informativas preservam os links clicáveis. O espelho seleciona formas de letras mecânicas pelos coeficientes geométricos locais e estabiliza por 240 ms (não identifica pessoa ou emoção). O CRT do farol continua um canal distinto.
+## Navegação explícita
+Com IA ou sem ela, ordens positivas e diretas são roteadas no índice local e validadas pela allowlist; consultas informativas preservam os links clicáveis.
 
 ## Microfone e personalidade (candidato)
-Captura local MediaRecorder até 5 s, WAV PCM16 mono 16k, prévia e descarte, envio explícito por gravação ao Whisper Cloudflare, transcrição editável e confirmação de pergunta sem digitar. A prova de navegador usa áudio sintético e fixture de ASR; a inferência real ainda precisa ser comprovada na rota publicada. Comentários locais sobre a forma espelhada, selecionados em vez de inferir sentimentos; cooldown, não interrompem conversa ou gravação.
+Captura local MediaRecorder até 5 s, WAV PCM16 mono 16k, prévia e descarte, envio explícito por gravação ao Whisper Cloudflare, transcrição editável e confirmação de pergunta sem digitar. A prova de navegador usa áudio sintético e fixture de ASR; a inferência real ainda precisa ser comprovada na rota publicada.
 
 Prova real ASR 27/12: em Chrome no domínio público, voz sintética Pingo gerou “Abra o currículo.”, WAV 40044 bytes, Whisper retornou exatamente “Abra o currículo.” em 3709 ms. CI 52153911686, artefato asr-real.json. A inferência automática de teste foi removida do workflow após essa única prova; não repete por push.
 
@@ -51,7 +49,7 @@ Reconhecimento nativo Web Speech (pt-BR) com resultados parciais e final, sem WA
 Pesquisa: https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition ; https://developers.cloudflare.com/workers-ai/models/nova-3/ ; https://developers.cloudflare.com/workers-ai/platform/pricing/ . Streaming Nova-3 tem quota Free compartilhada (~12 min/dia sem outras inferências); não é a rota padrão. Sem novo provedor pago.
 
 ## Lente circular
-Fonte ba780f368: letras sem compressão geométrica e obturador do guia embutido com abertura física circular constante; a piscada reduz a intensidade sem converter a lente em fenda oval. O estudo independente conserva a abertura mecânica. Teste verifica os uniforms reais em todas as expressões, com piscada e pose de webcam, e renderiza a lente durante piscada.
+Fonte ba780f368: letras sem compressão geométrica e obturador do guia embutido com abertura física circular constante; a piscada reduz a intensidade sem converter a lente em fenda oval. O estudo independente conserva a abertura mecânica. Teste verifica os uniforms reais em todas as expressões, com piscada e pose, e renderiza a lente durante piscada.
 
 ## Agente v1 — ferramentas reais e conversa
 `/api/support/v1/agent` usa a sessão de ferramentas limitada do Worker. O frontend valida cada passo, fonte e proposta contra o índice público vivo e mostra a trilha de ferramentas efetivamente executadas. A voz ao vivo ativa a IA mediante a informação visível antes do gesto; pode ser desativada no painel. O navegador envia somente o texto reconhecido e, quando pertinente, uma URL pública observada, sem mídia, histórico bruto ou DOM. Propostas ambíguas exigem clique, e uma ação direta permitida pelo contrato pode navegar após validação da ordem positiva. A execução local só pode abrir páginas da allowlist ou destacar cabeçalhos existentes na mesma página. O contexto de URL pública continua na aba somente com lembrança voluntária. Sem executar comandos de texto livre do modelo, sem repetir automaticamente em caso de erro/limite.

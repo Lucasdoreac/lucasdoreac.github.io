@@ -7,14 +7,15 @@ import { tmpdir } from "node:os";
 import { join, extname, normalize } from "node:path";
 import assert from "node:assert/strict";
 import {wavPCM,MAX_AMOSTRAS,transcrever,TRANSCRICAO} from "../agente/microfone.js";
-const PROVA_FACE = process.env.PROVA_FACE;
+// O painel não pode usar câmera: nada disto pode ser pedido à rede em nenhum cenário.
+const PROIBIDO = /mediapipe|vision_bundle|face_landmarker|tasks-vision|\/agente\/(camera|rosto)\.js/i;
+let pedidosDeAudio = 0;
 
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const PASTA = process.argv[2] ?? "prova-guia";
 mkdirSync(PASTA, { recursive: true });
 const TIPOS = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2" };
 const servidor = createServer((q, r) => {
-  if (q.url === "/prova-face.png" && PROVA_FACE) return r.writeHead(200, { "content-type": "image/png" }).end(readFileSync(PROVA_FACE));
   let c = join(process.cwd(), normalize(decodeURIComponent(new URL(q.url, "http://x").pathname)));
   try { if (statSync(c).isDirectory()) c = join(c, "index.html"); r.writeHead(200, { "content-type": TIPOS[extname(c)] ?? "application/octet-stream" }).end(readFileSync(c)); }
   catch { r.writeHead(404).end(); }
@@ -27,7 +28,7 @@ const grupoVivo = (pid) => { try { process.kill(-pid, 0); return true; } catch {
 async function navegador(usar) {
   const perfil = mkdtempSync(join(tmpdir(), "guia-e2e-"));
   // detached: o Chrome e os filhos dele ficam num grupo próprio, para esperar todos saírem antes de apagar o perfil.
-  const p = spawn(CHROME, ["--headless=new", "--remote-debugging-pipe", `--user-data-dir=${perfil}`, "--no-first-run", "--enable-unsafe-swiftshader"], { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"], detached: true });
+  const p = spawn(CHROME, ["--headless=new", "--remote-debugging-pipe", `--user-data-dir=${perfil}`, "--no-first-run", "--enable-unsafe-swiftshader", "--mute-audio"], { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"], detached: true });
   const saiu = new Promise((ok) => p.once("exit", ok));
   p.stdio[3].on("error", () => {});
   const esperas = new Map(), eventos = []; let id = 0, resto = "";
@@ -37,7 +38,7 @@ async function navegador(usar) {
     const { targetId } = await cdp("Target.createTarget", { url: "about:blank" });
     const { sessionId: s } = await cdp("Target.attachToTarget", { targetId, flatten: true });
     for (const d of ["Runtime", "Page", "Network"]) await cdp(d + ".enable", {}, s);
-    await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `window.pediuMidia = 0; const m = navigator.mediaDevices; if (m) m.getUserMedia = async () => { window.pediuMidia++; throw new Error("não"); };` }, s);
+    await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `window.pediuMidia = 0; const m = navigator.mediaDevices; if (m) { let atual = async () => { window.pediuMidia++; throw new Error("não"); }; Object.defineProperty(m, "getUserMedia", { configurable: true, get: () => (o) => { console.debug("GUM " + JSON.stringify(o)); return atual(o); }, set: (f) => { atual = f; } }); }` }, s);
     const js = async (e) => { const r = await cdp("Runtime.evaluate", { expression: e, returnByValue: true, awaitPromise: true }, s); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description); return r.result.value; };
     const ate = async (e, seg = 45) => { const fim = Date.now() + seg * 1000; while (Date.now() < fim) { try { if (await js(e)) return; } catch {} await espera(150); } throw new Error("tempo: " + e + " :: " + await js(`location.pathname + " | " + document.querySelector(".cao-fala")?.textContent`)); };
     const ir = async (caminho) => { await cdp("Page.navigate", { url: base + caminho }, s); await ate(`location.pathname === ${JSON.stringify(caminho)} && document.readyState === 'complete'`); };
@@ -61,6 +62,11 @@ async function navegador(usar) {
     const pedir = async (t) => { await ate(`!!document.querySelector('#cao-agente input[type=text]')`); await js(`document.querySelector('#cao-agente input[type=text]').focus()`); await cdp("Input.insertText", { text: t }, s); await tecla("Enter", 13, "\r"); };
     const foto = async (nome) => { const { data } = await cdp("Page.captureScreenshot", { format: "png" }, s); writeFileSync(join(PASTA, nome + ".png"), Buffer.from(data, "base64")); };
     await usar({ cdp, s, js, ate, ir, clicar, pedir, foto, tecla, eventos });
+    // Vale para todo cenário: getUserMedia nunca com vídeo e nenhuma requisição do detector facial.
+    const midias = eventos.filter((e) => e.method === "Runtime.consoleAPICalled" && String(e.params.args[0]?.value).startsWith("GUM ")).map((e) => JSON.parse(e.params.args[0].value.slice(4)));
+    assert.deepEqual(midias.filter((o) => o?.video), [], "getUserMedia com vídeo");
+    pedidosDeAudio += midias.filter((o) => o?.audio).length;
+    assert.deepEqual(eventos.filter((e) => e.method === "Network.requestWillBeSent" && PROIBIDO.test(e.params.request.url)).map((e) => e.params.request.url), [], "detector facial requisitado");
   } finally {
     await cdp("Browser.close").catch(() => {});
     await Promise.race([saiu, espera(10000)]);
@@ -195,7 +201,7 @@ try {
       await ate(`!!document.getElementById('cao-chamar')`);
       assert.equal(await js(visivel("#cao-chamar, .cao-suporte-lancador")), 1, "um só botão flutuante");
       assert.equal(await js(`!!document.getElementById('cao-agente')`), false);
-      assert.equal(eventos.filter((e) => e.method === "Network.requestWillBeSent" && /cao-motor|painel\.js|mediapipe|pingo/.test(e.params.request.url)).length, 0, "painel, voz e câmera só depois do clique");
+      assert.equal(eventos.filter((e) => e.method === "Network.requestWillBeSent" && /cao-motor|painel\.js|mediapipe|pingo/.test(e.params.request.url)).length, 0, "painel e voz só depois do clique");
       // O lançador é só o busto: sem texto, com nome acessível, alvo de toque e foco pelo teclado.
       await ate(`!!document.querySelector('#cao-chamar canvas')?.dataset.pronto`);
       const lancador = await js(`(() => { const b = document.getElementById('cao-chamar'), r = b.getBoundingClientRect(); b.focus(); return { texto: b.textContent.trim(), nome: b.getAttribute('aria-label'), w: r.width, h: r.height, foco: document.activeElement === b, baixado: performance.getEntriesByType('resource').filter((e) => e.name.includes('/agente/busto/')).reduce((t, e) => t + e.decodedBodySize, 0) }; })()`);
@@ -210,6 +216,8 @@ try {
       assert.ok(m.rolagem <= largura, "rolagem lateral");
       if (!movel) assert.ok(m.mainDireita <= m.painelX + 1, "o painel cobre o conteúdo");
       await ate(`window.__cao.estado.expr === "feliz"`);
+      assert.deepEqual(await js(`[...document.querySelectorAll('#cao-agente button, #cao-agente p, #cao-agente label')].map((e) => (e.getAttribute('aria-label') || '') + ' ' + e.textContent).filter((t) => /c[âa]mera|espelho/i.test(t))`), [], "resto de câmera no painel");
+      assert.equal(await js(`document.querySelectorAll('#cao-agente video').length`), 0);
       await foto(`guia-${largura}`);
       await provarBusto({ cdp, s, js, ate, pedir, foto }, largura);
       // Três rotas reais, por teclado.
@@ -344,60 +352,6 @@ try {
       }
     });
   }
-  // Detector real com a foto pública de exemplo da documentação MediaPipe (CI). Nenhuma webcam física.
-  if (PROVA_FACE) await navegador(async ({ cdp, s, js, ate, ir, clicar, foto, eventos }) => {
-    await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `
-      window.tracksProva = []; window.posesProva = []; window.framesProva = 0;
-      navigator.mediaDevices.getUserMedia = async options => {
-        if (options.audio !== false) throw Error("microfone indevido");
-        window.pediuMidia++;
-        const img = new Image(); img.src = "/prova-face.png"; await img.decode();
-        const canvas = document.createElement("canvas"); canvas.width = 320; canvas.height = 240;
-        const ctx = canvas.getContext("2d"); let fase = 0;
-        const pintar = () => {
-          ctx.fillStyle = "#eee"; ctx.fillRect(0,0,320,240); ctx.save(); ctx.translate(160,120);
-          ctx.rotate(Math.sin(fase) * 0.10); const e = Math.min(320/img.width,240/img.height);
-          ctx.drawImage(img,-img.width*e/2,-img.height*e/2,img.width*e,img.height*e); ctx.restore();
-          fase += 0.1; window.framesProva++;
-        };
-        pintar(); const id = setInterval(pintar, 80); const stream = canvas.captureStream(12);
-        for(const track of stream.getTracks()){ const stop=track.stop.bind(track); track.stop=()=>{clearInterval(id);stop();};window.tracksProva.push(track); }
-        return stream;
-      };
-    ` }, s);
-    for (const [largura, altura, movel] of [[1280,800,false],[390,844,true]]) {
-      await cdp("Emulation.setDeviceMetricsOverride", { width: largura, height: altura, deviceScaleFactor: 1, mobile: movel }, s);
-      await ir("/"); await ate(`!!document.getElementById('cao-chamar')`);
-      await clicar(`document.getElementById('cao-chamar')`);
-      await ate(`${pronto} && ![...document.querySelectorAll('#cao-agente button')].find(b=>b.getAttribute("aria-label")==="Usar minha câmera")?.disabled`);
-      assert.equal(await js(`window.pediuMidia`), 0, "sem câmera antes do clique");
-      await js(`(() => { const motor=window.__cao.aoVivo, original=motor.enviar.bind(motor); motor.enviar=v=>{if(v.fonte==="webcam")window.posesProva.push({boca:v.boca,piscada:v.piscada,rx:v.rx,ry:v.ry,rz:v.rz});return original(v);}; })()`);
-      await js(`(() => {window.expressoesProva=[];const trocar=window.__cao.trocar.bind(window.__cao);window.__cao.trocar=p=>{window.expressoesProva.push(p.expr);return trocar(p);};})()`);
-      await clicar(botao("Usar minha câmera"));
-      try {
-        await ate(`document.querySelector('#cao-agente')?.textContent.includes("Espelho ativo: letras mecânicas, boca, piscada e cabeça.") && window.posesProva.length>=6 && window.expressoesProva.length>=1`,60);
-      } catch (e) {
-        await foto(`camera-falha-${largura}`).catch(() => {});
-        const estado = await js(`[...document.querySelectorAll("#cao-agente .cao-nota")].map(n=>n.textContent)`);
-        const falhas = eventos.filter(e=>e.method==="Network.loadingFailed").map(e=>({error:e.params.errorText,blocked:e.params.blockedReason}));
-        throw new Error(String(e) + " | camera: " + JSON.stringify(estado) + " | rede: " + JSON.stringify(falhas));
-      }
-      const poses = await js(`window.posesProva`); assert.ok(poses.length>=6 && poses.every(v=>Object.values(v).every(Number.isFinite)));
-      assert.ok(poses.some(v=>Math.abs(v.rx)+Math.abs(v.ry)+Math.abs(v.rz)>0.01), "cabeça segue detector");
-      await foto(`camera-${largura}`);
-      await clicar(botao("Desligar câmera"));
-      await ate(`window.tracksProva.every(t=>t.readyState==="ended")`);
-      const n = await js(`window.posesProva.length`);
-      await ate(`!document.querySelector('#cao-agente')?.textContent.includes("Espelho ativo:")`);
-      assert.equal(await js(`window.posesProva.length`),n);
-      await clicar(botao("Usar minha câmera")); await ate(`window.tracksProva.some(t=>t.readyState==="live")`);
-      await clicar(`[...document.querySelectorAll("#cao-agente button")].find(b=>/^(Cancelar|Desligar) câmera$/.test(b.getAttribute("aria-label")))`); await ate(`window.tracksProva.every(t=>t.readyState==="ended")`);
-      await clicar(botao("Fechar")); await ate(`!!document.getElementById('cao-chamar')`);
-      const destinos = eventos.filter(e=>e.method==="Network.requestWillBeSent" && e.params.request.method==="POST");
-      assert.equal(destinos.length,0,"nenhum vídeo ou dado facial enviado: " + destinos.map(e=>new URL(e.params.request.url).origin+new URL(e.params.request.url).pathname).join(", "));
-      console.log(`ok câmera real ${largura}: detector, cabeça, encerramento; poses=${poses.length}`);
-    }
-  });
   // Captura real WebAudio/MediaRecorder; Whisper substituído por fixture explícita de contrato.
   for (const [largura, altura, movel] of [[1280,800,false],[390,844,true]]) await navegador(async ({cdp,s,js,ate,ir,clicar,foto})=>{
     await cdp("Emulation.setDeviceMetricsOverride",{width:largura,height:altura,deviceScaleFactor:1,mobile:movel},s);
@@ -471,6 +425,8 @@ try {
     await ate(`location.pathname === '/cv/' && /^Chegamos/.test(${fala})`);
     console.log("ok sem motor: navegação continua");
   });
+  assert.ok(pedidosDeAudio >= 4, "a instrumentação não viu os pedidos de microfone: " + pedidosDeAudio);
+  console.log(`ok sem câmera: ${pedidosDeAudio} pedidos de microfone, zero getUserMedia com vídeo, zero MediaPipe`);
 } finally {
   servidor.close();
 }

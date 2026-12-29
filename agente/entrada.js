@@ -1,5 +1,5 @@
 // Entrada do guia: o busto do CAO como botão nas páginas que incluem este script. Antes do clique só a arte do
-// busto é baixada; painel, voz, câmera e IA ficam para depois.
+// busto é baixada; painel, voz e IA ficam para depois.
 // O chat de suporte da home continua existindo: abre de dentro do guia e volta a ter botão próprio se o guia falhar.
 const aberto = sessionStorage.getItem("cao-aberto") === "1";
 const estilo = document.createElement("style");

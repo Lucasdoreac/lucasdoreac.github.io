@@ -36,7 +36,6 @@ html.com-cao .topo-inner { flex-wrap: wrap; }
 #cao-agente .cao-principal button:nth-child(2) { flex: 1; }
 #cao-agente .cao-mic:not([hidden]) { display:grid; gap:8px; border:1px solid #6a716c; padding:9px; }
 #cao-agente .cao-mic audio { width:100%; max-width:100%; min-height:44px; }
-#cao-agente .cao-comentario { color:#ffc56d; }
 
 #cao-agente .cao-mic textarea { width:100%; box-sizing:border-box; resize:vertical; font:inherit; font-size:16px; padding:8px; color:inherit; background:#1c201e; border:1px solid #6a716c; }
 @media (max-width:899px) { html.cao-mic-aberto #cao-agente { height:max(68dvh,450px); } html.cao-mic-aberto.com-cao body { padding-bottom:max(68dvh,450px); } html.cao-mic-aberto #cao-rosto { height:clamp(105px,15dvh,145px); flex-basis:clamp(105px,15dvh,145px); } }
