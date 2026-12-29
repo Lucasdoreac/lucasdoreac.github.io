@@ -46,3 +46,19 @@ test("motor Worker termina e descarta resultado tardio, nova geração usa novo 
   const g=m.gerar("oi","M_sm4");await Promise.resolve();const old=workers[0].onmessage;m.cancelar();await assert.rejects(g);assert.equal(workers[0].terminou,true);old({data:{type:"done",id:workers[0].msg.id,...audio()}});
   const n=m.gerar("novo","M_sm4");workers[1].onmessage({data:{type:"ready"}});await Promise.resolve();await Promise.resolve();workers[1].onmessage({data:{type:"done",id:workers[1].msg.id,...audio()}});assert.equal((await n).sampleRate,16000);m.liberar();
 });
+
+test("pronúncia troca só o que vai para a voz; o texto exibido não muda", async () => {
+  const { pronunciar, criarVoz } = await import("../agente/voz.js");
+  for (const [escrito, falado] of [["CAO", "Cal"], ["HAKO", "Rrako"], ["Hako", "Rrako"], ["Worker", "uôrquer"], ["Cloudflare", "cláudi flér"], ["Codex", "côdecs"]])
+    assert.equal(pronunciar(`O ${escrito}, aqui.`), `O ${falado}, aqui.`);
+  assert.equal(pronunciar("Paseo, hako-team e Caos"), "Paseo, hako-team e Caos");
+  const exibido = "CAO, HAKO, Worker, Cloudflare e Codex";
+  let enviado;
+  const voz = criarVoz({ criarContexto: () => ({ resume() {} }), criarMotor: () => ({ carregar() {}, cancelar() {}, liberar() {}, gerar: async (t) => { enviado = t; throw Error("basta o texto"); } }) });
+  await voz.autorizar(true);
+  await voz.sintetizar(exibido);
+  assert.equal(enviado, "Cal, Rrako, uôrquer, cláudi flér e côdecs");
+  assert.equal(exibido, "CAO, HAKO, Worker, Cloudflare e Codex");
+  const { readFileSync } = await import("node:fs");
+  assert.ok(!readFileSync(new URL("../agente/painel.js", import.meta.url), "utf8").includes("pronunciar"), "a tela não pode usar a grafia falada");
+});
