@@ -1,0 +1,8 @@
+{
+  "pacote": "academia-execucao-laboratorio-simulacao",
+  "natureza": "laboratorio_de_simulacao_educacional_nao_roteador_real",
+  "versao_conteudo": "1.0.0",
+  "commit_git": null,
+  "motivo_commit_git_null": "o commit real é o SHA do merge no branch gh-pages; este arquivo não fabrica um valor antes disso — ver histórico do Git para o SHA efetivo de cada publicação",
+  "observacao": "Colab abre academy/ferramentas/execucao-portatil/piloto.ipynb no mesmo caminho em que este pacote é publicado em gh-pages; roda na conta Google de quem abrir. Kaggle não tem deep link oficial para notebook externo; a via é baixar o notebook e importar manualmente em kaggle.com/code, na conta e nos limites Free de quem importar."
+}
