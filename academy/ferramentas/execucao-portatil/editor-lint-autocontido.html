@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lint editorial — checador de clareza e evidência (uso local, arquivo único)</title>
+<!--
+  Arquivo GERADO por test/gerar-html-autocontido.js a partir de
+  web-academy-candidato/{editor.css,js/*.js}. Não editar este arquivo à mão
+  — editar a fonte e rodar o gerador de novo.
+  Sem Service Worker, sem cache do navegador, sem arquivo externo algum:
+  um único .html que funciona abrindo direto (file://) ou em qualquer
+  servidor estático, sem rede depois de carregado.
+-->
+<style>
+/* Sem fonte externa: a licença de distribuição da Slop Sans não foi confirmada, então ela não é embutida. */
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  color: #1a1a1a;
+}
+.aviso {
+  background: #eef7ee;
+  border-left: 4px solid #2f7d32;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+}
+.aviso-motor {
+  background: #fff8e1;
+  border-left-color: #b38600;
+}
+textarea {
+  width: 100%;
+  font-size: 1rem;
+  padding: 0.5rem;
+}
+.botoes {
+  margin: 0.75rem 0;
+  display: flex;
+  gap: 0.5rem;
+}
+#resultados ul {
+  padding-left: 1.2rem;
+}
+#resultados[role="alert"] {
+  background: #ffe0e0;
+  border: 2px solid #b00020;
+  padding: 0.5rem;
+  font-weight: bold;
+}
+.nivel-error { color: #b00020; }
+.nivel-warning { color: #8a6d00; }
+.nivel-suggestion { color: #555; }
+footer {
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+</style>
+</head>
+<body>
+<nav style="font-size:0.9rem;margin-bottom:1rem;">
+  <a href="../../">← LUDOC Academy</a> · <a href="./index.html">Laboratório de execução portátil</a>
+</nav>
+<header>
+  <h1>Checador de clareza e evidência</h1>
+  <p class="aviso">
+    <strong>Gratuito, sem conta, sem créditos, sem limite por execução.</strong>
+    Tudo roda no seu navegador, neste único arquivo. Nenhum texto é enviado a servidor nenhum.
+  </p>
+  <p class="aviso aviso-motor">
+    Modo: <strong>regras próprias deste pacote</strong> — não é o motor oficial do Vale.
+    A API JS do vale.wasm ainda não está confirmada publicamente, por isso o Vale não
+    foi integrado.
+  </p>
+</header>
+
+<main>
+  <label for="locale">Idioma do texto</label>
+  <select id="locale">
+    <option value="pt-BR">Português (PT-BR)</option>
+    <option value="en-US">English (EN-US)</option>
+  </select>
+
+  <label for="entrada">Cole ou escreva seu texto</label>
+  <textarea id="entrada" rows="10" placeholder="Cole aqui o rascunho da sua copy..."></textarea>
+
+  <div class="botoes">
+    <button id="verificar">Verificar</button>
+    <button id="exportar" disabled>Exportar relatório (.txt, local)</button>
+  </div>
+
+  <section id="metricas" aria-live="polite"></section>
+  <section id="resultados" aria-live="polite"></section>
+</main>
+
+<footer>
+  <p>Sem telemetria, sem chave de API, sem cadastro. Arquivo único, sem dependência externa, sem Service Worker.</p>
+  <p>Clareza e evidência são <strong>heurísticas de estilo</strong> — não são verificação factual do conteúdo nem detector de autoria humana/IA.</p>
+</footer>
+
+<script>
+// Dados das regras embutidos em JS puro (espelham rules/<locale>/*.yml deste
+// pacote) para funcionar em file:// e em GitHub Pages sem fetch() nem build.
+// Qualquer mudança nos .yml de rules/ deve ser replicada aqui manualmente até
+// existir um passo de geração — ver test/gerar-rules-data.opt-in.js.
+'use strict';
+
+window.COPY_LINT_RULES = {
+  'pt-BR': {
+    rules: [
+      { name: 'Cliches', level: 'warning', message: "Clichê de marketing: '%s'. Prefira dizer o benefício concreto.", tokens: ['revolucionário','revolucionária','de ponta','estado da arte','ecossistema completo','solução completa','na ponta dos dedos','sem esforço','simplesmente funciona','leve a (seu|sua) \\w+ para o próximo nível','transforme (sua|seu) \\w+','inovador','disruptivo','game[ -]changer','experiência única','de última geração'] },
+      { name: 'Redundancias', level: 'warning', message: "Redundância: '%s' repete a mesma ideia duas vezes.", tokens: ['planejar antecipadamente','elo de ligação','surpresa inesperada','monopólio exclusivo','conviver junto','retornar de volta','subir para cima','descer para baixo','entrar para dentro','sair para fora','exceção à regra geral','certeza absoluta','repetir de novo','continua a permanecer'] },
+      { name: 'PromessaSemEvidencia', level: 'error', message: "Promessa sem evidência: '%s'. Acompanhe de um número, fonte ou exemplo verificável.", tokens: ['o melhor (do mercado|de todos)','nunca falha','garantia de \\d+%','100% (seguro|garantido|eficaz)','todo mundo (usa|ama|recomenda)','comprovadamente eficaz','resultado garantido','sem nenhum risco','aprovado por especialistas','cientificamente comprovado'] },
+      { name: 'TomTecnicoPopular', level: 'suggestion', message: "Tom difícil para o tom técnico-popular: '%s'. Prefira linguagem direta e concreta.", tokens: ['outrora','destarte','hodiernamente','coadunar','supracitado','no escopo de','tendo em vista a problemática','faz-se mister','é cediço que'] },
+      { name: 'CTAVago', level: 'warning', message: "CTA vago: '%s'. Diga a ação exata e o que acontece em seguida.", tokens: ['clique aqui','saiba mais','confira agora','não perca essa oportunidade','comece já','fale conosco'] },
+    ],
+    exceptions: ['CAO','LUDOC','Hako','Paseo','GitHub','GitHub Pages','Workers','D1','Blender','Vale','LanguageTool','Pangram','Slop Sans','Node.js','YAML'],
+  },
+  'en-US': {
+    rules: [
+      { name: 'Cliches', level: 'warning', message: "Marketing cliché: '%s'. State the concrete benefit instead.", tokens: ['revolutionary','cutting[ -]edge','state[ -]of[ -]the[ -]art','seamless(ly)?','game[ -]changer','unparalleled','next level','take your \\w+ to the next level','frictionless','best[ -]in[ -]class','world[ -]class','unlock the (full )?power of','supercharge'] },
+      { name: 'Redundancies', level: 'warning', message: "Redundancy: '%s' repeats the same idea twice.", tokens: ['advance planning','unexpected surprise','absolutely certain','exact same','end result','free gift','past history','revert back','repeat again','future plans'] },
+      { name: 'UnsupportedClaims', level: 'error', message: "Unsupported claim: '%s'. Follow with a number, source, or verifiable example.", tokens: ['the best (in the world|on the market)','never fails','100% (guaranteed|safe|effective)','everyone (loves|uses|recommends)','proven to work','guaranteed results','scientifically proven','risk[ -]free'] },
+      { name: 'TechPopularTone', level: 'suggestion', message: "Hard to read for a tech-popular tone: '%s'. Prefer plain, concrete language.", tokens: ['henceforth','aforementioned','in the context of the aforesaid','it is incumbent upon','heretofore','notwithstanding the foregoing'] },
+      { name: 'VagueCTA', level: 'warning', message: "Vague CTA: '%s'. State the exact action and what happens next.", tokens: ['click here','learn more','check it out now',"don't miss out",'get started now','contact us'] },
+    ],
+    exceptions: ['CAO','LUDOC','Hako','Paseo','GitHub','GitHub Pages','Workers','D1','Blender','Vale','LanguageTool','Pangram','Slop Sans','Node.js','YAML'],
+  },
+};
+
+</script>
+<script>
+// Motor de lint em JS puro, sem dependências, sem rede, sem telemetria.
+// Mesma lógica de test/check.js (Node), portada para rodar no navegador com
+// os dados embutidos em rules-data.js. Isto é EXPLICITAMENTE DIFERENTE do
+// Vale real: não lê .vale.ini, não usa vale.wasm, é um motor próprio deste
+// pacote. A API JS do vale.wasm ainda não está confirmada publicamente, por
+// isso o Vale não foi integrado.
+'use strict';
+
+function copyLintMaskProtectedSpans(text) {
+  let masked = text;
+  masked = masked.replace(/```[\s\S]*?```/g, (m) => '\u0000'.repeat(m.length));
+  masked = masked.replace(/`[^`\n]*`/g, (m) => '\u0000'.repeat(m.length));
+  masked = masked.replace(/"[^"\n]*"/g, (m) => '\u0000'.repeat(m.length));
+  return masked;
+}
+
+function copyLintEscapeRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function copyLintMaskExceptions(text, exceptions) {
+  let masked = text;
+  for (const term of exceptions) {
+    const re = new RegExp(copyLintEscapeRegex(term), 'g');
+    masked = masked.replace(re, (m) => '\u0000'.repeat(m.length));
+  }
+  return masked;
+}
+
+function copyLintRunRule(rule, text, masked) {
+  const hits = [];
+  for (const token of rule.tokens) {
+    const re = new RegExp(token, 'gi');
+    let m;
+    while ((m = re.exec(masked)) !== null) {
+      if (m[0].includes('\u0000')) continue;
+      hits.push({ rule: rule.name, level: rule.level, match: m[0], index: m.index, message: rule.message.replace('%s', m[0]) });
+      if (m.index === re.lastIndex) re.lastIndex++;
+    }
+  }
+  return hits;
+}
+
+function copyLintLint(text, locale) {
+  const data = window.COPY_LINT_RULES[locale];
+  if (!data) throw new Error('locale desconhecido: ' + locale);
+  let masked = copyLintMaskProtectedSpans(text);
+  masked = copyLintMaskExceptions(masked, data.exceptions);
+  let hits = [];
+  for (const rule of data.rules) {
+    hits = hits.concat(copyLintRunRule(rule, text, masked));
+  }
+  return hits.sort((a, b) => a.index - b.index);
+}
+
+// Métrica heurística de estilo (clareza/evidência) — não é verificação
+// factual nem detector de autoria por IA.
+function copyLintMetric(text, locale) {
+  const data = window.COPY_LINT_RULES[locale];
+  const masked = copyLintMaskProtectedSpans(text);
+  const sentences = masked.split(/(?<=[.!?])\s+/).filter((s) => s.trim().length > 0);
+  const totalSentences = Math.max(1, sentences.length);
+
+  const tomRuleName = locale === 'pt-BR' ? 'TomTecnicoPopular' : 'TechPopularTone';
+  const promessaRuleName = locale === 'pt-BR' ? 'PromessaSemEvidencia' : 'UnsupportedClaims';
+  const tomRule = data.rules.find((r) => r.name === tomRuleName);
+  const promessaRule = data.rules.find((r) => r.name === promessaRuleName);
+
+  let longSentences = 0;
+  for (const s of sentences) {
+    const words = s.trim().split(/\s+/).filter(Boolean);
+    if (words.length > 30) longSentences++;
+  }
+
+  const hardTermHits = tomRule ? copyLintRunRule(tomRule, text, masked).length : 0;
+  const clareza = Math.max(0, 1 - (longSentences + hardTermHits) / totalSentences);
+
+  const promessaHits = promessaRule ? copyLintRunRule(promessaRule, text, masked) : [];
+  let semEvidencia = 0;
+  for (const hit of promessaHits) {
+    const windowEnd = Math.min(text.length, hit.index + hit.match.length + 120);
+    const windowText = text.slice(hit.index, windowEnd);
+    if (!/\d|https?:\/\/|\[.*?\]|"/.test(windowText)) semEvidencia++;
+  }
+  const evidencia = promessaHits.length === 0 ? 1 : Math.max(0, 1 - semEvidencia / promessaHits.length);
+
+  return { clareza: Math.round(clareza * 100) / 100, evidencia: Math.round(evidencia * 100) / 100 };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { copyLintLint, copyLintMetric };
+}
+
+</script>
+<script>
+// Checagem pura (sem DOM) de disponibilidade do motor de lint, para que
+// app.js nunca trate "motor não carregou" como "nenhuma ocorrência".
+// Testado isoladamente em test/run-tests-web.js e test/run-tests-app-ui.js.
+'use strict';
+
+function copyLintEngineDisponivel(win) {
+  return (
+    !!win &&
+    typeof win.copyLintLint === 'function' &&
+    typeof win.copyLintMetric === 'function' &&
+    !!win.COPY_LINT_RULES &&
+    typeof win.COPY_LINT_RULES === 'object'
+  );
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { copyLintEngineDisponivel };
+}
+
+</script>
+<script>
+// Cola a UI ao motor de lint. Sem fetch(), sem XHR, sem localStorage de dado
+// sensível — só interação local. Exportação usa Blob + <a download>, sem
+// enviar nada a servidor.
+//
+// Falha fechada: se lint-engine.js ou rules-data.js não carregarem (erro de
+// rede no CDN/subpath, script bloqueado, etc.), a UI NUNCA deve mostrar
+// "nenhuma ocorrência encontrada" — isso seria um falso negativo silencioso.
+// Em vez disso mostra um erro determinístico e desativa a exportação.
+'use strict';
+
+(function () {
+  const entrada = document.getElementById('entrada');
+  const localeSel = document.getElementById('locale');
+  const resultados = document.getElementById('resultados');
+  const metricas = document.getElementById('metricas');
+  const btnVerificar = document.getElementById('verificar');
+  const btnExportar = document.getElementById('exportar');
+
+  let ultimoRelatorio = '';
+
+  function renderErroMotor() {
+    resultados.innerHTML = '';
+    resultados.setAttribute('role', 'alert');
+    resultados.textContent = 'Erro: o motor de verificação (js/lint-engine.js ou js/rules-data.js) não carregou. Nenhuma verificação foi feita — isto NÃO significa que o texto está livre de ocorrências.';
+    metricas.textContent = '';
+    btnExportar.disabled = true;
+    ultimoRelatorio = '';
+  }
+
+  function renderResultados(hits) {
+    resultados.removeAttribute('role');
+    resultados.innerHTML = '';
+    if (hits.length === 0) {
+      resultados.textContent = 'Nenhuma ocorrência encontrada.';
+      return;
+    }
+    const lista = document.createElement('ul');
+    for (const h of hits) {
+      const li = document.createElement('li');
+      li.className = 'nivel-' + h.level;
+      li.textContent = `[${h.rule} / ${h.level}] ${h.message}`;
+      lista.appendChild(li);
+    }
+    resultados.appendChild(lista);
+  }
+
+  function renderMetricas(metric) {
+    metricas.textContent = `Clareza: ${metric.clareza} · Evidência: ${metric.evidencia} (heurística de estilo — não é verificação factual nem detector de autoria)`;
+  }
+
+  function montarRelatorioTexto(texto, locale, hits, metric) {
+    const linhas = [];
+    linhas.push('Relatório de lint editorial (uso local)');
+    linhas.push('Idioma: ' + locale);
+    linhas.push('Clareza: ' + metric.clareza + ' · Evidência: ' + metric.evidencia + ' (heurística de estilo, não verificação factual)');
+    linhas.push('');
+    linhas.push('Ocorrências:');
+    for (const h of hits) linhas.push(`- [${h.rule}/${h.level}] ${h.message}`);
+    linhas.push('');
+    linhas.push('Modo: regras próprias deste pacote (não é o Vale).');
+    return linhas.join('\n');
+  }
+
+  btnVerificar.addEventListener('click', function () {
+    if (!window.copyLintEngineDisponivel || !copyLintEngineDisponivel(window)) {
+      renderErroMotor();
+      return;
+    }
+    const texto = entrada.value;
+    const locale = localeSel.value;
+    const hits = copyLintLint(texto, locale);
+    const metric = copyLintMetric(texto, locale);
+    renderResultados(hits);
+    renderMetricas(metric);
+    ultimoRelatorio = montarRelatorioTexto(texto, locale, hits, metric);
+    btnExportar.disabled = false;
+  });
+
+  btnExportar.addEventListener('click', function () {
+    if (!ultimoRelatorio) return;
+    const blob = new Blob([ultimoRelatorio], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'relatorio-lint.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+})();
+
+</script>
+</body>
+</html>
