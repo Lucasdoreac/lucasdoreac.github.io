@@ -1,7 +1,10 @@
 // Adaptador local: preserva o contrato de consentimento, lifecycle e barge-in do candidato Muse V3.
 // Vozes sintéticas Pingo-PTBR (SemFence), não identidade definitiva. Sem SpeechSynthesis genérico.
 const VOZES = new Map([["F_s4", 0], ["M_sm4", 1]]);
-export const pronunciar = (texto) => String(texto).replace(/\bCAO\b/g, "Cal");
+// Só o texto enviado à voz muda; o texto da tela continua como foi escrito.
+const PRONUNCIA = { CAO: "Cal", HAKO: "Rrako", Hako: "Rrako", Worker: "uôrquer", Cloudflare: "cláudi flér", Codex: "côdecs" };
+const ESCRITAS = new RegExp(`\\b(${Object.keys(PRONUNCIA).join("|")})\\b`, "g");
+export const pronunciar = (texto) => String(texto).replace(ESCRITAS, (t) => PRONUNCIA[t]);
 const mensagem = (e) => e instanceof Error ? e.message : String(e);
 
 export function criarMotorPingo(fabrica = () => new Worker(new URL("./pingo/worker.js", import.meta.url), { type: "module" })) {
