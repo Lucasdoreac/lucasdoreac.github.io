@@ -24,6 +24,11 @@ jobs:
         run: npm run --silent verificar
       - name: Testes do crivo no navegador
         run: npm run --silent testar
+      - name: E2E WebMCP no Chrome nativo
+        timeout-minutes: 3
+        run: |
+          google-chrome --version
+          CHROME=google-chrome node testes/webmcp.e2e.mjs
       - name: Baixar o crivo-ia público no commit do porte
         uses: actions/checkout@v4
         with:
