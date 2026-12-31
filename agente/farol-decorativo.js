@@ -48,25 +48,38 @@ export function interseccionaNucleoFarol(origem, destino, meiaAbertura, r) {
   });
 }
 
-export function geometriaVolumeFarol(origem, destino, meiaAbertura = MEIA_ABERTURA_VISUAL) {
+export function raioSuporteElipseFarol(rx, ry, normal) {
+  const x = Math.max(0, Number(rx) || 0), y = Math.max(0, Number(ry) || 0);
+  return Math.hypot(x * normal.x, y * normal.y);
+}
+
+export function geometriaVolumeFarol(origem, destino, meiaAbertura = MEIA_ABERTURA_VISUAL, lente = { rx: 0, ry: 0 }) {
   const dx = destino.x - origem.x, dy = destino.y - origem.y, comprimento = Math.hypot(dx, dy);
   if (!(comprimento > 0)) return null;
   const eixo = { x: dx / comprimento, y: dy / comprimento };
   const normal = { x: -eixo.y, y: eixo.x };
-  const largura = Math.tan(meiaAbertura) * comprimento;
-  const comeco = Math.min(1.25, largura * 0.08);
-  const ponto = (t, n) => ({ x: origem.x + eixo.x * comprimento * t + normal.x * largura * n, y: origem.y + eixo.y * comprimento * t + normal.y * largura * n });
+  const raioBase = raioSuporteElipseFarol(lente.rx, lente.ry, normal);
+  const larguraEm = (t) => 2 * (raioBase + Math.tan(meiaAbertura) * comprimento * t);
+  const ponto = (t, sinal) => {
+    const half = larguraEm(t) / 2;
+    return { x: origem.x + eixo.x * comprimento * t + normal.x * half * sinal, y: origem.y + eixo.y * comprimento * t + normal.y * half * sinal };
+  };
   const fmt = (p) => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`;
-  const a0 = { x: origem.x - normal.x * comeco, y: origem.y - normal.y * comeco };
-  const b0 = { x: origem.x + normal.x * comeco, y: origem.y + normal.y * comeco };
+  const a0 = ponto(0, -1), b0 = ponto(0, 1);
   const a1 = ponto(1, -1), b1 = ponto(1, 1);
   return {
-    d: `M ${fmt(a0)} C ${fmt(ponto(.28, -.14))} ${fmt(ponto(.72, -.72))} ${fmt(a1)} L ${fmt(b1)} C ${fmt(ponto(.72, .72))} ${fmt(ponto(.28, .14))} ${fmt(b0)} Z`,
-    origem, destino, larguraFinal: largura * 2,
+    d: `M ${fmt(a0)} C ${fmt(ponto(.28, -1))} ${fmt(ponto(.72, -1))} ${fmt(a1)} L ${fmt(b1)} C ${fmt(ponto(.72, 1))} ${fmt(ponto(.28, 1))} ${fmt(b0)} Z`,
+    origem, destino, larguraBase: raioBase * 2, larguraFinal: larguraEm(1),
     eixo, comprimento,
     transversal: { a: a1, b: b1 },
+    larguraEm,
     nucleo: { abertura: MEIA_ABERTURA_NUCLEO, comprimento },
   };
+}
+
+export function coordenadasGradienteTransversalFarol(geometry, offset = { x: 0, y: 0 }) {
+  const a = geometry.transversal.a, b = geometry.transversal.b;
+  return { x1: a.x - offset.x, y1: a.y - offset.y, x2: b.x - offset.x, y2: b.y - offset.y };
 }
 
 export function criarCicloFarol({ requestFrame, cancelFrame, render, manter = () => false }) {
@@ -122,6 +135,21 @@ export function coordenadaSvgFarol(ponto, caixaSvg) {
 
 export function toqueGenuinoValido(candidate, event, upCard, interativo = false) {
   return Boolean(candidate?.card && candidate.confiavel && event?.pointerType === "touch" && event.isTrusted === true && event.pointerId === candidate.pointerId && !candidate.arrastou && upCard === candidate.card && !interativo);
+}
+
+export function resolverAlvoUnicoFarol({ documento, conteudo, seletor, cards, ponto, ponteiroAtivo, pin, foco, modalidade } = {}) {
+  const pertence = (card) => Boolean(card && cards?.has(card) && card.isConnected && conteudo?.contains(card));
+  if (pertence(pin)) return pin;
+  if (ponteiroAtivo && ponto && Number.isFinite(ponto.x) && Number.isFinite(ponto.y)) {
+    const elemento = documento?.elementFromPoint?.(ponto.x, ponto.y);
+    const card = elemento instanceof Element ? elemento.closest(seletor) : null;
+    return pertence(card) ? card : null;
+  }
+  return modalidade === "keyboard" && pertence(foco) ? foco : null;
+}
+
+export function referenciaIncluidaNosRemovidosFarol(referencia, removidos) {
+  return Boolean(referencia && [...(removidos || [])].some((no) => no === referencia || no.contains?.(referencia)));
 }
 
 export function criarLifecycleFarolLancador({ montar = montarFarol } = {}) {
@@ -231,16 +259,14 @@ function centroDaLente(canvas) {
   return { ponto, quad, rx: LENTE_CANVAS.r * escala * escalaX, ry: LENTE_CANVAS.r * escala * escalaY };
 }
 
-function setGradientes(layer, origin, destination, offset = { x: 0, y: 0 }) {
+function setGradientes(layer, origin, destination, offset = { x: 0, y: 0 }, geometry = null) {
   const dx = destination.x - origin.x, dy = destination.y - origin.y, length = Math.hypot(dx, dy);
   if (!(length > 0)) return;
-  const nx = -dy / length, ny = dx / length, width = Math.tan(MEIA_ABERTURA_VISUAL) * length;
   layer.longo.setAttribute("x1", origin.x - offset.x); layer.longo.setAttribute("y1", origin.y - offset.y);
   layer.longo.setAttribute("x2", destination.x - offset.x); layer.longo.setAttribute("y2", destination.y - offset.y);
-  layer.transversal.setAttribute("x1", destination.x - nx * width - offset.x);
-  layer.transversal.setAttribute("y1", destination.y - ny * width - offset.y);
-  layer.transversal.setAttribute("x2", destination.x + nx * width - offset.x);
-  layer.transversal.setAttribute("y2", destination.y + ny * width - offset.y);
+  const cross = geometry ? coordenadasGradienteTransversalFarol(geometry, offset) : { x1: destination.x - offset.x, y1: destination.y - offset.y, x2: destination.x - offset.x, y2: destination.y - offset.y };
+  layer.transversal.setAttribute("x1", cross.x1); layer.transversal.setAttribute("y1", cross.y1);
+  layer.transversal.setAttribute("x2", cross.x2); layer.transversal.setAttribute("y2", cross.y2);
 }
 
 export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#conteudo"), documento = document } = {}) {
@@ -268,6 +294,7 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
     const reduzido = matchMedia("(prefers-reduced-motion: reduce)");
     const seletor = ".caminho-visitante, article.cartao, .vitrine-item";
     const pontoValido = (x, y) => Number.isFinite(x) && Number.isFinite(y);
+    const referenciaCardValida = (card) => Boolean(card && cards.has(card) && card.isConnected && conteudo.contains(card));
     const guardar = (card) => {
       if (estilosOriginais.has(card)) return;
       estilosOriginais.set(card, {
@@ -288,12 +315,21 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
     const atualizarCards = () => {
       if (!conteudo.isConnected) return;
       const novos = new Set(conteudo.querySelectorAll(seletor));
-      for (const card of cards) if (!novos.has(card)) { limparCard(card); cards.delete(card); estilosOriginais.delete(card); resizeObserver?.unobserve(card); }
+      for (const card of cards) if (!novos.has(card)) {
+        if (pin === card) pin = null;
+        if (foco === card) foco = null;
+        limparCard(card); cards.delete(card); estilosOriginais.delete(card); resizeObserver?.unobserve(card);
+      }
       for (const card of novos) if (!cards.has(card)) { cards.add(card); guardar(card); resizeObserver?.observe(card); }
     };
     resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(() => invalidar()) : null;
     resizeObserver?.observe(canvas); resizeObserver?.observe(conteudo);
-    mutacoes = typeof MutationObserver === "function" ? new MutationObserver(() => { atualizarCards(); invalidar(); }) : null;
+    mutacoes = typeof MutationObserver === "function" ? new MutationObserver((registros) => {
+      const removidos = registros.flatMap((registro) => [...registro.removedNodes]);
+      if (referenciaIncluidaNosRemovidosFarol(pin, removidos)) pin = null;
+      if (referenciaIncluidaNosRemovidosFarol(foco, removidos)) foco = null;
+      atualizarCards(); invalidar();
+    }) : null;
     mutacoes?.observe(conteudo, { childList: true, subtree: true });
     atualizarCards();
     const paiRaiz = raiz.parentNode;
@@ -319,7 +355,7 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
     const transformarQuadLocal = (quad, caixaSvg) => quad.map((p) => coordenadaSvgFarol(p, caixaSvg));
     const limparIluminacao = () => {
       for (const card of cards) {
-        card.style.setProperty("--cao-farol-luz", "0");
+        card.style.removeProperty("--cao-farol-luz");
         card.removeAttribute("data-cao-farol-iluminado");
       }
       ambiente.feixe.removeAttribute("d"); origem.feixe.removeAttribute("d");
@@ -328,17 +364,20 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
       if (destruido || pausa || !canvas.isConnected || !raiz.isConnected || !conteudo.isConnected) return;
       const lente = centroDaLente(canvas);
       if (!lente) { limparIluminacao(); return; }
-      const pinAtivo = pin?.isConnected;
-      const focoAtivo = !pinAtivo && !ponteiro && foco?.isConnected;
+      if (pin && !referenciaCardValida(pin)) pin = null;
+      if (foco && !referenciaCardValida(foco)) foco = null;
+      const pinAtivo = referenciaCardValida(pin);
+      const focoAtivo = !pinAtivo && modalidade === "keyboard" && !ponteiro && referenciaCardValida(foco);
       const alvo = pinAtivo ? centroCard(pin) : ponteiro || (focoAtivo ? centroCard(foco) : null);
+      const alvoReal = resolverAlvoUnicoFarol({ documento, conteudo, seletor, cards, ponto: ponteiro, ponteiroAtivo: Boolean(ponteiro), pin: pinAtivo ? pin : null, foco: focoAtivo ? foco : null, modalidade });
       if (!alvo) { limparIluminacao(); return; }
       const cursor = pinAtivo || focoAtivo ? alvo : { x: alvo.x + (alvo.x - lente.ponto.x) * .045, y: alvo.y + (alvo.y - lente.ponto.y) * .045 };
-      const geometry = geometriaVolumeFarol(lente.ponto, cursor);
+      const geometry = geometriaVolumeFarol(lente.ponto, cursor, MEIA_ABERTURA_VISUAL, { rx: lente.rx, ry: lente.ry });
       if (!geometry) { limparIluminacao(); return; }
       ambiente.svg.setAttribute("viewBox", `0 0 ${window.innerWidth} ${window.innerHeight}`);
       ambiente.feixe.setAttribute("d", geometry.d); ambiente.formaMascara.setAttribute("d", geometry.d);
       ambiente.formaMascara.setAttribute("fill", `url(#${ambiente.transversal.id})`);
-      setGradientes(ambiente, lente.ponto, cursor);
+      setGradientes(ambiente, lente.ponto, cursor, undefined, geometry);
       ambiente.svg.querySelector("mask").setAttribute("width", window.innerWidth);
       ambiente.svg.querySelector("mask").setAttribute("height", window.innerHeight);
       const caixaSvg = origem.svg.getBoundingClientRect();
@@ -346,9 +385,9 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
       origem.svg.setAttribute("viewBox", `0 0 ${larguraSvg} ${alturaSvg}`);
       const localOrigin = coordenadaSvgFarol(lente.ponto, caixaSvg);
       const localDest = coordenadaSvgFarol(cursor, caixaSvg);
-      const localGeometry = geometriaVolumeFarol(localOrigin, localDest);
+      const localGeometry = geometriaVolumeFarol(localOrigin, localDest, MEIA_ABERTURA_VISUAL, { rx: lente.rx, ry: lente.ry });
       origem.feixe.setAttribute("d", localGeometry?.d || ""); origem.formaMascara.setAttribute("d", localGeometry?.d || "");
-      setGradientes(origem, lente.ponto, cursor, { x: caixaSvg.left, y: caixaSvg.top });
+      setGradientes(origem, localOrigin, localDest, { x: 0, y: 0 }, localGeometry);
       const canvasQuad = quadCanvas(canvas);
       origem.poligonoRecorte.setAttribute("points", transformarQuadLocal(canvasQuad || [], caixaSvg).map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" "));
       origem.furoLente.setAttribute("cx", localOrigin.x); origem.furoLente.setAttribute("cy", localOrigin.y);
@@ -356,14 +395,12 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
       origem.svg.querySelector("mask").setAttribute("width", larguraSvg);
       origem.svg.querySelector("mask").setAttribute("height", alturaSvg);
       for (const card of cards) {
-        const r = rect(card), force = intensidade(card, lente.ponto, cursor, r);
-        const hit = force > .06;
-        if (!hit) { card.style.setProperty("--cao-farol-luz", "0"); card.removeAttribute("data-cao-farol-iluminado"); continue; }
-        const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
-        const along = Math.max(0, Math.min(geometry.comprimento, (cx - lente.ponto.x) * geometry.eixo.x + (cy - lente.ponto.y) * geometry.eixo.y));
-        const px = lente.ponto.x + geometry.eixo.x * along, py = lente.ponto.y + geometry.eixo.y * along;
-        const localX = Math.max(0, Math.min(100, (px - r.left) / Math.max(1, r.right - r.left) * 100));
-        const localY = Math.max(0, Math.min(100, (py - r.top) / Math.max(1, r.bottom - r.top) * 100));
+        if (card !== alvoReal) { card.style.removeProperty("--cao-farol-luz"); card.removeAttribute("data-cao-farol-iluminado"); continue; }
+        const r = rect(card);
+        const ancora = pinAtivo || focoAtivo ? centroCard(card) : ponteiro;
+        const localX = Math.max(0, Math.min(100, (ancora.x - r.left) / Math.max(1, r.right - r.left) * 100));
+        const localY = Math.max(0, Math.min(100, (ancora.y - r.top) / Math.max(1, r.bottom - r.top) * 100));
+        const force = Math.max(.08, intensidade(card, lente.ponto, cursor, r));
         card.style.setProperty("--cao-farol-luz", Math.min(.22, force * .22).toFixed(3));
         card.style.setProperty("--cao-farol-x", `${localX.toFixed(1)}%`); card.style.setProperty("--cao-farol-y", `${localY.toFixed(1)}%`);
         card.setAttribute("data-cao-farol-iluminado", "true");
@@ -373,7 +410,7 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
       requestFrame: (fn) => requestAnimationFrame(fn), cancelFrame: (n) => cancelAnimationFrame(n), render: renderizar,
       manter: () => !reduzido.matches && agora() < fimTransicao,
     });
-    const estaAtivo = () => !supressaoEscape.suprimido && Boolean(ponteiro || pin?.isConnected || foco?.isConnected);
+    const estaAtivo = () => !supressaoEscape.suprimido && Boolean(ponteiro || referenciaCardValida(pin) || (modalidade === "keyboard" && referenciaCardValida(foco)));
     function invalidar() {
       const ativo = estaAtivo();
       if (!ativo) { ciclo.setActive(false); limparIluminacao(); return; }
@@ -403,6 +440,7 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
         return;
       }
       if (pointerMoveCompat(event) || event.pointerType === "touch") return;
+      if (event.isTrusted === true && (event.pointerType === "mouse" || event.pointerType === "pen")) modalidade = event.pointerType;
       if (!conteudo.contains(event.target)) { ponteiro = null; invalidar(); return; }
       supressaoEscape.retomarPorHover(event.isTrusted);
       ponteiro = { x: event.clientX, y: event.clientY };
@@ -413,7 +451,9 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
     conteudo.addEventListener("focusin", (event) => {
       if (modalidade === "touch" && compatToquePendente) return;
       supressaoEscape.retomarPorFoco(event.isTrusted, modalidade);
-      foco = cardDe(event.target); invalidar();
+      const candidato = cardDe(event.target);
+      foco = referenciaCardValida(candidato) ? candidato : null;
+      invalidar();
     }, sinal);
     conteudo.addEventListener("focusout", (event) => {
       if (!conteudo.contains(event.relatedTarget)) { foco = null; invalidar(); }
@@ -425,6 +465,7 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
       if (!card || nativoInterativo(event.target)) { if (!card) { pin = null; invalidar(); } return; }
       const selection = documento.getSelection?.();
       if (selection && !selection.isCollapsed) return;
+      if (!referenciaCardValida(card)) { pin = null; invalidar(); return; }
       pin = pin === card ? null : card;
       invalidar();
     }, sinal);
@@ -432,13 +473,15 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
       const target = event.target;
       if (event.pointerType === "touch") {
         modalidade = "touch"; rememberTouch(event); compatToquePendente = true;
-        const card = conteudo.contains(target) ? cardDe(target) : null;
+        const candidato = conteudo.contains(target) ? cardDe(target) : null;
+        const card = referenciaCardValida(candidato) ? candidato : null;
         touchCandidato = card ? { card, pointerId: event.pointerId, x: event.clientX, y: event.clientY, confiavel: event.isTrusted === true, arrastou: false } : null;
         if (!touchCandidato) { pin = null; ponteiro = null; invalidar(); }
         return;
       }
       if ((event.pointerType === "mouse" || event.pointerType === "pen") && event.sourceCapabilities?.firesTouchEvents !== true) {
-        modalidade = "mouse"; toques = []; compatToquePendente = false; touchCandidato = null;
+        if (event.isTrusted === true) modalidade = event.pointerType;
+        toques = []; compatToquePendente = false; touchCandidato = null;
       }
       if (!conteudo.contains(target) && !raiz.contains(target)) { pin = null; ponteiro = null; invalidar(); }
     }, { ...sinal, capture: true, passive: true });
