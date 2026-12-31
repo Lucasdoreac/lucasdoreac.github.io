@@ -1604,8 +1604,14 @@ mark {
   cursor: pointer;
 }
 
+.menu-abrir[hidden] { display: none; }
+
+.topo:has(nav:not(.menu-js)) .topo-inner { flex-wrap: wrap; }
+.topo nav:not(.menu-js) { flex-wrap: wrap; inline-size: 100%; min-inline-size: 0; }
+.topo nav:not(.menu-js) > .menu-painel { flex: 1 0 100%; box-sizing: border-box; }
+
 .menu-abrir:hover,
-nav:has(.menu-painel:popover-open) .menu-abrir {
+.menu-abrir[aria-expanded="true"] {
   background: var(--tinta);
   color: var(--chao);
 }
@@ -1615,21 +1621,36 @@ nav:has(.menu-painel:popover-open) .menu-abrir {
 }
 
 .menu-painel {
-  position: fixed;
-  inset: 4.5rem 0 auto;
-  inset-block-start: calc(anchor(--menu-abrir bottom) + 0.75rem);
+  position: static;
+  inset: auto;
+  flex: 1 0 100%;
   inline-size: 100%;
   max-inline-size: none;
-  max-block-size: calc(100dvh - 5rem);
-  margin: 0;
+  max-block-size: none;
+  margin: 0.75rem 0 0;
   padding: 1.75rem max(1rem, (100% - 74rem) / 2) 1.25rem;
-  overflow: auto;
-  overscroll-behavior: contain;
+  overflow: visible;
+  overscroll-behavior: auto;
   border: 0;
   border-block: 2px solid var(--tinta);
   background: var(--chao);
   color: var(--tinta);
 }
+
+.topo nav.menu-js .menu-abrir { anchor-name: --menu-abrir; }
+.topo nav.menu-js > .menu-painel {
+  position: fixed;
+  inset: 4.5rem 0 auto;
+  inset-block-start: calc(anchor(--menu-abrir bottom) + 0.75rem);
+  max-block-size: calc(100dvh - 5rem);
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.menu-painel[hidden] { display: none; }
+.menu-abrir:focus-visible,
+.menu-painel a:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
 
 .menu-painel::backdrop {
   background: color-mix(in srgb, var(--chao-escuro) 45%, transparent);
@@ -1710,6 +1731,8 @@ nav:has(.menu-painel:popover-open) .menu-abrir {
 }
 
 @media (max-width: 46rem) {
+  .topo nav > .menu { display: none; }
+  .topo nav { flex: 0 0 auto; }
   .menu-abrir .longo {
     display: none;
   }
@@ -1753,6 +1776,18 @@ nav:has(.menu-painel:popover-open) .menu-abrir {
     margin-top: 0.25rem;
   }
 }
+
+/* Quatro entradas da home, geradas a partir do caminho editorial do mapa. */
+.caminhos-home { padding-block: 1.5rem 2rem; }
+.caminhos-home h2 { margin-bottom: 1rem; }
+.caminhos-grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.caminho-visitante { min-width: 0; padding: 1rem; border: 1px solid var(--linha); background: var(--cartao); }
+.caminho-visitante h3 { margin-bottom: .45rem; }
+.caminho-visitante p { color: var(--apagado); font-size: .9rem; }
+.caminho-visitante ul { margin: 0; padding-inline-start: 1.1rem; }
+.caminho-visitante a { display: inline-block; padding-block: .35rem; overflow-wrap: anywhere; }
+@media (max-width: 58rem) { .caminhos-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 30rem) { .caminhos-home { padding-block: 1rem; } .caminhos-grade { grid-template-columns: 1fr; } }
 
 /* ---- Mapa do site ---- */
 .mapa-titulo {

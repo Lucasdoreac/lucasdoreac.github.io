@@ -39,8 +39,8 @@
       </a>
       <form class="busca-site" role="search" aria-label="Site" action="mapa/"><label class="so-leitor" for="busca-site">Buscar no site</label><span class="busca-campo"><input id="busca-site" name="q" type="search" placeholder="Buscar no site" autocomplete="off" spellcheck="false" enterkeyhint="search"></span></form>
     <nav aria-label="Navegação principal"><ul class="menu"><li><a href="#trabalho">Trabalho</a></li><li><a href="#produtos">Produtos</a></li><li><a href="#laboratorio">Laboratório</a></li><li><a href="cv/">Currículo</a></li><li><a href="#contato">Contato</a></li></ul>
-      <button class="menu-abrir" type="button" popovertarget="menu-site" aria-controls="menu-site"><span class="longo">Todas as páginas</span><span class="curto">Menu</span></button>
-      <div class="menu-painel" id="menu-site" popover>
+      <button class="menu-abrir" type="button" aria-controls="menu-site" aria-expanded="false" hidden><span class="longo">Todas as páginas</span><span class="curto">Menu</span></button>
+      <div class="menu-painel" id="menu-site">
         <ul class="menu-diretos"><li><a href="#trabalho">Trabalho</a></li><li><a href="#produtos">Produtos</a></li><li><a href="#laboratorio">Laboratório</a></li><li><a href="cv/">Currículo</a></li><li><a href="#contato">Contato</a></li></ul>
         <div class="menu-grupos">
         <section><h2><a href="mapa/#cao">CAO <span>2</span></a></h2><ul><li><a href="https://lucasdoreac.github.io/cao/">Conhecer o CAO</a></li><li><a href="atendimento/">Atendimento por chat</a></li></ul></section>
@@ -53,11 +53,16 @@
         </div>
         <p class="menu-mapa"><a href="mapa/">Mapa do site: 49 entradas, com endereço e assunto →</a></p>
       </div>
+      <script>(function(){const nav=document.currentScript.closest('nav');if(!nav)return;const botao=nav.querySelector('.menu-abrir');const painel=nav.querySelector('#menu-site');if(!botao||!painel)return;function fechar(devolverFoco=false){painel.hidden=true;botao.setAttribute('aria-expanded','false');if(devolverFoco)botao.focus()}function primeiroVisivelFocavel(){return [...painel.querySelectorAll('a[href]')].find(a=>{const estilo=window.getComputedStyle(a);return !a.hidden&&estilo.display!=='none'&&estilo.visibility!=='hidden'&&estilo.visibility!=='collapse'&&a.getClientRects().length>0})}try{botao.addEventListener('click',()=>{const aberto=botao.getAttribute('aria-expanded')==='true';botao.setAttribute('aria-expanded',String(!aberto));painel.hidden=aberto;if(!aberto)(primeiroVisivelFocavel()||botao).focus()});painel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();fechar(true)}});painel.addEventListener('click',e=>{if(e.target.closest('a'))fechar()});document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!painel.hidden)fechar()});nav.classList.add('menu-js');botao.hidden=false;painel.hidden=true}catch{nav.classList.remove('menu-js');botao.hidden=true;painel.hidden=false}})()</script>
     </nav>
     </div>
   </header>
 
   <main id="conteudo" tabindex="-1">
+    <!-- caminhos:inicio --><section class="secao caminhos-home" aria-labelledby="caminhos-titulo"><div class="casca"><p class="etiqueta">Por onde começar</p><h2 id="caminhos-titulo">Escolha seu caminho</h2><div class="caminhos-grade"><article class="caminho-visitante"><h3>Contratar</h3><p>Currículo, portfólio e contato.</p><ul><li><a href="#contato">Conversar sobre vaga ou projeto</a></li><li><a href="cv/">Currículo</a></li><li><a href="agora/">Agora</a></li><li><a href="editorial/">Editorial</a></li><li><a href="https://lucasdoreac.github.io/mutley-motos-site/">Mutley Motos</a></li></ul></article>
+<article class="caminho-visitante"><h3>Experimentar</h3><p>Projetos e demonstrações descritos nas próprias páginas.</p><ul><li><a href="atendimento/">Atendimento por chat com o CAO</a></li><li><a href="https://lucasdoreac.github.io/escudo-mcp/">escudo-mcp</a></li><li><a href="https://lucasdoreac.github.io/crivo-ia/">crivo-ia</a></li><li><a href="https://lucasdoreac.github.io/trilha-controle/">trilha-controle</a></li></ul></article>
+<article class="caminho-visitante"><h3>Aprender</h3><p>Aulas, guias e materiais de estudo.</p><ul><li><a href="academy/">LUDOC Academy</a></li><li><a href="https://lucasdoreac.github.io/guia-definitivo-redes/">Guia de redes de computadores</a></li><li><a href="https://lucasdoreac.github.io/programacao-orientada-objetos/">Programação orientada a objetos</a></li><li><a href="https://lucasdoreac.github.io/fundamentos-uml/">Fundamentos da UML</a></li></ul></article>
+<article class="caminho-visitante"><h3>Pesquisa e arte</h3><p>Pesquisas, estudos visuais e trabalhos autorais.</p><ul><li><a href="https://lucasdoreac.github.io/cao/">CAO</a></li><li><a href="https://lucasdoreac.github.io/magia-negra-analysis/">Racismo religioso e pânico satânico</a></li><li><a href="https://lucasdoreac.github.io/reddit-language-analysis/">Análise de linguagem no Reddit</a></li><li><a href="https://lucasdoreac.github.io/Alfabetiza-o-Emocional-em-Lares-Tradicionais/">Ninguém nasce sem palavras</a></li></ul></article></div></div></section><!-- /caminhos -->
     <section class="secao secao--primeira abertura">
       <div class="casca abertura-quadro">
         <h1 class="display-titulo titulo-abertura">Sistemas que passam no crivo<span>.</span></h1>

@@ -34,8 +34,6 @@ const local = (url) => {
   return c === "" || existsSync(c.endsWith("/") ? c + "index.html" : c);
 };
 const ligar = (url, raiz) => (local(url) ? (raiz + url.slice(BASE.length)) || "./" : url);
-const atual = (url, pagina) => (url === pagina ? ' aria-current="page"' : "");
-
 const DIRETOS = [
   ["Trabalho", "#trabalho"],
   ["Produtos", "#produtos"],
@@ -83,27 +81,59 @@ function portfolio(molde) {
   return molde.replace(/<!-- portfolio:inicio -->[\s\S]*?<!-- portfolio:fim -->/, `<!-- portfolio:inicio -->\n${html}\n<!-- portfolio:fim -->`);
 }
 
+function caminhosHome(molde) {
+  const definicoes = [
+    ["contratar", "Contratar", "Currículo, portfólio e contato."],
+    ["experimentar", "Experimentar", "Projetos e demonstrações descritos nas próprias páginas."],
+    ["aprender", "Aprender", "Aulas, guias e materiais de estudo."],
+    ["pesquisa_arte", "Pesquisa e arte", "Pesquisas, estudos visuais e trabalhos autorais."]
+  ];
+  const html = definicoes.map(([id, titulo, descricao]) => {
+    const itens = dados.paginas.filter((p) => p.editorial?.caminho === id && p.url)
+      .filter((p) => p.titulo !== "Início")
+      .slice(0, 4)
+      .map((p) => `<li><a href="${ligar(p.url, "")}">${esc(p.titulo)}</a></li>`).join("");
+    const principal = id === "contratar" ? `<li><a href="#contato">Conversar sobre vaga ou projeto</a></li>` : "";
+    return `<article class="caminho-visitante"><h3>${titulo}</h3><p>${descricao}</p><ul>${principal}${itens}</ul></article>`;
+  }).join("\n");
+  const bloco = `<!-- caminhos:inicio --><section class="secao caminhos-home" aria-labelledby="caminhos-titulo"><div class="casca"><p class="etiqueta">Por onde começar</p><h2 id="caminhos-titulo">Escolha seu caminho</h2><div class="caminhos-grade">${html}</div></div></section><!-- /caminhos -->`;
+  if (/<!-- caminhos:inicio -->[\s\S]*?<!-- \/caminhos -->/.test(molde)) {
+    return molde.replace(/<!-- caminhos:inicio -->[\s\S]*?<!-- \/caminhos -->/, bloco);
+  }
+  return molde.replace(/(<main id="conteudo"[^>]*>)/, `$1\n    ${bloco}`);
+}
+
 function menu(pagina, raiz, listaPropria) {
-  const direto = DIRETOS.map(([nome, destino]) => {
+  let currentClaimed = false;
+  const atual = (url) => {
+    if (url !== pagina || currentClaimed) return "";
+    currentClaimed = true;
+    return ' aria-current="page"';
+  };
+  const renderDireto = () => DIRETOS.map(([nome, destino]) => {
     const url = BASE + destino;
     const href = destino.startsWith("#") ? (pagina === BASE ? destino : raiz + destino) : destino === "cao/" ? url : raiz + destino;
-    return `<li><a href="${href}"${atual(url, pagina)}>${nome}</a></li>`;
+    return `<li><a href="${href}"${atual(url)}>${nome}</a></li>`;
   }).join("");
+  const diretoTopo = listaPropria ?? renderDireto();
+  const diretoPainel = renderDireto();
   const grupos = dados.categorias.map((c) => {
     const todas = daCategoria(c.id);
-    const itens = todas.filter((p) => p.menu).map((p) => `<li><a href="${ligar(p.url, raiz)}"${atual(p.url, pagina)}>${esc(p.menu)}</a></li>`).join("");
+    const itens = todas.filter((p) => p.menu).map((p) => `<li><a href="${ligar(p.url, raiz)}"${atual(p.url)}>${esc(p.menu)}</a></li>`).join("");
     return `<section><h2><a href="${raiz}mapa/#${c.id}">${esc(c.nome)} <span>${todas.length}</span></a></h2><ul>${itens}</ul></section>`;
   }).join("\n        ");
+  const mapaCurrent = atual(BASE + "mapa/");
   return `<form class="busca-site" role="search" aria-label="Site" action="${raiz}mapa/"><label class="so-leitor" for="busca-site">Buscar no site</label><span class="busca-campo"><input id="busca-site" name="q" type="search" placeholder="Buscar no site" autocomplete="off" spellcheck="false" enterkeyhint="search"></span></form>
-    <nav aria-label="Navegação principal"><ul class="menu">${listaPropria ?? direto}</ul>
-      <button class="menu-abrir" type="button" popovertarget="menu-site" aria-controls="menu-site"><span class="longo">Todas as páginas</span><span class="curto">Menu</span></button>
-      <div class="menu-painel" id="menu-site" popover>
-        <ul class="menu-diretos">${direto}</ul>
+    <nav aria-label="Navegação principal"><ul class="menu">${diretoTopo}</ul>
+      <button class="menu-abrir" type="button" aria-controls="menu-site" aria-expanded="false" hidden><span class="longo">Todas as páginas</span><span class="curto">Menu</span></button>
+      <div class="menu-painel" id="menu-site">
+        <ul class="menu-diretos">${diretoPainel}</ul>
         <div class="menu-grupos">
         ${grupos}
         </div>
-        <p class="menu-mapa"><a href="${raiz}mapa/"${atual(BASE + "mapa/", pagina)}>Mapa do site: ${vivas.length} entradas, com endereço e assunto →</a></p>
+        <p class="menu-mapa"><a href="${raiz}mapa/"${mapaCurrent}>Mapa do site: ${vivas.length} entradas, com endereço e assunto →</a></p>
       </div>
+      <script>(function(){const nav=document.currentScript.closest('nav');if(!nav)return;const botao=nav.querySelector('.menu-abrir');const painel=nav.querySelector('#menu-site');if(!botao||!painel)return;function fechar(devolverFoco=false){painel.hidden=true;botao.setAttribute('aria-expanded','false');if(devolverFoco)botao.focus()}function primeiroVisivelFocavel(){return [...painel.querySelectorAll('a[href]')].find(a=>{const estilo=window.getComputedStyle(a);return !a.hidden&&estilo.display!=='none'&&estilo.visibility!=='hidden'&&estilo.visibility!=='collapse'&&a.getClientRects().length>0})}try{botao.addEventListener('click',()=>{const aberto=botao.getAttribute('aria-expanded')==='true';botao.setAttribute('aria-expanded',String(!aberto));painel.hidden=aberto;if(!aberto)(primeiroVisivelFocavel()||botao).focus()});painel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();fechar(true)}});painel.addEventListener('click',e=>{if(e.target.closest('a'))fechar()});document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!painel.hidden)fechar()});nav.classList.add('menu-js');botao.hidden=false;painel.hidden=true}catch{nav.classList.remove('menu-js');botao.hidden=true;painel.hidden=false}})()</script>
     </nav>`;
 }
 
@@ -147,7 +177,7 @@ const pular = new Set([".git", "node_modules", "app", "components", "capturas", 
       let html = readFileSync(p, "utf8");
       const marca = /(?:<form class="busca-site"[\s\S]*?<\/form>\s*)?<nav aria-label="Navegação principal">[\s\S]*?<\/nav>/;
       if (p === "mapa/index.html") html = paginaMapa(html);
-      if (p === "index.html") html = portfolio(html);
+      if (p === "index.html") html = caminhosHome(portfolio(html));
       if (marca.test(html)) {
         const raiz = p === "404.html" ? "/" : "../".repeat(p.split("/").length - 1);
         const propria = p === "atendimento/index.html" ? html.match(/<ul class="menu">([\s\S]*?)<\/ul>/)[1] : undefined;
