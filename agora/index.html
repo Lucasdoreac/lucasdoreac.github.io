@@ -58,8 +58,8 @@
       </a>
       <form class="busca-site" role="search" aria-label="Site" action="../mapa/"><label class="so-leitor" for="busca-site">Buscar no site</label><span class="busca-campo"><input id="busca-site" name="q" type="search" placeholder="Buscar no site" autocomplete="off" spellcheck="false" enterkeyhint="search"></span></form>
     <nav aria-label="Navegação principal"><ul class="menu"><li><a href="../#trabalho">Trabalho</a></li><li><a href="../#produtos">Produtos</a></li><li><a href="../#laboratorio">Laboratório</a></li><li><a href="../cv/">Currículo</a></li><li><a href="../#contato">Contato</a></li></ul>
-      <button class="menu-abrir" type="button" popovertarget="menu-site" aria-controls="menu-site"><span class="longo">Todas as páginas</span><span class="curto">Menu</span></button>
-      <div class="menu-painel" id="menu-site" popover>
+      <button class="menu-abrir" type="button" aria-controls="menu-site" aria-expanded="false" hidden><span class="longo">Todas as páginas</span><span class="curto">Menu</span></button>
+      <div class="menu-painel" id="menu-site">
         <ul class="menu-diretos"><li><a href="../#trabalho">Trabalho</a></li><li><a href="../#produtos">Produtos</a></li><li><a href="../#laboratorio">Laboratório</a></li><li><a href="../cv/">Currículo</a></li><li><a href="../#contato">Contato</a></li></ul>
         <div class="menu-grupos">
         <section><h2><a href="../mapa/#cao">CAO <span>2</span></a></h2><ul><li><a href="https://lucasdoreac.github.io/cao/">Conhecer o CAO</a></li><li><a href="../atendimento/">Atendimento por chat</a></li></ul></section>
@@ -72,6 +72,7 @@
         </div>
         <p class="menu-mapa"><a href="../mapa/">Mapa do site: 49 entradas, com endereço e assunto →</a></p>
       </div>
+      <script>(function(){const nav=document.currentScript.closest('nav');if(!nav)return;const botao=nav.querySelector('.menu-abrir');const painel=nav.querySelector('#menu-site');if(!botao||!painel)return;function fechar(devolverFoco=false){painel.hidden=true;botao.setAttribute('aria-expanded','false');if(devolverFoco)botao.focus()}function primeiroVisivelFocavel(){return [...painel.querySelectorAll('a[href]')].find(a=>{const estilo=window.getComputedStyle(a);return !a.hidden&&estilo.display!=='none'&&estilo.visibility!=='hidden'&&estilo.visibility!=='collapse'&&a.getClientRects().length>0})}try{botao.addEventListener('click',()=>{const aberto=botao.getAttribute('aria-expanded')==='true';botao.setAttribute('aria-expanded',String(!aberto));painel.hidden=aberto;if(!aberto)(primeiroVisivelFocavel()||botao).focus()});painel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();fechar(true)}});painel.addEventListener('click',e=>{if(e.target.closest('a'))fechar()});document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!painel.hidden)fechar()});nav.classList.add('menu-js');botao.hidden=false;painel.hidden=true}catch{nav.classList.remove('menu-js');botao.hidden=true;painel.hidden=false}})()</script>
     </nav>
     </div>
   </header>
