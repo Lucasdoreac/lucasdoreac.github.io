@@ -253,7 +253,7 @@ const usarFerramentas = `(async () => {
 try {
   await navegador(["--enable-features=WebMCPTesting,WebMCP", "--enable-blink-features=WebMCP,WebMCPTesting"], async (abrir, version) => {
     console.log("Chrome nativo WebMCP habilitado:", JSON.stringify(version));
-    for (const pagina of ["", "mapa/"]) {
+    for (const pagina of ["", "mapa/", "cv/", "agora/", "catalogo/"]) {
       const js = await abrir(new URL(pagina, base).href, { webmcp: true });
       assert.equal(await js("'modelContext' in document"), true, "este Chrome não expõe document.modelContext");
       const r = await js(usarFerramentas);
@@ -293,11 +293,14 @@ try {
       { route: "", path: "/", title: "Lucas Dórea Cardoso (Hako) · Segurança digital, IA e Sistemas", heading: "Sistemas que passam no crivo." },
       { route: "mapa/", path: "/mapa/", title: "Mapa do site · Lucas Dórea Cardoso (Hako)", heading: "Mapa do site" },
       { route: "academy/", path: "/academy/", title: "LUDOC Academy", heading: "Estude computação com exemplos e exercícios" },
+      { route: "cv/", path: "/cv/", title: "Currículo · Lucas Dórea Cardoso (Hako) — Segurança digital, IA e Sistemas", heading: "Lucas Dórea Cardoso" },
+      { route: "agora/", path: "/agora/", title: "Agora: Lucas Dórea Cardoso", heading: "O que estou fazendo agora." },
+      { route: "catalogo/", path: "/catalogo/", title: "Catálogo de servidores · Lucas Dórea Cardoso", heading: "Catálogo de servidores" },
     ];
     for (const pagina of paginas) {
       const js = await abrir(new URL(pagina.route, base).href, { semJavaScript: true });
       const dom = await js.dom();
-      const texto = (html) => html.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+      const texto = (html) => html.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
       const r = { status: js.status, rota: new URL(js.url).pathname, titulo: texto(dom.title), h1: texto(dom.h1), links: dom.links, probe: dom.html.includes("data-r09-js-probe") };
       assert.equal(r.status, 200, `HTTP status incorreto para /${pagina.route}`);
       assert.equal(r.probe, false, "sentinela provou que scripts executaram após disable");
