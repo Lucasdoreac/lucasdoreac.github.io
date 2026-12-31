@@ -34,11 +34,27 @@ else {
   botao.setAttribute("aria-label", "Abrir o guia do CAO");
   const canvas = document.createElement("canvas"); canvas.setAttribute("aria-hidden", "true");
   botao.append(canvas);
-  let busto = null;
-  botao.onclick = () => { busto?.descartar(); botao.remove(); abrir(); };
+  let busto = null, donoFarol = null, farolToken = 0;
+  botao.onclick = () => { farolToken++; donoFarol?.desmontar(); donoFarol = null; busto?.descartar(); botao.remove(); abrir(); };
   document.body.append(botao);
-  const mostrar = () => botao.isConnected && import("./busto/busto.js").then((m) => { busto = m.criarBusto(canvas); return busto.pronto; })
+  const mostrar = () => botao.isConnected && import("./busto/busto.js").then(async (m) => {
+    busto = m.criarBusto(canvas);
+    await busto.pronto;
+    if (!botao.isConnected || window.location.pathname !== "/") return;
+    const token = farolToken;
+    try {
+      const farol = await import("./farol-decorativo.js");
+      if (token !== farolToken || !botao.isConnected || window.location.pathname !== "/") return;
+      const dono = farol.criarLifecycleFarolLancador();
+      donoFarol = dono;
+      const montado = await dono.montarDepoisDe({ pronto: Promise.resolve(), canvas, raiz: botao });
+      if (!montado || token !== farolToken || !botao.isConnected) { dono.desmontar(); if (donoFarol === dono) donoFarol = null; }
+    } catch {
+      try { donoFarol?.desmontar(); } catch {}
+      donoFarol = null;
+    }
+  })
     // Sem a arte, o botão precisa continuar visível.
-    .catch(() => { botao.textContent = "CAO"; botao.style.cssText = "background:#b3261e;color:#fff;font-weight:600"; });
+    .catch(() => { if (botao.isConnected) { botao.textContent = "CAO"; botao.style.cssText = "background:#b3261e;color:#fff;font-weight:600"; } });
   (window.requestIdleCallback ?? ((f) => setTimeout(f, 200)))(mostrar, { timeout: 2500 });
 }

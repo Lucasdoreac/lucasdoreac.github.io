@@ -66,6 +66,8 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
     no("label", {}, lembrar, " Lembrar pedidos do guia local nesta aba"),
     no("p", { className: "cao-nota", textContent: "Converse ao vivo ou digite; o guia abre páginas, busca e destaca seções localmente. A IA consulta uma base pública quando autorizada, sem histórico remoto. A voz local é opcional; o texto continua disponível." }), em3d);
   const painel = no("aside", { id: "cao-agente" }, canvas, principal, controles);
+  let tokenFarol = 0, cicloFarol = null;
+  const desmontarFarol = () => { tokenFarol++; const ciclo = cicloFarol; cicloFarol = null; try { ciclo?.desmontar(); } catch {} };
   painel.setAttribute("aria-label", "Guia do CAO");
 
   // O chat de suporte que já existe na página continua a um toque.
@@ -252,7 +254,22 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   const semRosto = () => canvas.replaceWith(no("p", { className: "cao-nota", textContent: "O busto do CAO não abriu neste navegador; a navegação continua funcionando." }));
   const busto = criarBusto(canvas);
   globalThis.__cao = busto;
-  busto.pronto.then(() => { aplicada = null; farolAplicado = null; aplicarExpressao(); aplicarFarol(); atualizarRosto(); }).catch(semRosto);
+  busto.pronto.then(() => {
+    aplicada = null; farolAplicado = null; aplicarExpressao(); aplicarFarol(); atualizarRosto();
+    if (window.location.pathname === "/" && painel.isConnected && canvas.isConnected) {
+      const token = ++tokenFarol;
+      void import("./farol-decorativo.js").then(async (farol) => {
+        if (token !== tokenFarol || !painel.isConnected || !canvas.isConnected || window.location.pathname !== "/") return;
+        const ciclo = farol.criarLifecycleFarolLancador();
+        cicloFarol = ciclo;
+        const montado = await ciclo.montarDepoisDe({ pronto: Promise.resolve(), canvas, raiz: painel });
+        if (!montado || token !== tokenFarol || !painel.isConnected) {
+          ciclo.desmontar();
+          if (cicloFarol === ciclo) cicloFarol = null;
+        }
+      }).catch(() => {});
+    }
+  }).catch(semRosto);
 
   const executar = (acoes) => {
     for (const { nome, args } of acoes) {
@@ -322,7 +339,7 @@ export async function abrirPainel({ sessao = sessionStorage } = {}) {
   form.onsubmit=(e)=>{e.preventDefault();const texto=entrada.value.trim();entrada.value="";if(!texto)return;if(escuta.ativo()){escuta.suspender();processandoLive=true;void processarPedido(texto,true).finally(()=>{processandoLive=false;tentarRetomar();});}else void processarPedido(texto);};
   lembrar.onchange = () => {agente.lembrarNestaAba(lembrar.checked);if(lembrar.checked&&contextoIA)focarContexto(contextoIA);else if(!lembrar.checked){sessao.removeItem(CONTEXTO);}};
   // O motor não tem desmontagem: fechar recarrega sem ele.
-  fechar.onclick = () => { contextoIA=null;sessao.removeItem(CONTEXTO);pararLive(); limparMic(); cancelar(); soltarVoz(); sessao.removeItem(CHAVE_ABERTO); agente.lembrarNestaAba(false); location.reload(); };
+  fechar.onclick = () => { desmontarFarol(); contextoIA=null;sessao.removeItem(CONTEXTO);pararLive(); limparMic(); cancelar(); soltarVoz(); sessao.removeItem(CHAVE_ABERTO); agente.lembrarNestaAba(false); location.reload(); };
 
   const volta = agente.retomar(aqui());
   if (volta?.lembrando) lembrar.checked = true;
