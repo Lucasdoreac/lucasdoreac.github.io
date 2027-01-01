@@ -2011,34 +2011,63 @@ mark {
   background: var(--cartao);
 }
 
-/* Camada ambiental local do farol; isolada sob o conteúdo e sem capturar entrada. */
+/* Atmosfera fixa só na home; fica atrás do conteúdo e reage sem animation loop. */
 #conteudo.cao-farol-conteudo { position: relative; isolation: isolate; }
-#conteudo.cao-farol-conteudo > .cao-farol-ambiente {
+#conteudo.cao-farol-conteudo > .cao-farol-atmosfera {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   width: 100vw;
   height: 100vh;
   overflow: visible;
   pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 54vw 45vh at var(--cao-atmosfera-x, 50%) var(--cao-atmosfera-y, 48%), rgb(174 92 55 / var(--cao-atmosfera-pulso, .055)), transparent 76%),
+    radial-gradient(ellipse 88vw 58vh at 84% var(--cao-atmosfera-scroll, 50%), rgb(58 70 77 / var(--cao-atmosfera-base, .018)), transparent 82%),
+    linear-gradient(rgb(211 173 135 / .018) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(211 173 135 / .018) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
 }
-#cao-chamar.cao-farol-raiz > canvas { position: relative; z-index: 1; }
-#cao-chamar.cao-farol-raiz > .cao-farol-origem {
-  position: absolute;
+#conteudo.cao-farol-conteudo > :not(.cao-farol-atmosfera) { position: relative; z-index: 1; }
+.cao-farol-camada {
+  position: fixed;
   inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
+  z-index: 45;
+  width: 100vw;
+  height: 100vh;
   overflow: visible;
   pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent 0, transparent var(--cao-farol-topo-fim, 0px), #000 calc(var(--cao-farol-topo-fim, 0px) + 12px), #000 100%);
 }
+button#cao-chamar canvas[data-cao-farol-respiracao-pausada],
+#cao-agente .cao-busto[data-cao-farol-respiracao-pausada] {
+  animation-play-state: paused !important;
+}
+.cao-farol-camada linearGradient[id$="-longo"] stop { stop-color: #9f642d; }
+@media (prefers-color-scheme: dark) {
+  .cao-farol-camada linearGradient[id$="-longo"] stop { stop-color: #ffc56d; }
+}
+/* O painel transparente e seu conteúdo permanecem à frente do único SVG; controles mantêm superfície própria. */
+#cao-agente.cao-farol-raiz { z-index: 50; background: transparent; border-color: transparent; }
+#cao-agente.cao-farol-raiz > #cao-rosto,
+#cao-agente.cao-farol-raiz > .cao-principal,
+#cao-agente.cao-farol-raiz > .cao-controles { position: relative; z-index: 1; }
+#cao-agente.cao-farol-raiz > .cao-controles { background: #0b0d0c; }
 #conteudo.cao-farol-conteudo .caminho-visitante,
 #conteudo.cao-farol-conteudo article.cartao,
 #conteudo.cao-farol-conteudo .vitrine-item {
   --cao-farol-luz: 0;
   --cao-farol-x: 50%;
   --cao-farol-y: 50%;
-  background-image: radial-gradient(ellipse at var(--cao-farol-x) var(--cao-farol-y), rgba(255, 197, 109, var(--cao-farol-luz)), transparent 74%);
+  background-image: radial-gradient(ellipse 145% 92% at var(--cao-farol-x) var(--cao-farol-y), rgb(159 100 45 / var(--cao-farol-luz)), transparent 78%);
+}
+@media (prefers-color-scheme: dark) {
+  #conteudo.cao-farol-conteudo .caminho-visitante,
+  #conteudo.cao-farol-conteudo article.cartao,
+  #conteudo.cao-farol-conteudo .vitrine-item {
+    background-image: radial-gradient(ellipse 145% 92% at var(--cao-farol-x) var(--cao-farol-y), rgb(255 197 109 / var(--cao-farol-luz)), transparent 78%);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   #conteudo.cao-farol-conteudo .caminho-visitante,
