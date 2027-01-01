@@ -1,6 +1,6 @@
 // Contrato da rota agente-v1: o modelo decide ferramentas públicas; o navegador valida
 // resultados e propostas. Nunca executa instruções vindas de texto livre da resposta.
-export const AGENTE_V1="https://cao-suporte-demo.ludoc-dev.workers.dev/api/support/v1/agent";
+export const AGENTE_V1="https://cao-suporte-demo.devhk0.workers.dev/api/support/v1/agent";
 const ferramentas=new Set(["search_site","get_project_details","compare_projects","find_download","open_page","highlight_section"]);
 const estados=new Set(["found","empty","unconfirmed","proposed"]);
 const vazio=fala=>({fala,opcoes:[],passos:[],propostas:[]});

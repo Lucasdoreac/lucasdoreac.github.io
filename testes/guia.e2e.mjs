@@ -7,6 +7,12 @@ import { tmpdir } from "node:os";
 import { join, extname, normalize } from "node:path";
 import assert from "node:assert/strict";
 import {wavPCM,MAX_AMOSTRAS,transcrever,TRANSCRICAO} from "../agente/microfone.js";
+import {AGENTE_V1} from "../agente/agente-remoto.js";
+// A CI regular deve apenas simular o contrato: egress do CAO bloqueado no Chrome,
+// inclusive se o mock deixar de interceptar. Preservar este bloqueio em todo cenário.
+const WORKER_HOSTS = new Set([new URL(AGENTE_V1).hostname, new URL(TRANSCRICAO).hostname]);
+const BLOQUEIO_WORKER = ["*://*.workers.dev/*", ...[...WORKER_HOSTS].map(h => `*://${h}/*`)];
+const workerRemoto = url => { try { const h = new URL(url).hostname; return h.endsWith(".workers.dev") || WORKER_HOSTS.has(h); } catch { return false; } };
 // O painel não pode usar câmera: nada disto pode ser pedido à rede em nenhum cenário.
 const PROIBIDO = /mediapipe|vision_bundle|face_landmarker|tasks-vision|\/agente\/(camera|rosto)\.js/i;
 let pedidosDeAudio = 0;
@@ -38,6 +44,7 @@ async function navegador(usar) {
     const { targetId } = await cdp("Target.createTarget", { url: "about:blank" });
     const { sessionId: s } = await cdp("Target.attachToTarget", { targetId, flatten: true });
     for (const d of ["Runtime", "Page", "Network"]) await cdp(d + ".enable", {}, s);
+    await cdp("Network.setBlockedURLs", { urls: BLOQUEIO_WORKER }, s);
     await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `window.pediuMidia = 0; const m = navigator.mediaDevices; if (m) { let atual = async () => { window.pediuMidia++; throw new Error("não"); }; Object.defineProperty(m, "getUserMedia", { configurable: true, get: () => (o) => { console.debug("GUM " + JSON.stringify(o)); return atual(o); }, set: (f) => { atual = f; } }); }` }, s);
     const js = async (e) => { const r = await cdp("Runtime.evaluate", { expression: e, returnByValue: true, awaitPromise: true }, s); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description); return r.result.value; };
     const ate = async (e, seg = 45) => { const fim = Date.now() + seg * 1000; while (Date.now() < fim) { try { if (await js(e)) return; } catch {} await espera(150); } throw new Error("tempo: " + e + " :: " + await js(`location.pathname + " | " + document.querySelector(".cao-fala")?.textContent`)); };
@@ -67,6 +74,7 @@ async function navegador(usar) {
     assert.deepEqual(midias.filter((o) => o?.video), [], "getUserMedia com vídeo");
     pedidosDeAudio += midias.filter((o) => o?.audio).length;
     assert.deepEqual(eventos.filter((e) => e.method === "Network.requestWillBeSent" && PROIBIDO.test(e.params.request.url)).map((e) => e.params.request.url), [], "detector facial requisitado");
+    assert.equal(eventos.filter(e => e.method === "Network.requestWillBeSent" && workerRemoto(e.params.request.url)).length, 0, "fixture deixou escapar tentativa de acesso a Worker remoto");
   } finally {
     await cdp("Browser.close").catch(() => {});
     await Promise.race([saiu, espera(10000)]);
@@ -257,7 +265,7 @@ try {
       window.consultas = [];
       const fetchReal = window.fetch.bind(window);
       window.fetch = async (url, req) => {
-        if (String(url) !== "https://cao-suporte-demo.ludoc-dev.workers.dev/api/support/v1/agent") return fetchReal(url, req);
+        if (String(url) !== ${JSON.stringify(AGENTE_V1)}) return fetchReal(url, req);
         const corpo = JSON.parse(req.body); window.consultas.push(corpo);
         if (corpo.text === "cancelar") return new Promise((_, erro) => req.signal.addEventListener("abort", () => erro(req.signal.reason), { once: true }));
         const urlAlvo=corpo.text==="abre o currículo"?"https://lucasdoreac.github.io/cv/":"https://lucasdoreac.github.io/hako-team/",title=corpo.text==="abre o currículo"?"Currículo":"HAKO Team", result={title,url:urlAlvo};
@@ -299,7 +307,7 @@ try {
     await navegador(async ({cdp,s,js,ate,ir,clicar,foto,eventos})=>{
       await cdp("Emulation.setDeviceMetricsOverride",{width:largura,height:altura,deviceScaleFactor:1,mobile:movel},s);
       await ir("/");
-      await js(`(()=>{window.__escutas=[];window.SpeechRecognition=class {constructor(){window.__escutas.push(this)} start(){this.onstart?.()} abort(){this.aborted=true} emitir(t,final){const r=[{transcript:t}];r.isFinal=final;this.onresult?.({resultIndex:0,results:[r]})}};const f=window.fetch.bind(window);window.fetch=(url,req)=>{if(String(url)!=="https://cao-suporte-demo.ludoc-dev.workers.dev/api/support/v1/agent")return f(url,req);const d=JSON.parse(req.body),urlAlvo="https://lucasdoreac.github.io/cv/",p={title:"Currículo",url:urlAlvo};if(d.text==="abre o currículo")return Promise.resolve(Response.json({status:"grounded",answer:"Abro o currículo.",steps:[{tool:"search_site",status:"found",results:[p]},{tool:"open_page",status:"proposed",results:[p]}],sources:[p],proposals:[{nome:"open_page",args:{url:urlAlvo},url:urlAlvo,requerClique:false}]}));return Promise.resolve(Response.json({status:"no_match",answer:"Posso orientar pelos projetos do site.",steps:[{tool:"search_site",status:"empty",results:[]}],sources:[],proposals:[]}));}})()`);
+      await js(`(()=>{window.__escutas=[];window.SpeechRecognition=class {constructor(){window.__escutas.push(this)} start(){this.onstart?.()} abort(){this.aborted=true} emitir(t,final){const r=[{transcript:t}];r.isFinal=final;this.onresult?.({resultIndex:0,results:[r]})}};const f=window.fetch.bind(window);window.fetch=(url,req)=>{if(String(url)!==${JSON.stringify(AGENTE_V1)})return f(url,req);const d=JSON.parse(req.body),urlAlvo="https://lucasdoreac.github.io/cv/",p={title:"Currículo",url:urlAlvo};if(d.text==="abre o currículo")return Promise.resolve(Response.json({status:"grounded",answer:"Abro o currículo.",steps:[{tool:"search_site",status:"found",results:[p]},{tool:"open_page",status:"proposed",results:[p]}],sources:[p],proposals:[{nome:"open_page",args:{url:urlAlvo},url:urlAlvo,requerClique:false}]}));return Promise.resolve(Response.json({status:"no_match",answer:"Posso orientar pelos projetos do site.",steps:[{tool:"search_site",status:"empty",results:[]}],sources:[],proposals:[]}));}})()`);
       await clicar(`document.getElementById('cao-chamar')`);await ate(pronto);
       assert.equal(await js(`window.__escutas.length`),0);
       assert.ok(await js(`(()=>{let b=document.querySelector('[aria-label="Conversar ao vivo com CAO"]');let r=b.getBoundingClientRect();return r.width>=44&&r.width<=50&&r.height>=44&&r.bottom<=innerHeight&&b.querySelector("svg")})()`));
@@ -367,7 +375,7 @@ try {
       };
       const fetchReal=window.fetch.bind(window);
       window.fetch=async (url,opt)=>{
-        if(String(url)!=="https://cao-suporte-demo.ludoc-dev.workers.dev/api/support/avatar/transcribe")return fetchReal(url,opt);
+        if(String(url)!==${JSON.stringify(TRANSCRICAO)})return fetchReal(url,opt);
         window.micProva.posts++;
         const v=new DataView(await opt.body.arrayBuffer());
         if(opt.headers["X-CAO-Audio-Consent"]!=="transcribe-pt-BR"||v.getUint32(24,true)!==16000||v.getUint16(22,true)!==1)throw Error("contrato inválido");
@@ -395,7 +403,7 @@ try {
   });
   // Se o guia não carregar, o chat antigo volta a ter botão e nada finge sucesso.
   await navegador(async ({ cdp, s, js, ate, ir, clicar, foto }) => {
-    await cdp("Network.setBlockedURLs", { urls: ["*agente/painel.js*"] }, s);
+    await cdp("Network.setBlockedURLs", { urls: [...BLOQUEIO_WORKER, "*agente/painel.js*"] }, s);
     await ir("/");
     await clicar(`document.getElementById('cao-chamar')`);
     await ate(`document.getElementById('cao-chamar')?.getAttribute('role') === 'alert'`);
@@ -405,7 +413,7 @@ try {
   });
   // Sem a tela do farol, o busto segue com a lente original e a navegação continua.
   await navegador(async ({ cdp, s, js, ate, ir, clicar, pedir, foto }) => {
-    await cdp("Network.setBlockedURLs", { urls: ["*agente/busto/farol.webp*"] }, s);
+    await cdp("Network.setBlockedURLs", { urls: [...BLOQUEIO_WORKER, "*agente/busto/farol.webp*"] }, s);
     await ir("/");
     await clicar(`document.getElementById('cao-chamar')`);
     await ate(`document.getElementById('cao-rosto')?.dataset.pronto === "1"`);
@@ -417,7 +425,7 @@ try {
   });
   // Sem a arte do busto, a navegação continua e a página diz que ele não abriu.
   await navegador(async ({ cdp, s, js, ate, ir, clicar, pedir }) => {
-    await cdp("Network.setBlockedURLs", { urls: ["*agente/busto/*.webp*"] }, s);
+    await cdp("Network.setBlockedURLs", { urls: [...BLOQUEIO_WORKER, "*agente/busto/*.webp*"] }, s);
     await ir("/");
     await clicar(`document.getElementById('cao-chamar')`);
     await ate(`/busto do CAO não abriu/.test(document.getElementById('cao-agente')?.textContent)`);
