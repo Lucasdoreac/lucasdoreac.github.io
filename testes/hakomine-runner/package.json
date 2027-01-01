@@ -1,0 +1,9 @@
+{
+  "name": "hakomine-browser-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated HakoMine native browser test runner",
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

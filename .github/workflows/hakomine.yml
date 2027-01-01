@@ -1,0 +1,46 @@
+name: HakoMine static and native browser
+
+on:
+  pull_request:
+    branches: [gh-pages]
+    paths:
+      - "kits/hakomine/**"
+      - "kits/index.html"
+      - "testes/hakomine-*.mjs"
+      - "testes/hakomine-runner/**"
+      - ".github/workflows/hakomine.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  hakomine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Static core and transport tests (47 regressions plus clipping)
+        run: node --test testes/hakomine-core.test.mjs testes/hakomine-job.test.mjs
+      - name: Install isolated pinned browser harness
+        working-directory: testes/hakomine-runner
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Native Chrome with intercepted fixtures
+        timeout-minutes: 3
+        env:
+          PLAYWRIGHT_MODULE: ${{ github.workspace }}/testes/hakomine-runner/node_modules/playwright/index.mjs
+          BROWSER_ENGINE: chromium
+        run: |
+          google-chrome --version
+          CHROME_EXECUTABLE="$(command -v google-chrome)" node testes/hakomine-browser.e2e.mjs
+      - name: Install pinned Playwright WebKit and system dependencies
+        working-directory: testes/hakomine-runner
+        run: npx --no-install playwright install --with-deps webkit
+      - name: Native WebKit engine with intercepted fixtures
+        timeout-minutes: 3
+        env:
+          PLAYWRIGHT_MODULE: ${{ github.workspace }}/testes/hakomine-runner/node_modules/playwright/index.mjs
+          BROWSER_ENGINE: webkit
+        run: node testes/hakomine-browser.e2e.mjs
