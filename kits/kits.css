@@ -1,0 +1,14 @@
+/* Escopo exclusivo das três páginas de kits; usa os tokens e fontes de site.css. */
+.kits-page .kits-topo{position:static;backdrop-filter:none}
+.kits-page .kits-nav{display:flex;flex-wrap:wrap;gap:.4rem .9rem;list-style:none;padding:0;margin:0}
+.kits-page .kits-nav a{display:inline-flex;align-items:center;min-block-size:44px;text-decoration:none;font:600 .875rem/1.2 var(--mono);border-bottom:2px solid transparent}
+.kits-page .kits-nav a:hover,.kits-page .kits-nav a[aria-current=page]{border-bottom-color:var(--acento)}
+.kits-page .kits-main{min-width:0;overflow-wrap:anywhere}
+.kits-page .kits-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin:1.4rem 0}
+.kits-page .kits-card{min-width:0;padding:1.25rem;overflow-wrap:anywhere}
+.kits-page .kits-metrica{display:block;font:800 clamp(2rem,4vw,3.2rem)/1.1 var(--display);margin-bottom:.55rem}
+.kits-page .kits-state{font:600 .875rem/1.5 var(--mono);color:var(--ok)}
+.kits-page .kits-nota{border-inline-start:4px solid var(--acento);padding:1rem;background:var(--cartao);max-width:var(--medida)}
+.kits-page code{font-family:var(--mono);overflow-wrap:anywhere}
+.kits-page .kits-fontes,.kits-page ol{max-width:var(--medida);padding-inline-start:1.4rem}
+.kits-page .kits-rodape{border-top:1px solid var(--linha);padding-block:1.75rem;color:var(--apagado)}
