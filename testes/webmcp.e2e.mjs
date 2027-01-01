@@ -346,6 +346,18 @@ const usarFerramentas = `(async () => {
     encontrados.push({ categoria: caso.categoria, provas: detalhe.provas?.length ?? 0 });
   }
 
+  for (const [query, url] of [
+    ["Kits portáteis", "https://lucasdoreac.github.io/kits/"],
+    ["Ajax-9B", "https://lucasdoreac.github.io/kits/ajax-inference/"],
+    ["Ajax Router e notebooks", "https://lucasdoreac.github.io/kits/ajax-router-notebooks/"],
+  ]) {
+    const resultado = await chamar("search_site", { query });
+    const item = resultado.results.find((x) => x.url === url);
+    if (!item) throw new Error("busca não encontrou kit " + query);
+    const detalhe = await chamar("get_project_details", { url });
+    if (detalhe.pageUrl !== "https://lucasdoreac.github.io/harness/" || detalhe.parte?.url !== url)
+      throw new Error("kit não fez roundtrip à página dona: " + url);
+  }
   const buscaParte = await chamar("search_site", { query: "Estudo e simulação" });
   const parte = buscaParte.results.find((x) => x.url !== x.pageUrl);
   if (!parte) throw new Error("busca não retornou URL de parte");
@@ -394,11 +406,12 @@ try {
       ]);
       const mapa = await mapaResp.json();
       const xml = new DOMParser().parseFromString(await sitemapResp.text(), 'application/xml');
-      return { suporte: 'modelContext' in document, indice: mapa.paginas.length, sitemap: xml.querySelectorAll('urlset > url').length };
+      return { suporte: 'modelContext' in document, indice: mapa.paginas.length, sitemap: xml.querySelectorAll('urlset > url').length, kits: [...xml.querySelectorAll('urlset > url > loc')].map(x => x.textContent).filter(x => x.startsWith('https://lucasdoreac.github.io/kits/')) };
     })()`);
     assert.equal(r.suporte, false);
     assert.equal(r.indice, 52, "contagem de entradas do mapa mudou");
-    assert.equal(r.sitemap, 128, "contagem de URLs do sitemap mudou");
+    assert.equal(r.sitemap, 131, "contagem de URLs do sitemap mudou");
+    assert.deepEqual(r.kits, ["https://lucasdoreac.github.io/kits/", "https://lucasdoreac.github.io/kits/ajax-inference/", "https://lucasdoreac.github.io/kits/ajax-router-notebooks/"]);
     console.log("ok invariantes sem WebMCP:", JSON.stringify(r));
   });
 

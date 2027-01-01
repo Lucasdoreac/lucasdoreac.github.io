@@ -53,3 +53,12 @@ test("todo resultado abre um endereço que o mapa já publica", () => {
 test("não existe segunda cópia do índice no código", () => {
   for (const f of ["busca.js", "menu.js"]) for (const p of dados.paginas) assert.ok(!limpo(readFileSync(f, "utf8")).includes(limpo(p.assunto)), `${f}: ${p.titulo}`);
 });
+
+
+test("kits sob o Harness são localizáveis por título e abrem o endereço exato", () => {
+  for (const [query, url] of [
+    ["Kits portáteis", "https://lucasdoreac.github.io/kits/"],
+    ["Ajax-9B", "https://lucasdoreac.github.io/kits/ajax-inference/"],
+    ["Ajax Router e notebooks", "https://lucasdoreac.github.io/kits/ajax-router-notebooks/"],
+  ]) assert.ok(procurar(indice, query).some(r => r.parte?.url === url && r.item.url === "https://lucasdoreac.github.io/harness/"), query);
+});
