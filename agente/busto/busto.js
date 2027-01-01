@@ -23,6 +23,15 @@ const OLHO_C = { x: 157.2, y: 264.7, r: 40 };
 const INCLINACAO = -0.155, ESCALA = 0.461;
 export const FAROL_ESTADOS = ["conversa", "pensando", "audio", "certo", "erro", "lendo"];
 
+/** Pose limitada para o olhar livre; movimento é aplicado em um único frame pelo consumidor. */
+export function calcularPose(mira = { x: 0, y: 0 }, expr = "neutro", cabeca = null) {
+  const [rx, ry, rz] = EXPRESSOES[expr]?.cabeca ?? [0, 0, 0];
+  const limitar = (v) => Math.max(-1, Math.min(1, v));
+  const p = cabeca ?? { x: limitar(mira.x + ry / 0.45), y: limitar(mira.y + rx / 0.3), z: rz };
+  const giro = p.x * 1.6 + p.z * 6;
+  return `translate(${(p.x * 5).toFixed(2)}px, ${(p.y * 3).toFixed(2)}px) rotate(${(cabeca ? giro : limitar(giro / 1.6) * 1.6).toFixed(2)}deg)`;
+}
+
 /** O que o canvas mostra: pictograma na lente (ou null), força da lente e abertura da boca. */
 export function quadro({ expr = "neutro", farol = null, boca = 0, piscada = 0 }) {
   const e = EXPRESSOES[expr] ?? EXPRESSOES.neutro, i = FAROL_ESTADOS.indexOf(farol);
@@ -48,8 +57,8 @@ function desenharLetra(c, olho, letra) {
   c.restore();
 }
 
-const carregar = (nome) => new Promise((ok, erro) => {
-  const img = new Image();
+const carregar = (nome, janela) => new Promise((ok, erro) => {
+  const img = new janela.Image();
   img.onload = () => ok(img); img.onerror = () => erro(new Error("arte do busto indisponível"));
   img.src = new URL(nome, import.meta.url).href;
 });
@@ -60,7 +69,8 @@ export function criarBusto(canvas, { janela = window } = {}) {
   const calmo = janela.matchMedia("(prefers-reduced-motion: reduce)");
   const estado = { expr: "neutro", farol: null, falando: false, boca: 0, piscada: 0 };
   let base = null, desenhado = "", desenhos = 0, piscando = 0, proxima = 0, abrir = 0, quadroPedido = 0, mira = { x: 0, y: 0 }, cabeca = null, vivo = null;
-  let tela = null, emblema = null, lado = null, ladoPedido = false;
+  let tela = null, emblema = null, lado = null, ladoPedido = false, descartado = false, suspenso = false, retorno = 0, feedback = 0;
+  let toque = null;
 
   // Olhar de três quartos (rosto virado para a esquerda): só em repouso, com o farol apagado.
   const deLado = () => !!lado && !calmo.matches && !cabeca && !estado.falando && estado.farol === null && estado.expr === "neutro" && mira.x < -0.5;
@@ -68,7 +78,7 @@ export function criarBusto(canvas, { janela = window } = {}) {
   const pictogramaAtual = () => (tela && !deLado() ? atual().pictograma : null);
 
   function desenhar() {
-    if (!base) return;
+    if (!base || descartado || suspenso) return;
     const aoLado = deLado(), q = atual(), pictograma = pictogramaAtual();
     const dy = Math.round(q.boca * ABERTURA);
     const chave = aoLado ? "lado" : `${q.esq}${q.dir}/${pictograma}/${q.luz}/${dy}`;
@@ -96,33 +106,108 @@ export function criarBusto(canvas, { janela = window } = {}) {
   }
 
   function posar() {
-    quadroPedido = 0;
-    const [rx, ry, rz] = EXPRESSOES[estado.expr]?.cabeca ?? [0, 0, 0];
     const olhar = calmo.matches ? { x: 0, y: 0 } : mira;
-    const p = cabeca ?? { x: olhar.x + ry / 0.45, y: olhar.y + rx / 0.3, z: rz };
-    canvas.style.transform = `translate(${(p.x * 5).toFixed(2)}px, ${(p.y * 3).toFixed(2)}px) rotate(${(p.x * 1.6 + p.z * 6).toFixed(2)}deg)`;
+    canvas.style.transform = calcularPose(olhar, estado.expr, cabeca);
   }
-  const pedirPose = () => { quadroPedido ||= janela.requestAnimationFrame(posar); };
-  const aoMover = (e) => {
-    if (cabeca || calmo.matches) return;
+  const ativo = () => !descartado && !suspenso;
+  const atualizarFrame = () => { quadroPedido = 0; if (ativo()) { desenhar(); posar(); } };
+  const pedirPose = () => { if (ativo()) quadroPedido ||= janela.requestAnimationFrame(atualizarFrame); };
+  const limparRetorno = () => { janela.clearTimeout(retorno); retorno = 0; };
+  const darFeedback = (tipo) => {
+    if (!ativo() || !calmo.matches) return;
+    janela.clearTimeout(feedback);
+    canvas.dataset.feedback = tipo;
+    canvas.style.filter = "brightness(1.08)";
+    feedback = janela.setTimeout(() => { feedback = 0; delete canvas.dataset.feedback; canvas.style.filter = ""; }, 200);
+  };
+  const mirar = (x, y) => {
+    if (!ativo() || calmo.matches || cabeca) return;
     const r = canvas.getBoundingClientRect(), faixa = (v) => Math.max(-1, Math.min(1, v));
-    mira = { x: faixa((e.clientX - r.x - r.width / 2) / 500), y: faixa((e.clientY - r.y - r.height / 2) / 500) };
+    mira = { x: faixa((x - r.x - r.width / 2) / 500), y: faixa((y - r.y - r.height / 2) / 500) };
     // O quadro de três quartos só é baixado na primeira vez que o cursor vai para o lado.
     if (mira.x < -0.5 && estado.farol === null && !ladoPedido) {
       ladoPedido = true;
-      carregar("tres-quartos.webp").then((img) => { lado = img; desenhar(); }).catch(() => {});
+      carregar("tres-quartos.webp", janela).then((img) => {
+        if (!descartado) { lado = img; if (!suspenso) pedirPose(); }
+      }).catch(() => {});
     }
-    desenhar(); pedirPose();
+    pedirPose();
+  };
+  const neutralizar = () => { if (!ativo()) return; limparRetorno(); toque = null; mira = { x: 0, y: 0 }; pedirPose(); };
+  const aoMover = (e) => {
+    if (!ativo()) return;
+    if (e.pointerType === "touch") {
+      if (toque?.id === e.pointerId && Math.hypot(e.clientX - toque.x, e.clientY - toque.y) > 8) toque.arrastou = true;
+      return;
+    }
+    if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+    if (calmo.matches) { darFeedback("ponteiro"); return; }
+    limparRetorno(); mirar(e.clientX, e.clientY);
+  };
+  const aoPressionar = (e) => { if (ativo() && e.pointerType === "touch") toque = { id: e.pointerId, x: e.clientX, y: e.clientY, arrastou: false }; };
+  const aoSoltar = (e) => {
+    if (!ativo() || e.pointerType !== "touch" || toque?.id !== e.pointerId) return;
+    const t = toque; toque = null;
+    if (!t.arrastou && Math.hypot(e.clientX - t.x, e.clientY - t.y) <= 8) {
+      limparRetorno(); darFeedback("toque"); mirar(e.clientX, e.clientY); retorno = janela.setTimeout(neutralizar, 180);
+    } else neutralizar();
+  };
+  const aoFocar = (e) => {
+    if (!ativo()) return;
+    if (e.target === janela.document.body || e.target === janela.document.documentElement) return;
+    limparRetorno(); darFeedback("foco");
+    const r = e.target.getBoundingClientRect?.();
+    if (r) mirar(r.left + r.width / 2, r.top + r.height / 2);
+  };
+  const aoDesfocar = (e) => { if (ativo() && (!e.relatedTarget || e.relatedTarget === janela.document.body)) neutralizar(); };
+  const aoSairDocumento = (e) => { if (ativo() && !e.relatedTarget) neutralizar(); };
+  const aoOcultar = () => { if (ativo() && janela.document.hidden) neutralizar(); };
+  const aoSairDaPagina = () => {
+    if (!ativo()) return;
+    suspenso = true; janela.clearTimeout(proxima); proxima = 0; janela.clearTimeout(abrir); abrir = 0;
+    limparRetorno(); janela.clearTimeout(feedback); feedback = 0; piscando = 0; toque = null;
+    if (quadroPedido) janela.cancelAnimationFrame?.(quadroPedido);
+    quadroPedido = 0; mira = { x: 0, y: 0 }; delete canvas.dataset.feedback; canvas.style.filter = "";
+  };
+  const aoVoltarDaPagina = () => {
+    if (descartado || !suspenso) return;
+    suspenso = false;
+    if (canvas.isConnected) {
+      if (base) canvas.dataset.pronto = "1";
+      desenhar(); pedirPose(); if (base) agendarPiscada();
+    }
+  };
+  const aoMudarReducao = () => {
+    if (!ativo()) return;
+    if (calmo.matches) {
+      janela.clearTimeout(proxima); proxima = 0; janela.clearTimeout(abrir); abrir = 0; piscando = 0; neutralizar();
+    } else agendarPiscada();
   };
   janela.addEventListener("pointermove", aoMover, { passive: true });
+  janela.addEventListener("pointerdown", aoPressionar, { passive: true });
+  janela.addEventListener("pointerup", aoSoltar, { passive: true });
+  janela.addEventListener("pointercancel", neutralizar, { passive: true });
+  janela.addEventListener("pointerout", aoSairDocumento, { passive: true });
+  janela.addEventListener("focusin", aoFocar); janela.addEventListener("focusout", aoDesfocar);
+  janela.addEventListener("blur", neutralizar); janela.addEventListener("pagehide", aoSairDaPagina);
+  janela.addEventListener("pageshow", aoVoltarDaPagina);
+  janela.document.addEventListener("visibilitychange", aoOcultar);
+  calmo.addEventListener?.("change", aoMudarReducao);
 
   // Piscada ocasional em repouso: dois redesenhos a cada poucos segundos, nenhum com movimento reduzido.
   function agendarPiscada() {
+    if (!ativo() || !base || calmo.matches || proxima) return;
     proxima = janela.setTimeout(() => {
+      proxima = 0;
+      if (!ativo() || !base || calmo.matches) return;
       if (!canvas.isConnected) return api.descartar();
       if (!calmo.matches && !janela.document.hidden) {
         piscando = 1; desenhar();
-        abrir = janela.setTimeout(() => { piscando = 0; desenhar(); }, 130);
+        abrir = janela.setTimeout(() => {
+          abrir = 0;
+          if (!ativo() || !base || calmo.matches) return;
+          piscando = 0; desenhar();
+        }, 130);
       }
       agendarPiscada();
     }, 3500 + Math.random() * 3000);
@@ -131,14 +216,16 @@ export function criarBusto(canvas, { janela = window } = {}) {
   const api = {
     expressoes: Object.keys(EXPRESSOES),
     get estado() { return { ...estado, ...atual(), boca: estado.boca, pictograma: FAROL_ESTADOS[pictogramaAtual()] ?? null, lado: deLado(), desenhos }; },
-    trocar({ expr }) { if (expr in EXPRESSOES) { estado.expr = expr; desenhar(); pedirPose(); } },
+    trocar({ expr }) { if (ativo() && expr in EXPRESSOES) { estado.expr = expr; desenhar(); pedirPose(); } },
     farol(nome = null) {
+      if (!ativo()) return;
       if (nome !== null && !FAROL_ESTADOS.includes(nome)) throw new Error(`estado do farol desconhecido: ${nome}`);
       estado.farol = nome; desenhar();
     },
     // Voz e espelho da câmera: a boca segue o áudio ou o rosto; piscada e cabeça, só o rosto.
     aoVivo: {
       enviar(v) {
+        if (!ativo()) return;
         vivo = { ...v };
         const n = (x) => (Number.isFinite(x) ? x : 0);
         estado.falando = v.fonte === "voz";
@@ -147,17 +234,33 @@ export function criarBusto(canvas, { janela = window } = {}) {
         cabeca = v.fonte === "webcam" || n(v.ry) || n(v.rx) || n(v.rz) ? { x: n(v.ry) / 0.45, y: n(v.rx) / 0.3, z: n(v.rz) } : null;
         desenhar(); pedirPose();
       },
-      parar() { vivo = null; cabeca = null; estado.falando = false; estado.boca = 0; estado.piscada = 0; desenhar(); pedirPose(); },
-      ler: () => vivo,
+      parar() { if (!ativo()) return; vivo = null; cabeca = null; estado.falando = false; estado.boca = 0; estado.piscada = 0; desenhar(); pedirPose(); },
+      ler: () => ativo() ? vivo : null,
     },
-    descartar() { janela.clearTimeout(proxima); janela.clearTimeout(abrir); janela.removeEventListener("pointermove", aoMover); },
+    descartar() {
+      if (descartado) return;
+      descartado = true; janela.clearTimeout(proxima); proxima = 0; janela.clearTimeout(abrir); abrir = 0; limparRetorno(); janela.clearTimeout(feedback); feedback = 0;
+      if (quadroPedido) janela.cancelAnimationFrame?.(quadroPedido);
+      janela.removeEventListener("pointermove", aoMover); janela.removeEventListener("pointerdown", aoPressionar);
+      janela.removeEventListener("pointerup", aoSoltar); janela.removeEventListener("pointercancel", neutralizar);
+      janela.removeEventListener("pointerout", aoSairDocumento); janela.removeEventListener("focusin", aoFocar);
+      janela.removeEventListener("focusout", aoDesfocar); janela.removeEventListener("blur", neutralizar);
+      janela.removeEventListener("pagehide", aoSairDaPagina); janela.removeEventListener("pageshow", aoVoltarDaPagina);
+      janela.document.removeEventListener("visibilitychange", aoOcultar); calmo.removeEventListener?.("change", aoMudarReducao);
+      delete canvas.dataset.feedback; canvas.style.filter = ""; mira = { x: 0, y: 0 };
+    },
     pronto: null,
   };
 
   // Sem a tela do farol ou a camada do emblema o busto segue com o render original.
-  const opcional = (nome) => carregar(nome).catch((e) => { console.error("camada do busto desligada:", e); return null; });
-  api.pronto = Promise.all([carregar("base.webp"), opcional("farol.webp"), opcional("emblema.webp")]).then(([b, farol, camada]) => {
-    base = b; tela = farol; emblema = camada; desenhar(); canvas.dataset.pronto = "1"; agendarPiscada();
-  }).catch((e) => { canvas.dataset.pronto = "erro"; api.descartar(); throw e; });
+  const opcional = (nome) => carregar(nome, janela).catch((e) => { console.error("camada do busto desligada:", e); return null; });
+  api.pronto = Promise.all([carregar("base.webp", janela), opcional("farol.webp"), opcional("emblema.webp")]).then(([b, farol, camada]) => {
+    if (descartado) return api;
+    base = b; tela = farol; emblema = camada;
+    if (!suspenso) { canvas.dataset.pronto = "1"; desenhar(); agendarPiscada(); }
+  }).catch((e) => {
+    if (descartado) return api;
+    canvas.dataset.pronto = "erro"; api.descartar(); throw e;
+  });
   return api;
 }

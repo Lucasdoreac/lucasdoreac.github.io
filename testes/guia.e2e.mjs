@@ -88,6 +88,7 @@ async function navegador(usar) {
 async function provarBusto({ cdp, s, js, ate, pedir, foto }, largura) {
   // Soma dos pixels de um retângulo do busto (coordenadas da base 512x432).
   const soma = (x, y, w, h) => js(`(() => { const d = document.getElementById('cao-rosto').getContext('2d').getImageData(${x}, ${y}, ${w}, ${h}).data; let t = 0; for (let i = 0; i < d.length; i += 4) t = (t * 31 + d[i] + d[i + 1] * 3 + d[i + 2] * 7 + d[i + 3]) % 1000000007; return t; })()`);
+  const focoVisivel = `(() => { const b = [...document.querySelectorAll('#cao-agente .cao-principal button')].find((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden'); b?.focus(); return !!b && document.activeElement === b; })()`;
   const boca = [150, 300, 160, 75], chapeu = [100, 20, 200, 150], c = [114, 222, 82, 76], lente = [222, 210, 80, 80];
   // Farol: mesmos seis estados do motor, na lente redonda. O C de metal não muda em estado nenhum.
   await js(`window.__cao.trocar({ expr: "neutro" }); window.__cao.farol(null)`);
@@ -156,16 +157,56 @@ async function provarBusto({ cdp, s, js, ate, pedir, foto }, largura) {
   const esquerda = await giro();
   await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: largura - 4, y: 4 }, s); await espera(300);
   assert.notEqual(await giro(), esquerda, "o busto não acompanhou o cursor");
+  // O cursor acompanha também pontos da página fora do cartão e do painel do CAO.
+  const cursorLivre = await giro();
+  const altura = await js(`innerHeight`);
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: 4, y: Math.max(100, altura - 4) }, s); await espera(80);
+  assert.notEqual(await giro(), cursorLivre, "o olhar ficou preso ao cartão do CAO");
+  // Foco por teclado e foco assistivo geram uma pose própria mesmo sem acionar o farol.
+  assert.equal(await js(focoVisivel), true, "não focou um controle visível do painel"); await espera(80);
+  const foco = await giro();
+  assert.notEqual(foco, cursorLivre, "o foco não orientou a pose do busto");
+  await cdp("Input.dispatchKeyEvent", { type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 }, s);
+  await cdp("Input.dispatchKeyEvent", { type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 }, s); await espera(80);
+  assert.notEqual(await giro(), foco, "a navegação por teclado não atualizou o olhar");
+  await js(`document.activeElement?.blur()`); await espera(80);
+  assert.equal(await giro(), "translate(0.00px, 0.00px) rotate(0.00deg)", "perder o foco não devolveu o busto ao neutro");
   // Inclinado para qualquer lado, o busto não cobre a barra de botões (inclusive a borda de cima).
   for (const x of [4, largura - 4]) {
     await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x, y: 4 }, s); await espera(300);
     assert.deepEqual(await js(`[...document.querySelectorAll('#cao-agente .cao-principal button')].filter((b) => { const r = b.getBoundingClientRect(); return [r.x + 3, r.right - 3].some((px) => !b.contains(document.elementFromPoint(px, r.y + 2))); }).map((b) => b.getAttribute("aria-label"))`), [], "busto cobre a barra");
   }
   await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] }, s);
+  const poseNeutra = "translate(0.00px, 0.00px) rotate(0.00deg)";
+  await ate(`document.getElementById('cao-rosto')?.style.transform === ${JSON.stringify(poseNeutra)}`, 3);
   const parado = await giro();
-  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: 4, y: 4 }, s); await espera(300);
+  assert.equal(parado, poseNeutra, "o estado reduzido ainda não estava neutro");
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: 4, y: 4 }, s);
+  assert.equal(await js(`document.getElementById('cao-rosto').dataset.feedback`), "ponteiro", "ponteiro sem movimento precisa de feedback imediato");
+  await espera(300);
   assert.equal(await giro(), parado, "seguiu o cursor com movimento reduzido");
+  assert.equal(await js(`document.getElementById('cao-rosto').dataset.feedback ?? null`), null, "feedback do ponteiro não encerrou");
   assert.equal(await js(`getComputedStyle(document.getElementById('cao-rosto')).animationName`), "none");
+  await js(`document.activeElement?.blur()`);
+  assert.equal(await js(focoVisivel), true, "o foco reduzido não chegou a um controle visível");
+  assert.equal(await js(`document.getElementById('cao-rosto').dataset.feedback`), "foco", "foco sem movimento precisa de feedback imediato");
+  assert.equal(await js(`getComputedStyle(document.getElementById('cao-rosto')).filter`), "brightness(1.08)");
+  await espera(240);
+  assert.equal(await js(`document.getElementById('cao-rosto').dataset.feedback ?? null`), null, "feedback de movimento reduzido não encerrou");
+  await cdp("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 }, s);
+  await cdp("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 4, y: 100, id: 1 }] }, s);
+  await cdp("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }, s);
+  assert.equal(await js(`document.getElementById('cao-rosto').dataset.feedback`), "toque", "toque curto sem arrasto não recebeu feedback");
+  assert.equal(await js(`getComputedStyle(document.getElementById('cao-rosto')).filter`), "brightness(1.08)");
+  await espera(240);
+  assert.equal(await js(`document.getElementById('cao-rosto').dataset.feedback ?? null`), null, "feedback de toque não encerrou");
+  await cdp("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 4, y: 100, id: 2 }] }, s);
+  await cdp("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 4, y: 130, id: 2 }] }, s);
+  await cdp("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] }, s);
+  assert.equal(await js(`document.getElementById('cao-rosto').dataset.feedback ?? null`), null, "arrasto de toque foi tratado como toque curto");
+  await espera(80);
+  assert.equal(await giro(), "translate(0.00px, 0.00px) rotate(0.00deg)", "arrasto/cancelamento não devolveu o busto ao neutro");
+  await cdp("Emulation.setTouchEmulationEnabled", { enabled: false }, s);
   await cdp("Emulation.setEmulatedMedia", { features: [] }, s);
   console.log(`ok ${largura}: busto com estados, boca, cursor e movimento reduzido`);
 }
