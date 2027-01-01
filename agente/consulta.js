@@ -1,5 +1,5 @@
 // A consulta é isolada da navegação. O Worker já executou as ferramentas de leitura.
-export const ENDPOINT = "https://cao-suporte-demo.ludoc-dev.workers.dev/api/support/avatar";
+export const ENDPOINT = "https://cao-suporte-demo.devhk0.workers.dev/api/support/avatar";
 const leitura = new Set(["search_site", "get_project_details"]);
 const resultado = (fala, opcoes = [], ferramentas = []) => ({ fala, opcoes, ferramentas });
 export async function consultarIA(texto, { consentiu, permitidos, signal, buscar = fetch } = {}) {

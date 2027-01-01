@@ -1,5 +1,5 @@
 // Derivado do gravador components/suporte/suporte.js; nenhum áudio sai sem clique explícito.
-export const TRANSCRICAO = "https://cao-suporte-demo.ludoc-dev.workers.dev/api/support/avatar/transcribe";
+export const TRANSCRICAO = "https://cao-suporte-demo.devhk0.workers.dev/api/support/avatar/transcribe";
 export const MAX_AMOSTRAS = 80000;
 export function wavPCM(pcm) {
   const n = Math.min(MAX_AMOSTRAS, pcm.length);
