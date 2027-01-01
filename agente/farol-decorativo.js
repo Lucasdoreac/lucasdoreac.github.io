@@ -53,27 +53,100 @@ export function raioSuporteElipseFarol(rx, ry, normal) {
   return Math.hypot(x * normal.x, y * normal.y);
 }
 
-export function geometriaVolumeFarol(origem, destino, meiaAbertura = MEIA_ABERTURA_VISUAL, lente = { rx: 0, ry: 0 }) {
+export function perfilOpticoFarol(escuro = false) {
+  const alphaFeixe = escuro ? .065 : .06;
+  return {
+    tetoExpansao: escuro ? .54 : .65,
+    opacidadesLongitudinais: [alphaFeixe, alphaFeixe, alphaFeixe, alphaFeixe * .95, alphaFeixe * .7, alphaFeixe * .35, 0],
+    opacidadesLaterais: escuro ? [0, .10, .40, 1, .40, .10, 0] : [0, .08, .32, 1, .32, .08, 0],
+    coresLongitudinais: escuro ? null : Array(7).fill("#ffef69"),
+  };
+}
+
+export function comporCorFarol(baseRgb, pigmentoRgb, alpha) {
+  const a = Math.max(0, Math.min(1, Number(alpha) || 0));
+  return baseRgb.slice(0, 3).map((canal, i) => canal * (1 - a) + pigmentoRgb[i] * a);
+}
+
+export function distanciaRgbFarol(a, b) {
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+}
+
+export function geometriaVolumeFarol(origem, destino, meiaAbertura = MEIA_ABERTURA_VISUAL, lente = { rx: 0, ry: 0 }, temaEscuro = false) {
   const dx = destino.x - origem.x, dy = destino.y - origem.y, comprimento = Math.hypot(dx, dy);
   if (!(comprimento > 0)) return null;
   const eixo = { x: dx / comprimento, y: dy / comprimento };
   const normal = { x: -eixo.y, y: eixo.x };
-  const raioBase = raioSuporteElipseFarol(lente.rx, lente.ry, normal);
-  const larguraEm = (t) => 2 * (raioBase + Math.tan(meiaAbertura) * comprimento * t);
-  const ponto = (t, sinal) => {
-    const half = larguraEm(t) / 2;
-    return { x: origem.x + eixo.x * comprimento * t + normal.x * half * sinal, y: origem.y + eixo.y * comprimento * t + normal.y * half * sinal };
+  const r0 = Math.max(1, raioSuporteElipseFarol(lente.rx, lente.ry, normal));
+  const tetoExpansao = perfilOpticoFarol(temaEscuro).tetoExpansao * r0;
+  const raioEm = (s) => r0 + Math.min(Math.tan(3 * Math.PI / 180) * s, tetoExpansao);
+  const ponto = (s, sinal, folga = 0) => {
+    const raio = raioEm(s) + folga;
+    return { x: origem.x + eixo.x * s + normal.x * raio * sinal, y: origem.y + eixo.y * s + normal.y * raio * sinal };
   };
   const fmt = (p) => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`;
-  const a0 = ponto(0, -1), b0 = ponto(0, 1);
-  const a1 = ponto(1, -1), b1 = ponto(1, 1);
+  const passos = Math.max(48, Math.min(160, Math.ceil(comprimento / 12)));
+  const negativo = Array.from({ length: passos + 1 }, (_, i) => ponto(comprimento * i / passos, -1, 5));
+  const positivo = Array.from({ length: passos + 1 }, (_, i) => ponto(comprimento * i / passos, 1, 5)).reverse();
+  const d = `M ${fmt(negativo[0])} L ${negativo.slice(1).map(fmt).join(" ")} L ${positivo.map(fmt).join(" ")} Z`;
+  const a = ponto(comprimento, -1), b = ponto(comprimento, 1);
+  const larguraEm = (t) => 2 * raioEm(comprimento * Math.max(0, Math.min(1, t)));
   return {
-    d: `M ${fmt(a0)} C ${fmt(ponto(.28, -1))} ${fmt(ponto(.72, -1))} ${fmt(a1)} L ${fmt(b1)} C ${fmt(ponto(.72, 1))} ${fmt(ponto(.28, 1))} ${fmt(b0)} Z`,
-    origem, destino, larguraBase: raioBase * 2, larguraFinal: larguraEm(1),
-    eixo, comprimento,
-    transversal: { a: a1, b: b1 },
-    larguraEm,
+    d, origem, destino, terminal: destino, larguraBase: 2 * r0, larguraFinal: larguraEm(1),
+    raioNegativoFinal: raioEm(comprimento), raioPositivoFinal: raioEm(comprimento), eixo, comprimento,
+    transversal: { a, b }, terminalTransversal: { a, b }, alvoMinimo: null, alvoMaximo: null,
+    fadePadding: 0, fadeStart: .86, larguraEm,
+    raioNegativoEm: (t) => raioEm(comprimento * t), raioPositivoEm: (t) => raioEm(comprimento * t),
     nucleo: { abertura: MEIA_ABERTURA_NUCLEO, comprimento },
+  };
+}
+
+function componentesCorFarol(cor) {
+  if (Array.isArray(cor)) return cor.slice(0, 3).map((n) => Math.max(0, Math.min(255, Number(n) || 0)));
+  const texto = String(cor || "").trim();
+  const hex = texto.match(/^#([\da-f]{3}|[\da-f]{6})$/i);
+  if (hex) {
+    const valor = hex[1].length === 3 ? [...hex[1]].map((x) => x + x).join("") : hex[1];
+    return [0, 2, 4].map((i) => parseInt(valor.slice(i, i + 2), 16));
+  }
+  const srgb = texto.match(/^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/i);
+  if (srgb) return srgb.slice(1, 4).map((n) => Number(n) * 255);
+  const rgb = texto.match(/^rgba?\(\s*([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)/i);
+  return rgb ? rgb.slice(1, 4).map(Number) : null;
+}
+
+function luminanciaCorFarol(rgb) {
+  const linear = rgb.map((canal) => { const s = canal / 255; return s <= .04045 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4; });
+  return .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2];
+}
+
+export function calcularAlphaPoolContrasteFarol(fundo, tinta, corPool, maximo = .07, contrasteMinimo = 4.5, margem = .05) {
+  const base = componentesCorFarol(fundo), texto = componentesCorFarol(tinta), pool = componentesCorFarol(corPool);
+  if (!base || !texto || !pool) return 0;
+  const lumTexto = luminanciaCorFarol(texto);
+  const razao = (alpha) => {
+    const composto = base.map((canal, i) => canal * (1 - alpha) + pool[i] * alpha);
+    const lumFundo = luminanciaCorFarol(composto);
+    return (Math.max(lumTexto, lumFundo) + .05) / (Math.min(lumTexto, lumFundo) + .05);
+  };
+  if (razao(0) < contrasteMinimo) return 0;
+  const limite = contrasteMinimo * (1 + margem);
+  if (razao(maximo) >= limite) return maximo;
+  let baixo = 0, alto = maximo;
+  for (let i = 0; i < 24; i++) { const meio = (baixo + alto) / 2; if (razao(meio) >= limite) baixo = meio; else alto = meio; }
+  return baixo;
+}
+
+export function estadoAtmosferaFarol({ ponteiro = null, scrollY = 0, scrollMax = 0, reduzido = false, suprimido = false, largura = 1, altura = 1 } = {}) {
+  const limitado = (v, minimo, maximo) => Math.max(minimo, Math.min(maximo, v));
+  const profundidade = scrollMax > 0 ? limitado(scrollY / scrollMax, 0, 1) : 0;
+  if (reduzido || suprimido) return { x: 50, y: 48, profundidade: 50, pulso: 0, base: .018 };
+  return {
+    x: ponteiro ? limitado(ponteiro.x / Math.max(1, largura) * 100, 0, 100) : 50,
+    y: ponteiro ? limitado(ponteiro.y / Math.max(1, altura) * 100, 0, 100) : 48,
+    profundidade: 18 + profundidade * 64,
+    pulso: ponteiro ? .055 : 0,
+    base: .018 + profundidade * .012,
   };
 }
 
@@ -100,6 +173,17 @@ export function criarCicloFarol({ requestFrame, cancelFrame, render, manter = ()
     setPaused(valor) { pausado = Boolean(valor); if (pausado) cancelar(); else agendar(); },
     dispose() { descartado = true; ativo = false; cancelar(); },
     get pending() { return Boolean(frame); },
+  };
+}
+
+export function criarJanelaSeguimentoFarol(duracaoMs = 300) {
+  const duracao = Math.max(280, Math.min(320, Number(duracaoMs) || 300));
+  let fim = 0;
+  return {
+    estender(agora) { fim = Number(agora) + duracao; return fim; },
+    limpar() { fim = 0; },
+    ativa(agora) { return Number(agora) < fim; },
+    get fim() { return fim; },
   };
 }
 
@@ -189,30 +273,27 @@ function novoElementoSvg(documento, nome, attrs = {}) {
   return no;
 }
 
-function criarCamadaSvg(documento, id, origem = false) {
-  const svg = novoElementoSvg(documento, "svg", { class: origem ? "cao-farol-origem" : "cao-farol-ambiente", "aria-hidden": "true", preserveAspectRatio: "none" });
+function criarCamadaSvg(documento, id) {
+  const svg = novoElementoSvg(documento, "svg", { class: "cao-farol-camada", "aria-hidden": "true", preserveAspectRatio: "none" });
   const defs = novoElementoSvg(documento, "defs");
-  const longoId = `${id}-longo`, transversalId = `${id}-transversal`, mascaraId = `${id}-mascara`, recorteId = `${id}-recorte`;
+  const longoId = `${id}-longo`, transversalId = `${id}-transversal`, mascaraId = `${id}-mascara`;
   const longo = novoElementoSvg(documento, "linearGradient", { id: longoId, gradientUnits: "userSpaceOnUse", x1: 0, y1: 0, x2: 1, y2: 0 });
-  for (const [offset, opacity] of [[0, .22], [.36, .16], [.76, .075], [1, .024]]) longo.append(novoElementoSvg(documento, "stop", { offset, "stop-color": "#ffc56d", "stop-opacity": opacity }));
+  const longoStops = [[0, .04], [.56, .04], [.86, .04], [.9, .038], [.94, .028], [.97, .014], [1, 0]].map(([offset, opacity]) => {
+    const stop = novoElementoSvg(documento, "stop", { offset, "stop-color": "#9f642d", "stop-opacity": opacity });
+    longo.append(stop); return stop;
+  });
   const transversal = novoElementoSvg(documento, "linearGradient", { id: transversalId, gradientUnits: "userSpaceOnUse", x1: 0, y1: 0, x2: 1, y2: 0 });
-  for (const [offset, opacity] of [[0, 0], [.12, .08], [.3, .34], [.5, .68], [.7, .34], [.88, .08], [1, 0]]) transversal.append(novoElementoSvg(documento, "stop", { offset, "stop-color": "#fff", "stop-opacity": opacity }));
+  const transversalStops = [[0, 0], [.08, .096], [.2, .384], [.5, 1], [.8, .384], [.92, .096], [1, 0]].map(([offset, opacity]) => {
+    const stop = novoElementoSvg(documento, "stop", { offset, "stop-color": "#fff", "stop-opacity": opacity });
+    transversal.append(stop); return stop;
+  });
   const mascara = novoElementoSvg(documento, "mask", { id: mascaraId, maskUnits: "userSpaceOnUse", maskContentUnits: "userSpaceOnUse", x: 0, y: 0, width: 1, height: 1 });
   const formaMascara = novoElementoSvg(documento, "path", { fill: `url(#${transversalId})` });
   mascara.append(formaMascara);
-  let furoLente = null, recorte = null, poligonoRecorte = null;
-  if (origem) {
-    furoLente = novoElementoSvg(documento, "ellipse", { fill: "#000" });
-    mascara.append(furoLente);
-    recorte = novoElementoSvg(documento, "clipPath", { id: recorteId, clipPathUnits: "userSpaceOnUse" });
-    poligonoRecorte = novoElementoSvg(documento, "polygon");
-    recorte.append(poligonoRecorte);
-    defs.append(longo, transversal, mascara, recorte);
-  } else defs.append(longo, transversal, mascara);
+  defs.append(longo, transversal, mascara);
   const feixe = novoElementoSvg(documento, "path", { fill: `url(#${longoId})`, mask: `url(#${mascaraId})` });
-  if (origem) feixe.setAttribute("clip-path", `url(#${recorteId})`);
   svg.append(defs, feixe);
-  return { svg, feixe, longo, transversal, formaMascara, furoLente, poligonoRecorte };
+  return { svg, feixe, longo, longoStops, transversal, transversalStops, formaMascara };
 }
 
 function decomporComprimento(valor, fallback) {
@@ -260,10 +341,17 @@ function centroDaLente(canvas) {
 }
 
 function setGradientes(layer, origin, destination, offset = { x: 0, y: 0 }, geometry = null) {
-  const dx = destination.x - origin.x, dy = destination.y - origin.y, length = Math.hypot(dx, dy);
+  const endpoint = geometry?.terminal || destination;
+  const dx = endpoint.x - origin.x, dy = endpoint.y - origin.y, length = Math.hypot(dx, dy);
   if (!(length > 0)) return;
   layer.longo.setAttribute("x1", origin.x - offset.x); layer.longo.setAttribute("y1", origin.y - offset.y);
-  layer.longo.setAttribute("x2", destination.x - offset.x); layer.longo.setAttribute("y2", destination.y - offset.y);
+  layer.longo.setAttribute("x2", endpoint.x - offset.x); layer.longo.setAttribute("y2", endpoint.y - offset.y);
+  if (geometry?.fadeStart !== undefined) {
+    const inicio = Math.max(.35, Math.min(.985, geometry.fadeStart));
+    const larguraFade = 1 - inicio;
+    const offsets = [0, inicio * .56, inicio, inicio + larguraFade * .28, inicio + larguraFade * .55, inicio + larguraFade * .8, 1];
+    layer.longoStops.forEach((stop, i) => stop.setAttribute("offset", offsets[i]));
+  }
   const cross = geometry ? coordenadasGradienteTransversalFarol(geometry, offset) : { x1: destination.x - offset.x, y1: destination.y - offset.y, x2: destination.x - offset.x, y2: destination.y - offset.y };
   layer.transversal.setAttribute("x1", cross.x1); layer.transversal.setAttribute("y1", cross.y1);
   layer.transversal.setAttribute("x2", cross.x2); layer.transversal.setAttribute("y2", cross.y2);
@@ -277,21 +365,48 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
   if (existente) return existente;
   const id = `cao-farol-${++proximaInstanciaFarol}`;
   const abortador = new AbortController();
-  const ambiente = criarCamadaSvg(documento, `${id}-ambiente`);
-  const origem = criarCamadaSvg(documento, `${id}-origem`, true);
+  const ambiente = criarCamadaSvg(documento, `${id}-viewport`);
+  const atmosfera = documento.createElement("div");
+  atmosfera.className = "cao-farol-atmosfera";
+  atmosfera.setAttribute("aria-hidden", "true");
   const classeConteudoExistia = conteudo.classList.contains("cao-farol-conteudo");
   const classeRaizExistia = raiz.classList.contains("cao-farol-raiz");
   const cards = new Set(), estilosOriginais = new Map();
   let pin = null, foco = null, ponteiro = null, touchCandidato = null, modalidade = "none";
-  let toques = [], compatToquePendente = false, pausa = documento.hidden, fimTransicao = 0, destruido = false;
+  let toques = [], compatToquePendente = false, pausa = documento.hidden, destruido = false, ponteiroAtmosferico = null;
   let resizeObserver = null, mutacoes = null, desmontagem = null, ciclo = null;
+  const atributoRespiracao = "data-cao-farol-respiracao-pausada";
+  const respiracoesOriginais = new Map();
+  const restaurarRespiracaoAlvo = (alvo, original) => {
+    if (original.presente) alvo.setAttribute(atributoRespiracao, original.valor ?? "");
+    else alvo.removeAttribute(atributoRespiracao);
+  };
+  const atualizarPausaRespiracao = (pausar) => {
+    if (pausar) {
+      const alvos = new Set([canvas, ...Array.from(raiz.querySelectorAll?.(".cao-busto") || [])]);
+      for (const [alvo, original] of respiracoesOriginais) if (!alvos.has(alvo)) {
+        restaurarRespiracaoAlvo(alvo, original); respiracoesOriginais.delete(alvo);
+      }
+      for (const alvo of alvos) {
+        if (!alvo?.setAttribute) continue;
+        if (!respiracoesOriginais.has(alvo)) respiracoesOriginais.set(alvo, {
+          presente: alvo.hasAttribute(atributoRespiracao), valor: alvo.getAttribute(atributoRespiracao),
+        });
+        if (!alvo.hasAttribute(atributoRespiracao)) alvo.setAttribute(atributoRespiracao, "");
+      }
+      return;
+    }
+    for (const [alvo, original] of respiracoesOriginais) restaurarRespiracaoAlvo(alvo, original);
+    respiracoesOriginais.clear();
+  };
   try {
     conteudo.classList.add("cao-farol-conteudo");
     raiz.classList.add("cao-farol-raiz");
-    conteudo.insertBefore(ambiente.svg, conteudo.firstChild);
-    raiz.append(origem.svg);
+    conteudo.insertBefore(atmosfera, conteudo.firstChild);
+    documento.body.append(ambiente.svg);
     const supressaoEscape = criarSupressaoEscapeFarol();
     const reduzido = matchMedia("(prefers-reduced-motion: reduce)");
+    const janelaSeguimento = criarJanelaSeguimentoFarol(300);
     const seletor = ".caminho-visitante, article.cartao, .vitrine-item";
     const pontoValido = (x, y) => Number.isFinite(x) && Number.isFinite(y);
     const referenciaCardValida = (card) => Boolean(card && cards.has(card) && card.isConnected && conteudo.contains(card));
@@ -333,35 +448,68 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
     mutacoes?.observe(conteudo, { childList: true, subtree: true });
     atualizarCards();
     const paiRaiz = raiz.parentNode;
-    desmontagem = typeof MutationObserver === "function" && paiRaiz ? new MutationObserver(() => { if (!raiz.isConnected) dispose(); }) : null;
+    desmontagem = typeof MutationObserver === "function" && paiRaiz ? new MutationObserver(() => {
+      if (!raiz.isConnected) { dispose(); return; }
+      if (!canvas.isConnected) {
+        janelaSeguimento.limpar(); atualizarPausaRespiracao(false); limparIluminacao(); ciclo?.setActive(false); return;
+      }
+      atualizarPausaRespiracao(estaAtivo() && fonteVisivel() && !reduzido.matches);
+    }) : null;
     desmontagem?.observe(paiRaiz, { childList: true });
+    desmontagem?.observe(raiz, { childList: true, subtree: true });
 
     const agora = () => performance.now();
+    const fonteVisivel = () => {
+      if (pausa || documento.hidden || !canvas.isConnected || !raiz.isConnected) return false;
+      const r = canvas.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && r.right > 0 && r.bottom > 0 && r.left < window.innerWidth && r.top < window.innerHeight;
+    };
     const cardDe = (alvo) => alvo instanceof Element ? alvo.closest(seletor) : null;
     const nativoInterativo = (alvo) => alvo instanceof Element && Boolean(alvo.closest("a[href],button,input,select,textarea,[contenteditable='true']"));
     const rect = (card) => { const r = card.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; };
     const centroCard = (card) => { const r = card.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
-    const intensidade = (card, origem, destino, r) => {
-      if (!interseccionaNucleoFarol(origem, destino, MEIA_ABERTURA_NUCLEO, r)) return 0;
-      const dx = destino.x - origem.x, dy = destino.y - origem.y, len = Math.hypot(dx, dy), direcao = Math.atan2(dy, dx);
-      const centro = { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 };
-      const angular = (p) => Math.atan2(Math.sin(Math.atan2(p.y - origem.y, p.x - origem.x) - direcao), Math.cos(Math.atan2(p.y - origem.y, p.x - origem.x) - direcao));
-      const raio = Math.max(...pontosRetangulo(r).map((p) => Math.abs(angular(p))));
-      const sobra = Math.max(0, Math.abs(angular(centro)) - raio);
-      const cobertura = Math.max(.24, 1 - sobra / MEIA_ABERTURA_NUCLEO);
-      const distancia = Math.min(len, Math.hypot(centro.x - origem.x, centro.y - origem.y));
-      return Math.min(.84, Math.exp(-distancia / 920) * (.62 + .38 * cobertura));
+    const atualizarAtmosfera = () => {
+      const estado = estadoAtmosferaFarol({
+        ponteiro: ponteiroAtmosferico, scrollY: window.scrollY,
+        scrollMax: Math.max(0, documento.documentElement.scrollHeight - window.innerHeight),
+        reduzido: reduzido.matches, suprimido: supressaoEscape.suprimido,
+        largura: window.innerWidth, altura: window.innerHeight,
+      });
+      atmosfera.style.setProperty("--cao-atmosfera-x", `${estado.x.toFixed(2)}%`);
+      atmosfera.style.setProperty("--cao-atmosfera-y", `${estado.y.toFixed(2)}%`);
+      atmosfera.style.setProperty("--cao-atmosfera-scroll", `${estado.profundidade.toFixed(2)}%`);
+      atmosfera.style.setProperty("--cao-atmosfera-pulso", estado.pulso.toFixed(3));
+      atmosfera.style.setProperty("--cao-atmosfera-base", estado.base.toFixed(3));
+      const topo = documento.querySelector(".topo");
+      const limiteTopo = topo?.getBoundingClientRect?.().bottom ?? 0;
+      ambiente.svg.style.setProperty("--cao-farol-topo-fim", `${Math.max(0, limiteTopo).toFixed(1)}px`);
     };
-    const transformarQuadLocal = (quad, caixaSvg) => quad.map((p) => coordenadaSvgFarol(p, caixaSvg));
     const limparIluminacao = () => {
+      janelaSeguimento.limpar(); atualizarPausaRespiracao(false);
       for (const card of cards) {
         card.style.removeProperty("--cao-farol-luz");
         card.removeAttribute("data-cao-farol-iluminado");
       }
-      ambiente.feixe.removeAttribute("d"); origem.feixe.removeAttribute("d");
+      ambiente.feixe.removeAttribute("d");
+      ambiente.svg.removeAttribute("data-lente"); ambiente.svg.removeAttribute("data-transversal");
+      ambiente.svg.removeAttribute("data-terminal");
     };
     const renderizar = () => {
-      if (destruido || pausa || !canvas.isConnected || !raiz.isConnected || !conteudo.isConnected) return;
+      try { renderizarInterno(); }
+      catch (error) {
+        janelaSeguimento.limpar(); atualizarPausaRespiracao(false);
+        try { limparIluminacao(); } catch {}
+        ciclo?.setActive(false);
+        throw error;
+      }
+    };
+    const renderizarInterno = () => {
+      if (destruido || pausa || !canvas.isConnected || !raiz.isConnected || !conteudo.isConnected) {
+        janelaSeguimento.limpar(); atualizarPausaRespiracao(false); return;
+      }
+      atualizarAtmosfera();
+      if (!estaAtivo()) { limparIluminacao(); ciclo?.setActive(false); return; }
+      atualizarPausaRespiracao(fonteVisivel() && !reduzido.matches);
       const lente = centroDaLente(canvas);
       if (!lente) { limparIluminacao(); return; }
       if (pin && !referenciaCardValida(pin)) pin = null;
@@ -371,49 +519,50 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
       const alvo = pinAtivo ? centroCard(pin) : ponteiro || (focoAtivo ? centroCard(foco) : null);
       const alvoReal = resolverAlvoUnicoFarol({ documento, conteudo, seletor, cards, ponto: ponteiro, ponteiroAtivo: Boolean(ponteiro), pin: pinAtivo ? pin : null, foco: focoAtivo ? foco : null, modalidade });
       if (!alvo) { limparIluminacao(); return; }
-      const cursor = pinAtivo || focoAtivo ? alvo : { x: alvo.x + (alvo.x - lente.ponto.x) * .045, y: alvo.y + (alvo.y - lente.ponto.y) * .045 };
-      const geometry = geometriaVolumeFarol(lente.ponto, cursor, MEIA_ABERTURA_VISUAL, { rx: lente.rx, ry: lente.ry });
+      const cursor = alvo;
+      const escuro = documento.defaultView.matchMedia("(prefers-color-scheme: dark)").matches;
+      const geometry = geometriaVolumeFarol(lente.ponto, cursor, MEIA_ABERTURA_VISUAL, { rx: lente.rx, ry: lente.ry }, escuro);
       if (!geometry) { limparIluminacao(); return; }
       ambiente.svg.setAttribute("viewBox", `0 0 ${window.innerWidth} ${window.innerHeight}`);
       ambiente.feixe.setAttribute("d", geometry.d); ambiente.formaMascara.setAttribute("d", geometry.d);
       ambiente.formaMascara.setAttribute("fill", `url(#${ambiente.transversal.id})`);
       setGradientes(ambiente, lente.ponto, cursor, undefined, geometry);
+      const perfilOptico = perfilOpticoFarol(escuro);
+      ambiente.longoStops.forEach((stop, i) => stop.setAttribute("stop-opacity", perfilOptico.opacidadesLongitudinais[i]));
+      ambiente.longoStops.forEach((stop, i) => {
+        if (perfilOptico.coresLongitudinais) stop.style.setProperty("stop-color", perfilOptico.coresLongitudinais[i]);
+        else stop.style.removeProperty("stop-color");
+      });
+      ambiente.transversalStops.forEach((stop, i) => stop.setAttribute("stop-opacity", perfilOptico.opacidadesLaterais[i]));
+      ambiente.svg.setAttribute("data-lente", `${lente.ponto.x.toFixed(2)},${lente.ponto.y.toFixed(2)},${lente.rx.toFixed(2)},${lente.ry.toFixed(2)}`);
+      ambiente.svg.setAttribute("data-transversal", `${geometry.transversal.a.x.toFixed(2)},${geometry.transversal.a.y.toFixed(2)},${geometry.transversal.b.x.toFixed(2)},${geometry.transversal.b.y.toFixed(2)}`);
+      ambiente.svg.setAttribute("data-terminal", `${geometry.terminal.x.toFixed(2)},${geometry.terminal.y.toFixed(2)},${geometry.fadeStart.toFixed(4)}`);
       ambiente.svg.querySelector("mask").setAttribute("width", window.innerWidth);
       ambiente.svg.querySelector("mask").setAttribute("height", window.innerHeight);
-      const caixaSvg = origem.svg.getBoundingClientRect();
-      const larguraSvg = Math.max(1, caixaSvg.width), alturaSvg = Math.max(1, caixaSvg.height);
-      origem.svg.setAttribute("viewBox", `0 0 ${larguraSvg} ${alturaSvg}`);
-      const localOrigin = coordenadaSvgFarol(lente.ponto, caixaSvg);
-      const localDest = coordenadaSvgFarol(cursor, caixaSvg);
-      const localGeometry = geometriaVolumeFarol(localOrigin, localDest, MEIA_ABERTURA_VISUAL, { rx: lente.rx, ry: lente.ry });
-      origem.feixe.setAttribute("d", localGeometry?.d || ""); origem.formaMascara.setAttribute("d", localGeometry?.d || "");
-      setGradientes(origem, localOrigin, localDest, { x: 0, y: 0 }, localGeometry);
-      const canvasQuad = quadCanvas(canvas);
-      origem.poligonoRecorte.setAttribute("points", transformarQuadLocal(canvasQuad || [], caixaSvg).map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" "));
-      origem.furoLente.setAttribute("cx", localOrigin.x); origem.furoLente.setAttribute("cy", localOrigin.y);
-      origem.furoLente.setAttribute("rx", lente.rx + 1.5); origem.furoLente.setAttribute("ry", lente.ry + 1.5);
-      origem.svg.querySelector("mask").setAttribute("width", larguraSvg);
-      origem.svg.querySelector("mask").setAttribute("height", alturaSvg);
       for (const card of cards) {
         if (card !== alvoReal) { card.style.removeProperty("--cao-farol-luz"); card.removeAttribute("data-cao-farol-iluminado"); continue; }
         const r = rect(card);
         const ancora = pinAtivo || focoAtivo ? centroCard(card) : ponteiro;
         const localX = Math.max(0, Math.min(100, (ancora.x - r.left) / Math.max(1, r.right - r.left) * 100));
         const localY = Math.max(0, Math.min(100, (ancora.y - r.top) / Math.max(1, r.bottom - r.top) * 100));
-        const force = Math.max(.08, intensidade(card, lente.ponto, cursor, r));
-        card.style.setProperty("--cao-farol-luz", Math.min(.22, force * .22).toFixed(3));
+        const computed = documento.defaultView.getComputedStyle(card);
+        const corPool = escuro ? "#ffc56d" : "#9f642d";
+        const alpha = calcularAlphaPoolContrasteFarol(computed.backgroundColor, computed.color, corPool, escuro ? .07 : .04, 4.5, .05);
+        card.style.setProperty("--cao-farol-luz", alpha.toFixed(4));
         card.style.setProperty("--cao-farol-x", `${localX.toFixed(1)}%`); card.style.setProperty("--cao-farol-y", `${localY.toFixed(1)}%`);
         card.setAttribute("data-cao-farol-iluminado", "true");
       }
     };
     ciclo = criarCicloFarol({
       requestFrame: (fn) => requestAnimationFrame(fn), cancelFrame: (n) => cancelAnimationFrame(n), render: renderizar,
-      manter: () => !reduzido.matches && agora() < fimTransicao,
+      manter: () => janelaSeguimento.ativa(agora()) && !pausa && !reduzido.matches && estaAtivo() && fonteVisivel(),
     });
     const estaAtivo = () => !supressaoEscape.suprimido && Boolean(ponteiro || referenciaCardValida(pin) || (modalidade === "keyboard" && referenciaCardValida(foco)));
-    function invalidar() {
-      const ativo = estaAtivo();
-      if (!ativo) { ciclo.setActive(false); limparIluminacao(); return; }
+    function invalidar(entradaGenuina = false) {
+      const ativa = estaAtivo(), visivel = ativa && fonteVisivel() && !reduzido.matches;
+      if (entradaGenuina && visivel) janelaSeguimento.estender(agora());
+      else if (!visivel) janelaSeguimento.limpar();
+      atualizarPausaRespiracao(visivel);
       ciclo.setActive(true); ciclo.invalidate();
     }
     const rememberTouch = (event) => {
@@ -436,77 +585,96 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
     const sinal = { signal: abortador.signal };
     documento.addEventListener("pointermove", (event) => {
       if (event.pointerType === "touch") {
+        if (event.isTrusted === true && pontoValido(event.clientX, event.clientY)) ponteiroAtmosferico = { x: event.clientX, y: event.clientY };
         if (touchCandidato && event.pointerId === touchCandidato.pointerId && Math.hypot(event.clientX - touchCandidato.x, event.clientY - touchCandidato.y) > 8) touchCandidato.arrastou = true;
+        invalidar(event.isTrusted === true);
         return;
       }
       if (pointerMoveCompat(event) || event.pointerType === "touch") return;
-      if (event.isTrusted === true && (event.pointerType === "mouse" || event.pointerType === "pen")) modalidade = event.pointerType;
-      if (!conteudo.contains(event.target)) { ponteiro = null; invalidar(); return; }
+      if (event.isTrusted === true && (event.pointerType === "mouse" || event.pointerType === "pen")) {
+        modalidade = event.pointerType;
+        if (pontoValido(event.clientX, event.clientY)) ponteiroAtmosferico = { x: event.clientX, y: event.clientY };
+      }
+      if (!conteudo.contains(event.target)) { ponteiro = null; invalidar(event.isTrusted === true); return; }
       supressaoEscape.retomarPorHover(event.isTrusted);
       ponteiro = { x: event.clientX, y: event.clientY };
-      fimTransicao = reduzido.matches ? 0 : agora() + 280;
-      invalidar();
+      invalidar(event.isTrusted === true);
     }, { ...sinal, passive: true });
-    conteudo.addEventListener("pointerleave", () => { ponteiro = null; fimTransicao = 0; invalidar(); }, sinal);
+    conteudo.addEventListener("pointerleave", (event) => { ponteiro = null; invalidar(event.isTrusted === true); }, sinal);
     conteudo.addEventListener("focusin", (event) => {
       if (modalidade === "touch" && compatToquePendente) return;
       supressaoEscape.retomarPorFoco(event.isTrusted, modalidade);
       const candidato = cardDe(event.target);
       foco = referenciaCardValida(candidato) ? candidato : null;
-      invalidar();
+      invalidar(event.isTrusted === true);
     }, sinal);
     conteudo.addEventListener("focusout", (event) => {
-      if (!conteudo.contains(event.relatedTarget)) { foco = null; invalidar(); }
+      if (!conteudo.contains(event.relatedTarget)) { foco = null; invalidar(event.isTrusted === true); }
     }, sinal);
     conteudo.addEventListener("click", (event) => {
       if (cliqueCompat(event)) { compatToquePendente = false; return; }
       if (event.sourceCapabilities?.firesTouchEvents === false) compatToquePendente = false;
       const card = cardDe(event.target);
-      if (!card || nativoInterativo(event.target)) { if (!card) { pin = null; invalidar(); } return; }
+      if (!card || nativoInterativo(event.target)) { if (!card) { pin = null; invalidar(event.isTrusted === true); } return; }
       const selection = documento.getSelection?.();
       if (selection && !selection.isCollapsed) return;
-      if (!referenciaCardValida(card)) { pin = null; invalidar(); return; }
+      if (!referenciaCardValida(card)) { pin = null; invalidar(event.isTrusted === true); return; }
       pin = pin === card ? null : card;
-      invalidar();
+      invalidar(event.isTrusted === true);
     }, sinal);
     documento.addEventListener("pointerdown", (event) => {
       const target = event.target;
       if (event.pointerType === "touch") {
+        if (event.isTrusted === true && pontoValido(event.clientX, event.clientY)) ponteiroAtmosferico = { x: event.clientX, y: event.clientY };
         modalidade = "touch"; rememberTouch(event); compatToquePendente = true;
         const candidato = conteudo.contains(target) ? cardDe(target) : null;
         const card = referenciaCardValida(candidato) ? candidato : null;
         touchCandidato = card ? { card, pointerId: event.pointerId, x: event.clientX, y: event.clientY, confiavel: event.isTrusted === true, arrastou: false } : null;
-        if (!touchCandidato) { pin = null; ponteiro = null; invalidar(); }
+        if (!touchCandidato) { pin = null; ponteiro = null; }
+        invalidar(event.isTrusted === true);
         return;
       }
       if ((event.pointerType === "mouse" || event.pointerType === "pen") && event.sourceCapabilities?.firesTouchEvents !== true) {
-        if (event.isTrusted === true) modalidade = event.pointerType;
+        if (event.isTrusted === true) {
+          modalidade = event.pointerType;
+          if (pontoValido(event.clientX, event.clientY)) ponteiroAtmosferico = { x: event.clientX, y: event.clientY };
+        }
         toques = []; compatToquePendente = false; touchCandidato = null;
       }
-      if (!conteudo.contains(target) && !raiz.contains(target)) { pin = null; ponteiro = null; invalidar(); }
+      if (!conteudo.contains(target) && !raiz.contains(target)) { pin = null; ponteiro = null; invalidar(event.isTrusted === true); }
     }, { ...sinal, capture: true, passive: true });
     documento.addEventListener("pointerup", (event) => {
       if (event.pointerType !== "touch" || !touchCandidato) return;
+      if (event.isTrusted === true && pontoValido(event.clientX, event.clientY)) ponteiroAtmosferico = { x: event.clientX, y: event.clientY };
       const upCard = cardDe(event.target), candidate = touchCandidato; touchCandidato = null;
       if (toqueGenuinoValido(candidate, event, upCard, nativoInterativo(event.target))) {
         pin = pin === candidate.card ? null : candidate.card;
         supressaoEscape.retomarPorToqueGenuino(true);
-        invalidar();
       }
+      invalidar(event.isTrusted === true);
     }, { ...sinal, capture: true, passive: true });
     documento.addEventListener("pointercancel", () => { touchCandidato = null; }, sinal);
     documento.addEventListener("keydown", (event) => {
       modalidade = "keyboard"; ponteiro = null; toques = []; compatToquePendente = false; touchCandidato = null;
-      if (event.key === "Escape") { pin = null; supressaoEscape.suprimir(); invalidar(); }
+      if (event.key === "Escape") { pin = null; supressaoEscape.suprimir(); invalidar(event.isTrusted === true); }
+      else invalidar(event.isTrusted === true);
     }, sinal);
     documento.addEventListener("visibilitychange", () => {
       pausa = documento.hidden; ciclo.setPaused(pausa);
+      janelaSeguimento.limpar(); atualizarPausaRespiracao(false);
       if (!pausa) invalidar();
     }, sinal);
-    window.addEventListener("resize", invalidar, { ...sinal, passive: true });
-    window.addEventListener("scroll", invalidar, { ...sinal, passive: true, capture: true });
+    window.addEventListener("resize", () => invalidar(), { ...sinal, passive: true });
+    window.addEventListener("scroll", (event) => invalidar(event.isTrusted === true), { ...sinal, passive: true, capture: true });
+    const transicaoFinal = (event) => {
+      const alvo = event.target;
+      if (event.propertyName === "transform" && (alvo === canvas || (alvo instanceof Element && alvo.matches(".cao-busto") && raiz.contains(alvo)))) invalidar();
+    };
+    raiz.addEventListener("transitionend", transicaoFinal, sinal);
+    raiz.addEventListener("transitioncancel", transicaoFinal, sinal);
     window.addEventListener("pagehide", (event) => {
       pausa = Boolean(event.persisted) || documento.hidden;
+      janelaSeguimento.limpar(); atualizarPausaRespiracao(false);
       tratarLifecyclePaginaFarol("pagehide", event.persisted, { ciclo, escondido: pausa, dispose });
     }, sinal);
     window.addEventListener("pageshow", (event) => {
@@ -514,21 +682,24 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
       pausa = documento.hidden;
       tratarLifecyclePaginaFarol("pageshow", event.persisted, { ciclo, escondido: pausa, invalidar, dispose });
     }, sinal);
-    reduzido.addEventListener?.("change", invalidar, sinal);
+    reduzido.addEventListener?.("change", () => {
+      janelaSeguimento.limpar(); atualizarPausaRespiracao(false); invalidar();
+    }, sinal);
 
     function dispose() {
       if (destruido) return;
-      destruido = true; abortador.abort(); ciclo?.dispose(); resizeObserver?.disconnect(); mutacoes?.disconnect(); desmontagem?.disconnect();
+      destruido = true; janelaSeguimento.limpar(); atualizarPausaRespiracao(false); abortador.abort(); ciclo?.dispose(); resizeObserver?.disconnect(); mutacoes?.disconnect(); desmontagem?.disconnect();
       for (const card of estilosOriginais.keys()) limparCard(card);
-      estilosOriginais.clear(); cards.clear(); ambiente.svg.remove(); origem.svg.remove();
+      estilosOriginais.clear(); cards.clear(); ambiente.svg.remove(); atmosfera.remove();
       if (!classeConteudoExistia) conteudo.classList.remove("cao-farol-conteudo");
       if (!classeRaizExistia) raiz.classList.remove("cao-farol-raiz");
       if (instanciasFarol.get(raiz) === dispose) instanciasFarol.delete(raiz);
     }
     instanciasFarol.set(raiz, dispose);
+    invalidar();
     return dispose;
   } catch (error) {
-    abortador.abort(); ciclo?.dispose(); resizeObserver?.disconnect(); mutacoes?.disconnect(); desmontagem?.disconnect();
+    atualizarPausaRespiracao(false); abortador.abort(); ciclo?.dispose(); resizeObserver?.disconnect(); mutacoes?.disconnect(); desmontagem?.disconnect();
     for (const [card, old] of estilosOriginais) {
       try {
         for (const [key, value, priority] of [["--cao-farol-luz", old.luz, old.luzPrioridade], ["--cao-farol-x", old.x, old.xPrioridade], ["--cao-farol-y", old.y, old.yPrioridade]]) {
@@ -537,7 +708,7 @@ export function montarFarol({ canvas, raiz, conteudo = document.querySelector("#
         if (old.ativo === null) card.removeAttribute("data-cao-farol-iluminado"); else card.setAttribute("data-cao-farol-iluminado", old.ativo);
       } catch {}
     }
-    ambiente.svg.remove(); origem.svg.remove();
+    ambiente.svg.remove(); atmosfera.remove();
     if (!classeConteudoExistia) conteudo.classList.remove("cao-farol-conteudo");
     if (!classeRaizExistia) raiz.classList.remove("cao-farol-raiz");
     if (instanciasFarol.get(raiz)) instanciasFarol.delete(raiz);

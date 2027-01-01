@@ -4,12 +4,12 @@
 const aberto = sessionStorage.getItem("cao-aberto") === "1";
 const estilo = document.createElement("style");
 estilo.textContent = `html.com-guia #cao-suporte .cao-suporte-lancador { display: none; }
-#cao-chamar { position: fixed; right: 8px; bottom: 8px; z-index: 50; margin: 0; }
-button#cao-chamar { width: 112px; height: 96px; padding: 0; border: 0; border-radius: 12px; background: transparent; cursor: pointer; }
+#cao-chamar { position: fixed; right: 12px; bottom: 12px; z-index: 60; margin: 0; }
+button#cao-chamar { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 60; width: clamp(120px, 18vw, 196px); height: auto; aspect-ratio: 512 / 432; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; overflow: visible; cursor: pointer; }
 button#cao-chamar canvas { width: 100%; height: 100%; display: block; object-fit: contain; filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.55)); transform-origin: 50% 80%; transition: transform 240ms ease-out; pointer-events: none; }
 button#cao-chamar:focus-visible { outline: 3px solid #ffa51f; outline-offset: 2px; }
 p#cao-chamar { padding: 12px 20px; font-weight: 600; background: #b3261e; color: #fff; border: 1px solid #f1ece4; }
-@media (max-width: 600px) { button#cao-chamar { width: 88px; height: 76px; } }
+@media (max-width: 600px) { button#cao-chamar { width: clamp(108px, 28vw, 148px); } }
 @media (prefers-reduced-motion: no-preference) { button#cao-chamar canvas { animation: cao-respira 4.8s ease-in-out infinite; } }
 @media (prefers-reduced-motion: reduce) { button#cao-chamar canvas { transition: none; } }
 @keyframes cao-respira { 50% { translate: 0 -2px; } }`;
