@@ -70,7 +70,7 @@ export function criarBusto(canvas, { janela = window } = {}) {
   const estado = { expr: "neutro", farol: null, falando: false, boca: 0, piscada: 0 };
   let base = null, desenhado = "", desenhos = 0, piscando = 0, proxima = 0, abrir = 0, quadroPedido = 0, mira = { x: 0, y: 0 }, cabeca = null, vivo = null;
   let tela = null, emblema = null, lado = null, ladoPedido = false, descartado = false, suspenso = false, retorno = 0, feedback = 0;
-  let toque = null;
+  let toque = null, focoPorToque = false;
 
   // Olhar de três quartos (rosto virado para a esquerda): só em repouso, com o farol apagado.
   const deLado = () => !!lado && !calmo.matches && !cabeca && !estado.falando && estado.farol === null && estado.expr === "neutro" && mira.x < -0.5;
@@ -133,7 +133,7 @@ export function criarBusto(canvas, { janela = window } = {}) {
     }
     pedirPose();
   };
-  const neutralizar = () => { if (!ativo()) return; limparRetorno(); toque = null; mira = { x: 0, y: 0 }; pedirPose(); };
+  const neutralizar = () => { if (!ativo()) return; limparRetorno(); toque = null; focoPorToque = false; mira = { x: 0, y: 0 }; pedirPose(); };
   const aoMover = (e) => {
     if (!ativo()) return;
     if (e.pointerType === "touch") {
@@ -141,10 +141,16 @@ export function criarBusto(canvas, { janela = window } = {}) {
       return;
     }
     if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+    focoPorToque = false; limparRetorno();
     if (calmo.matches) { darFeedback("ponteiro"); return; }
-    limparRetorno(); mirar(e.clientX, e.clientY);
+    mirar(e.clientX, e.clientY);
   };
-  const aoPressionar = (e) => { if (ativo() && e.pointerType === "touch") toque = { id: e.pointerId, x: e.clientX, y: e.clientY, arrastou: false }; };
+  const aoPressionar = (e) => {
+    if (!ativo()) return;
+    if (e.pointerType !== "touch") { focoPorToque = false; return; }
+    focoPorToque = true;
+    toque = { id: e.pointerId, x: e.clientX, y: e.clientY, arrastou: false };
+  };
   const aoSoltar = (e) => {
     if (!ativo() || e.pointerType !== "touch" || toque?.id !== e.pointerId) return;
     const t = toque; toque = null;
@@ -155,23 +161,31 @@ export function criarBusto(canvas, { janela = window } = {}) {
   const aoFocar = (e) => {
     if (!ativo()) return;
     if (e.target === janela.document.body || e.target === janela.document.documentElement) return;
+    // Chrome pode emitir focusin depois de pointerup; preserve o feedback do toque.
+    if (focoPorToque) return;
     limparRetorno(); darFeedback("foco");
     const r = e.target.getBoundingClientRect?.();
     if (r) mirar(r.left + r.width / 2, r.top + r.height / 2);
   };
-  const aoDesfocar = (e) => { if (ativo() && (!e.relatedTarget || e.relatedTarget === janela.document.body)) neutralizar(); };
-  const aoSairDocumento = (e) => { if (ativo() && !e.relatedTarget) neutralizar(); };
+  const aoTeclar = () => { focoPorToque = false; };
+  const aoDesfocar = (e) => {
+    if (!ativo() || focoPorToque) return;
+    if (!e.relatedTarget || e.relatedTarget === janela.document.body) neutralizar();
+  };
+  const aoSairDocumento = (e) => {
+    if (ativo() && !e.relatedTarget && (e.pointerType === "mouse" || e.pointerType === "pen")) neutralizar();
+  };
   const aoOcultar = () => { if (ativo() && janela.document.hidden) neutralizar(); };
   const aoSairDaPagina = () => {
     if (!ativo()) return;
     suspenso = true; janela.clearTimeout(proxima); proxima = 0; janela.clearTimeout(abrir); abrir = 0;
-    limparRetorno(); janela.clearTimeout(feedback); feedback = 0; piscando = 0; toque = null;
+    limparRetorno(); janela.clearTimeout(feedback); feedback = 0; piscando = 0; toque = null; focoPorToque = false;
     if (quadroPedido) janela.cancelAnimationFrame?.(quadroPedido);
     quadroPedido = 0; mira = { x: 0, y: 0 }; delete canvas.dataset.feedback; canvas.style.filter = "";
   };
   const aoVoltarDaPagina = () => {
     if (descartado || !suspenso) return;
-    suspenso = false;
+    focoPorToque = false; suspenso = false;
     if (canvas.isConnected) {
       if (base) canvas.dataset.pronto = "1";
       desenhar(); pedirPose(); if (base) agendarPiscada();
@@ -188,7 +202,7 @@ export function criarBusto(canvas, { janela = window } = {}) {
   janela.addEventListener("pointerup", aoSoltar, { passive: true });
   janela.addEventListener("pointercancel", neutralizar, { passive: true });
   janela.addEventListener("pointerout", aoSairDocumento, { passive: true });
-  janela.addEventListener("focusin", aoFocar); janela.addEventListener("focusout", aoDesfocar);
+  janela.addEventListener("focusin", aoFocar); janela.addEventListener("focusout", aoDesfocar); janela.addEventListener("keydown", aoTeclar);
   janela.addEventListener("blur", neutralizar); janela.addEventListener("pagehide", aoSairDaPagina);
   janela.addEventListener("pageshow", aoVoltarDaPagina);
   janela.document.addEventListener("visibilitychange", aoOcultar);
@@ -244,7 +258,7 @@ export function criarBusto(canvas, { janela = window } = {}) {
       janela.removeEventListener("pointermove", aoMover); janela.removeEventListener("pointerdown", aoPressionar);
       janela.removeEventListener("pointerup", aoSoltar); janela.removeEventListener("pointercancel", neutralizar);
       janela.removeEventListener("pointerout", aoSairDocumento); janela.removeEventListener("focusin", aoFocar);
-      janela.removeEventListener("focusout", aoDesfocar); janela.removeEventListener("blur", neutralizar);
+      janela.removeEventListener("focusout", aoDesfocar); janela.removeEventListener("keydown", aoTeclar); janela.removeEventListener("blur", neutralizar);
       janela.removeEventListener("pagehide", aoSairDaPagina); janela.removeEventListener("pageshow", aoVoltarDaPagina);
       janela.document.removeEventListener("visibilitychange", aoOcultar); calmo.removeEventListener?.("change", aoMudarReducao);
       delete canvas.dataset.feedback; canvas.style.filter = ""; mira = { x: 0, y: 0 };

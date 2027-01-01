@@ -103,6 +103,113 @@ async function bustoFixture(f = criarFixtureDOM()) {
   return { ...f, api };
 }
 
+test("focusin nativo posterior ao pointerup conserva toque, e teclado/cancelamento retomam foco e neutro", async () => {
+  const f = await bustoFixture();
+  assert.equal(f.timers.size, 1, "o timer de piscada inicial não foi agendado");
+  f.avancar(6501); // abre uma piscada e deixa o próximo ciclo armado
+  const controle = { getBoundingClientRect: () => ({ left: 300, top: 400, width: 20, height: 20 }) };
+  f.emitir("pointerdown", { pointerType: "touch", pointerId: 7, clientX: 400, clientY: 200 });
+  f.emitir("focusout", { relatedTarget: null });
+  f.emitir("pointerup", { pointerType: "touch", pointerId: 7, clientX: 400, clientY: 200 });
+  f.emitir("focusin", { target: controle }); // sequência do FAIL da CI: focusin após pointerup
+  f.quadro();
+  assert.equal(f.canvas.style.transform, calcularPose({ x: 0.5, y: 0.1 }), "focusin nativo sobrescreveu a pose do toque");
+  f.avancar(180); f.quadro();
+  assert.equal(f.canvas.style.transform, calcularPose(), "o toque não retornou ao neutro");
+  assert.equal(f.timers.size, 1, "o toque duplicou ou cancelou o ciclo de piscada");
+
+  f.emitir("keydown", { key: "Tab" }); f.emitir("focusin", { target: controle }); f.quadro();
+  assert.equal(f.canvas.style.transform, calcularPose({ x: 0.32, y: 0.52 }), "foco de teclado deixou de orientar o busto");
+  f.toque(10, 400, 200);
+  f.emitir("pointerdown", { pointerType: "mouse", pointerId: 11, clientX: 310, clientY: 410 });
+  f.emitir("focusin", { target: controle }); f.quadro();
+  assert.equal(f.canvas.style.transform, calcularPose({ x: 0.32, y: 0.52 }), "toque anterior bloqueou foco de mouse");
+  f.emitir("pointerdown", { pointerType: "touch", pointerId: 8, clientX: 400, clientY: 200 });
+  f.emitir("pointercancel", { pointerType: "touch", pointerId: 8 }); f.quadro();
+  assert.equal(f.canvas.style.transform, calcularPose(), "pointercancel não neutralizou a pose");
+  assert.equal(f.timers.size, 1, "pointercancel deixou retorno de toque além da piscada");
+});
+
+test("foco posterior ao toque é distinguido de teclado com movimento reduzido", async () => {
+  const f = await bustoFixture(criarFixtureDOM({ movimentoReduzido: true }));
+  const poseInicial = f.canvas.style.transform;
+  const controle = { getBoundingClientRect: () => ({ left: 300, top: 400, width: 20, height: 20 }) };
+  f.emitir("pointerdown", { pointerType: "touch", pointerId: 9, clientX: 400, clientY: 200 });
+  f.emitir("focusout", { relatedTarget: null });
+  f.emitir("pointerup", { pointerType: "touch", pointerId: 9, clientX: 400, clientY: 200 });
+  f.emitir("focusin", { target: controle });
+  assert.equal(f.canvas.dataset.feedback, "toque", "focusin posterior substituiu feedback de toque");
+  assert.equal(f.canvas.style.transform, poseInicial, "movimento reduzido perseguiu o toque");
+  assert.equal(f.frames.size, 0, "movimento reduzido agendou pose para toque");
+  f.emitir("keydown", { key: "Tab" }); f.emitir("focusin", { target: controle });
+  assert.equal(f.canvas.dataset.feedback, "foco", "teclado não restaurou feedback de foco");
+  assert.equal(f.timers.size, 1, "movimento reduzido armou piscada ou duplicou o timer de feedback");
+  f.api.descartar();
+  assert.equal(f.timers.size, 0, "dispose deixou timers depois da sequência toque/foco");
+});
+
+test("movimento real de mouse ou caneta encerra modalidade de toque antes do foco assistivo tardio", async () => {
+  const f = await bustoFixture();
+  const controle = { getBoundingClientRect: () => ({ left: 300, top: 400, width: 20, height: 20 }) };
+  for (const [id, pointerType] of [[20, "mouse"], [21, "pen"]]) {
+    f.toque(id, 400, 200);
+    f.avancar(30);
+    f.emitir("pointermove", { pointerType, pointerId: id + 1, clientX: -500, clientY: 180 });
+    assert.equal(f.timers.size, 1, `${pointerType} não cancelou retorno de toque`);
+    f.avancar(400);
+    f.emitir("focusin", { target: controle }); f.quadro();
+    assert.equal(f.canvas.style.transform, calcularPose({ x: 0.32, y: 0.52 }), `modalidade de toque bloqueou foco após ${pointerType}`);
+  }
+});
+
+test("pagehide/pageshow encerra modalidade de toque antes do foco assistivo tardio", async () => {
+  const f = await bustoFixture();
+  const controle = { getBoundingClientRect: () => ({ left: 300, top: 400, width: 20, height: 20 }) };
+  f.toque(30, 400, 200);
+  f.emitir("pagehide");
+  assert.equal(f.timers.size, 0, "pagehide não cancelou o retorno de toque e a piscada");
+  f.emitir("pageshow"); f.quadro();
+  assert.equal(f.timers.size, 1, "pageshow não rearmou um único timer de piscada");
+  f.avancar(400);
+  f.emitir("focusin", { target: controle }); f.quadro();
+  assert.equal(f.canvas.style.transform, calcularPose({ x: 0.32, y: 0.52 }), "pagehide deixou modalidade de toque presa após restore");
+});
+
+test("pointerout de toque entre pointerup e focusin conserva toque e seu retorno", async () => {
+  const controle = { getBoundingClientRect: () => ({ left: 300, top: 400, width: 20, height: 20 }) };
+  for (const movimentoReduzido of [false, true]) {
+    const f = await bustoFixture(criarFixtureDOM({ movimentoReduzido }));
+    const poseInicial = f.canvas.style.transform;
+    f.emitir("pointerdown", { pointerType: "touch", pointerId: 40, clientX: 400, clientY: 200 });
+    f.emitir("focusout", { relatedTarget: null });
+    f.emitir("pointerup", { pointerType: "touch", pointerId: 40, clientX: 400, clientY: 200 });
+    f.emitir("pointerout", { pointerType: "touch", relatedTarget: null });
+    f.emitir("focusin", { target: controle });
+    if (movimentoReduzido) {
+      assert.equal(f.canvas.dataset.feedback, "toque", "pointerout touch virou feedback de foco");
+      assert.equal(f.canvas.style.transform, poseInicial, "movimento reduzido moveu a pose");
+      assert.equal(f.frames.size, 0, "movimento reduzido agendou frame de toque");
+    } else {
+      f.quadro();
+      assert.equal(f.canvas.style.transform, calcularPose({ x: 0.5, y: 0.1 }), "pointerout touch neutralizou antes do focusin");
+      f.avancar(180); f.quadro();
+      assert.equal(f.canvas.style.transform, calcularPose(), "toque não retornou ao neutro");
+    }
+    f.api.descartar();
+  }
+});
+
+test("pointerout de mouse e caneta ao sair do documento ainda neutraliza", async () => {
+  const f = await bustoFixture();
+  for (const [id, pointerType] of [[50, "mouse"], [51, "pen"]]) {
+    f.emitir("pointermove", { pointerType, pointerId: id, clientX: -500, clientY: 180 });
+    f.quadro();
+    assert.notEqual(f.canvas.style.transform, calcularPose(), `${pointerType} não moveu a pose`);
+    f.emitir("pointerout", { pointerType, relatedTarget: null }); f.quadro();
+    assert.equal(f.canvas.style.transform, calcularPose(), `${pointerType} saiu do documento sem neutralizar`);
+  }
+});
+
 test("toques rápidos substituem o retorno anterior sem neutralizar o toque novo", async () => {
   const f = await bustoFixture();
   f.toque(1, 400, 200); f.quadro();
