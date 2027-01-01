@@ -191,6 +191,18 @@
         {
           "url": "https://lucasdoreac.github.io/trabalho/harness/",
           "nome": "Estudo de caso"
+        },
+        {
+          "url": "https://lucasdoreac.github.io/kits/",
+          "nome": "Kits portáteis"
+        },
+        {
+          "url": "https://lucasdoreac.github.io/kits/ajax-inference/",
+          "nome": "Ajax-9B"
+        },
+        {
+          "url": "https://lucasdoreac.github.io/kits/ajax-router-notebooks/",
+          "nome": "Ajax Router e notebooks"
         }
       ],
       "editorial": {

@@ -157,7 +157,7 @@ function paginaMapa(molde) {
   const prep = planejadas.map((p) => `<li class="folha"><h3>${esc(p.titulo)}</h3><p>${esc(p.assunto)}</p><span class="endereco">sem endereço</span></li>`).join("\n          ");
   return molde
     .replace(/<!-- indice -->[\s\S]*?<!-- \/indice -->/, `<!-- indice --><ul class="indice">${dados.categorias.map((c) => `<li><a href="#${c.id}">${esc(c.nome)} <span>${daCategoria(c.id).length}</span></a></li>`).join("")}</ul><!-- /indice -->`)
-    .replace(/<!-- conferido -->[\s\S]*?<!-- \/conferido -->/, `<!-- conferido -->${vivas.length} entradas no mapa (${totalEnderecos} endereços no sitemap), todos respondendo 200 quando conferidos em <time datetime="${dados.conferido}">${dados.conferido.split("-").reverse().join("/")}</time>.<!-- /conferido -->`)
+    .replace(/<!-- conferido -->[\s\S]*?<!-- \/conferido -->/, `<!-- conferido -->${vivas.length} entradas no mapa (${totalEnderecos} endereços no sitemap). Última conferência geral registrada em <time datetime="${dados.conferido}">${dados.conferido.split("-").reverse().join("/")}</time>.<!-- /conferido -->`)
     .replace(/<!-- ramos -->[\s\S]*?<!-- \/ramos -->/, `<!-- ramos -->\n      ${grupos}\n      <section class="ramo" id="em-preparo" aria-labelledby="r-em-preparo">
         <div class="ramo-topo"><h2 id="r-em-preparo">Em preparo</h2><p>Ainda não foram publicadas.</p></div>
         <ul class="folhas">
