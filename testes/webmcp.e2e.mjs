@@ -139,12 +139,16 @@ async function navegador(flags, usar) {
       p.once("spawn", onSpawn); p.once("error", onErrorStart);
     });
     const version = await cdp("Browser.getVersion");
-    const abrir = async (url, { webmcp = false, semJavaScript = false } = {}) => {
+    const abrir = async (url, { webmcp = false, semJavaScript = false, visual = null } = {}) => {
       const { targetId } = await cdp("Target.createTarget", { url: "about:blank" });
       const { sessionId } = await cdp("Target.attachToTarget", { targetId, flatten: true });
       await cdp("Page.enable", {}, sessionId);
       await cdp("Runtime.enable", {}, sessionId);
       await cdp("Network.enable", {}, sessionId);
+      if (visual) {
+        await cdp("Emulation.setDeviceMetricsOverride", { width: visual.width, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);
+        await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: visual.theme }] }, sessionId);
+      }
       if (semJavaScript) {
         await cdp("Emulation.setScriptExecutionDisabled", { value: true }, sessionId);
         await cdp("Page.addScriptToEvaluateOnNewDocument", { source: "document.addEventListener('DOMContentLoaded', () => document.documentElement?.setAttribute('data-r09-js-probe', 'ran'))" }, sessionId);
@@ -181,6 +185,100 @@ async function navegador(flags, usar) {
         const { nodeIds } = await cdp("DOM.querySelectorAll", { nodeId: root.nodeId, selector: "a[href]" }, sessionId);
         return { html: await outer("html"), title: await outer("title"), h1: await outer("h1"), links: nodeIds.length };
       };
+      if (visual) pagina.visual = async () => {
+        // CSS/DOM protocol only: page scripts remain disabled, including the sentinel.
+        await cdp("DOM.enable", {}, sessionId);
+        await cdp("CSS.enable", {}, sessionId);
+        const { root } = await cdp("DOM.getDocument", { depth: -1 }, sessionId);
+        const query = async (selector) => (await cdp("DOM.querySelector", { nodeId: root.nodeId, selector }, sessionId)).nodeId;
+        const all = async (selector) => (await cdp("DOM.querySelectorAll", { nodeId: root.nodeId, selector }, sessionId)).nodeIds;
+        const attrs = async (nodeId) => {
+          assert.ok(nodeId, "metadado ausente");
+          const { attributes: a } = await cdp("DOM.getAttributes", { nodeId }, sessionId);
+          return Object.fromEntries(Array.from({length: a.length / 2}, (_, i) => [a[i * 2], a[i * 2 + 1]]));
+        };
+        const parents = new Map();
+        const visit = (node, parent) => {
+          parents.set(node.nodeId, parent);
+          for (const child of node.children ?? []) visit(child, node.nodeId);
+        };
+        visit(root, null);
+        const styles = new Map();
+        const style = async (nodeId) => {
+          if (!styles.has(nodeId)) {
+            const { computedStyle } = await cdp("CSS.getComputedStyleForNode", { nodeId }, sessionId);
+            styles.set(nodeId, Object.fromEntries(computedStyle.map(({name, value}) => [name, value])));
+          }
+          return styles.get(nodeId);
+        };
+        const metrics = await cdp("Page.getLayoutMetrics", {}, sessionId);
+        const vw = metrics.cssLayoutViewport.clientWidth;
+        assert.ok(vw <= visual.width && vw >= visual.width - 20, "viewport CDP não aplicado");
+        assert.ok(metrics.cssContentSize.width <= vw + 1, "overflow horizontal de documento");
+        const heading = await query("main h1");
+        const nav = await all(".kits-nav a[href]");
+        const links = await all("header a[href], main a[href], footer a[href]");
+        assert.ok(heading && nav.length === 5 && links.length >= 7, "H1/nav/links ausentes");
+        const box = async (nodeId) => {
+          const { model } = await cdp("DOM.getBoxModel", { nodeId }, sessionId);
+          const x = model.border.filter((_, i) => i % 2 === 0), y = model.border.filter((_, i) => i % 2 === 1);
+          return { left: Math.min(...x), right: Math.max(...x), top: Math.min(...y), bottom: Math.max(...y) };
+        };
+        for (const nodeId of [heading, ...links]) {
+          const g = await box(nodeId), css = await style(nodeId);
+          assert.ok(g.right > g.left && g.bottom > g.top && css.visibility === "visible" && css.display !== "none" && Number(css.opacity) > 0, "H1/link invisível");
+          assert.ok(g.left >= -1 && g.right <= vw + 1, "H1/link fora da largura visível");
+        }
+        // Computed body background proves the requested scheme is actually rendered.
+        const bodyColor = kitColor((await style(await query("body")))["background-color"]);
+        const expectedBody = visual.theme === "dark" ? [12,15,14] : [236,239,234];
+        assert.ok(bodyColor.slice(0,3).every((c,i) => Math.abs(c*255 - expectedBody[i]) < 1), "tema CDP não aplicado");
+        const navBox = await box(await query(".kits-nav"));
+        for (const nodeId of nav) {
+          const g = await box(nodeId);
+          assert.ok(g.left >= navBox.left - 1 && g.right <= navBox.right + 1 && g.top >= navBox.top - 1 && g.bottom <= navBox.bottom + 1, "link cortado pelo menu");
+        }
+        const background = async (nodeId) => {
+          const layers = [];
+          for (let n = nodeId; n && parents.has(n); n = parents.get(n)) {
+            if (n === root.nodeId) break;
+            const c = await style(n);
+            assert.equal(c["background-image"], "none", "contraste de imagem não suportado neste gate de kits");
+            const rgba = kitColor(c["background-color"]);
+            layers.push(rgba);
+            if (rgba[3] === 1) break;
+          }
+          assert.equal(layers.at(-1)?.[3], 1, "fundo opaco não encontrado");
+          return layers.reverse().reduce((bg, fg) => kitBlend(fg, bg));
+        };
+        const representatives = await all("main h1, main h2, main p, main li, main code, main .kits-metrica, main a, header a, footer p, footer a");
+        let minContrast = Infinity;
+        for (const nodeId of representatives) {
+          const css = await style(nodeId), backgroundColor = await background(nodeId);
+          const ratio = kitContrast(kitBlend(kitColor(css.color), backgroundColor), backgroundColor);
+          assert.ok(ratio >= 4.5, `contraste de texto insuficiente: ${ratio.toFixed(2)}`);
+          minContrast = Math.min(minContrast, ratio);
+        }
+        // Also check non-link text block bounds; body overflow-x:clip can hide defects.
+        for (const nodeId of representatives) {
+          const g = await box(nodeId);
+          assert.ok(g.left >= -1 && g.right <= vw + 1, "bloco de texto fora da largura visível");
+        }
+        const canon = await attrs(await query("link[rel=canonical]"));
+        const og = await attrs(await query('meta[property="og:image"]'));
+        // Nenhuma requisição externa nova; a imagem é metadado aqui, não prova HTTP.
+        assert.equal(og.content, "https://lucasdoreac.github.io/og/home.png");
+        await cdp("Target.activateTarget", {targetId});
+        await cdp("Input.dispatchKeyEvent", {type: "rawKeyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9}, sessionId);
+        await cdp("Input.dispatchKeyEvent", {type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9}, sessionId);
+        const focus = await query("a.pular:focus-visible");
+        assert.ok(focus, "Tab não alcançou o link de salto com foco visível");
+        styles.delete(focus);
+        const f = await style(focus), g = await box(focus);
+        assert.ok(f["outline-style"] !== "none" && parseFloat(f["outline-width"]) >= 2 && g.left >= 0 && g.right <= vw + 1 && g.top >= 0, "foco de teclado sem contorno/visibilidade");
+        assert.ok(kitContrast(kitColor(f["outline-color"]), await background(await query("body"))) >= 3, "contorno de foco sem contraste");
+        return { requested: visual.width, viewport: vw, theme: visual.theme, contentWidth: metrics.cssContentSize.width, nav: nav.length, links: links.length, contrastChecks: representatives.length, minContrast, canonical: canon.href, og: og.content, focus: true };
+      };
       return pagina;
     };
     await usar(abrir, version);
@@ -202,6 +300,23 @@ async function navegador(flags, usar) {
     catch (e) { erroTrabalho ??= new Error(`não limpou o perfil temporário próprio: ${e.message}`); }
   }
   if (erroTrabalho) throw erroTrabalho;
+}
+
+// WCAG relative luminance, computed colors (sRGB) and alpha layers of these static pages.
+function kitColor(value) {
+  const rgb = /^rgba?\(\s*([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)(?:[, /]+([\d.]+))?\s*\)$/.exec(value);
+  const srgb = /^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+))?\s*\)$/.exec(value);
+  assert.ok(rgb || srgb, "cor computada não suportada: " + value);
+  const parts = rgb || srgb, scale = rgb ? 255 : 1;
+  return [Number(parts[1])/scale, Number(parts[2])/scale, Number(parts[3])/scale, Number(parts[4] ?? 1)];
+}
+function kitBlend(fg, bg) {
+  return [...fg.slice(0,3).map((c,i) => c*fg[3] + bg[i]*(1-fg[3])), 1];
+}
+function kitContrast(a,b) {
+  const lum = c => c.slice(0,3).map(v => v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4).reduce((sum,v,i) => sum+v*[.2126,.7152,.0722][i],0);
+  const x=lum(a), y=lum(b);
+  return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
 }
 
 const usarFerramentas = `(async () => {
@@ -296,6 +411,9 @@ try {
       { route: "cv/", path: "/cv/", title: "Currículo · Lucas Dórea Cardoso (Hako) — Segurança digital, IA e Sistemas", heading: "Lucas Dórea Cardoso" },
       { route: "agora/", path: "/agora/", title: "Agora: Lucas Dórea Cardoso", heading: "O que estou fazendo agora." },
       { route: "catalogo/", path: "/catalogo/", title: "Catálogo de servidores · Lucas Dórea Cardoso", heading: "Catálogo de servidores" },
+      { route: "kits/", path: "/kits/", title: "Kits portáteis · Hako", heading: "Kits portáteis" },
+      { route: "kits/ajax-inference/", path: "/kits/ajax-inference/", title: "Kit Ajax-9B · Hako", heading: "Ajax-9B" },
+      { route: "kits/ajax-router-notebooks/", path: "/kits/ajax-router-notebooks/", title: "Kit Ajax Router e notebooks · Hako", heading: "Ajax Router" },
     ];
     for (const pagina of paginas) {
       const js = await abrir(new URL(pagina.route, base).href, { semJavaScript: true });
@@ -309,6 +427,15 @@ try {
       assert.equal(r.h1, pagina.heading, `heading incorreto para /${pagina.route}`);
       assert.ok(r.links > 0, `sem JavaScript, /${pagina.route} não tem links de navegação`);
       console.log(`ok fallback sem JavaScript e sem WebMCP: /${pagina.route}`, JSON.stringify(r));
+      if (pagina.route.startsWith("kits/")) for (const width of [390, 1280]) for (const theme of ["light", "dark"]) {
+        const visualPage = await abrir(new URL(pagina.route, base).href, { semJavaScript: true, visual: {width, theme} });
+        assert.equal(visualPage.status, 200);
+        assert.equal((await visualPage.dom()).html.includes("data-r09-js-probe"), false);
+        const v = await visualPage.visual();
+        assert.equal(v.canonical, "https://lucasdoreac.github.io" + pagina.path);
+        assert.equal((await visualPage.dom()).html.includes("data-r09-js-probe"), false);
+        console.log(`ok layout de kits sem JavaScript: /${pagina.route}`, JSON.stringify(v));
+      }
     }
   });
 } finally {
